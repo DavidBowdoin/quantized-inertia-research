@@ -102,4 +102,6 @@ QI reproduces the general shape of the baryonic Tully–Fisher relation and the 
 - [2012-physorg-dark-matter-inertia](../07-media/2012-physorg-dark-matter-inertia/README.md) (press)
 - [2023-banik-gaia-dr3-wide-binaries](../03-criticism/2023-banik-gaia-dr3-wide-binaries/README.md)
 - [2018-mcculloch-dark-matter-scitrends](../07-media/2018-mcculloch-dark-matter-scitrends/README.md)
+- [2026-mcculloch-galactic-lensing](../07-media/2026-mcculloch-galactic-lensing/README.md) (blog: qualitative weak-lensing comparison)
+- [2026-mcculloch-responding-criticisms](../07-media/2026-mcculloch-responding-criticisms/README.md) (blog: reply on a₀ evolution)
 - Related evidence: [dwarf-galaxies](dwarf-galaxies.md), [wide-binaries](wide-binaries.md), [globular-clusters](globular-clusters.md), [cosmology](cosmology.md), [derivation](derivation.md)

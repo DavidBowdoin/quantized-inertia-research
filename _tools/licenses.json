@@ -1037,5 +1037,51 @@
    "01-papers/2021-moddel-optical-cavity-current/paper.pdf"
   ],
   "note": "MDPI Symmetry published PDF; PDF p. 1 and Crossref (vor) state CC BY 4.0."
+ },
+ {
+  "folder": "01-papers/2026-cookson-wide-binary-quality",
+  "pdf_license": "CC-BY-4.0",
+  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2602.24035&metadataPrefix=arXiv",
+  "classification": "PUBLIC",
+  "files": [
+   "01-papers/2026-cookson-wide-binary-quality/paper.pdf",
+   "01-papers/2026-cookson-wide-binary-quality/figures/fig-8-median-ve.png",
+   "01-papers/2026-cookson-wide-binary-quality/figures/fig-12-distance-cut-test.png"
+  ],
+  "note": "Stored PDF is arXiv v1; OAI licence CC BY 4.0. Crossref also records CC BY 4.0 for the MNRAS version of record."
+ },
+ {
+  "folder": "01-papers/2026-chae-wide-binary-anomaly",
+  "pdf_license": "CC-BY-4.0",
+  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2607.14450&metadataPrefix=arXiv",
+  "classification": "PUBLIC",
+  "files": [
+   "01-papers/2026-chae-wide-binary-anomaly/paper.pdf",
+   "01-papers/2026-chae-wide-binary-anomaly/figures/fig-25-acceleration-plane.png",
+   "01-papers/2026-chae-wide-binary-anomaly/figures/fig-50-median-ve-150pc.png"
+  ],
+  "note": "Stored PDF is arXiv v1; OAI licence CC BY 4.0."
+ },
+ {
+  "folder": "01-papers/2026-boufourou-estimator-forensics",
+  "pdf_license": "arXiv-nonexclusive",
+  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2608.24556&metadataPrefix=arXiv",
+  "classification": "LOCAL",
+  "files": [
+   "01-papers/2026-boufourou-estimator-forensics/paper.pdf",
+   "01-papers/2026-boufourou-estimator-forensics/figures/fig-1-pseudo-signal-map.png",
+   "01-papers/2026-boufourou-estimator-forensics/figures/fig-3-gamma-vs-acceleration.png"
+  ],
+  "note": "Stored PDF is arXiv v1; OAI licence is arXiv non-exclusive distribution 1.0."
+ },
+ {
+  "folder": "07-media/2026-ventura-mcculloch-interview",
+  "pdf_license": "unknown",
+  "evidence_url": "https://www.youtube.com/watch?v=TknPq8lbmf4",
+  "classification": "LOCAL",
+  "files": [
+   "07-media/2026-ventura-mcculloch-interview/transcript.txt"
+  ],
+  "note": "YouTube auto-generated captions of a copyrighted interview video (Tim Ventura); no open licence. Kept local for verification only."
  }
 ]

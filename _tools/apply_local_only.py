@@ -45,7 +45,7 @@ def read_links(fm):
     return " · ".join(links) or "the publisher"
 
 
-def local_note(names, lic, fm):
+def local_note(names, lic, fm, folder=None):
     if "paper.pdf" in names:
         why = ('NTRS\'s "public use permitted" is not an open licence' if lic.startswith("NTRS")
                else f"this copy's licence (`{lic}`) does not permit redistribution")
@@ -56,6 +56,9 @@ def local_note(names, lic, fm):
                 f"(`{lic}` does not permit derivatives). The PDF itself is included; each figure caption below "
                 f"links to its page in the PDF.")
     others = ", ".join(f"`{n}`" for n in sorted(names))
+    if names and not any(n.endswith(".pdf") for n in names) and not (folder and (ROOT / folder / "paper.pdf").exists()):
+        return (f"> 📁 **Local only:** {others} (licence `{lic}`) is kept out of the public repository. "
+                f"Use the source link in the citation below.")
     return (f"> 📁 **Local only:** {others} (licence `{lic}`) is kept out of the public repository. "
             f"The openly licensed `paper.pdf` is included.")
 
@@ -82,7 +85,7 @@ def update_readme(folder, names, lic):
         return f"*Figure (local only): {m.group(1)}*" if m.group(0).startswith("!") else f"{m.group(1)} *(local only)*"
 
     text = re.sub(r"!?\[([^\]]*)\]\(([^)\s]+)\)", neutralise, text)
-    note = local_note(names, lic, fm)
+    note = local_note(names, lic, fm, folder)
     if MARK in text:
         text = re.sub(re.escape(MARK) + r"\n> .*\n", lambda _: f"{MARK}\n{note}\n", text, count=1)
     else:

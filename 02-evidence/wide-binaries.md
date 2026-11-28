@@ -18,9 +18,12 @@ verdict: contested
 - **Gaia DR3, results favouring an anomaly:**
   - Chae 2023 ([2023-chae-wide-binaries](../01-papers/2023-chae-wide-binaries/README.md)) used 26,615 binaries within 200 pc, with a clean subset of 4,077. He finds g_obs/g_pred = 1.43 ± 0.06 at g_N ≈ 10^−10.15 m s⁻², 10σ combined, matching AQUAL *with* the Galactic EFE.
   - Hernandez, Chae & Aguayo-Ortiz 2024 ([2024-hernandez-wide-binary-review](../01-papers/2024-hernandez-wide-binary-review/README.md)) report G → (1.5 ± 0.2)G at 2–20 kau.
+  - Chae & Yoon 2026 (preprint, [2026-chae-wide-binary-anomaly](../01-papers/2026-chae-wide-binary-anomaly/README.md)) reply to the quality-cut and triple-modelling objections. Calibrating the triple fraction on Newtonian-regime data, they find the anomaly at > 5σ for g_N ≲ 10⁻⁹ m s⁻², best matched by full QUMOND orbit solutions (i.e. MOND *with* EFE). They argue that Cookson et al.'s flat profile is a small-sample fluctuation (61 binaries in the MOND regime).
 - **Gaia DR3, results favouring Newton:**
   - Banik et al. 2024 (MNRAS 527, 4573; [2023-banik-gaia-dr3-wide-binaries](../03-criticism/2023-banik-gaia-dr3-wide-binaries/README.md)) used 8,611 binaries within 250 pc at 2–30 kau, forward-modelling close companions and line-of-sight contamination. Newton is preferred over MOND at **19σ**, with α_grav = −0.021 (+0.065/−0.045), which excludes MOND at 16σ.
   - Pittordis & Sutherland 2019 and 2023 reached similar conclusions.
+  - Cookson et al. 2026 (MNRAS 547, stag342; [2026-cookson-wide-binary-quality](../01-papers/2026-cookson-wide-binary-quality/README.md)) set out a quality checklist and apply it to 1,216–1,421 binaries within 130 pc. Newton is preferred over MOND by 535–1,500× in likelihood. Without one of their cuts, a 150 pc sample instead gives MOND 12× more likely, which they attribute to contamination.
+  - Boufourou 2026 (preprint, [2026-boufourou-estimator-forensics](../01-papers/2026-boufourou-estimator-forensics/README.md)) tests the competing estimators on synthetic catalogues. A full-median estimator turns a 20–30% residual triple population into γ ≈ 1.08–1.13 under pure Newton. Robust estimators applied to Chae's own 81,088-pair sample give γ ≈ 1.05 and reject γ = 1.4 at ≈ 16σ (statistical). The paper also freezes a pre-registered analysis protocol for Gaia DR4.
 
 ## Mainstream explanation(s)
 - Newtonian gravity, plus **contamination and systematics**: unresolved triples and hidden close companions, chance alignments, and loose moving groups.
@@ -45,16 +48,16 @@ verdict: contested
 ## Independent tests, critiques and null results
 - **Banik et al. 2024 on QI.** They state that the absence of the expected peak shift in the ṽ distribution in PS19 "falsifies the quantized inertia proposal (McCulloch & Lucio 2019)". They cite McCulloch & Lucio as an example of reaching "erroneous conclusions" from simple population statistics. The paper does not fit a QI model itself.
   - **Archive inference** (not a calculation in Banik et al.): because QI has no EFE, it predicts a *larger* local boost than MOND+EFE. Any Newtonian-favouring result therefore weighs at least as heavily against QI.
-- **Even the pro-anomaly analyses do not support QI directly.** Chae 2023 and the 2024 review find agreement with AQUAL *with* EFE and a boost of about 1.4–1.5 in G. Neither paper mentions QI.
+- **Even the pro-anomaly analyses do not support QI directly.** Chae 2023 and the 2024 review find agreement with AQUAL *with* EFE and a boost of about 1.4–1.5 in G; Chae & Yoon 2026 prefer QUMOND orbit solutions with EFE. None of these papers mentions QI. Neither do the 2026 Newtonian-favouring papers (Cookson et al., Boufourou).
 - **Data-version issue.** McCulloch & Lucio used Hernandez et al. v1 (83 binaries). The published v3 has 81 binaries.
 - **Model simplifications.** The QI comparison assumes equal-mass circular orbits. It does not forward-model projection, eccentricity or contamination.
 - **Proxima Centauri:**
   - Kervella, Thévenin & Lovis 2017 (A&A 598, L7) concluded from HARPS radial velocities that Proxima is **bound under Newtonian gravity** "with a high degree of confidence". They found a period of ~550 kyr, e ≈ 0.50 and apastron ~13 kau. That undercuts the premise of the 2024 letter, which assumes a circular orbit.
   - Banik & Kroupa 2019 propose a decisive astrometric test (~10 yr at 0.5 μas precision).
-- **McCulloch's response** (blog, 30 Aug 2026) calls the falsification claim "backwards" and says wide binaries are "the best proof" of QI. The reply does not address the contamination or peak-shift arguments ([2023-banik-gaia-dr3-wide-binaries](../03-criticism/2023-banik-gaia-dr3-wide-binaries/README.md)).
+- **McCulloch's response** (blog, 30 Aug 2026) calls the falsification claim "backwards" and says wide binaries are "the best proof" of QI. The reply does not address the contamination or peak-shift arguments ([2026-mcculloch-responding-criticisms](../07-media/2026-mcculloch-responding-criticisms/README.md), [2023-banik-gaia-dr3-wide-binaries](../03-criticism/2023-banik-gaia-dr3-wide-binaries/README.md)).
 
 ## Assessment
-Whether Gaia wide binaries show any low-acceleration anomaly is still disputed, mainly over contamination modelling, noise and calibration. Strong statistical claims have been made on both sides: 10σ for an anomaly (Chae) and 19σ for Newton (Banik et al.). QI's own support comes from one comparison with 83 DR2 binaries that sat above even the QI curve, with no forward modelling. The largest Newtonian-favouring analysis states explicitly that QI is falsified. The anomaly-favouring analyses match MOND *with* an external field effect, which QI says it does not have, so neither side of the current debate supports QI's specific prediction. The single-system Proxima Centauri test relies on a circular-orbit assumption that conflicts with the measured eccentric, bound Newtonian orbit. The phenomenon is contested, and the QI-specific claim is weak.
+Whether Gaia wide binaries show any low-acceleration anomaly is still disputed, mainly over contamination modelling, noise and calibration. Strong statistical claims have been made on both sides: 10σ for an anomaly (Chae) and 19σ for Newton (Banik et al.). The 2026 exchange (Cookson et al.; Chae & Yoon; Boufourou) narrows the dispute to estimator choice, triple-fraction calibration and quality cuts, but does not settle it. Gaia DR4 (expected December 2026) is widely expected to decide it, and one pre-registered protocol already exists. QI's own support comes from one comparison with 83 DR2 binaries that sat above even the QI curve, with no forward modelling. The largest Newtonian-favouring analysis states explicitly that QI is falsified. The anomaly-favouring analyses match MOND *with* an external field effect, which QI says it does not have, so neither side of the current debate supports QI's specific prediction. The single-system Proxima Centauri test relies on a circular-orbit assumption that conflicts with the measured eccentric, bound Newtonian orbit. The phenomenon is contested, and the QI-specific claim is weak.
 
 ## Sources
 - [2012-hernandez-wide-binaries](../01-papers/2012-hernandez-wide-binaries/README.md)
@@ -64,5 +67,9 @@ Whether Gaia wide binaries show any low-acceleration anomaly is still disputed, 
 - [2024-hernandez-wide-binary-review](../01-papers/2024-hernandez-wide-binary-review/README.md)
 - [2024-mcculloch-proxima-centauri](../01-papers/2024-mcculloch-proxima-centauri/README.md)
 - [2025-mcculloch-jupiter-mass-binaries](../01-papers/2025-mcculloch-jupiter-mass-binaries/README.md)
+- [2026-cookson-wide-binary-quality](../01-papers/2026-cookson-wide-binary-quality/README.md)
+- [2026-chae-wide-binary-anomaly](../01-papers/2026-chae-wide-binary-anomaly/README.md)
+- [2026-boufourou-estimator-forensics](../01-papers/2026-boufourou-estimator-forensics/README.md)
 - [2023-banik-gaia-dr3-wide-binaries](../03-criticism/2023-banik-gaia-dr3-wide-binaries/README.md)
+- [2026-mcculloch-responding-criticisms](../07-media/2026-mcculloch-responding-criticisms/README.md)
 - Related evidence: [galaxy-rotation](galaxy-rotation.md), [globular-clusters](globular-clusters.md), [other-anomalies](other-anomalies.md)
