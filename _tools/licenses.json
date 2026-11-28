@@ -1083,5 +1083,15 @@
    "07-media/2026-ventura-mcculloch-interview/transcript.txt"
   ],
   "note": "YouTube auto-generated captions of a copyrighted interview video (Tim Ventura); no open licence. Kept local for verification only."
+ },
+ {
+  "folder": "07-media/2017-mcculloch-youtube-channel",
+  "pdf_license": "unknown",
+  "evidence_url": "https://www.youtube.com/@mikemcculloch4505",
+  "classification": "LOCAL",
+  "files": [
+   "07-media/2017-mcculloch-youtube-channel/transcripts/"
+  ],
+  "note": "Cleaned YouTube auto-captions of McCulloch's own videos; no open licence. Kept local for research. videos.json (metadata only) is public."
  }
 ]

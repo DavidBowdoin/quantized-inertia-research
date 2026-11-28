@@ -41,6 +41,7 @@ Avoid shadow-library sites, which infringe copyright.
 | 1 | [Physics from the Edge: A New Cosmological Model for Inertia](07-media/2014-mcculloch-physics-from-edge/README.md) | 2014 | World Scientific | [doi:10.1142/9122](https://doi.org/10.1142/9122) | World Scientific book: buy, or borrow via interlibrary loan |
 | 1 | [Quantized Inertia is Nonsense](07-media/2022-fleming-qi-nonsense/README.md) | 2022 | YouTube (Ray Fleming channel, @rayfleming2053) | [link](https://www.youtube.com/watch?v=dM2sBIza_Yg) | Ask the author |
 | 1 | [The Problems of Quantized Inertia](07-media/2025-uruena-problems-quantized-inertia/README.md) | 2025 | Independent Physics (independentphysics.com blog) | [link](https://independentphysics.com/the-problems-of-quantized-inertia/) | Ask the author |
+| 0 | [Mike McCulloch (YouTube channel)](07-media/2017-mcculloch-youtube-channel/README.md) | 2017 | YouTube (@mikemcculloch4505) | [link](https://www.youtube.com/@mikemcculloch4505) | Ask the author |
 | 0 | [Kinematics suggest large masses for high redshift galaxies](07-media/2025-mcgaugh-kinematics-high-redshift/README.md) | 2025 | Triton Station (blog) | [link](https://tritonstation.com/2025/02/10/kinematics-suggest-large-masses-for-high-redshift-galaxies/) | Ask the author |
 | 0 | [APEC 8/29: Exodus Propellantless Propulsion & Quantized Inertia](07-media/2026-altsci-apec-mcculloch/README.md) | 2026 | Alternative Propulsion Engineering Conference (APEC), online, 29 Aug 2026 | [link](https://www.altpropulsion.com/apec-8-29-2026/) | Ask the author |
 | 0 | [The IVO Quantum Drive's Orbital Test & Quantised Inertia Physics](07-media/2026-altsci-ivo-orbital-test/README.md) | 2026 | Alternative Science Network (APEC), with interview video | [link](https://www.altpropulsion.com/the-ivo-quantum-drives-orbital-test-and-quantised-inertia-physics/) | Ask the author |
@@ -52,5 +53,5 @@ Avoid shadow-library sites, which infringe copyright.
 | 0 | [A Tale of Two Satellites](07-media/2026-mcculloch-two-satellites/README.md) | 2026 | Physics with an edge (physicsfromtheedge.blogspot.com blog) | [link](https://physicsfromtheedge.blogspot.com/2026/01/a-tale-of-two-satellites.html) | Ask the author |
 | 0 | [The IVO Drive & Quantised Inertia / Mike McCulloch](07-media/2026-ventura-mcculloch-interview/README.md) | 2026 | YouTube video interview (Tim Ventura / Alternative Propulsion Engineering Conference) | [link](https://www.youtube.com/watch?v=TknPq8lbmf4) | Ask the author |
 
-_23 sources without a PDF. "Flags" = `[!UNVERIFIED]` markers in the README; higher means the full text would settle more._
+_24 sources without a PDF. "Flags" = `[!UNVERIFIED]` markers in the README; higher means the full text would settle more._
 <!-- END AUTO-MISSING -->

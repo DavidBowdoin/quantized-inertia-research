@@ -16,6 +16,7 @@ Status key: **supports** = argues for QI · **neutral** = cites/uses or tests re
 | 2016 | [The curious link between the fly-by anomaly and the 'impossible' EmDrive thruster](2016-mittechreview-flyby-emdrive/README.md) | arXiv | MIT Technology Review | neutral | ✅ |  |
 | 2016 | ['Impossible' EmDrive flying saucer thruster may herald new theory of inertia](2016-register-emdrive-inertia/README.md) | Orlowski | The Register | neutral | ✅ |  |
 | 2017 | [Doing It Wrong](2017-koberlein-doing-it-wrong/README.md) | Koberlein | Brian Koberlein (blog) | critical | ✅ |  |
+| 2017 | [Mike McCulloch (YouTube channel)](2017-mcculloch-youtube-channel/README.md) | McCulloch | YouTube (@mikemcculloch4505) | supports | ✅ |  |
 | 2018 | [A new way to launch rockets without fuel?](2018-earthsky-darpa/README.md) | Anderson | EarthSky | neutral | ✅ |  |
 | 2018 | [How Quantised Inertia Gets Rid Of Dark Matter](2018-mcculloch-dark-matter-scitrends/README.md) | McCulloch | Science Trends (popular article) | supports | ✅ | [DOI](https://doi.org/10.31988/scitrends.8056) |
 | 2018 | [DARPA Is Researching Quantized Inertia, a Theory of Physics Many Think Is Pseudoscience](2018-motherboard-darpa-pseudoscience/README.md) | Oberhaus | Motherboard (Vice) | critical | ✅ |  |
@@ -46,5 +47,5 @@ Status key: **supports** = argues for QI · **neutral** = cites/uses or tests re
 | 2026 | [IVO Quantum Orbital Thrust Update](2026-nextbigfuture-ivo-update/README.md) | Wang | NextBigFuture | neutral | ✅ |  |
 | 2026 | [The IVO Drive & Quantised Inertia \| Mike McCulloch](2026-ventura-mcculloch-interview/README.md) | Ventura & McCulloch | YouTube video interview (Tim Ventura / Alternative Propulsion Engineering Conference) | supports | ✅ |  |
 
-_38 sources._
+_39 sources._
 <!-- END AUTO-INDEX -->
