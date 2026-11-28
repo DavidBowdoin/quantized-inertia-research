@@ -69,8 +69,7 @@ The gravity-law parameter α_grav linearly interpolates the stretch and scaling 
 - **Counter-analyses by MOND-favouring groups:**
   - Hernandez, Chae & Aguayo-Ortiz, *A critical review of recent GAIA wide binary gravity tests* (arXiv:2312.03162). Among other points, they argue that Banik et al. use a narrow mass range of about 1–1.6 M☉ and look only at s > 2000 au. See [2024-hernandez-wide-binary-review](../../01-papers/2024-hernandez-wide-binary-review/README.md).
   - Chae (2023/2024) reports a low-acceleration anomaly; see [2023-chae-wide-binaries](../../01-papers/2023-chae-wide-binaries/README.md).
-  - The field remained contested at the time of writing. Later independent analyses (e.g. with triple-star modelling) are reported to favour Newtonian gravity.
-  > [!UNVERIFIED] Details of post-2024 wide-binary reanalyses; not read for this entry.
+  - The field remains contested in 2026: [Cookson et al. 2026](../../01-papers/2026-cookson-wide-binary-quality/README.md) and [Boufourou 2026](../../01-papers/2026-boufourou-estimator-forensics/README.md) favour Newtonian gravity once quality cuts and triple-contamination estimators are applied, whereas [Chae & Yoon 2026](../../01-papers/2026-chae-wide-binary-anomaly/README.md) reaffirm a >5σ anomaly matching MOND *with* EFE. None of these 2026 papers fits QI directly.
 - **Scope (factual):** the QI statement relies on PS19's DR2 analysis, and QI is not among the models fitted here. QI has no external field effect, so it predicts a larger enhancement for local wide binaries than MOND with EFE. That would make it more strongly disfavoured by a Newtonian result. This inference is the archive's, not a calculation in the paper.
 
 ## Related

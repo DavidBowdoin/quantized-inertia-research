@@ -17,7 +17,7 @@ tags: [laser, propulsion, prediction]
 
 **Citation:** Taylor, T. S. (2017). *Propulsive Forces using High-Q Asymmetric High Energy Laser Resonators*. Journal of the British Interplanetary Society (JBIS), 70, 238–243. BIS refcode 2017.70.238. https://bis-space.com/shop/?p=9802 (the shop listing spells the title "Aysmmetric").
 
-**TL;DR:** The paper applies McCulloch's quantised inertia (described as Unruh radiation modified by a Hubble-scale Casimir effect) to optical cavities. In QI the predicted net thrust scales with cavity Q and input power. Taylor therefore proposes that a high-Q, asymmetric but stable, Fabry–Perot *laser* resonator "should produce very large propulsive forces if the theory is correct", and gives an experiment design. Neunzig, Weikert & Tajmar (2021) later tested this prediction and found no net thrust at the nanonewton level.
+**TL;DR:** A **third-party engineering proposal** (not by McCulloch; does not define canonical QI) applying McCulloch's quantised inertia (described as Unruh radiation modified by a Hubble-scale Casimir effect) to optical cavities. In QI the predicted net thrust scales with cavity Q and input power. Taylor therefore proposes that a high-Q, asymmetric but stable, Fabry–Perot *laser* resonator "should produce very large propulsive forces if the theory is correct", and gives an experiment design. Neunzig, Weikert & Tajmar (2021) later tested this prediction and found no net thrust at the nanonewton level.
 
 > Paywalled. No PDF is stored. This summary is based on the publisher's abstract (BIS shop listing) and on how later papers describe it.
 

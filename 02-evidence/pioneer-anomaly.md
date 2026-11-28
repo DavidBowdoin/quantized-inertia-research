@@ -30,7 +30,9 @@ verdict: mainstream-explained
   - The ~40% uncertainty in the prediction comes from H.
   - The paper claims "no adjustable parameters".
 - **Acknowledged failure:** the same paper predicts an anomaly inside 10 AU and for the planets, and neither is seen. It suggests that the effect depends on the trajectory (bound vs unbound orbits) but does not model this.
-- **Holographic re-derivation:** Giné (2011), who is not McCulloch's co-author, recovers a = GM/r² + ~cH₀ from a Verlinde/MOND-like interpolation function ([2011-gine-pioneer-holographic](../01-papers/2011-gine-pioneer-holographic/README.md)). He concedes that a constant a₀ "is dramatically inconsistent with the motion of the inner planets": Mercury's precession limits any extra constant acceleration to more than 10× below a₀.
+
+### Third-party extension (not by McCulloch)
+- **Holographic re-derivation:** Giné (2011, sole-authored, independent of McCulloch) recovers a = GM/r² + ~cH₀ from a Verlinde/MOND-like interpolation function ([2011-gine-pioneer-holographic](../01-papers/2011-gine-pioneer-holographic/README.md)). He concedes that a constant a₀ "is dramatically inconsistent with the motion of the inner planets": Mercury's precession limits any extra constant acceleration to more than 10× below a₀.
 
 ## Independent tests, critiques and null results
 - The thermal analysis of Turyshev et al. 2012 removes the observation QI was built to explain. Iorio's 2015 review treats the Pioneer anomaly as resolved by conventional effects.

@@ -1,6 +1,6 @@
 # 09-analysis: our own calculations
 
-> **Editorial.** Reproducible analyses carried out for this repository with public data. They are proposed in [ideas-and-tests](../08-synthesis/ideas-and-tests.md). They are our own work, not published results, and each one states its method, caveats and how to rerun it.
+> **Editorial.** Reproducible analyses carried out for this repository with public data. They are proposed in [ideas-and-tests](../08-synthesis/ideas-and-tests.md). They are our own work, not published results, and each one states its method, caveats and how to rerun it. Every analysis tests **Mike McCulloch's published equations** first and labels any locally calibrated, third-party, or editorial variant separately.
 
 Each analysis is a folder holding a `README.md` (question, bottom line, method, results, caveats), a Python script (A1 needs only the standard library; later analyses use numpy and scipy, see [requirements.txt](requirements.txt)) and a `results/` folder of generated tables, JSON and SVG figures. Third-party input data are downloaded by the script into a git-ignored `data/` folder; they are not redistributed.
 

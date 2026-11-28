@@ -66,10 +66,14 @@ The public GitHub repo (`DavidBowdoin/quantized-inertia-research`) must contain 
   `git diff --cached --name-only | grep -E '\.(pdf|png)$'`, then compare against `.gitignore`.
 
 ## Editorial rules
+- **Authority on what QI says (three-tier boundary):**
+  1. **Authoritative QI:** Only Mike McCulloch's own works—sole-authored or co-authored (co-authorship implies his consent)—define what QI says. Distinguish peer-reviewed papers, preprints, books, and informal blog posts/videos, and track how his own formulation evolved over time so superseded early steps are not presented as his current position.
+  2. **Third-party extensions:** Independent papers that support, reinterpret, or modify QI (e.g., Pickering 2017, Giné sole-authored, Giné & Luciano, Haug, Taylor, Stauffer, Soli) must be kept in separate *Third-party extensions* subsections. Never fold their parameter choices (such as Pickering's $\Theta = 4.3 \times 10^{26}\text{ m}$) or alternative derivations into "what QI says" or cite them as McCulloch changing QI.
+  3. **External objections & independent tests:** Critiques, null experiments, and commentary pose objections QI must address, but they do not define the core theory. Always state *which McCulloch paper/version/equation* a critique or test addresses, label any external reconstruction or adaptation explicitly (e.g., Renda's discrete-mode $F(a)$, Dresden's `PS/c` / `PQ/c` adaptations, Tajmar & Schreiber's empirical fit, Banik et al.'s PS19 inference), keep blog/press commentary separate from peer-reviewed mainstream physics, and pair major objections with McCulloch's stated reply where one exists (or note when none was found).
 - **Never invent** facts, numbers, quotes, page numbers, DOIs or arXiv IDs. Verify identifiers (Crossref, doi.org, arXiv abs pages). Mark anything unverifiable `> [!UNVERIFIED] …`.
 - Distinguish **the source's claim**, **published criticism** and **our own arithmetic or reading**. Label the last one explicitly ("editorial check: …").
 - Keep quotes short (≤ 3 per source) and cite them. Paraphrase abstracts; don't paste them.
-- Co-authored McCulloch papers (e.g. with Giné or Lucio) are **not** independent support.
+- Co-authored McCulloch papers (e.g. with Giné or Lucio) are **authoritative QI** (McCulloch's consent), but **not** independent support.
 - Citing QI in passing (Smolin, Cadoni, Iorio…) is **not** endorsement.
 - Verdict scale for evidence notes: `supported-by-author-only | contested | independently-unconfirmed | refuted-or-null | mainstream-explained`.
 - Evidence-note filenames are fixed because many READMEs link to them: `pioneer-anomaly, flyby-anomaly, galaxy-rotation, wide-binaries, globular-clusters, dwarf-galaxies, cosmic-acceleration, cosmology, emdrive, lab-tests, propulsion, derivation, other-anomalies`.

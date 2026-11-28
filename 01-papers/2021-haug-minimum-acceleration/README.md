@@ -65,8 +65,8 @@ $$ M_u = \frac{c^3}{GH_0} $$
   - Adding a constant, direction-less g_min to a radial acceleration is not derived from Newtonian gravity. Under Newton's shell theorem, the net pull of a roughly homogeneous, isotropic universe on a galaxy cancels.
   - The paper itself raises the direction problem for galaxies off-centre in the observable universe.
   - The fit depends on the adopted cosmic mass and radius, which the author treats as adjustable.
-- **Relation to QI:** QI's minimum acceleration 2c²/Θ ≈ 2 × 10⁻¹⁰ m/s² is a different quantity, about 4 times larger than this g_min. This paper does not claim to derive it.
-- Haug had earlier co-authored a QI derivation: [2018-haug-mcculloch-derivation](../2018-haug-mcculloch-derivation/README.md).
+- **Relation to QI:** **Third-party model** (not by McCulloch; does not define canonical QI). QI's minimum acceleration 2c²/Θ ≈ 2 × 10⁻¹⁰ m/s² is a different quantity, about 4 times larger than this g_min. This paper does not claim to derive it.
+- Haug had earlier written an independent viXra note reinterpreting McCulloch's 2014 gravity derivation (sole-authored, not co-authored with McCulloch): [2018-haug-mcculloch-derivation](../2018-haug-mcculloch-derivation/README.md).
 
 ## Related
 - Evidence: [galaxy-rotation](../../02-evidence/galaxy-rotation.md), [cosmology](../../02-evidence/cosmology.md), [derivation](../../02-evidence/derivation.md)

@@ -41,7 +41,7 @@ Based on the video description only:
 
 ## Notes
 - This is a different author from the independentphysics.com critique (byline "Manuel") ([2025-uruena-problems-quantized-inertia](../2025-uruena-problems-quantized-inertia/README.md), by Manuel Urueña Palomo).
-- No response from McCulloch was found.
+- **McCulloch's response (Oct 2026 video):** McCulloch replied to Fleming's video in `20261019-byBEaW1V-6I`, conceding that textbook QFT is on Fleming's side while appealing to QI's predictive success ([qi-as-presented-2026](../../00-overview/qi-as-presented-2026.md) §7).
 
 ## Criticisms & responses
 - None found.

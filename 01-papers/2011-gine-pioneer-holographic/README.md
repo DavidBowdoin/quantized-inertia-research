@@ -21,7 +21,7 @@ tags: [pioneer-anomaly, holographic, verlinde]
 
 **Citation:** Giné, J. (2011). *The Pioneer anomaly and the holographic scenario*. Astrophysics and Space Science 337(1), 483-486 (online Sep 2011; issue Jan 2012). [doi:10.1007/s10509-011-0840-5](https://doi.org/10.1007/s10509-011-0840-5) / [arXiv:1108.3565](https://arxiv.org/abs/1108.3565)
 
-**TL;DR:** This is a short (5-page) note by Jaume Giné, who is not one of McCulloch's co-authors. It uses Giné's own MOND-like interpolation function, set within Verlinde's entropic/holographic gravity, to recover McCulloch's (2007) Pioneer formula a = GM/r² + ~cH₀. Giné says McCulloch's Unruh-radiation proposal "acquires its meaning in the wake of the holographic scenario". He also acknowledges that a constant extra acceleration of this size is ruled out in the inner Solar System.
+**TL;DR:** A short (5-page) **third-party extension** by Jaume Giné (sole-authored, predating his later co-authorships with McCulloch; does not define canonical QI). It uses Giné's own MOND-like interpolation function, set within Verlinde's entropic/holographic gravity, to recover McCulloch's (2007) Pioneer formula a = GM/r² + ~cH₀. Giné says McCulloch's Unruh-radiation proposal "acquires its meaning in the wake of the holographic scenario". He also acknowledges that a constant extra acceleration of this size is ruled out in the inner Solar System.
 
 > The volume and pages come from Crossref (337(1), 483-486). The source list for this repository gave volume 335, which appears to be wrong.
 >

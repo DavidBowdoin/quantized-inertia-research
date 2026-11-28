@@ -1,7 +1,7 @@
 ---
 title: "Glossary"
 type: overview
-updated: 2026-10-18
+updated: 2026-11-28
 ---
 
 # Glossary
@@ -28,9 +28,9 @@ Terms used across this repository, in alphabetical order. Formulas are in [equat
 
 **EmDrive.** A tapered microwave cavity once claimed to produce thrust without propellant. McCulloch offered a QI explanation (2015, 2017). Precise tests at TU Dresden attributed the signals to artefacts ([2021](../03-criticism/2021-tajmar-emdrive-false-positive/README.md)).
 
-**Equivalence principle (weak).** The principle that inertial and gravitational mass are equal, so all bodies fall alike. QI breaks it at low accelerations, by amounts McCulloch argues are too small for torsion-balance or free-fall tests to detect.
+**Equivalence principle (weak).** The principle that inertial and gravitational mass are equal, so all bodies fall alike. QI modifies inertial mass only, by amounts McCulloch argues are too small for torsion-balance tests to detect; in his 2026 blog/videos he frames the extra $2c^2/\Theta$ term as mass-independent, so bodies still fall together "just both slightly faster" ([qi-as-presented-2026](qi-as-presented-2026.md) §2).
 
-**EUP (Extended Uncertainty Principle).** A generalisation of Heisenberg's principle with a large-scale correction term. Giné & Luciano used it to derive QI-like modified inertia ([2020](../01-papers/2020-gine-luciano-eup-modified-inertia/README.md)).
+**EUP (Extended Uncertainty Principle).** A generalisation of Heisenberg's principle with a large-scale correction term. Giné & Luciano used it in a third-party extension (not co-authored with McCulloch) to derive QI-like modified inertia ([2020](../01-papers/2020-gine-luciano-eup-modified-inertia/README.md)).
 
 **External field effect (EFE).** In MOND, the internal dynamics of a system depend on the external gravitational field it sits in. This matters for wide-binary tests.
 
@@ -42,7 +42,7 @@ Terms used across this repository, in alphabetical order. Formulas are in [equat
 
 **Hubble constant (H, H₀).** The present expansion rate of the universe. QI's 2007 paper uses H = 2.3 × 10⁻¹⁸ s⁻¹ (≈ 71 km s⁻¹ Mpc⁻¹).
 
-**Hubble diameter (Θ).** QI's cosmic length scale. It was defined in 2007 as Θ = 2c/H ≈ 2.6 × 10²⁶ m, though the papers print 2.7 × 10²⁶ m, and has been taken as 8.8 × 10²⁶ m since 2017. See [equations.md §7](equations.md#7-discrepancies-and-inconsistencies-between-papers).
+**Hubble diameter (Θ).** QI's cosmic length scale. In McCulloch's papers it was defined in 2007 as Θ = 2c/H ≈ 2.6 × 10²⁶ m (printed as 2.7 × 10²⁶ m) and has been taken as 8.8 × 10²⁶ m (comoving diameter) since 2017. Independent third-party authors (e.g., Pickering 2017) have proposed other values. See [equations.md §7](equations.md#7-discrepancies-and-inconsistencies-between-papers).
 
 **Hubble-scale Casimir effect.** QI's central assumption. Only Unruh wavelengths λₙ = 2Θ/n are allowed, so long waves are increasingly "disallowed" at low acceleration and inertia falls ([2007](../01-papers/2007-mcculloch-pioneer-anomaly/README.md)).
 
@@ -68,7 +68,7 @@ Terms used across this repository, in alphabetical order. Formulas are in [equat
 
 **Podkletnov effect.** A claimed weight reduction of objects above rotating superconductors. It has not been confirmed. QI offered an explanation in 2011.
 
-**Quantized / Quantised Inertia (QI).** The later name for MiHsC. "Quantised" refers to the discrete set of allowed Unruh wavelengths, not to standard quantisation of a field.
+**Quantized / Quantised Inertia (QI).** Mike McCulloch's later name for MiHsC. "Quantised" refers to the discrete set of allowed Unruh wavelengths in the 2007–2013 picture, not to standard quantisation of a field; McCulloch has since also derived the same formula from the uncertainty principle (2016, 2020) and horizon information erasure (2020, 2024 book).
 
 **Radial acceleration relation (RAR).** The tight empirical relation between observed acceleration and baryonic (Newtonian) acceleration in galaxies (McGaugh et al. 2016, from SPARC). QI predicts a = a_b√(1 + 2c²/(a_bΘ)).
 
@@ -83,6 +83,6 @@ Terms used across this repository, in alphabetical order. Formulas are in [equat
 > [!UNVERIFIED]
 > Whether later work by Tajmar's own group or others failed to reproduce the Tajmar effect is not documented in the sources collected so far.
 
-**Unruh effect / Unruh radiation.** The prediction of quantum field theory (Fulling 1973, Davies 1975, Unruh 1976) that a uniformly accelerating observer sees the vacuum as a thermal bath at T = ħa/(2πck_B). It has not been directly observed. Its possible anisotropy is studied by Kholupenko et al. ([Part I](../01-papers/2019-kholupenko-unruh-anisotropy-1/README.md)).
+**Unruh effect / Unruh radiation.** The prediction of quantum field theory (Fulling 1973, Davies 1975, Unruh 1976) that a uniformly accelerating observer sees the vacuum as a thermal bath at T = ħa/(2πck_B). Direct observation is not established in mainstream physics (and McCulloch's 2013 paper conceded this; in his 2026 videos he cites Bell, Smolyaninov and Lynch et al. 2021 while noting the last is "still debated"). Its possible anisotropy is studied independently by Kholupenko et al. ([Part I](../01-papers/2019-kholupenko-unruh-anisotropy-1/README.md)).
 
 **Wide binaries.** Pairs of stars separated by thousands of AU, whose mutual accelerations fall below ~10⁻⁹ m s⁻². They are a contested test ground for MOND and QI ([Banik et al.](../03-criticism/2023-banik-gaia-dr3-wide-binaries/README.md); [Chae](../01-papers/2023-chae-wide-binaries/README.md); [McCulloch & Lucio](../01-papers/2019-mcculloch-wide-binaries/README.md)).

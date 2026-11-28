@@ -1,14 +1,14 @@
 ---
 title: "Ideas: analyses we could run and tests that would decide"
 tags: [synthesis, ideas, predictions]
-as_of: 2026-10-24
+as_of: 2026-11-28
 ---
 
 # What we can come up with: analyses and decisive tests
 
 > **Editorial.** These are proposals, not results. Items marked 🔧 are analyses this repository could carry out with public data. Items marked 🔬 need new observations or experiments.
 
-**How to test QI faithfully.** Start from the equations, definitions of acceleration and horizon scale, domain and comparison stated in the relevant McCulloch paper. Reproduce that comparison before extending it. Identify criticisms by the version and assumptions they address; do not adopt a critic's reconstruction as the definition of QI. Label our fitted variants and theoretical extensions separately. This preserves both the author's explanation and the possibility of a result against it.
+**How to test QI faithfully.** Only Mike McCulloch's sole- and co-authored works define QI. Start from the equations, definitions of acceleration and horizon scale, domain and comparison stated in the relevant McCulloch paper. Reproduce that comparison before extending it. Identify criticisms by the version and assumptions they address; do not adopt a critic's reconstruction or a third-party extension as the definition of QI. Label our fitted variants, third-party models, and theoretical extensions separately. This preserves both the author's explanation and the possibility of a result against it.
 
 ## A. Analyses we could do ourselves
 
@@ -166,7 +166,7 @@ These are not where QI is likely to gain. But a positive galaxy-scale result wil
 - **🔧 A18. Quick literature checks** (an hour or so each):
   - Proxima: refit with the real eccentric orbit (Kervella et al. 2017, e ≈ 0.50, bound in Newtonian dynamics, [arXiv:1611.03495](https://arxiv.org/abs/1611.03495)) rather than a circular one.
   - Giné & Luciano 2024's Λ = 2H₀²/c² against Planck's 3Ω_Λ ≈ 2.06 ([source](../01-papers/2024-gine-luciano-discretization-lambda/README.md)).
-  - Haug's g_min = 5.18 × 10⁻¹¹ and the Giné–Luciano quadratic variant as extra models in the A1 refit.
+  - Third-party extensions: Haug's $g_{\min} = 5.18 \times 10^{-11}$ and Giné & Luciano's quadratic EUP variant as separate comparator models in the A1 refit (not attributed to McCulloch's QI).
   - M87 jet: whether published jet angles make the 2019 superluminal argument unnecessary `[!UNVERIFIED]`.
   - McCulloch's blog prediction for the gas cloud AC G185.0-11.5 (44.5 ± 14.5 against 42.2 ± 2 km s⁻¹, 22 May 2025): find the primary measurement.
 

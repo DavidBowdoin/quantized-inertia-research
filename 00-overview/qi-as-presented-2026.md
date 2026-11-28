@@ -1,12 +1,12 @@
 ---
 title: "QI as McCulloch presents it in his 2026 videos"
 type: overview
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 # QI as McCulloch presents it in his 2026 videos
 
-> **Editorial.** This note summarises how Mike McCulloch explains and extends Quantized Inertia in his own YouTube videos, and compares that with the archive's account of his papers ([what-is-qi.md](what-is-qi.md), [equations.md](equations.md)). It is our reading. McCulloch's claims are reported as his; our own arithmetic is labelled "editorial check".
+> **Editorial.** This note summarises how Mike McCulloch explains and extends Quantized Inertia in his own YouTube videos, and compares that with the archive's account of his published papers ([what-is-qi.md](what-is-qi.md), [equations.md](equations.md)). Because McCulloch is the theory's creator, these videos are authoritative evidence of how he informally presents and extends QI today (distinct from his peer-reviewed papers and from third-party commentary). The internal tensions identified below (four acceleration rules, $\Theta$ history, steady-state vs. growing $\Theta(z)$) are author-level open questions for the theory. Our own arithmetic is labelled "editorial check".
 
 **Sources.** All 134 videos on his channel (June 2017 – November 2026, 14.9 hours; 123 of them posted in 2026), read from YouTube auto-captions. The index is in [2017-mcculloch-youtube-channel](../07-media/2017-mcculloch-youtube-channel/README.md). The transcripts are kept local only. They are cited here as `<date>-<video id> [mm:ss]`, and the full filenames are in that folder's `videos.json`. Auto-captions garble names and terms, so wording may differ slightly from the audio. The most important passages were checked against the transcript text. The videos are unreviewed popular presentations by the theory's author. They are evidence of what he claims, not independent support.
 

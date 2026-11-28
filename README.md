@@ -2,7 +2,7 @@
 
 A balanced, source-grounded collection of everything published on **Quantized Inertia (QI)**, also called **MiHsC** (*Modification of inertia from a Hubble-scale Casimir effect*). It is the hypothesis, proposed by Mike McCulloch (University of Plymouth) in 2007, that inertia comes from Unruh radiation being limited by horizons. It covers the theory papers, the observational and laboratory evidence offered for it, independent tests and critiques, null results, and the surrounding physics and history.
 
-> **Stance.** This repository reports what each source says and how it has been tested. Every source is tagged **supports**, **neutral** or **critical**. Our own analysis is kept in [08-synthesis/](08-synthesis/) and [09-analysis/](09-analysis/INDEX.md) and clearly labelled. Anything we could not verify is marked `[!UNVERIFIED]`.
+> **Stance.** This repository reports what each source says and how it has been tested. Every source is tagged **supports**, **neutral** or **critical**. **Mike McCulloch's own works** (sole-authored and co-authored) define what QI says; third-party extensions and external critiques or experimental adaptations are kept clearly separate. Our own analysis is kept in [08-synthesis/](08-synthesis/) and [09-analysis/](09-analysis/INDEX.md) and clearly labelled. Anything we could not verify is marked `[!UNVERIFIED]`.
 
 ## Start here
 1. [What is Quantized Inertia?](00-overview/what-is-qi.md): the mechanism, the formula, the claims and the main objections
