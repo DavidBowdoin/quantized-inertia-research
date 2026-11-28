@@ -65,6 +65,7 @@ Every note and source in the repository. Section tables with year, status and li
 - [A6d: McCulloch's 2017 high-redshift comparisons, reproduced and extended](09-analysis/a6d-mcculloch-2017-highz/README.md)
 - [A6e: QI's redshift law against 263 discs with halo-independent baryonic masses](09-analysis/a6e-sharma-qi/README.md)
 - [A6f: QI's scale at z ≈ 4.5 from six ALMA discs](09-analysis/a6f-rizzo-z45-qi/README.md)
+- [A8: Gaia DR3 wide binaries binned by internal acceleration, and frozen Gaia DR4 pipeline](09-analysis/a8-gaia-dr4-wide-binaries/README.md)
 
 ## [Papers](01-papers/INDEX.md)
 - [Modelling the Pioneer anomaly as modified inertia](01-papers/2007-mcculloch-pioneer-anomaly/README.md)

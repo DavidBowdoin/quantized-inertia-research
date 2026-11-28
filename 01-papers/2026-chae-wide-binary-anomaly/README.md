@@ -53,7 +53,7 @@ tags: [wide-binaries, gaia, indirect, mond, qumond, aqual, external-field-effect
 
 ## Criticisms & responses
 - This is the latest round of a running dispute. Banik et al. (2024) and Cookson et al. (2026) attribute Chae's signal to contamination and missing projection/HRD cuts ([2023-banik-gaia-dr3-wide-binaries](../../03-criticism/2023-banik-gaia-dr3-wide-binaries/README.md), [2026-cookson-wide-binary-quality](../2026-cookson-wide-binary-quality/README.md)).
-- Boufourou (2026, preprint) argues that full-median estimators of the kind used here turn a residual triple tail into a spurious γ ≈ 1.08–1.13, and measures γ ≈ 1.05 on Chae's own 81,088-pair sample ([2026-boufourou-estimator-forensics](../2026-boufourou-estimator-forensics/README.md)). Chae & Yoon do not respond to this; it appeared later.
+- Boufourou (2026, preprint) argues from synthetic catalogues that full-median estimators of the kind used here turn a residual triple tail into a spurious γ ≈ 1.08–1.13; his v1 observational sky claim (γ ≈ 1.05 on an 81,088-pair file) was withdrawn on 8 Sep 2026 after that input file was identified as Chae's Newtonian mock #5 ([2026-boufourou-estimator-forensics](../2026-boufourou-estimator-forensics/README.md)). Chae & Yoon do not respond to this; it appeared later.
 - Not yet peer-reviewed.
 - **Editorial (relevance to QI):** the signal claimed here is MOND with the Galactic EFE, matched to QUMOND orbit solutions. QI has no EFE and predicts a larger local boost ([wide-binaries](../../02-evidence/wide-binaries.md)), so even if this paper is right it supports MOND+EFE, not QI's specific prediction. Chae is not a QI author.
 

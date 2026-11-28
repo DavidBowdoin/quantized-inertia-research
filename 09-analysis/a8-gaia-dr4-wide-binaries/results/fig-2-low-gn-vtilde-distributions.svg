@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 480" width="780" height="480" role="img">
+<title>Normalized velocity distribution in the low-acceleration regime (g_N below 10^-10 m/s^2)</title>
+<style>
+svg { --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --pt:#8f8d86;
+      --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; }
+@media (prefers-color-scheme: dark) {
+  svg { --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#33322f; --pt:#77756f;
+        --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; } }
+text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: var(--ink2); font-size: 12px; }
+.t { fill: var(--ink); font-size: 14px; font-weight: 600; }
+.sub { fill: var(--ink2); font-size: 11px; }
+.ax { stroke: var(--ink2); stroke-width: 1; }
+.gr { stroke: var(--grid); stroke-width: 1; }
+.ln { fill: none; stroke-width: 2.2; stroke-linejoin: round; }
+</style>
+<rect width="780" height="480" fill="var(--surface)"/>
+<text class="t" x="66" y="24">Direct ṽ peak-shift test at low internal acceleration (g_N &lt; 10⁻¹⁰ m s⁻², N = 707)</text>
+<text class="sub" x="66" y="41">Forward 3D models include calibrated hierarchical triples and identical upstream El-Badry Δv selection</text>
+<text x="411.0" y="468" text-anchor="middle">scaled projected velocity ṽ = Δv_⊥ / √(G M_tot / s)</text>
+<text transform="translate(18,240.0) rotate(-90)" text-anchor="middle">probability density</text>
+<line class="gr" x1="66.0" x2="66.0" y1="52" y2="428"/><text x="66.0" y="445" text-anchor="middle">0.0</text>
+<line class="gr" x1="204.0" x2="204.0" y1="52" y2="428"/><text x="204.0" y="445" text-anchor="middle">0.5</text>
+<line class="gr" x1="342.0" x2="342.0" y1="52" y2="428"/><text x="342.0" y="445" text-anchor="middle">1.0</text>
+<line class="gr" x1="480.0" x2="480.0" y1="52" y2="428"/><text x="480.0" y="445" text-anchor="middle">1.5</text>
+<line class="gr" x1="618.0" x2="618.0" y1="52" y2="428"/><text x="618.0" y="445" text-anchor="middle">2.0</text>
+<line class="gr" x1="756.0" x2="756.0" y1="52" y2="428"/><text x="756.0" y="445" text-anchor="middle">2.5</text>
+<line class="gr" x1="66" x2="756" y1="428.0" y2="428.0"/><text x="59" y="432.0" text-anchor="end">0.0</text>
+<line class="gr" x1="66" x2="756" y1="359.4" y2="359.4"/><text x="59" y="363.4" text-anchor="end">0.3</text>
+<line class="gr" x1="66" x2="756" y1="290.8" y2="290.8"/><text x="59" y="294.8" text-anchor="end">0.6</text>
+<line class="gr" x1="66" x2="756" y1="222.2" y2="222.2"/><text x="59" y="226.2" text-anchor="end">0.9</text>
+<line class="gr" x1="66" x2="756" y1="153.6" y2="153.6"/><text x="59" y="157.6" text-anchor="end">1.2</text>
+<line x1="456.3" x2="456.3" y1="52" y2="428" stroke="var(--pt)" stroke-dasharray="3 3"/><text class="sub" x="460.3" y="66">ṽ = √2 (Newtonian bound ceiling)</text>
+<rect x="67.0" y="382.7" width="25.6" height="45.3" fill="var(--s1)" opacity="0.20"/>
+<line x1="79.8" x2="79.8" y1="394.8" y2="370.6" stroke="var(--ink)" stroke-width="1.5"/><circle cx="79.8" cy="382.7" r="3.2" fill="var(--ink)"/>
+<rect x="94.6" y="269.5" width="25.6" height="158.5" fill="var(--s1)" opacity="0.20"/>
+<line x1="107.4" x2="107.4" y1="292.2" y2="246.9" stroke="var(--ink)" stroke-width="1.5"/><circle cx="107.4" cy="269.5" r="3.2" fill="var(--ink)"/>
+<rect x="122.2" y="263.0" width="25.6" height="165.0" fill="var(--s1)" opacity="0.20"/>
+<line x1="135.0" x2="135.0" y1="286.1" y2="239.9" stroke="var(--ink)" stroke-width="1.5"/><circle cx="135.0" cy="263.0" r="3.2" fill="var(--ink)"/>
+<rect x="149.8" y="179.0" width="25.6" height="249.0" fill="var(--s1)" opacity="0.20"/>
+<line x1="162.6" x2="162.6" y1="207.3" y2="150.6" stroke="var(--ink)" stroke-width="1.5"/><circle cx="162.6" cy="179.0" r="3.2" fill="var(--ink)"/>
+<rect x="177.4" y="149.8" width="25.6" height="278.2" fill="var(--s1)" opacity="0.20"/>
+<line x1="190.2" x2="190.2" y1="179.8" y2="119.8" stroke="var(--ink)" stroke-width="1.5"/><circle cx="190.2" cy="149.8" r="3.2" fill="var(--ink)"/>
+<rect x="205.0" y="127.2" width="25.6" height="300.8" fill="var(--s1)" opacity="0.20"/>
+<line x1="217.8" x2="217.8" y1="158.4" y2="96.0" stroke="var(--ink)" stroke-width="1.5"/><circle cx="217.8" cy="127.2" r="3.2" fill="var(--ink)"/>
+<rect x="232.6" y="195.1" width="25.6" height="232.9" fill="var(--s1)" opacity="0.20"/>
+<line x1="245.4" x2="245.4" y1="222.6" y2="167.7" stroke="var(--ink)" stroke-width="1.5"/><circle cx="245.4" cy="195.1" r="3.2" fill="var(--ink)"/>
+<rect x="260.2" y="224.2" width="25.6" height="203.8" fill="var(--s1)" opacity="0.20"/>
+<line x1="273.0" x2="273.0" y1="249.9" y2="198.6" stroke="var(--ink)" stroke-width="1.5"/><circle cx="273.0" cy="224.2" r="3.2" fill="var(--ink)"/>
+<rect x="287.8" y="214.5" width="25.6" height="213.5" fill="var(--s1)" opacity="0.20"/>
+<line x1="300.6" x2="300.6" y1="240.8" y2="188.3" stroke="var(--ink)" stroke-width="1.5"/><circle cx="300.6" cy="214.5" r="3.2" fill="var(--ink)"/>
+<rect x="315.4" y="305.1" width="25.6" height="122.9" fill="var(--s1)" opacity="0.20"/>
+<line x1="328.2" x2="328.2" y1="325.0" y2="285.2" stroke="var(--ink)" stroke-width="1.5"/><circle cx="328.2" cy="305.1" r="3.2" fill="var(--ink)"/>
+<rect x="343.0" y="318.0" width="25.6" height="110.0" fill="var(--s1)" opacity="0.20"/>
+<line x1="355.8" x2="355.8" y1="336.9" y2="299.2" stroke="var(--ink)" stroke-width="1.5"/><circle cx="355.8" cy="318.0" r="3.2" fill="var(--ink)"/>
+<rect x="370.6" y="363.3" width="25.6" height="64.7" fill="var(--s1)" opacity="0.20"/>
+<line x1="383.4" x2="383.4" y1="377.8" y2="348.8" stroke="var(--ink)" stroke-width="1.5"/><circle cx="383.4" cy="363.3" r="3.2" fill="var(--ink)"/>
+<rect x="398.2" y="392.4" width="25.6" height="35.6" fill="var(--s1)" opacity="0.20"/>
+<line x1="411.0" x2="411.0" y1="403.1" y2="381.7" stroke="var(--ink)" stroke-width="1.5"/><circle cx="411.0" cy="392.4" r="3.2" fill="var(--ink)"/>
+<rect x="425.8" y="395.7" width="25.6" height="32.3" fill="var(--s1)" opacity="0.20"/>
+<line x1="438.6" x2="438.6" y1="405.9" y2="385.4" stroke="var(--ink)" stroke-width="1.5"/><circle cx="438.6" cy="395.7" r="3.2" fill="var(--ink)"/>
+<rect x="453.4" y="408.6" width="25.6" height="19.4" fill="var(--s1)" opacity="0.20"/>
+<line x1="466.2" x2="466.2" y1="416.5" y2="400.7" stroke="var(--ink)" stroke-width="1.5"/><circle cx="466.2" cy="408.6" r="3.2" fill="var(--ink)"/>
+<rect x="481.0" y="418.3" width="25.6" height="9.7" fill="var(--s1)" opacity="0.20"/>
+<line x1="493.8" x2="493.8" y1="423.9" y2="412.7" stroke="var(--ink)" stroke-width="1.5"/><circle cx="493.8" cy="418.3" r="3.2" fill="var(--ink)"/>
+<rect x="508.6" y="411.8" width="25.6" height="16.2" fill="var(--s1)" opacity="0.20"/>
+<line x1="521.4" x2="521.4" y1="419.1" y2="404.6" stroke="var(--ink)" stroke-width="1.5"/><circle cx="521.4" cy="411.8" r="3.2" fill="var(--ink)"/>
+<rect x="536.2" y="411.8" width="25.6" height="16.2" fill="var(--s1)" opacity="0.20"/>
+<line x1="549.0" x2="549.0" y1="419.1" y2="404.6" stroke="var(--ink)" stroke-width="1.5"/><circle cx="549.0" cy="411.8" r="3.2" fill="var(--ink)"/>
+<rect x="563.8" y="424.8" width="25.6" height="3.2" fill="var(--s1)" opacity="0.20"/>
+<line x1="576.6" x2="576.6" y1="428.0" y2="421.5" stroke="var(--ink)" stroke-width="1.5"/><circle cx="576.6" cy="424.8" r="3.2" fill="var(--ink)"/>
+<rect x="591.4" y="424.8" width="25.6" height="3.2" fill="var(--s1)" opacity="0.20"/>
+<line x1="604.2" x2="604.2" y1="428.0" y2="421.5" stroke="var(--ink)" stroke-width="1.5"/><circle cx="604.2" cy="424.8" r="3.2" fill="var(--ink)"/>
+<rect x="619.0" y="428.0" width="25.6" height="0.0" fill="var(--s1)" opacity="0.20"/>
+<line x1="631.8" x2="631.8" y1="428.0" y2="424.8" stroke="var(--ink)" stroke-width="1.5"/><circle cx="631.8" cy="428.0" r="3.2" fill="var(--ink)"/>
+<rect x="646.6" y="424.8" width="25.6" height="3.2" fill="var(--s1)" opacity="0.20"/>
+<line x1="659.4" x2="659.4" y1="428.0" y2="421.5" stroke="var(--ink)" stroke-width="1.5"/><circle cx="659.4" cy="424.8" r="3.2" fill="var(--ink)"/>
+<rect x="674.2" y="428.0" width="25.6" height="0.0" fill="var(--s1)" opacity="0.20"/>
+<line x1="687.0" x2="687.0" y1="428.0" y2="424.8" stroke="var(--ink)" stroke-width="1.5"/><circle cx="687.0" cy="428.0" r="3.2" fill="var(--ink)"/>
+<rect x="701.8" y="428.0" width="25.6" height="0.0" fill="var(--s1)" opacity="0.20"/>
+<line x1="714.6" x2="714.6" y1="428.0" y2="424.8" stroke="var(--ink)" stroke-width="1.5"/><circle cx="714.6" cy="428.0" r="3.2" fill="var(--ink)"/>
+<rect x="729.4" y="428.0" width="25.6" height="0.0" fill="var(--s1)" opacity="0.20"/>
+<line x1="742.2" x2="742.2" y1="428.0" y2="424.8" stroke="var(--ink)" stroke-width="1.5"/><circle cx="742.2" cy="428.0" r="3.2" fill="var(--ink)"/>
+<path class="ln" d="M79.8,378.1 L107.4,280.0 L135.0,205.9 L162.6,154.2 L190.2,135.2 L217.8,144.1 L245.4,162.9 L273.0,206.9 L300.6,256.2 L328.2,298.6 L355.8,345.5 L383.4,380.7 L411.0,401.3 L438.6,415.9 L466.2,418.3 L493.8,419.2 L521.4,421.2 L549.0,420.6 L576.6,421.5 L604.2,422.6 L631.8,422.7 L659.4,424.5 L687.0,425.2 L714.6,425.9 L742.2,426.1" stroke="var(--ink2)" stroke-dasharray="2 3"><title>Newton + calibrated triples (Δ(-ln L) vs Newton = +0.0)</title></path>
+<path class="ln" d="M79.8,392.6 L107.4,324.6 L135.0,258.7 L162.6,216.8 L190.2,186.8 L217.8,177.9 L245.4,171.6 L273.0,199.7 L300.6,226.1 L328.2,261.6 L355.8,295.0 L383.4,330.5 L411.0,361.7 L438.6,387.8 L466.2,402.5 L493.8,412.6 L521.4,417.8 L549.0,419.4 L576.6,421.4 L604.2,422.0 L631.8,422.9 L659.4,424.9 L687.0,425.2 L714.6,426.4 L742.2,426.7" stroke="var(--s3)" stroke-dasharray="7 4"><title>MOND + Galactic EFE (Δ(-ln L) vs Newton = +5.7)</title></path>
+<path class="ln" d="M79.8,415.8 L107.4,390.5 L135.0,365.5 L162.6,344.2 L190.2,324.2 L217.8,303.9 L245.4,291.8 L273.0,284.6 L300.6,271.8 L328.2,265.4 L355.8,266.8 L383.4,269.0 L411.0,276.7 L438.6,286.9 L466.2,301.7 L493.8,307.1 L521.4,323.8 L549.0,340.2 L576.6,358.3 L604.2,375.0 L631.8,391.8 L659.4,405.1 L687.0,411.6 L714.6,418.9 L742.2,422.7" stroke="var(--s2)"><title>QI published (McCulloch & Lucio 2019) (Δ(-ln L) vs Newton = +342.3)</title></path>
+<path class="ln" d="M79.8,412.6 L107.4,381.2 L135.0,359.3 L162.6,330.5 L190.2,308.8 L217.8,291.6 L245.4,278.2 L273.0,258.9 L300.6,253.7 L328.2,254.9 L355.8,261.0 L383.4,262.8 L411.0,274.9 L438.6,293.3 L466.2,315.6 L493.8,320.5 L521.4,342.6 L549.0,359.0 L576.6,377.1 L604.2,393.6 L631.8,404.2 L659.4,415.2 L687.0,418.3 L714.6,421.2 L742.2,424.4" stroke="var(--s7)" stroke-dasharray="5 3"><title>QI SPARC A1b-calibrated Θ (Δ(-ln L) vs Newton = +266.4)</title></path>
+<rect x="456" y="76" width="292" height="114" fill="var(--surface)" opacity="0.90" stroke="var(--grid)"/>
+<circle cx="476" cy="92" r="3.5" fill="var(--ink)"/><text x="492" y="96">Gaia DR3 observed (g_N &lt; 10⁻¹⁰ m s⁻²)</text>
+<line x1="466" x2="486" y1="112" y2="112" stroke="var(--ink2)" stroke-width="2.2" stroke-dasharray="2 3"/><text x="492" y="116">Newton + calibrated triples (Δ = +0)</text>
+<line x1="466" x2="486" y1="131" y2="131" stroke="var(--s3)" stroke-width="2.2" stroke-dasharray="7 4"/><text x="492" y="135">MOND + Galactic EFE (Δ = +6)</text>
+<line x1="466" x2="486" y1="150" y2="150" stroke="var(--s2)" stroke-width="2.2"/><text x="492" y="154">QI published (McCulloch & Lucio 2019) (Δ = +342)</text>
+<line x1="466" x2="486" y1="169" y2="169" stroke="var(--s7)" stroke-width="2.2" stroke-dasharray="5 3"/><text x="492" y="173">QI SPARC A1b-calibrated Θ (Δ = +266)</text>
+</svg>
