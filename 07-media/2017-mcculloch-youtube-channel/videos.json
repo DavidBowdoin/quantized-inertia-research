@@ -11,7 +11,7 @@
    "galaxy-rotation",
    "propulsion"
   ],
-  "topic": "",
+  "topic": "Introduces QI: m_i = m(1 − 2c²/aΘ), minimum acceleration 2c²/Θ ≈ 2×10⁻¹⁰ m/s², Θ = 8.8×10²⁶ m; claims Genzel 2017 and EmDrive data fit.",
   "notes": "",
   "transcript": "transcripts/20170606-1itasiXNUPg-how-quantised-inertia-gets-rid-of-dark-matter.txt"
  },
@@ -23,7 +23,7 @@
   "url": "https://www.youtube.com/watch?v=wE6_V7dO2VM",
   "summary": "A video (with the camera pointing in the wrong direction, sorry) of my talk to the local Institute of Structural Engineer's meeting in Exeter.",
   "related": [],
-  "topic": "",
+  "topic": "IStructE talk: QI basics, SPARC and wide binaries, EmDrive thrust formula, Taylor laser drive ~200 N/kW, DARPA plan, tentative 1–4 µN Madrid result.",
   "notes": "",
   "transcript": "transcripts/20190604-wE6_V7dO2VM-istructe-evening-meeting-horizon-engineering-28th-march-2019.txt"
  },
@@ -37,7 +37,7 @@
   "related": [
    "propulsion"
   ],
-  "topic": "",
+  "topic": "FISW2 talk part 2: QI formula, SPARC fit, EmDrive and capacitor thrust, Taylor drive ~150 N/kW, Proxima mission, QI plus special relativity with metamaterial shell.",
   "notes": "",
   "transcript": "transcripts/20190827-HmZoLMdkZAQ-mike-mcculloch-at-fisw2-part-2.txt"
  },
@@ -51,7 +51,7 @@
   "related": [
    "propulsion"
   ],
-  "topic": "",
+  "topic": "FISW2 talk part 1: galaxy rotation problem, Casimir effect, ship-and-dock analogy, horizons and Unruh radiation (λ ≈ 8c²/a, ~7 light-years at 9.8 m/s²).",
   "notes": "",
   "transcript": "transcripts/20190827-LyAZQ8kHu4o-mike-mcculloch-at-fisw2-part-1.txt"
  },
@@ -63,7 +63,7 @@
   "url": "https://www.youtube.com/watch?v=456dH4JUi3o",
   "summary": "A short account of why quantised inertia is important for transport and energy, and a brief analogy showing how it works.",
   "related": [],
-  "topic": "",
+  "topic": "Short pitch: QI could move objects and generate energy without fuel by putting energised horizons into the quantum vacuum, like a wall sheltering a ship.",
   "notes": "",
   "transcript": "transcripts/20191209-456dH4JUi3o-why-should-you-care-about-quantised-inertia.txt"
  },
@@ -75,7 +75,7 @@
   "url": "https://www.youtube.com/watch?v=c4Ry5Ojdfds",
   "summary": "A sketched introduction to quantised inertia.",
   "related": [],
-  "topic": "",
+  "topic": "Sketched explanation: a Rindler horizon behind an accelerating object damps Unruh waves like Casimir plates, giving a force resembling inertia (restates 2013 paper).",
   "notes": "",
   "transcript": "transcripts/20200429-c4Ry5Ojdfds-a-sketched-introduction-to-quantised-inertia.txt"
  },
@@ -89,7 +89,7 @@
   "related": [
    "derivation"
   ],
-  "topic": "",
+  "topic": "Derives T ≥ ħa/(ck) from the uncertainty principle with Δx = c²/a and calls it similar to Unruh's ħa/(2πck) (restates 2014 book).",
   "notes": "",
   "transcript": "transcripts/20200505-5JWx4DTHeVk-an-alternative-simpler-derivation-of-the-unruh-temperature.txt"
  },
@@ -101,7 +101,7 @@
   "url": "https://www.youtube.com/watch?v=FYFhqQv5oNk",
   "summary": "This is a basic introduction to dimensional analysis - a very useful technique in physics that enables you to double-check any formula, and even guess new formulas to some extent.",
   "related": [],
-  "topic": "",
+  "topic": "Explains dimensional analysis and uses it to derive the Rindler horizon distance d = c²/a from c and acceleration.",
   "notes": "",
   "transcript": "transcripts/20200524-FYFhqQv5oNk-how-to-check-whether-any-equation-is-correct.txt"
  },
@@ -115,7 +115,7 @@
   "related": [
    "propulsion"
   ],
-  "topic": "",
+  "topic": "Presents the MoRPH thrust model: copper laser cavity −0.08 µN, silver ×10, 'Bart drive' ×6 to ~0.01 N/kW; calls Tajmar's 14 ± 30 nN agreement.",
   "notes": "",
   "transcript": "transcripts/20200526-Y72gSvLbKYE-how-quantised-inertia-predicts-a-new-kind-of-propulsion.txt"
  },
@@ -127,7 +127,7 @@
   "url": "https://www.youtube.com/watch?v=kE5l7-UXlb8",
   "summary": "A quick discussion of my two published papers that were rejected by the arxiv. I made this to support some others who have had similar problems.",
   "related": [],
-  "topic": "",
+  "topic": "Says arXiv blacklisted him by rejecting his published EPL dielectric EmDrive paper and Ap&SS gravity-from-uncertainty paper.",
   "notes": "",
   "transcript": "transcripts/20210606-kE5l7-UXlb8-blacklisted-by-arxiv.txt"
  },
@@ -142,7 +142,7 @@
    "galaxy-rotation",
    "wide-binaries"
   ],
-  "topic": "",
+  "topic": "Claims wide binaries beyond 7,000 AU deviate below ~2×10⁻¹⁰ m/s²; Lucio's simulation keeps them bound under QI but not Newton or MOND (restates 2019 paper).",
   "notes": "",
   "transcript": "transcripts/20210614-tXsBuufOG9E-only-quantised-inertia-predicts-wide-binaries.txt"
  },
@@ -156,7 +156,7 @@
   "related": [
    "propulsion"
   ],
-  "topic": "",
+  "topic": "Short definition of QI: Rindler horizon damps Unruh radiation behind an accelerating object, failing at low acceleration; proposes horizon-based propulsion with metamaterials.",
   "notes": "",
   "transcript": "transcripts/20260428-TdczI-xzYRg-what-is-quantised-inertia.txt"
  },
@@ -168,7 +168,7 @@
   "url": "https://www.youtube.com/watch?v=Qz74hVMobkM",
   "summary": "A discussion of the similarities between quantised inertia and meteorology, from a windy meadow in Devon.",
   "related": [],
-  "topic": "",
+  "topic": "Compares QI to wind: all motion arises from gradients in the zero-point field, as air moves down pressure gradients.",
   "notes": "",
   "transcript": "transcripts/20260429-Qz74hVMobkM-quantised-inertia-as-a-quantum-wind.txt"
  },
@@ -180,7 +180,7 @@
   "url": "https://www.youtube.com/watch?v=7M4QL-13Hq0",
   "summary": "A short video to explain quantised inertia using waves on a lake and an explanation of how it could lead to quantum launch.",
   "related": [],
-  "topic": "",
+  "topic": "Uses a lake and a shuttlecock to illustrate that only waves fitting a space are allowed, so an asymmetric structure should be pushed upward.",
   "notes": "",
   "transcript": "transcripts/20260501-7M4QL-13Hq0-from-a-lake-to-quantum-launch.txt"
  },
@@ -192,7 +192,7 @@
   "url": "https://www.youtube.com/watch?v=B6pMnaO5-wE",
   "summary": "Occasionally try going at right angles to everyone else.",
   "related": [],
-  "topic": "",
+  "topic": "Compares leaving the crowded mainstream path for a bluebell wood to his move from mainstream physics to quantised inertia.",
   "notes": "",
   "transcript": "transcripts/20260503-B6pMnaO5-wE-the-path-less-travelled.txt"
  },
@@ -206,7 +206,7 @@
   "related": [
    "propulsion"
   ],
-  "topic": "",
+  "topic": "Uses a river between rocks to illustrate capacitor thrust: Unruh waves damped between plates give electrons an extra push to the anode.",
   "notes": "",
   "transcript": "transcripts/20260503-rNXoNSLncq0-riverine-illustration-of-a-qi-thruster.txt"
  },
@@ -220,7 +220,7 @@
   "related": [
    "lab-tests"
   ],
-  "topic": "",
+  "topic": "Proposes a building as the site for a Horizon Institute with lab, theory office and a quantum launch pad.",
   "notes": "",
   "transcript": "transcripts/20260504-yFvtY5t8rvk-a-horizon-institute.txt"
  },
@@ -232,7 +232,7 @@
   "url": "https://www.youtube.com/watch?v=8OaFsyDDu4o",
   "summary": "How the use of an 'effective Planck's constant' might be a valid way to model highly accelerated electrons in a cavity after all.",
   "related": [],
-  "topic": "",
+  "topic": "Says a funder requested a first-principles capacitor thrust derivation; Unruh temperature in Planck's law reproduces his 'effective h' result, leaving a factor π (unpublished).",
   "notes": "",
   "transcript": "transcripts/20260505-8OaFsyDDu4o-walking-the-planck.txt"
  },
@@ -244,7 +244,7 @@
   "url": "https://www.youtube.com/watch?v=dT6C2_u1Ong",
   "summary": "I describe how the concept of inertia slowly developed from Aristotle, through John Philoponus, Avicenna, Galileo & Newton and how Quantised Inertia is the next natural step in its evolution.",
   "related": [],
-  "topic": "",
+  "topic": "Surveys inertia from Aristotle and Philoponus to Newton; argues QI makes inertia an interaction with the environment rather than an intrinsic property.",
   "notes": "",
   "transcript": "transcripts/20260506-dT6C2_u1Ong-the-abridged-history-of-inertia.txt"
  },
@@ -256,7 +256,7 @@
   "url": "https://www.youtube.com/watch?v=nA_kRT3zILo",
   "summary": "A brief introduction to how I started and how it's going.",
   "related": [],
-  "topic": "",
+  "topic": "Autobiography: Met Office, 2007 QI paper, Plymouth; says DARPA funded about £1M/$3M from 2017 to 2023 and several labs saw thrust (results unpublished).",
   "notes": "",
   "transcript": "transcripts/20260507-nA_kRT3zILo-a-brief-introduction.txt"
  },
@@ -270,7 +270,7 @@
   "related": [
    "pioneer-anomaly"
   ],
-  "topic": "",
+  "topic": "Recounts his 2007 MNRAS Pioneer anomaly paper, citing the anomaly as about 7×10⁻¹⁰ m/s² and Haisch–Puthoff as inspiration (restates 2007 paper).",
   "notes": "",
   "transcript": "transcripts/20260508-6HX5FP-SPVc-a-pioneering-paper.txt"
  },
@@ -282,7 +282,7 @@
   "url": "https://www.youtube.com/watch?v=lNbquNs2kQE",
   "summary": "How to derive quantised inertia very simply from information theory.",
   "related": [],
-  "topic": "",
+  "topic": "Derives the QI formula from Landauer erasure of Planck-length bits between object and horizons; says the 2020 paper's error is corrected in his book.",
   "notes": "",
   "transcript": "transcripts/20260509-lNbquNs2kQE-it-from-bit-qi-style.txt"
  },
@@ -296,7 +296,7 @@
   "related": [
    "galaxy-rotation"
   ],
-  "topic": "",
+  "topic": "Argues QI must be right because galaxies deviate from Newton where the Unruh wavelength 8c²/a matches the cosmic scale, likening this to Maxwell predicting c.",
   "notes": "",
   "transcript": "transcripts/20260511-LuFdNhKZHgA-why-quantised-inertia-has-to-be-right.txt"
  },
@@ -308,7 +308,7 @@
   "url": "https://www.youtube.com/watch?v=ilqrxRFzulM",
   "summary": "I discuss the three observations that have been made of Unruh radiation so far, by John Bell, Igor Smolyaninov and the best by Morgan H Lynch.",
   "related": [],
-  "topic": "",
+  "topic": "Claims Unruh radiation has been observed three times: Bell's storage-ring depolarisation, Smolyaninov's gold nanotips and Lynch's CERN positron channeling, the last 'pretty conclusive'.",
   "notes": "",
   "transcript": "transcripts/20260512-ilqrxRFzulM-three-observations-of-unruh-radiation.txt"
  },
@@ -323,7 +323,7 @@
    "propulsion",
    "wide-binaries"
   ],
-  "topic": "",
+  "topic": "Claims an 8 kg probe with about 1,000 QI capacitors could reach 0.5c, the Oort cloud (2,300 AU) in months and Proxima in 10–15 years.",
   "notes": "",
   "transcript": "transcripts/20260514-Adb9HonqmI0-the-interstellar-express.txt"
  },
@@ -335,7 +335,7 @@
   "url": "https://www.youtube.com/watch?v=HRNzpeB9KMQ",
   "summary": "I show how the Bullet Cluster provides qualitative evidence for quantised inertia because the observed anomalies are located along its spin axis, as predicted by QI.",
   "related": [],
-  "topic": "",
+  "topic": "Claims light loses inertial mass in low-acceleration regions, so Bullet Cluster lensing peaks lie along its spin axis as QI predicts (qualitative, unpublished).",
   "notes": "",
   "transcript": "transcripts/20260515-HRNzpeB9KMQ-the-bullet-cluster-as-evidence-for-quantised-inertia.txt"
  },
@@ -349,7 +349,7 @@
   "related": [
    "flyby-anomaly"
   ],
-  "topic": "",
+  "topic": "Recounts his 2008 flyby model using mutual acceleration with Earth's mass; admits a missed gravitational effect and suggests galactic jets as polar boosts (unpublished).",
   "notes": "",
   "transcript": "transcripts/20260518-8hVqn3Oh3yA-the-mcfly-by-anomalies.txt"
  },
@@ -364,7 +364,7 @@
    "galaxy-rotation",
    "wide-binaries"
   ],
-  "topic": "",
+  "topic": "Calls wide binaries the most conclusive proof of QI; says only mutual acceleration counts, so QI lacks MOND's external field effect (restates 2019 paper).",
   "notes": "",
   "transcript": "transcripts/20260519-Tqw5na3jLWs-how-wide-binary-stars-prove-quantised-inertia.txt"
  },
@@ -376,7 +376,7 @@
   "url": "https://www.youtube.com/watch?v=Xr4HflOsMmM",
   "summary": "Today I describe some of my older ocean-based work: how I deflected a tropical hurricane in a coupled air-sea model by changing the sea surface temperature over an area the size of Belgium. Could it be done in reality?",
   "related": [],
-  "topic": "",
+  "topic": "Recounts Met Office coupled ocean–atmosphere modelling in which removing a warm Gulf eddy shifted Hurricane Rita's track by about 70 km; not about QI.",
   "notes": "",
   "transcript": "transcripts/20260520-Xr4HflOsMmM-how-to-deflect-a-hurricane.txt"
  },
@@ -391,7 +391,7 @@
    "emdrive",
    "propulsion"
   ],
-  "topic": "",
+  "topic": "Explains EmDrive thrust as photons gaining inertial mass toward the wide end; says including dielectrics improves fits to NASA tests (restates 2015, 2017 papers).",
   "notes": "",
   "transcript": "transcripts/20260521-rK4FapuygD4-the-emdrive-propellant-less-thrust.txt"
  },
@@ -407,7 +407,7 @@
    "galaxy-rotation",
    "propulsion"
   ],
-  "topic": "",
+  "topic": "Offers three 'proofs' that Unruh waves govern dynamics: low-ℓ CMB smoothness as a cosmic seiche (2014 toy cosmology), galaxy edges and capacitors.",
   "notes": "",
   "transcript": "transcripts/20260522-7BeYEY0qpQk-the-cosmic-seiche.txt"
  },
@@ -419,7 +419,7 @@
   "url": "https://www.youtube.com/watch?v=gsQTM7NRJFw",
   "summary": "I discuss the controversial phenomenon of cold fusion (low energy nuclear reactions) and how quantised inertia might explain it.",
   "related": [],
-  "topic": "",
+  "topic": "Claims QI heats palladium cavities narrower than 28 nm enough for deuterium fusion, explaining cold fusion (restates 2018 paper).",
   "notes": "",
   "transcript": "transcripts/20260523-gsQTM7NRJFw-can-qi-explain-cold-fusion.txt"
  },
@@ -431,7 +431,7 @@
   "url": "https://www.youtube.com/watch?v=USplvGkgMWc",
   "summary": "I explain relativity & time dilation so simply you could introduce it at parties.",
   "related": [],
-  "topic": "",
+  "topic": "Explains special-relativistic time dilation with the light-clock thought experiment; promises a less abstract derivation in a later video.",
   "notes": "",
   "transcript": "transcripts/20260524-USplvGkgMWc-a-light-approach-to-relativity.txt"
  },
@@ -446,7 +446,7 @@
    "cosmology",
    "galaxy-rotation"
   ],
-  "topic": "",
+  "topic": "Claims QI predicts JWST little red dot speeds of about 1,500 km/s via v = c(M/M_universe)^¼, without central black holes (unpublished).",
   "notes": "",
   "transcript": "transcripts/20260526-nfGGBLd9Kso-a-long-time-ago-in-a-galaxy-far-far-away.txt"
  },
@@ -460,7 +460,7 @@
   "related": [
    "derivation"
   ],
-  "topic": "",
+  "topic": "Derives Newton's gravity law from the uncertainty principle between two Planck masses; concedes G enters through ħc/m_P² (restates 2014 paper).",
   "notes": "",
   "transcript": "transcripts/20260527-ra3KVxX8tMQ-quantum-gravity.txt"
  },
@@ -472,7 +472,7 @@
   "url": "https://www.youtube.com/watch?v=vrI5gsxBVLA",
   "summary": "I explain how the new form of propulsion predicted by quantised inertia would act upon all components of a vehicle simultaneously so that whiplash is avoided and we would be able to accelerate as fast as we like.",
   "related": [],
-  "topic": "",
+  "topic": "Claims a QI horizon drive accelerates everything aboard equally, so passengers feel no whiplash or crushing acceleration.",
   "notes": "",
   "transcript": "transcripts/20260529-vrI5gsxBVLA-quantised-inertia-the-end-of-whiplash.txt"
  },
@@ -486,7 +486,7 @@
   "related": [
    "galaxy-rotation"
   ],
-  "topic": "",
+  "topic": "Claims Hoag's Object ring edge sits at QI's 2×10⁻¹⁰ m/s² minimum acceleration; suggests QI predicts a closer Oort cloud radius.",
   "notes": "",
   "transcript": "transcripts/20260530-ALIKi7PWmtY-hoag-s-object.txt"
  },
@@ -500,7 +500,7 @@
   "related": [
    "propulsion"
   ],
-  "topic": "",
+  "topic": "Proposes arrays of foxglove-shaped tapered cavities with oscillating electrons as an EmDrive-like QI thruster.",
   "notes": "",
   "transcript": "transcripts/20260531-W6VWM9tiYRM-the-foxglove-drive.txt"
  },
@@ -515,7 +515,7 @@
    "propulsion",
    "wide-binaries"
   ],
-  "topic": "",
+  "topic": "Claims QI binds Proxima Centauri using only mutual acceleration, where dark matter and MOND fail (restates 2024 MNRAS letter).",
   "notes": "",
   "transcript": "transcripts/20260601-rirDiqUjFfQ-proximal-evidence-for-qi.txt"
  },
@@ -527,7 +527,7 @@
   "url": "https://www.youtube.com/watch?v=Rvz5JPwZ-Dk",
   "summary": "I describe how a weather phenomenon led Galileo to the equivalence principle (he also read some of John Philoponus' works).",
   "related": [],
-  "topic": "",
+  "topic": "Compares dark matter to Aristotelians' rebuttal of Galileo; says QI slightly breaks the equivalence principle but bodies still fall together.",
   "notes": "",
   "transcript": "transcripts/20260603-Rvz5JPwZ-Dk-galileo-s-hail-storm.txt"
  },
@@ -539,7 +539,7 @@
   "url": "https://www.youtube.com/watch?v=x-bPa32Y_8Q",
   "summary": "I show how QI predicts an anomalous result obtained by Tajmar in which a spinning disc drags a gyro around with it very slightly.",
   "related": [],
-  "topic": "",
+  "topic": "Explains Tajmar's spinning-ring gyroscope effect (3×10⁻⁸) and parity violation with QI and 1/r² weighting; predicts southern-hemisphere reversal (restates 2011 papers).",
   "notes": "",
   "transcript": "transcripts/20260603-x-bPa32Y_8Q-qi-and-the-tajmar-spin-experiment.txt"
  },
@@ -551,8 +551,8 @@
   "url": "https://www.youtube.com/watch?v=TdWlh71n0jE",
   "summary": "I show how quantised inertia makes it possible to simplify physics, getting rid of the need for Newton's gravitational constant (Big G) and replacing it with known and measurable quantities such as the speed of light and cosmic mass and size.",
   "related": [],
-  "topic": "",
-  "notes": "",
+  "topic": "Derives G = c²Θ/(2M_universe) and potential energy equal to kinetic energy from the minimum-acceleration condition; says QI removes G as a parameter.",
+  "notes": "Source: [2026-mcculloch-big-g-derivation](../2026-mcculloch-big-g-derivation/README.md).",
   "transcript": "transcripts/20260604-TdWlh71n0jE-bye-bye-to-big-g-at-buckfast-abbey.txt"
  },
  {
@@ -565,8 +565,8 @@
   "related": [
    "derivation"
   ],
-  "topic": "",
-  "notes": "",
+  "topic": "Derives m_i = m_P(1 − 2c²/aΘ) for a Planck mass from horizon-limited uncertainty in momentum across the Planck length.",
+  "notes": "Source: [2026-mcculloch-uncertainty-saves-physics](../2026-mcculloch-uncertainty-saves-physics/README.md).",
   "transcript": "transcripts/20260606-IS76ImmR_8c-how-uncertainty-saves-physics.txt"
  },
  {
@@ -577,7 +577,7 @@
   "url": "https://www.youtube.com/watch?v=syKgRkZnrTg",
   "summary": "I explain why quantised inertia very subtly implies that the speed of light limit may not be as sacrosanct as we thought. Is there a loophole?",
   "related": [],
-  "topic": "",
+  "topic": "Combines relativistic mass with QI to leave a residual 2c²/Θ acceleration at v = c; suggests faster-than-light travel (restates 2019 paper).",
   "notes": "",
   "transcript": "transcripts/20260607-syKgRkZnrTg-faster-than-light-travel.txt"
  },
@@ -589,7 +589,7 @@
   "url": "https://www.youtube.com/watch?v=Jnz9B4xFafU",
   "summary": "I show how the Jupiter Mass Binary Objects (JuMBOs) recently discovered by the James Webb Space Telescope make nice evidence for the minimum acceleration predicted by quantised inertia.",
   "related": [],
-  "topic": "",
+  "topic": "Claims JWST Jupiter-mass binaries level off at QI's minimum acceleration; predicts excess orbital speed peaking near 70 m/s (restates 2025 paper).",
   "notes": "",
   "transcript": "transcripts/20260608-Jnz9B4xFafU-evidence-for-qi-jumbo-sized.txt"
  },
@@ -601,7 +601,7 @@
   "url": "https://www.youtube.com/watch?v=7j2WhINkeBU",
   "summary": "I argue that the concept of time in physics is rather brutal and runs aground anyway on thought experiments like the Einstein-Podolsky-Rosen paradox. I suggest a better concept that was stimulated by my reading of Penrose's book The Emperor's New Mind back in 1991 and took 30 years to publish.",
   "related": [],
-  "topic": "",
+  "topic": "Derives time uncertainty Δt = πc/a from energy-time uncertainty with Unruh temperature; uses it to resolve EPR (restates 2021 paper).",
   "notes": "",
   "transcript": "transcripts/20260609-7j2WhINkeBU-what-is-time.txt"
  },
@@ -613,7 +613,7 @@
   "url": "https://www.youtube.com/watch?v=ZR_AGujcM1I",
   "summary": "An explanation of how quantised inertia implies we are living inside a black hole, which may be just what you always suspected.",
   "related": [],
-  "topic": "",
+  "topic": "Fits the cosmic horizon's Hawking wavelength to 2Θ with Θ = 8.8×10²⁶ m, getting a universe mass near 10⁵³ kg (restates 2007/2014).",
   "notes": "",
   "transcript": "transcripts/20260610-ZR_AGujcM1I-we-live-in-a-black-hole.txt"
  },
@@ -627,7 +627,7 @@
   "related": [
    "propulsion"
   ],
-  "topic": "",
+  "topic": "Proposes nanoscale asymmetric double-sphere cavities that levitate on the zero-point field; gives L ≈ 91 nm (2020 paper gives 129 nm).",
   "notes": "",
   "transcript": "transcripts/20260611-V6ZqYmcLHDI-the-hoverbrick.txt"
  },
@@ -641,7 +641,7 @@
   "related": [
    "cosmology"
   ],
-  "topic": "",
+  "topic": "Claims the 67 vs 73 km/s/Mpc Hubble tension corresponds to QI's 2×10⁻¹⁰ m/s² minimum acceleration; favours a steady-state cosmos.",
   "notes": "",
   "transcript": "transcripts/20260612-t8Xk8i0IUnw-the-hubble-tension.txt"
  },
@@ -653,7 +653,7 @@
   "url": "https://www.youtube.com/watch?v=2SSrXubNp_w",
   "summary": "I describe how recent attempts to measure Newton's Gravitational Constant have become ever more precise and yet ever more divergent, suggesting something is rotten in the state of G.",
   "related": [],
-  "topic": "",
+  "topic": "Claims QI explains disagreeing laboratory G measurements, low-acceleration small-mass setups inferring higher G; cites Anderson's six-year G period.",
   "notes": "",
   "transcript": "transcripts/20260614-2SSrXubNp_w-is-the-gravitational-constant-really-constant.txt"
  },
@@ -665,7 +665,7 @@
   "url": "https://www.youtube.com/watch?v=sTm96OeLMVc",
   "summary": "I show how the time dilation derived in special relativity by assuming an abstract concept of malleable time, can be derived in a more mechanistic manner by assuming that the cosmos is like a simulation & time is a processing delay.",
   "related": [],
-  "topic": "",
+  "topic": "Derives special-relativistic time dilation by treating time as a processing delay between frames, like multiplayer game lag (unpublished).",
   "notes": "",
   "transcript": "transcripts/20260615-sTm96OeLMVc-time-is-a-processing-delay.txt"
  },
@@ -677,8 +677,8 @@
   "url": "https://www.youtube.com/watch?v=cguTDaiY0w4",
   "summary": "Lifters are highly charged asymmetric electromagnetic structures that hover. I show that recent tests by Einat and Calderon (2014) cast some doubt on the pure ion drift explanation for them, and how an explanation using quantised inertia is more consistent with their findings.",
   "related": [],
-  "topic": "",
-  "notes": "",
+  "topic": "Claims QI explains lifter thrust better than ion wind, predicting about 140 mN against roughly 40 mN needed (unpublished).",
+  "notes": "Source: [2026-mcculloch-lifters](../2026-mcculloch-lifters/README.md).",
   "transcript": "transcripts/20260617-cguTDaiY0w4-lifters-an-easier-way-to-see-qi.txt"
  },
  {
@@ -689,7 +689,7 @@
   "url": "https://www.youtube.com/watch?v=BfIaSe7PspY",
   "summary": "Observations from satellites show that the Cosmic Microwave Background is 5-10% smoother than expected on the largest cosmic scales. I show that Quantised Inertia predicts this smoothness.",
   "related": [],
-  "topic": "",
+  "topic": "Claims QI's E(1 − 1/2l) suppression predicts a 5.5% low-l CMB power deficit against 5–10% observed (restates 2014 paper).",
   "notes": "",
   "transcript": "transcripts/20260619-BfIaSe7PspY-the-cmb-is-too-smooth-qi-to-the-rescue.txt"
  },
@@ -701,7 +701,7 @@
   "url": "https://www.youtube.com/watch?v=41XFhSFL3Q8",
   "summary": "I describe, in rather theoretical or vague terms for now, how to launch a box (Hoverbrick) into space (or levitate it) using quantised inertia.",
   "related": [],
-  "topic": "",
+  "topic": "Sketches a battery-powered QI capacitor craft needing 7 N; derives plate gap d = √I/2236, about 0.4 µm at 1 µA.",
   "notes": "",
   "transcript": "transcripts/20260620-41XFhSFL3Q8-how-to-qi-launch-to-orbit.txt"
  },
@@ -713,7 +713,7 @@
   "url": "https://www.youtube.com/watch?v=CA_lZgrmcUk",
   "summary": "I list the many observations, both astrophysical and lab-based, that support quantised inertia and give some of the relevant references.",
   "related": [],
-  "topic": "",
+  "topic": "Lists the phenomena he says QI explains, from cosmic acceleration and galaxy rotation to Tajmar, capacitors and the EmDrive.",
   "notes": "",
   "transcript": "transcripts/20260621-CA_lZgrmcUk-the-reasons-i-am-so-confident-about-quantised-inertia.txt"
  },
@@ -725,7 +725,7 @@
   "url": "https://www.youtube.com/watch?v=wl1tVw273r8",
   "summary": "I discuss the interesting anomaly from Biretta et al. (1999) which implies that M87 has a superluminal jet that may not be explainable by shifting its angle.",
   "related": [],
-  "topic": "",
+  "topic": "Argues the M87 jet's apparent 6c knot speeds may be genuinely superluminal, challenging the 19° viewing-angle explanation.",
   "notes": "",
   "transcript": "transcripts/20260622-wl1tVw273r8-m87-as-evidence-for-faster-than-light-motion.txt"
  },
@@ -739,7 +739,7 @@
   "related": [
    "galaxy-rotation"
   ],
-  "topic": "",
+  "topic": "Explains inertia as horizon-damped Unruh radiation pressure, the cosmic horizon reducing it at low acceleration; proposes fuel-free propulsion.",
   "notes": "",
   "transcript": "transcripts/20260626-RQ8J8DUfr1E-what-is-inertia.txt"
  },
@@ -751,7 +751,7 @@
   "url": "https://www.youtube.com/watch?v=MzzE4dLHsC4",
   "summary": "I explain how lightning might be a shockingly cheap and easy way to see Unruh radiation (or detect it anyway) and by extension quantised inertia. The wavelength emitted is consistent with the expected Unruh wavelength.",
   "related": [],
-  "topic": "",
+  "topic": "Claims lightning electrons at about 3×10¹³ m/s² emit Unruh radiation peaking near 25 km, against 30–60 km observed (unpublished).",
   "notes": "",
   "transcript": "transcripts/20260627-MzzE4dLHsC4-quantised-lightning.txt"
  },
@@ -763,7 +763,7 @@
   "url": "https://www.youtube.com/watch?v=nzotWbimzhQ",
   "summary": "I discuss a possible experiment that could be done at CERN or anywhere with a circular particle accelerator. It will probably also suggest to you many other variations that can be done, and some effects may already have been seen.",
   "related": [],
-  "topic": "",
+  "topic": "Proposes cancelling protons' Unruh waves in CERN's Proton Synchrotron with about 680 kHz out-of-phase waves to alter inertia (from 2010 paper).",
   "notes": "",
   "transcript": "transcripts/20260628-nzotWbimzhQ-testing-qi-in-a-particle-accelerator.txt"
  },
@@ -778,8 +778,8 @@
    "propulsion",
    "wide-binaries"
   ],
-  "topic": "",
-  "notes": "",
+  "topic": "Designs an 11 kg capacitor-driven probe with 52 W RTG and 6 N thrust reaching Proxima in about 15 years.",
+  "notes": "Source: [2026-mcculloch-proxima-probe](../2026-mcculloch-proxima-probe/README.md).",
   "transcript": "transcripts/20260630-Tw0WiHztfjQ-how-to-get-to-proxima.txt"
  },
  {
@@ -792,7 +792,7 @@
   "related": [
    "cosmology"
   ],
-  "topic": "",
+  "topic": "Endorses Arp's quantised and intrinsic quasar redshifts and steady state; proposes reduced inertia of newly ejected matter as the cause.",
   "notes": "",
   "transcript": "transcripts/20260701-8S6wWeMRy7Q-bye-bye-big-bang.txt"
  },
@@ -806,7 +806,7 @@
   "related": [
    "propulsion"
   ],
-  "topic": "",
+  "topic": "Derives capacitor thrust F ≈ 0.00014·IA/d² from the Casimir force with ħ replaced by energy times dwell time.",
   "notes": "",
   "transcript": "transcripts/20260703-PqGWHntgaPU-quantum-qi-thrust-from-capacitors.txt"
  },
@@ -820,8 +820,8 @@
   "related": [
    "propulsion"
   ],
-  "topic": "",
-  "notes": "",
+  "topic": "Applies F = πε₀AV²/d² to Buhler's capacitor test, predicting 5.8 mN against about 4.5 mN observed.",
+  "notes": "Source: [2026-mcculloch-buhler-capacitor-test](../2026-mcculloch-buhler-capacitor-test/README.md).",
   "transcript": "transcripts/20260704-8tRNVQe2TkE-buhler-s-capacitor-test.txt"
  },
  {
@@ -832,7 +832,7 @@
   "url": "https://www.youtube.com/watch?v=3a0916T0SOw",
   "summary": "Did you know that physics was unable to explain what would happen if matter was spun around a bucket? Enter quantised inertia...",
   "related": [],
-  "topic": "",
+  "topic": "Answers Mach's spinning-universe question with QI: water's inertia rises with mutual acceleration to the stars; cites Tajmar and flybys.",
   "notes": "",
   "transcript": "transcripts/20260705-3a0916T0SOw-mach-s-impossible-question.txt"
  },
@@ -844,7 +844,7 @@
   "url": "https://www.youtube.com/watch?v=Lw9kvSydQNM",
   "summary": "According to Douglas Adams you can avoid gravity by \"throwing yourself at the ground and missing\".",
   "related": [],
-  "topic": "",
+  "topic": "Proposes hiding the Sun's gravity behind Rindler horizons of a disc spun at 23,000 rpm (restates 2019 paper).",
   "notes": "",
   "transcript": "transcripts/20260706-Lw9kvSydQNM-how-to-hide-gravity.txt"
  },
@@ -856,7 +856,7 @@
   "url": "https://www.youtube.com/watch?v=US2oCCkt-g4",
   "summary": "Exoplanets (planets of other suns) will provide a great way to test quantised inertia. I show how such a test might be done, by looking for those with extremely wide orbits.",
   "related": [],
-  "topic": "",
+  "topic": "Derives a maximum orbital radius √(GMΘ/2c²), about 5,300 AU for the Sun; finds 12 wide exoplanets inside it (unpublished).",
   "notes": "",
   "transcript": "transcripts/20260707-US2oCCkt-g4-fun-with-exoplanets.txt"
  },
@@ -868,7 +868,7 @@
   "url": "https://www.youtube.com/watch?v=gCK_lnJCjpY",
   "summary": "I show graphically how quantised inertia models gravity and inertial mass in a simple manner using observable quantum fluctuation rather than an airy-fairy invisible curved grid (spacetime) that we can never directly test.",
   "related": [],
-  "topic": "",
+  "topic": "Explains gravity and inertia graphically as horizon-limited position-uncertainty asymmetries around Planck masses (restates 2014 and 2016 papers).",
   "notes": "",
   "transcript": "transcripts/20260708-gCK_lnJCjpY-what-are-gravity-inertia.txt"
  },
@@ -880,7 +880,7 @@
   "url": "https://www.youtube.com/watch?v=hz0quXSbJXk",
   "summary": "I explain why the EPR (Einstein-Podolski-Rosen) paradox and Young's Two Slit Experiment imply that our understanding of time is incomplete, and I suggest a better model based on quantum mechanics in which time is porous. The model has some similarity to Feynman-Wheeler-Cramer's TIQM but is more natu",
   "related": [],
-  "topic": "",
+  "topic": "Uses Δt = πc/a to argue entangled and delayed-choice photons know their outcome in advance, resolving EPR (restates 2021 paper).",
   "notes": "",
   "transcript": "transcripts/20260709-hz0quXSbJXk-time-is-porous.txt"
  },
@@ -892,7 +892,7 @@
   "url": "https://www.youtube.com/watch?v=qjIeZktaOTg",
   "summary": "I show how Maxwell, Szilard and Landauer worked out that you can get energy from information and how this provides a neat way to understand the extra energy required for quantised inertia.",
   "related": [],
-  "topic": "",
+  "topic": "Explains Maxwell's demon and Landauer erasure; claims horizon information loss releases exactly the energy giving inertial mass.",
   "notes": "",
   "transcript": "transcripts/20260711-qjIeZktaOTg-energy-from-information.txt"
  },
@@ -906,7 +906,7 @@
   "related": [
    "propulsion"
   ],
-  "topic": "",
+  "topic": "Models 3I/ATLAS in Fortran with QI: bound, stalling near 2,700 AU for about a million years (unpublished).",
   "notes": "",
   "transcript": "transcripts/20260713---qi5WA4MTk-fast-comets.txt"
  },
@@ -920,7 +920,7 @@
   "related": [
    "cosmology"
   ],
-  "topic": "",
+  "topic": "Links Dirac's large-number coincidences (10⁴⁰, 10⁸⁰) to QI's condition GM/R² ≥ 2c²/Θ, giving M = (2c²/GΘ)R² ≈ 3.06R², 'mass is area'.",
   "notes": "",
   "transcript": "transcripts/20260714-g21RKM6mUzo-dirac-s-crazy-numbers.txt"
  },
@@ -932,8 +932,8 @@
   "url": "https://www.youtube.com/watch?v=rSMGEWznpPI",
   "summary": "I discuss some observations that indicate that, against our parochial intuition, mass seems to be proportional and even equal to area for objects over a huge range of scales. Not all objects - complete systems only and only to an order of magnitude (but over a huge range). You guessed it: quantised ",
   "related": [],
-  "topic": "",
-  "notes": "",
+  "topic": "Tabulates order-of-magnitude masses and areas from electron to cosmos; claims mass ≈ πR², derived from GM/R² ≥ 2c²/Θ (unpublished).",
+  "notes": "Source: [2026-mcculloch-mass-area](../2026-mcculloch-mass-area/README.md).",
   "transcript": "transcripts/20260717-rSMGEWznpPI-mass-area.txt"
  },
  {
@@ -944,7 +944,7 @@
   "url": "https://www.youtube.com/watch?v=vPVgZYpRwVA",
   "summary": "I explain the Dynamical Casimir Effect in which you can extract photons from the quantum vacuum merely by waggling a mirror around in empty space. I also show how these photons can be interpreted as Unruh radiation, and this provides an alternative route to QI propulsion.",
   "related": [],
-  "topic": "",
+  "topic": "Reinterprets Wilson et al.'s 2011 dynamical Casimir photons as Unruh radiation: a ≈ 6×10¹⁷ m s⁻², λ = 2c²/a ≈ 0.3 m vs 0.4 m.",
   "notes": "",
   "transcript": "transcripts/20260719-vPVgZYpRwVA-photons-from-nothing.txt"
  },
@@ -959,7 +959,7 @@
    "cosmology",
    "galaxy-rotation"
   ],
-  "topic": "",
+  "topic": "Derives G = c²Θ/(2M_universe) and v⁴ = c⁴M/M_universe; claims agreement with seven Genzel et al. 2017 high-redshift galaxies (unpublished).",
   "notes": "",
   "transcript": "transcripts/20260721-iDwVRkdM60I-testing-a-qi-cosmology.txt"
  },
@@ -973,7 +973,7 @@
   "related": [
    "derivation"
   ],
-  "topic": "",
+  "topic": "Argues QI keeps the weak equivalence principle because the extra free-fall term in a = GM/r² + 2c²/Θ is mass-independent.",
   "notes": "",
   "transcript": "transcripts/20260722-9-yKvVlWykk-qi-doesn-t-violate-the-equivalence-principle.txt"
  },
@@ -985,7 +985,7 @@
   "url": "https://www.youtube.com/watch?v=dXYiRQwt-uY",
   "summary": "According to the standard model of the Sun, it was 30% dimmer 4 billion years ago so the Earth should have been an icecube.",
   "related": [],
-  "topic": "",
+  "topic": "Proposes a solution to the faint young Sun paradox: QI's G ∝ c²/Θ was about 1/3 larger 4.6 Gyr ago, making the Sun ~6× brighter.",
   "notes": "",
   "transcript": "transcripts/20260723-dXYiRQwt-uY-the-faint-young-sun-paradox.txt"
  },
@@ -997,7 +997,7 @@
   "url": "https://www.youtube.com/watch?v=HOGs7ULlc84",
   "summary": "I demonstrate an easier way to derive and understand Unruh radiation. It is not as complex as is usually made out, and this way you can get some idea intuitively what it is.",
   "related": [],
-  "topic": "",
+  "topic": "Derives the Unruh temperature T = ħa/(2ck), missing a factor π, from the uncertainty principle with Δx = c²/a; restates his 2014 book.",
   "notes": "",
   "transcript": "transcripts/20260724-HOGs7ULlc84-what-is-unruh-radiation.txt"
  },
@@ -1011,7 +1011,7 @@
   "related": [
    "propulsion"
   ],
-  "topic": "",
+  "topic": "Applies QI to Mahood's 1999 Mach-effect thruster: F = PQ/c, 145 W, Q = 60, giving 29 µN vs 50 µN (restates 2018 paper).",
   "notes": "",
   "transcript": "transcripts/20260727-xfzuq9EM2zk-good-vibrations.txt"
  },
@@ -1023,7 +1023,7 @@
   "url": "https://www.youtube.com/watch?v=xdWroDX6EoY",
   "summary": "New results just published in Nature show that fusion can occur in palladium metal, a result rather similar to the controversial proposals of cold fusion from the late 1980s.",
   "related": [],
-  "topic": "",
+  "topic": "Restates his 2018 QI cold-fusion model (cavities ~28 nm) and links it to a new low-energy deuteron-fusion experiment by 'Karahadian et al.'.",
   "notes": "",
   "transcript": "transcripts/20260728-xdWroDX6EoY-qi-and-cold-fusion-2-0.txt"
  },
@@ -1035,7 +1035,7 @@
   "url": "https://www.youtube.com/watch?v=ms7Q0SBIUIA",
   "summary": "Why does your hand feel heavy when you move it around?",
   "related": [],
-  "topic": "",
+  "topic": "Explains inertia as a Rindler-horizon asymmetry in quantum waves, using a cathedral-window analogy; takes cosmic size as age × c ≈ 10²⁶ m.",
   "notes": "",
   "transcript": "transcripts/20260731-ms7Q0SBIUIA-how-does-inertia-work.txt"
  },
@@ -1047,7 +1047,7 @@
   "url": "https://www.youtube.com/watch?v=-_aB1UCHnYw",
   "summary": "I show how quantised inertia models centrifugal forces and how it makes them real for the first time, and with a testable mechanism.",
   "related": [],
-  "topic": "",
+  "topic": "Explains centrifugal force as a real Unruh-radiation push from a Rindler horizon; proposes measuring Unruh radiation either side of spinning objects.",
   "notes": "",
   "transcript": "transcripts/20260801--_aB1UCHnYw-a-new-spin-on-inertia-real-inertia.txt"
  },
@@ -1059,7 +1059,7 @@
   "url": "https://www.youtube.com/watch?v=bkqADTN7lv4",
   "summary": "I show how quantised inertia implies we can make deflector shields by manipulating Unruh radiation in 3-d space. We can then avoid being hot by very fast particles as we travel between the stars.",
   "related": [],
-  "topic": "",
+  "topic": "Proposes a conductive ring that damps the Unruh waves seen by dust as a spacecraft deflector shield, and floor damping for artificial gravity.",
   "notes": "",
   "transcript": "transcripts/20260803-bkqADTN7lv4-how-to-make-a-deflector-shield.txt"
  },
@@ -1071,7 +1071,7 @@
   "url": "https://www.youtube.com/watch?v=_GWU0QUBeRc",
   "summary": "With the greatest respect for Einstein I show that the space-time model may not be the best way to go because it amounts to playing around with abstracts that cannot be measured directly. There is a more testable pathway called quantised inertia.",
   "related": [],
-  "topic": "",
+  "topic": "Presents Unruh radiation as an acceleration-dependent aether that matches Michelson–Morley and is more testable than relativity's changes to space and time.",
   "notes": "",
   "transcript": "transcripts/20260804-_GWU0QUBeRc-a-kind-of-aether.txt"
  },
@@ -1083,7 +1083,7 @@
   "url": "https://www.youtube.com/watch?v=r9BhUZmaA5g",
   "summary": "I have often been asked the question \"How can you say stars at a galactic edge have low acceleration when the atoms within them are hot and of high acceleration?\" I answer this here in a way that explains a subtle feature of quantised inertia. There is not one inertial mass. A body can have several,",
   "related": [],
-  "topic": "",
+  "topic": "Argues that thermal Rindler horizons of a star's atoms cancel, so only orbital acceleration sets galactic inertia; inertial mass differs per interaction.",
   "notes": "",
   "transcript": "transcripts/20260807-r9BhUZmaA5g-mass-is-interactive.txt"
  },
@@ -1095,7 +1095,7 @@
   "url": "https://www.youtube.com/watch?v=_fc84EaW1Wo",
   "summary": "Electrons are everywhere but old physics cannot explain them well. I talk about the inadequacy of the current point-like model of the electron which predicts infinite energy. I then introduce some papers that have suggested that the electron might be a trapped photon.",
   "related": [],
-  "topic": "",
+  "topic": "Proposes that the electron is a photon trapped by its own horizon, removing the classical-radius problem (2×10⁻¹⁵ m vs <10⁻²² m).",
   "notes": "",
   "transcript": "transcripts/20260808-_fc84EaW1Wo-what-is-an-electron.txt"
  },
@@ -1110,7 +1110,7 @@
    "galaxy-rotation",
    "globular-clusters"
   ],
-  "topic": "",
+  "topic": "Cites Scarpa et al.'s globular-cluster velocity flattening as falsifying dark matter; says QI predicts the transition acceleration and MOND fits it.",
   "notes": "",
   "transcript": "transcripts/20260810-ByGvZscAGJ8-dark-matter-does-not-exist.txt"
  },
@@ -1122,7 +1122,7 @@
   "url": "https://www.youtube.com/watch?v=xnRsDHSQENQ",
   "summary": "Inertial mass has been the blind spot of physics for centuries. We've assumed that things travel in a straight line since Galileo and Newton but it has not been explained intuitively or mechanistically.",
   "related": [],
-  "topic": "",
+  "topic": "Graphically explains QI inertia as the Rindler horizon damping Unruh waves on one side, getting stronger as acceleration grows (restates 2013 paper).",
   "notes": "",
   "transcript": "transcripts/20260811-xnRsDHSQENQ-the-origin-of-inertia.txt"
  },
@@ -1134,8 +1134,8 @@
   "url": "https://www.youtube.com/watch?v=QatuSYKQwgE",
   "summary": "In honour of the UK partial Solar eclipse happening right now, I've made my latest video on the Allais effect (a possible deflection of pendulums during eclipses) and a possible explanation from quantised inertia.",
   "related": [],
-  "topic": "",
-  "notes": "",
+  "topic": "Proposes a QI explanation of the Allais eclipse effect: θ = 8×10⁻⁵ T₀.₅/(L sin φ), giving 6.4° and 7.4° vs ~10° (unpublished).",
+  "notes": "Source: [2026-mcculloch-allais-effect](../2026-mcculloch-allais-effect/README.md).",
   "transcript": "transcripts/20260812-QatuSYKQwgE-the-uk-eclipse-the-allais-effect.txt"
  },
  {
@@ -1146,7 +1146,7 @@
   "url": "https://www.youtube.com/watch?v=6_v9jTZaDnk",
   "summary": "According to quantised inertia the inertia of objects is caused by waves they see called Unruh waves. These are normally far too long to be affected by our technology, but in highly acceleration systems like NEMs (Nano-Electro-Mechanical Systems) the Unruh waves may be short enough to be damped by E",
   "related": [],
-  "topic": "",
+  "topic": "Proposes a desktop test: irradiate a NEMS oscillator (a ≈ 4×10¹¹ m s⁻², Unruh λ ≈ 10⁶ m) with ELF waves (2014 book).",
   "notes": "",
   "transcript": "transcripts/20260814-6_v9jTZaDnk-how-to-modify-inertia.txt"
  },
@@ -1160,7 +1160,7 @@
   "related": [
    "propulsion"
   ],
-  "topic": "",
+  "topic": "Introduces QI through an analogy of a motorboat meeting more waves from in front than behind; cites his 2013 paper.",
   "notes": "",
   "transcript": "transcripts/20260816-lkinF23XHKI-making-waves-an-introduction-to-qi.txt"
  },
@@ -1172,7 +1172,7 @@
   "url": "https://www.youtube.com/watch?v=6blm-KcLyQU",
   "summary": "With a backdrop of Brentor, Devon I discuss how quantised inertia gives us a new angle on deriving particle masses for the electron, proton and neutron, how these masses might have been different in the far past or in what you might call logical cavities.",
   "related": [],
-  "topic": "",
+  "topic": "Derives particle masses as trapped photons via dm = (ħ/c)(1/Δx₂ − 1/Δx₁): Compton scale gives the electron, 10⁻¹⁵ m the proton.",
   "notes": "",
   "transcript": "transcripts/20260817-6blm-KcLyQU-particle-masses-from-qi.txt"
  },
@@ -1187,7 +1187,7 @@
    "galaxy-rotation",
    "propulsion"
   ],
-  "topic": "",
+  "topic": "Claims aΘ ≈ 2c² holds for galaxy edges, early galaxies, capacitor electrons (10²² m s⁻² × 10 µm) and protons (within ~5×).",
   "notes": "",
   "transcript": "transcripts/20260820-f3ydN7q1weM-from-proton-to-galactic-scales.txt"
  },
@@ -1202,7 +1202,7 @@
    "derivation",
    "galaxy-rotation"
   ],
-  "topic": "",
+  "topic": "Derives F = (ħ/(c l_P))(1 − 2c²/aΘ)a from momentum-uncertainty differences across a Planck mass; claims dynamics better than general relativity.",
   "notes": "",
   "transcript": "transcripts/20260822-fhf8zHcG-zo-no-spacetime-required.txt"
  },
@@ -1214,7 +1214,7 @@
   "url": "https://www.youtube.com/watch?v=GZCNBnEMli8",
   "summary": "What is the ideal way to do physics? I describe an ideal example of it: Isaac Newton's study of the properties of light in 1672.",
   "related": [],
-  "topic": "",
+  "topic": "Describes Newton's prism experimentum crucis and reflecting telescope as a model of scientific method; no QI-specific claim.",
   "notes": "",
   "transcript": "transcripts/20260823-GZCNBnEMli8-crucial-experiments.txt"
  },
@@ -1228,7 +1228,7 @@
   "related": [
    "galaxy-rotation"
   ],
-  "topic": "",
+  "topic": "Contrasts dark-matter halos with QI, where reduced inertial mass at low acceleration balances visible-matter gravity in galaxies without adjustment.",
   "notes": "",
   "transcript": "transcripts/20260825-YVsWZ1b_4Js-dark-matter-is-obsolete.txt"
  },
@@ -1243,7 +1243,7 @@
    "cosmic-acceleration",
    "cosmology"
   ],
-  "topic": "",
+  "topic": "Writes a = −GM/r² + 2c²/Θ; claims the QI term predicts cosmic acceleration and balances gravity, giving a steady-state cosmology.",
   "notes": "",
   "transcript": "transcripts/20260826-4fAlEcD54V4-dark-energy-not-needed.txt"
  },
@@ -1255,7 +1255,7 @@
   "url": "https://www.youtube.com/watch?v=fP5gx7O71zI",
   "summary": "There you were thinking that the redshift of distant stars is due to their movement away from us. How rude of me to argue instead that it is intrinsic and due to distant atoms having emitted their photons in a smaller informational cosmos, but here is that argument!",
   "related": [],
-  "topic": "",
+  "topic": "Proposes intrinsic redshift: in a smaller early universe, electrons have lower inertial mass, so atoms emit redder light; cites Halton Arp and his 2024 book.",
   "notes": "",
   "transcript": "transcripts/20260828-fP5gx7O71zI-what-is-redshift.txt"
  },
@@ -1269,7 +1269,7 @@
   "related": [
    "derivation"
   ],
-  "topic": "",
+  "topic": "Rebuts nine criticisms listed by Google AI, including momentum, the equivalence principle, Renda 2019 (says he refereed it), McGaugh and wide binaries.",
   "notes": "",
   "transcript": "transcripts/20260830-6Giwz1KJiIU-rebutting-nine-criticisms-of-quantised-inertia.txt"
  },
@@ -1283,7 +1283,7 @@
   "related": [
    "propulsion"
   ],
-  "topic": "",
+  "topic": "Explains QI capacitor thrust: electrons accelerated at about c²/d see damped Unruh waves, and their untuned anode deceleration leaves a net push.",
   "notes": "",
   "transcript": "transcripts/20260901-2p6EKAHv4Q0-how-do-qi-thrusters-work.txt"
  },
@@ -1297,7 +1297,7 @@
   "related": [
    "galaxy-rotation"
   ],
-  "topic": "",
+  "topic": "Claims a·Θ ≈ c² unifies galaxies, early galaxies, protons as trapped photons, and capacitor cavities (2×10²² m s⁻² × 10⁻⁶ m).",
   "notes": "",
   "transcript": "transcripts/20260902-eEj5EnvOPNg-what-do-galaxies-and-protons-have-in-common.txt"
  },
@@ -1312,7 +1312,7 @@
    "lab-tests",
    "wide-binaries"
   ],
-  "topic": "",
+  "topic": "Proposes a Proxima probe: 1,000 QI capacitors at 6 mN each (unpublished) give 6 N and 0.7 m s⁻², reaching Proxima in about 15 years.",
   "notes": "",
   "transcript": "transcripts/20260903-kkaentyA3T4-next-stop-proxima.txt"
  },
@@ -1326,7 +1326,7 @@
   "related": [
    "pioneer-anomaly"
   ],
-  "topic": "",
+  "topic": "Revisits the Pioneer anomaly (8.74×10⁻¹⁰ m s⁻²); disputes Turyshev's 2012 thermal model using Anderson's RTG bound and Pioneer 11's fuel history.",
   "notes": "",
   "transcript": "transcripts/20260905-quBEkSiks9k-the-pioneer-anomaly.txt"
  },
@@ -1338,7 +1338,7 @@
   "url": "https://www.youtube.com/watch?v=gypgymfpefU",
   "summary": "Apologies for the wayward hair, but the show must go on, and today I'll be talking about the Matter Dipole Anomaly. Astronomers have used two clever ways to decide how fast we are moving through the cosmos. The estimates differ wildly. Why?",
   "related": [],
-  "topic": "",
+  "topic": "Proposes that a QI 'speed horizon', d = c²/a + vc/a, hides sources behind us, explaining the matter dipole anomaly (qualitative only).",
   "notes": "",
   "transcript": "transcripts/20260906-gypgymfpefU-the-matter-dipole-anomaly.txt"
  },
@@ -1352,7 +1352,7 @@
   "related": [
    "derivation"
   ],
-  "topic": "",
+  "topic": "Derives the Rindler distance c²/a from Galilean kinematics plus a light-speed cap; proposes an extra speed-dependent horizon cu/a and links QI to Wheeler–Feynman advanced waves.",
   "notes": "",
   "transcript": "transcripts/20260908-U_UIYl_M2GM-physics-from-the-future.txt"
  },
@@ -1366,7 +1366,7 @@
   "related": [
    "galaxy-rotation"
   ],
-  "topic": "",
+  "topic": "Claims QI's v⁴ = 2GMc²/Θ predicts about 41 km/s for Dragonfly 44 without tuning; parable of three shoemakers (restates 2017 paper).",
   "notes": "",
   "transcript": "transcripts/20260909-5CPdQHXRdA4-dragonfly-44-the-parable-of-the-shoemaker.txt"
  },
@@ -1378,7 +1378,7 @@
   "url": "https://www.youtube.com/watch?v=fdLM3DTkrVk",
   "summary": "Newton's three laws of motion, slightly amended by Einstein at high speeds, are amended slightly by quantised inertia at very low accelerations.",
   "related": [],
-  "topic": "",
+  "topic": "Argues all three Newton laws are slightly wrong under QI: minimum acceleration about 2×10⁻¹⁰ m/s², F = ma minus 2c²/Θ, and EmDrive-style momentum imbalance.",
   "notes": "",
   "transcript": "transcripts/20260910-fdLM3DTkrVk-newton-was-slightly-wrong.txt"
  },
@@ -1390,7 +1390,7 @@
   "url": "https://www.youtube.com/watch?v=GkPUBs6BnDU",
   "summary": "I show how the extreme testing of physics in thinking about black holes in the 1970s (whether they exist as imagined or not) helped to force relativity and quantum mechanics to co-operate, & formed the concepts that have been extended to produce the more testable quantised inertia.",
   "related": [],
-  "topic": "",
+  "topic": "Recounts Bekenstein–Hawking horizon thermodynamics and Unruh's 1976 result; presents QI's horizon damping of Unruh radiation as the testable route to unifying quantum mechanics and relativity.",
   "notes": "",
   "transcript": "transcripts/20260912-GkPUBs6BnDU-how-black-holes-saved-physics.txt"
  },
@@ -1402,7 +1402,7 @@
   "url": "https://www.youtube.com/watch?v=FIJaUMXfjuQ",
   "summary": "One lone experimenter (Stefan Marinov) trying to refine the Michelson-Morley experiment and maybe catch Einstein in a flaw, claimed to measure a motion of the Solar system of 360 km/s. It turns out that this agrees with the speed derived from the Doppler shift in the CMB that I was talking about in ",
   "related": [],
-  "topic": "",
+  "topic": "Describes Marinov's coupled-shutter light-speed experiment claiming 360 ± 40 km/s motion, compares it with the CMB dipole (369 km/s), and urges a cheap replication.",
   "notes": "",
   "transcript": "transcripts/20260913-FIJaUMXfjuQ-the-marinov-cmb-correspondence.txt"
  },
@@ -1414,7 +1414,7 @@
   "url": "https://www.youtube.com/watch?v=0uqc7mSbQIY",
   "summary": "I describe the development of the concept of the horizon, from Mitchell who used Newton's gravity to predict them, through Schwartzschild who relativised them and to Finkelstein who showed they were not the end of all things but merely a one way street.",
   "related": [],
-  "topic": "",
+  "topic": "Gives a history of horizons from Michell's dark stars through Schwarzschild, Rindler and Finkelstein; says QI 'bends' but does not violate the equivalence principle.",
   "notes": "",
   "transcript": "transcripts/20260914-0uqc7mSbQIY-the-history-of-the-horizon.txt"
  },
@@ -1429,7 +1429,7 @@
    "galaxy-rotation",
    "propulsion"
   ],
-  "topic": "",
+  "topic": "Explains the 'horizon drive' capacitor mechanism; claims Becker & Bhatt, IVO and Plymouth thrust matches QI; Alpha Centauri in about 15 years.",
   "notes": "",
   "transcript": "transcripts/20260916-Mxq40LYm3Bo-the-horizon-drive.txt"
  },
@@ -1443,7 +1443,7 @@
   "related": [
    "galaxy-rotation"
   ],
-  "topic": "",
+  "topic": "Claims QI explains Unzicker's coincidence that summed galaxy areas (about 6×10⁵³ m²) match the cosmic sphere's area (about 10⁵⁴ m²).",
   "notes": "",
   "transcript": "transcripts/20260918-LFRXMK20AhI-no-cosmic-coincidence.txt"
  },
@@ -1457,7 +1457,7 @@
   "related": [
    "galaxy-rotation"
   ],
-  "topic": "",
+  "topic": "Derives QI lensing deflection α = (4GM/rc²)√(1 + 2c²r²/(GMΘ)); predicts more deflection than GR beyond 100 kpc, citing Mistele et al. 2024.",
   "notes": "",
   "transcript": "transcripts/20260920-251bX-tkfvQ-focusing-in-on-galactic-lensing.txt"
  },
@@ -1471,8 +1471,8 @@
   "related": [
    "pioneer-anomaly"
   ],
-  "topic": "",
-  "notes": "",
+  "topic": "Relays six anonymous objections to Turyshev's thermal Pioneer explanation, including missing 10⁻⁸ m/s² fuel-burn spikes and equal Pioneer 10/11 accelerations.",
+  "notes": "Source: [2026-mcculloch-pioneer-not-thermal](../2026-mcculloch-pioneer-not-thermal/README.md).",
   "transcript": "transcripts/20260923-gw5AgPIvroQ-the-pioneer-anomaly-is-not-thermal.txt"
  },
  {
@@ -1485,7 +1485,7 @@
   "related": [
    "galaxy-rotation"
   ],
-  "topic": "",
+  "topic": "Discusses Arp's quantised quasar redshifts; suggests newly ejected matter sees a small cosmos, has lower electron mass and so emits redshifted light.",
   "notes": "",
   "transcript": "transcripts/20260926-C1TCM943c8g-arp-s-impossible-quasars-or-are-they.txt"
  },
@@ -1499,7 +1499,7 @@
   "related": [
    "galaxy-rotation"
   ],
-  "topic": "",
+  "topic": "Compares the 2017 QI edge formula with Mistele et al. 2024 weak-lensing speeds; explains Brouwer et al. 2021 elliptical–disc difference by lower local acceleration.",
   "notes": "",
   "transcript": "transcripts/20260929-sp6sq2ckht8-testing-qi-on-ultra-slow-accelerations.txt"
  },
@@ -1511,7 +1511,7 @@
   "url": "https://www.youtube.com/watch?v=JBwSU1f-GZw",
   "summary": "Lingering close to a supernova can be bad for your health, but thinking about them provides a useful thought experiment to consider relativity and its apparent ban on faster than light (FTL) travel.",
   "related": [],
-  "topic": "",
+  "topic": "Thought experiment: a faster-than-light observer would see a supernova run backwards; suggests QI's speed horizon hides it and so protects causality.",
   "notes": "",
   "transcript": "transcripts/20261001-JBwSU1f-GZw-backwards-supernova.txt"
  },
@@ -1525,7 +1525,7 @@
   "related": [
    "galaxy-rotation"
   ],
-  "topic": "",
+  "topic": "Gives three reasons to care about QI: it explains inertia (2013 paper), removes the need for dark matter, and allows propellantless 'quantum propulsion' (2018 paper).",
   "notes": "",
   "transcript": "transcripts/20261002-ntA2x5kOvPY-why-care-about-quantised-inertia.txt"
  },
@@ -1539,8 +1539,8 @@
   "related": [
    "wide-binaries"
   ],
-  "topic": "",
-  "notes": "",
+  "topic": "Responds to Cookson, Banik et al. 2026: argues triples usually have a distant third star and companion wobble averages out.",
+  "notes": "Source: [2026-mcculloch-wide-binaries-under-fire](../2026-mcculloch-wide-binaries-under-fire/README.md).",
   "transcript": "transcripts/20261011-GNsTaLDnUt8-wide-binaries-under-fire.txt"
  },
  {
@@ -1553,7 +1553,7 @@
   "related": [
    "galaxy-rotation"
   ],
-  "topic": "",
+  "topic": "Says the compact z ≈ 1.98 lensing cluster XLSSC 122 qualitatively fits QI's lower past inertia; makes no quantitative prediction.",
   "notes": "",
   "transcript": "transcripts/20261018-AAb3wyP4sWU-an-anomalous-galaxy-cluster.txt"
  },
@@ -1567,7 +1567,7 @@
   "related": [
    "derivation"
   ],
-  "topic": "",
+  "topic": "Answers Ray Fleming's 2022 video: concedes QI's horizon boundary condition contradicts QFT textbooks but defends it as a new assumption justified by better predictions.",
   "notes": "",
   "transcript": "transcripts/20261019-byBEaW1V-6I-a-rebuttal-in-the-rain.txt"
  },
@@ -1581,8 +1581,8 @@
   "related": [
    "galaxy-rotation"
   ],
-  "topic": "",
-  "notes": "",
+  "topic": "Plots edge rotation speed against redshift for Genzel et al. 2017 galaxies and JWST little red dots; claims v = c(M/M_universe)^¼ fits both (unpublished).",
+  "notes": "Source: [2026-mcculloch-high-z-galaxies](../2026-mcculloch-high-z-galaxies/README.md).",
   "transcript": "transcripts/20261023-RP-KirNjWlE-early-galaxies-were-weird.txt"
  },
  {
@@ -1595,8 +1595,8 @@
   "related": [
    "galaxy-rotation"
   ],
-  "topic": "",
-  "notes": "",
+  "topic": "Compares Newton and QI's v = c(M/M_universe)^¼ with observed speeds of 14 galaxies to z ≈ 6; says QI fits better (unpublished, no error bars).",
+  "notes": "Source: [2026-mcculloch-high-z-galaxies](../2026-mcculloch-high-z-galaxies/README.md).",
   "transcript": "transcripts/20261025-D7fKbH9egko-qi-beats-newton-in-the-far-past.txt"
  },
  {
@@ -1607,7 +1607,7 @@
   "url": "https://www.youtube.com/watch?v=bSYtyVCUN4w",
   "summary": "I explain why quantised inertia represents a fundamentally new view of inertia and momentum: not as an intrinsic 'magical' quantity that is conserved, but as an interaction of matter with its informational environment.",
   "related": [],
-  "topic": "",
+  "topic": "Reinterprets momentum through horizons: an electron and capacitor plates each see Rindler horizons, giving thrust on the plates without intrinsic momentum.",
   "notes": "",
   "transcript": "transcripts/20261027-bSYtyVCUN4w-momentum-qi-style.txt"
  },
@@ -1619,7 +1619,7 @@
   "url": "https://www.youtube.com/watch?v=KEyWrgBMSFg",
   "summary": "Since Halloween is getting close, I thought I'd talk about some unfeasibly large and spooky (almost Lovecraftian) cosmic numbers identified by Paul Dirac that suggest a link between the tiny atom and the cosmos at large, and empirically that mass = area.",
   "related": [],
-  "topic": "",
+  "topic": "Derives M = 2c²R²/(GΘ) ≈ 3.1R² from the minimum-acceleration condition; claims 'mass equals area' and links it to Dirac's large-number ratios 10⁴⁰ and 10⁸⁰.",
   "notes": "",
   "transcript": "transcripts/20261029-KEyWrgBMSFg-dirac-s-spooky-numbers.txt"
  },
@@ -1634,8 +1634,8 @@
    "galaxy-rotation",
    "wide-binaries"
   ],
-  "topic": "",
-  "notes": "",
+  "topic": "Applies the QI radius √(GMΘ/2c²) to 14 wide exoplanets (about 300–3,500 AU); none lie beyond it; predicts the widest orbit faster than Newtonian (unpublished).",
+  "notes": "Source: [2026-mcculloch-quantised-exoplanets](../2026-mcculloch-quantised-exoplanets/README.md).",
   "transcript": "transcripts/20261031-PpJ2onmsmvQ-quantised-exoplanets.txt"
  },
  {
@@ -1646,7 +1646,7 @@
   "url": "https://www.youtube.com/watch?v=0a28qSaGPsA",
   "summary": "I show how the existence of Fulling-Davies-Unruh radiation (now experimentally detected) and allowing information horizons to affect quantum waves (i.e. quantised inertia) leads to a radically different view of time as being porous for isolated, slow or quantum systems.",
   "related": [],
-  "topic": "",
+  "topic": "Treats Unruh energy 2.7kT as an energy uncertainty to get Δt = πc/(2.7a); claims low-acceleration entangled particles 'see the future', resolving EPR (cf. 2021 paper).",
   "notes": "",
   "transcript": "transcripts/20261102-0a28qSaGPsA-no-time-for-quantum-systems.txt"
  },
@@ -1658,7 +1658,7 @@
   "url": "https://www.youtube.com/watch?v=bKLC424bB9Q",
   "summary": "I propose that heat energy can be extracted from the destruction of future possibilities.",
   "related": [],
-  "topic": "",
+  "topic": "Proposes potential energy is erased possible futures released as energy via Landauer's principle; restates the 2020 information-erasure derivation; admits the idea is unquantified.",
   "notes": "",
   "transcript": "transcripts/20261104-bKLC424bB9Q-what-is-potential.txt"
  },
@@ -1670,7 +1670,7 @@
   "url": "https://www.youtube.com/watch?v=3IpQ8BD7QvA",
   "summary": "Gravity has always been presented abstractly, either by Newton helpfully saying 'I propose no hypothesis' or Einstein with curved spacetime. ",
   "related": [],
-  "topic": "",
+  "topic": "Proposes gravity as Le Sage-type shadowing of Unruh radiation, claimed to avoid Le Sage's heating and drag problems; cites his book.",
   "notes": "",
   "transcript": "transcripts/20261110-3IpQ8BD7QvA-physical-gravity.txt"
  },
@@ -1682,8 +1682,8 @@
   "url": "https://www.youtube.com/watch?v=OU7zrg1-iYU",
   "summary": "I introduce you to some asteroids that have been found accelerating perpendicular to the plane of the ecliptic. What is causing their acceleration? I don't know, but they do seem to respect the predicted minimum acceleration of quantised inertia, so far.",
   "related": [],
-  "topic": "",
-  "notes": "",
+  "topic": "Shows Seligman et al. 2023 dark-comet accelerations; says five out-of-ecliptic accelerations stay above the QI minimum about 2×10⁻¹⁰ m/s², like his 2025 JuMBO result.",
+  "notes": "Source: [2026-mcculloch-dark-comets](../2026-mcculloch-dark-comets/README.md).",
   "transcript": "transcripts/20261112-OU7zrg1-iYU-dark-comets.txt"
  },
  {
@@ -1694,7 +1694,7 @@
   "url": "https://www.youtube.com/watch?v=6HnxJ4Zyhko",
   "summary": "I consider time from a different perspective - being determined by the patterns that systems have available to compare themselves to. If there's nothing happening, you don't feel time.",
   "related": [],
-  "topic": "",
+  "topic": "Proposes quantum particles clock time by de Broglie wavelength h/mv; applies this to delayed-choice experiments and galactic 'cosmic clocks' of about 1 Gyr.",
   "notes": "",
   "transcript": "transcripts/20261115-6HnxJ4Zyhko-why-is-quantum-time-different.txt"
  },
@@ -1708,8 +1708,8 @@
   "related": [
    "galaxy-rotation"
   ],
-  "topic": "",
-  "notes": "",
+  "topic": "Argues dark-comet out-of-ecliptic accelerations (about 5×10⁻¹⁰ m/s²) respect the QI floor; estimates outgassing would exhaust 10% volatiles in about 2,000 years.",
+  "notes": "Source: [2026-mcculloch-dark-comets](../2026-mcculloch-dark-comets/README.md).",
   "transcript": "transcripts/20261118-aZQEEdB22yI-mysterious-drifting-asteroids.txt"
  },
  {
@@ -1720,8 +1720,8 @@
   "url": "https://www.youtube.com/watch?v=VSKxvTYEgnw",
   "summary": "I introduce a unique characteristic of quantised inertia, in that inertia is not an intrinsic quality of a body but is different for every interaction that that body makes. You have to use a different inertial mass each time.",
   "related": [],
-  "topic": "",
-  "notes": "",
+  "topic": "Proposes a separate inertial mass for each interaction: asteroids keep Sun-relative inertia but lose Galaxy-relative inertia, so respond more to galactic gravity (untested).",
+  "notes": "Source: [2026-mcculloch-dark-comets](../2026-mcculloch-dark-comets/README.md).",
   "transcript": "transcripts/20261120-VSKxvTYEgnw-inertia-is-relative.txt"
  },
  {
@@ -1732,8 +1732,8 @@
   "url": "https://www.youtube.com/watch?v=DXmX8gr7tG8",
   "summary": "One of the ways to understand quantised inertia is that 'mass is forgetting'. To explain: if you accelerate to the right, a horizon forms blocking your view to the left. You have less information than you did before (you forget). This would lower the entropy of your cosmos, which can't be allowed so",
   "related": [],
-  "topic": "",
-  "notes": "",
+  "topic": "Rewrites m′/m = 1 − 2c²/(aΘ) as (Θ − d)/Θ with d = 2c²/a: inertia proportional to space deleted by the Rindler horizon.",
+  "notes": "Source: [2026-mcculloch-mass-is-forgetting](../2026-mcculloch-mass-is-forgetting/README.md).",
   "transcript": "transcripts/20261123-DXmX8gr7tG8-mass-is-forgetting.txt"
  },
  {
@@ -1746,7 +1746,7 @@
   "related": [
    "galaxy-rotation"
   ],
-  "topic": "",
+  "topic": "Argues dark matter does not exist; restates m′ = m(1 − 2c²/(aΘ)), Θ = 8.8×10²⁶ m, and the 2017 SPARC fit, claiming no tuning.",
   "notes": "",
   "transcript": "transcripts/20261125-bi-xm07f7GQ-dark-matter-doesn-t-exist.txt"
  }

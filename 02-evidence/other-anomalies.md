@@ -109,4 +109,6 @@ Across these cases a pattern recurs. QI is applied, often in short notes in low-
 - [2024-mcculloch-quantised-accelerations](../07-media/2024-mcculloch-quantised-accelerations/README.md)
 - [2012-turyshev-pioneer-thermal](../03-criticism/2012-turyshev-pioneer-thermal/README.md)
 - [2019-renda-sceptical](../03-criticism/2019-renda-sceptical/README.md)
+- Videos (2026; the author's own, unreviewed): [2026-mcculloch-allais-effect](../07-media/2026-mcculloch-allais-effect/README.md) (eclipse pendulum formula); more in [qi-as-presented-2026](../00-overview/qi-as-presented-2026.md) §6.
+- Videos (2026; the author's own, unreviewed): [2026-mcculloch-quantised-exoplanets](../07-media/2026-mcculloch-quantised-exoplanets/README.md), [2026-mcculloch-dark-comets](../07-media/2026-mcculloch-dark-comets/README.md) (per-component floor, per-interaction inertia).
 - Related evidence: [lab-tests](lab-tests.md), [wide-binaries](wide-binaries.md), [derivation](derivation.md)

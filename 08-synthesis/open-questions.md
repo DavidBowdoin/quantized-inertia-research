@@ -1,7 +1,7 @@
 ---
 title: "Open questions"
 tags: [synthesis, open-questions]
-as_of: 2026-10-18
+as_of: 2026-11-27
 ---
 
 # Open questions
@@ -18,14 +18,15 @@ as_of: 2026-10-18
 
 ## Astrophysics
 7. **Bullet Cluster, CMB acoustic peaks, structure formation.** We found no QI calculation of any of these ([dark-matter](../05-context/dark-matter.md)).
-8. **External field effect.** QI claims no external field effect, but the groups that see a wide-binary anomaly fit MOND *with* one. Can the external field effect be measured cleanly enough to separate QI from MOND? ([wide-binaries](../02-evidence/wide-binaries.md))
+8. **External field effect, and which acceleration counts.** McCulloch's 2026 videos use four different rules for the acceleration that sets an object's inertia; two of them would reintroduce an external-field-like effect ([equations §7 #9](../00-overview/equations.md#7-discrepancies-and-inconsistencies-between-papers), [qi-as-presented-2026](../00-overview/qi-as-presented-2026.md) §3). Which rule is the theory? QI claims no external field effect, but the groups that see a wide-binary anomaly fit MOND *with* one. Can the external field effect be measured cleanly enough to separate QI from MOND? ([wide-binaries](../02-evidence/wide-binaries.md))
 9. **Redshift dependence.** QI predicts a₀ grows with (1+z) as horizons shrink. High-z rotation curves (Genzel/Übler) are a test. Has anyone fitted them quantitatively with QI? ([galaxy-rotation](../02-evidence/galaxy-rotation.md))
-10. **Globular clusters**: there is no QI prediction in print ([globular-clusters](../02-evidence/globular-clusters.md)).
+10. **Steady state or a growing horizon?** The 2026 videos favour a steady-state cosmology and call the cosmic acceleration "not… a physical one", yet the (1+z) galaxy prediction, the varying G and the little-red-dot argument all need Θ to grow with time ([qi-as-presented-2026](../00-overview/qi-as-presented-2026.md) §5). Which cosmology does QI actually predict?
+11. **Globular clusters**: there is no QI prediction in print ([globular-clusters](../02-evidence/globular-clusters.md)).
 
 ## Experiment
-11. **IVO OTP-2 data.** The only account of it is McCulloch's own blog analysis ([2026-mcculloch-two-satellites](../07-media/2026-mcculloch-two-satellites/README.md)), relayed by NextBigFuture (2026). Will orbit-decay data be published for independent analysis? ([2026 NextBigFuture](../07-media/2026-nextbigfuture-ivo-review/README.md), [ivo-ltd](../06-people-orgs/ivo-ltd.md))
-12. **DARPA 2018 programme.** No final report is public; the Alcalá results are not published in peer-reviewed form ([darpa-2018-award](../06-people-orgs/darpa-2018-award.md)).
-13. **Bhatt & Becker capacitor result.** It has not been replicated outside Plymouth, and Tajmar & Schreiber's test found < 0.3 mg where 6.8 mg was predicted ([2018 Bhatt](../04-experiments/2018-bhatt-capacitor-thrust/README.md), [2020 Tajmar](../03-criticism/2020-tajmar-capacitor-thrust/README.md)).
+12. **IVO OTP-2 data.** The only account of it is McCulloch's own blog analysis ([2026-mcculloch-two-satellites](../07-media/2026-mcculloch-two-satellites/README.md)), relayed by NextBigFuture (2026). Will orbit-decay data be published for independent analysis? ([2026 NextBigFuture](../07-media/2026-nextbigfuture-ivo-review/README.md), [ivo-ltd](../06-people-orgs/ivo-ltd.md))
+13. **DARPA 2018 programme.** No final report is public; the Alcalá results are not published in peer-reviewed form ([darpa-2018-award](../06-people-orgs/darpa-2018-award.md)).
+14. **Bhatt & Becker capacitor result.** It has not been replicated outside Plymouth, and Tajmar & Schreiber's test found < 0.3 mg where 6.8 mg was predicted ([2018 Bhatt](../04-experiments/2018-bhatt-capacitor-thrust/README.md), [2020 Tajmar](../03-criticism/2020-tajmar-capacitor-thrust/README.md)).
 
 ## Bibliographic gaps
 - McCulloch's books other than *Physics from the Edge* (2014) and *Quantised Accelerations* (2024) may exist (2021, 2023) `[!UNVERIFIED]`.

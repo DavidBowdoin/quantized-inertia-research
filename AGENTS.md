@@ -9,7 +9,7 @@ It is pure Markdown and assets. There is no build system: just two stdlib-only P
 
 ## Orientation (read in this order)
 1. `README.md`: layout and licence
-2. `00-overview/what-is-qi.md` and `00-overview/equations.md`: the theory and its formula variants (§7 lists known inconsistencies between papers)
+2. `00-overview/what-is-qi.md` and `00-overview/equations.md`: the theory and its formula variants (§7 lists known inconsistencies between papers). `00-overview/qi-as-presented-2026.md` compares this with how McCulloch presents and extends the theory in his 2026 videos (editorial).
 3. `02-evidence/INDEX.md`: the verdict for each phenomenon
 4. `08-synthesis/scorecard.md`: the current bottom line
 5. `INDEX.md`: everything, listed

@@ -72,4 +72,5 @@ Whether Gaia wide binaries show any low-acceleration anomaly is still disputed, 
 - [2026-boufourou-estimator-forensics](../01-papers/2026-boufourou-estimator-forensics/README.md)
 - [2023-banik-gaia-dr3-wide-binaries](../03-criticism/2023-banik-gaia-dr3-wide-binaries/README.md)
 - [2026-mcculloch-responding-criticisms](../07-media/2026-mcculloch-responding-criticisms/README.md)
+- Video (2026; the author's own, unreviewed): [2026-mcculloch-wide-binaries-under-fire](../07-media/2026-mcculloch-wide-binaries-under-fire/README.md), his reply to Cookson et al.; see also [qi-as-presented-2026](../00-overview/qi-as-presented-2026.md) §3 on which acceleration counts.
 - Related evidence: [galaxy-rotation](galaxy-rotation.md), [globular-clusters](globular-clusters.md), [other-anomalies](other-anomalies.md)

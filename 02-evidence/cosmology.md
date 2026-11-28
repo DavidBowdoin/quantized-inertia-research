@@ -62,4 +62,5 @@ QI's cosmological claims are order-of-magnitude coincidences between horizon-sca
 - [2019-cadoni-long-range-qg](../01-papers/2019-cadoni-long-range-qg/README.md)
 - [2018-hernandez-bounding-curvature](../01-papers/2018-hernandez-bounding-curvature/README.md)
 - [2019-renda-sceptical](../03-criticism/2019-renda-sceptical/README.md)
+- Videos (2026; the author's own, unreviewed): varying G, mass ∝ area and a turn to steady-state cosmology, summarised in [qi-as-presented-2026](../00-overview/qi-as-presented-2026.md) §5: [2026-mcculloch-big-g-derivation](../07-media/2026-mcculloch-big-g-derivation/README.md), [2026-mcculloch-mass-area](../07-media/2026-mcculloch-mass-area/README.md).
 - Related evidence: [cosmic-acceleration](cosmic-acceleration.md), [galaxy-rotation](galaxy-rotation.md), [derivation](derivation.md)

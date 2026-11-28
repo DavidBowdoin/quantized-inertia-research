@@ -57,4 +57,5 @@ tags: [wide-binaries, gaia, indirect, mond, newtonian-gravity, statistics, metho
 
 ## Related
 - Evidence: [wide-binaries](../../02-evidence/wide-binaries.md)
+- McCulloch's reply (video): [2026-mcculloch-wide-binaries-under-fire](../../07-media/2026-mcculloch-wide-binaries-under-fire/README.md)
 - Sources: [2023-banik-gaia-dr3-wide-binaries](../../03-criticism/2023-banik-gaia-dr3-wide-binaries/README.md), [2023-chae-wide-binaries](../2023-chae-wide-binaries/README.md), [2024-hernandez-wide-binary-review](../2024-hernandez-wide-binary-review/README.md), [2019-mcculloch-wide-binaries](../2019-mcculloch-wide-binaries/README.md), [2026-chae-wide-binary-anomaly](../2026-chae-wide-binary-anomaly/README.md), [2026-boufourou-estimator-forensics](../2026-boufourou-estimator-forensics/README.md)

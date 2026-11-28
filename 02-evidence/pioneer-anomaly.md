@@ -60,4 +60,5 @@ The Pioneer anomaly was real in the tracking data. It is now explained, within s
 - [2011-gine-pioneer-holographic](../01-papers/2011-gine-pioneer-holographic/README.md)
 - [2015-iorio-solar-system-anomalies](../01-papers/2015-iorio-solar-system-anomalies/README.md)
 - [2012-turyshev-pioneer-thermal](../03-criticism/2012-turyshev-pioneer-thermal/README.md)
+- Video (2026; the author's own, unreviewed): [2026-mcculloch-pioneer-not-thermal](../07-media/2026-mcculloch-pioneer-not-thermal/README.md), six relayed objections to the thermal explanation; see [qi-as-presented-2026](../00-overview/qi-as-presented-2026.md) §4.
 - Related evidence: [flyby-anomaly](flyby-anomaly.md), [cosmic-acceleration](cosmic-acceleration.md), [derivation](derivation.md)

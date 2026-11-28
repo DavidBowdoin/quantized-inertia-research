@@ -1,7 +1,7 @@
 ---
 title: "What is Quantized Inertia?"
 type: overview
-updated: 2026-10-18
+updated: 2026-11-27
 ---
 
 # What is Quantized Inertia (QI / MiHsC)?
@@ -16,7 +16,7 @@ QI sits outside mainstream physics. Its predictions are almost all published by 
 
 ![Schematic of the proposed QI mechanism: (A) asymmetric Casimir effect between Rindler and cosmic horizons; (B) Hubble-scale cut-off of Unruh waves at low acceleration](../assets/diagrams/qi-mechanism.svg)
 
-**Step 1: Unruh radiation.** Quantum field theory predicts that an observer with constant acceleration *a* sees empty space as a warm bath of thermal radiation. This is the Fulling–Davies–Unruh effect. Its temperature is T = ħa / (2πck_B), which is tiny: about 4 × 10⁻²⁰ K at Earth's surface gravity. QI takes as an *assumption* that inertia is a reaction to this radiation. This idea goes back to Haisch, Rueda & Puthoff (1994), who used the zero-point field, and to Milgrom (1994, 1999), who speculated about a link between Unruh radiation and MOND. Unruh radiation has not been directly observed, and the QI papers themselves say so ([2013](../01-papers/2013-mcculloch-asymmetric-casimir/README.md)).
+**Step 1: Unruh radiation.** Quantum field theory predicts that an observer with constant acceleration *a* sees empty space as a warm bath of thermal radiation. This is the Fulling–Davies–Unruh effect. Its temperature is T = ħa / (2πck_B), which is tiny: about 4 × 10⁻²⁰ K at Earth's surface gravity. QI takes as an *assumption* that inertia is a reaction to this radiation. This idea goes back to Haisch, Rueda & Puthoff (1994), who used the zero-point field, and to Milgrom (1994, 1999), who speculated about a link between Unruh radiation and MOND. Unruh radiation has not been directly observed, and the 2013 QI paper itself says so ([2013](../01-papers/2013-mcculloch-asymmetric-casimir/README.md)). In his 2026 videos McCulloch instead presents it as observed, citing Bell (storage rings), Smolyaninov (nanotips) and Lynch et al. 2021 (positron channelling), while noting that the last is "still debated". These interpretations are contested ([unruh-effect](../05-context/unruh-effect.md), [qi-as-presented-2026](qi-as-presented-2026.md) §7).
 
 **Step 2: The Rindler horizon.** An object that keeps accelerating has a region of spacetime behind it from which light can never catch up with it. The boundary of that region is the Rindler horizon, at a distance of about c²/a. The faster the acceleration, the closer the horizon. At 9.8 m s⁻² it is about 10¹⁶ m (≈ 1 light-year) away.
 
@@ -26,7 +26,7 @@ QI sits outside mainstream physics. Its predictions are almost all published by 
 
 **Step 4b: Very low accelerations reduce inertia** (the 2007 picture, panel B). As *a* falls, the Unruh waves get longer. Their peak wavelength is λₘ ≈ 4π²βc²/a with β ≈ 0.2. Eventually they become comparable to the Hubble scale. More and more of them are then "disallowed", so the object feels less Unruh energy and its inertial mass drops below its gravitational mass. A smaller inertial mass means the same force produces more acceleration. QI therefore predicts a **floor**: accelerations cannot settle much below about 2c²/Θ ([McCulloch 2010, EPL](../01-papers/2010-mcculloch-minimum-accelerations/README.md)).
 
-QI therefore gives up the **equivalence of inertial and gravitational mass**, but only by amounts too small to detect in torsion-balance tests (McCulloch 2011, 2017).
+QI therefore gives up the **equivalence of inertial and gravitational mass**, but only by amounts too small to detect in torsion-balance tests (McCulloch 2011, 2017). In his 2026 videos he puts it differently: the extra 2c²/Θ term is mass-independent, so bodies still fall together, "just both slightly faster", and QI "does not technically violate" the principle "but it does bend it a little bit" ([qi-as-presented-2026](qi-as-presented-2026.md) §2).
 
 ---
 

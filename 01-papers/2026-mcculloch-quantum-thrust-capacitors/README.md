@@ -36,6 +36,7 @@ tags: [propulsion, capacitor-thrust, preprint, uncertainty-principle]
 ## Key equations
 - Not available (abstract only).
 - Editorial reading: the abstract's argument (confinement across the gap reduces Δx, so Δp ≥ ħ/(2Δx) rises) appears to be the same uncertainty-principle starting point as Eqs. 1–4 of McCulloch's 2021 preprint ([2021-mcculloch-symmetric-capacitors](../2021-mcculloch-symmetric-capacitors/README.md)). Unlike that preprint, the abstract frames it as tunnelling rather than field emission, and says nothing about the plates damping Unruh waves.
+  - **His 2026 video account** (not the paper's text): the derivation starts from the Casimir force π²ħcA/(240d⁴) (spoken as "d squared") and replaces ħ with (energy put in) × (dwell time), giving F ≈ 0.00014·IA/d² (`20260703-PqGWHntgaPU [02:19]–[06:45]`). Editorial check: the 0.00014 coefficient follows only with electron speed v² = qV/(2m); the usual v² = 2qV/m gives a coefficient 4× smaller, as already noted for the 2021/2022 preprints (see [2026-mcculloch-buhler-capacitor-test](../../07-media/2026-mcculloch-buhler-capacitor-test/README.md)). The abstract's "quantum jitter" wording suggests the SSRN paper may use a different (uncertainty-principle) route, so the video does not settle what the paper contains.
   > [!UNVERIFIED] Whether this paper's force law is the 2021 F = N_eħc/(2ns²), the blog/2022 F = 0.00014 IA/d² ([2022-mcculloch-qi-thrust-casimir](../2022-mcculloch-qi-thrust-casimir/README.md)), or something new is unknown without the full text.
 
 ## Data used

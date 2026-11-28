@@ -37,15 +37,28 @@ Status key: **supports** = argues for QI · **neutral** = cites/uses or tests re
 | 2025 | [The Problems of Quantized Inertia](2025-uruena-problems-quantized-inertia/README.md) | Palomo | Independent Physics (independentphysics.com blog) | critical | ✅ |  |
 | 2026 | [APEC 8/29: Exodus Propellantless Propulsion & Quantized Inertia](2026-altsci-apec-mcculloch/README.md) | Ventura | Alternative Propulsion Engineering Conference (APEC), online, 29 Aug 2026 | supports | ✅ |  |
 | 2026 | [The IVO Quantum Drive's Orbital Test & Quantised Inertia Physics](2026-altsci-ivo-orbital-test/README.md) | Ventura | Alternative Science Network (APEC), with interview video | neutral | ✅ |  |
+| 2026 | [The UK Eclipse & The Allais Effect](2026-mcculloch-allais-effect/README.md) | McCulloch | YouTube video (Mike McCulloch channel) | supports | ✅ |  |
+| 2026 | [Bye Bye to Big G at Buckfast Abbey](2026-mcculloch-big-g-derivation/README.md) | McCulloch | YouTube video (Mike McCulloch channel) | supports | ✅ |  |
+| 2026 | [Buhler's Capacitor Test](2026-mcculloch-buhler-capacitor-test/README.md) | McCulloch | YouTube video (Mike McCulloch channel) | supports | ✅ |  |
 | 2026 | [Wherefore the Asymmetry in QI Capacitor Thrusters?](2026-mcculloch-capacitor-asymmetry/README.md) | McCulloch | Physics with an edge (physicsfromtheedge.blogspot.com blog) | supports | ✅ |  |
+| 2026 | [Mysterious Drifting Asteroids](2026-mcculloch-dark-comets/README.md) | McCulloch | YouTube video (Mike McCulloch channel) | supports | ✅ |  |
 | 2026 | [Quantised Inertia & Galactic Lensing](2026-mcculloch-galactic-lensing/README.md) | McCulloch | Physics with an edge (physicsfromtheedge.blogspot.com blog) | supports | ✅ |  |
 | 2026 | [How to Make a (Safe) Black Hole in Your Garage](2026-mcculloch-garage-black-hole/README.md) | McCulloch | Physics with an edge (physicsfromtheedge.blogspot.com blog) | supports | ✅ |  |
+| 2026 | [QI Beats Newton in the Far Past](2026-mcculloch-high-z-galaxies/README.md) | McCulloch | YouTube video (Mike McCulloch channel) | supports | ✅ |  |
+| 2026 | [Lifters - An Easier Way to See QI?](2026-mcculloch-lifters/README.md) | McCulloch | YouTube video (Mike McCulloch channel) | supports | ✅ |  |
 | 2026 | [Light is a Quantum Pressure Wave?](2026-mcculloch-light-pressure-wave/README.md) | McCulloch | Physics with an edge (physicsfromtheedge.blogspot.com blog) | supports | ✅ |  |
+| 2026 | [Mass = area?!](2026-mcculloch-mass-area/README.md) | McCulloch | YouTube video (Mike McCulloch channel) | supports | ✅ |  |
+| 2026 | [Mass is Forgetting](2026-mcculloch-mass-is-forgetting/README.md) | McCulloch | YouTube video (Mike McCulloch channel) | supports | ✅ |  |
+| 2026 | [The Pioneer Anomaly is Not Thermal](2026-mcculloch-pioneer-not-thermal/README.md) | McCulloch | YouTube video (Mike McCulloch channel) | supports | ✅ |  |
+| 2026 | [How to Get to Proxima](2026-mcculloch-proxima-probe/README.md) | McCulloch | YouTube video (Mike McCulloch channel) | supports | ✅ |  |
+| 2026 | [Quantised Exoplanets](2026-mcculloch-quantised-exoplanets/README.md) | McCulloch | YouTube video (Mike McCulloch channel) | supports | ✅ |  |
 | 2026 | [Responding to Criticisms](2026-mcculloch-responding-criticisms/README.md) | McCulloch | Physics with an edge (physicsfromtheedge.blogspot.com blog) | supports | ✅ |  |
 | 2026 | [A Tale of Two Satellites](2026-mcculloch-two-satellites/README.md) | McCulloch | Physics with an edge (physicsfromtheedge.blogspot.com blog) | supports | ✅ |  |
+| 2026 | [How Uncertainty Saves Physics](2026-mcculloch-uncertainty-saves-physics/README.md) | McCulloch | YouTube video (Mike McCulloch channel) | supports | ✅ |  |
+| 2026 | [Wide Binaries Under Fire](2026-mcculloch-wide-binaries-under-fire/README.md) | McCulloch | YouTube video (Mike McCulloch channel) | supports | ✅ |  |
 | 2026 | [Reviewing the IVO Quantum Drive](2026-nextbigfuture-ivo-review/README.md) | Wang | NextBigFuture | neutral | ✅ |  |
 | 2026 | [IVO Quantum Orbital Thrust Update](2026-nextbigfuture-ivo-update/README.md) | Wang | NextBigFuture | neutral | ✅ |  |
 | 2026 | [The IVO Drive & Quantised Inertia \| Mike McCulloch](2026-ventura-mcculloch-interview/README.md) | Ventura & McCulloch | YouTube video interview (Tim Ventura / Alternative Propulsion Engineering Conference) | supports | ✅ |  |
 
-_39 sources._
+_52 sources._
 <!-- END AUTO-INDEX -->

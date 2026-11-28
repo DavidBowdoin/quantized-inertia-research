@@ -31,6 +31,8 @@ From the abstract:
 ## Key equations
 > [!UNVERIFIED] The full text was not accessed. The argument is based on the energy–time uncertainty relation (ΔE Δt ≳ ħ), but the paper's exact equations are not reproduced here.
 
+**What McCulloch says about it in his 2026 videos** (his account, not the paper's text): ΔE·Δt ≥ ħ/2 with ΔE = k_B·T_Unruh = ħa/(2πc) gives an uncertainty in time Δt = πc/a for a system of acceleration a (`20260609-7j2WhINkeBU [03:22]–[03:53]`, `20260709-hz0quXSbJXk [04:07]`). Low-acceleration systems therefore have a long "now", which he uses to explain EPR correlations and delayed-choice experiments. A later variant takes ΔE = 2.7 k_B T and gets Δt = πc/(2.7a), "very similar to the equation I derived with" Giné in 2021 (`20261102-0a28qSaGPsA [03:57]`). Editorial check: the first algebra is correct. Transcripts: [2017-mcculloch-youtube-channel](../../07-media/2017-mcculloch-youtube-channel/README.md) (local only). Whether the paper's equation is exactly Δt = πc/a remains unverified.
+
 ## Data used
 - None (conceptual/theoretical paper, per the abstract).
 

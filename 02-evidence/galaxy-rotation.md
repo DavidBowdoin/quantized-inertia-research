@@ -104,4 +104,5 @@ QI reproduces the general shape of the baryonic Tully–Fisher relation and the 
 - [2018-mcculloch-dark-matter-scitrends](../07-media/2018-mcculloch-dark-matter-scitrends/README.md)
 - [2026-mcculloch-galactic-lensing](../07-media/2026-mcculloch-galactic-lensing/README.md) (blog: qualitative weak-lensing comparison)
 - [2026-mcculloch-responding-criticisms](../07-media/2026-mcculloch-responding-criticisms/README.md) (blog: reply on a₀ evolution)
+- Videos (2026; the author's own, unreviewed): [2026-mcculloch-high-z-galaxies](../07-media/2026-mcculloch-high-z-galaxies/README.md) (14 galaxies to z ≈ 6, little red dots), [2026-mcculloch-mass-area](../07-media/2026-mcculloch-mass-area/README.md); see [qi-as-presented-2026](../00-overview/qi-as-presented-2026.md) §6.
 - Related evidence: [dwarf-galaxies](dwarf-galaxies.md), [wide-binaries](wide-binaries.md), [globular-clusters](globular-clusters.md), [cosmology](cosmology.md), [derivation](derivation.md)
