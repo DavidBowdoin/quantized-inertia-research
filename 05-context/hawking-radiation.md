@@ -39,7 +39,7 @@ $$
 
 ## How it relates to QI
 
-QI borrows the horizon–thermal-radiation idea twice: from local [Rindler horizons](rindler-horizons.md) (Unruh) and from the cosmic horizon. McCulloch's "toy cosmology" ([2014 Galaxies paper](../01-papers/2014-mcculloch-toy-cosmology/README.md)) models the Hubble volume as a black hole emitting Hawking-like radiation inwards. Giné rederives Hawking and Unruh temperatures heuristically from the uncertainty principle in QI style ([Giné 2018](../01-papers/2018-gine-hawking-unruh-uncertainty/README.md)).
+QI borrows the horizon–thermal-radiation idea twice: from local [Rindler horizons](rindler-horizons.md) (Unruh) and from the cosmic horizon. McCulloch's "toy cosmology" ([2014 Galaxies paper](../01-papers/2014-mcculloch-toy-cosmology/README.md)) models the Hubble volume as a black hole emitting Hawking-like radiation inwards. Separately, Giné (sole-authored third-party background paper, not by McCulloch) rederives Hawking and Unruh temperatures heuristically from the uncertainty principle ([Giné 2018](../01-papers/2018-gine-hawking-unruh-uncertainty/README.md)).
 
 Mainstream caveats: the Gibbons–Hawking temperature of our cosmic horizon is ~$10^{-30}$ K, and standard semiclassical gravity gives no mechanism by which this radiation, or the cosmic horizon as a "boundary", modifies the inertia of ordinary bodies. Heuristic uncertainty-principle derivations reproduce the *scaling* of these temperatures but are not substitutes for the QFT calculations.
 

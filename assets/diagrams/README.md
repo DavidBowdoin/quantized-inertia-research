@@ -4,7 +4,7 @@ These diagrams were made for this repository. They are hand-written SVG on a lig
 
 | File | What it shows | Used in |
 |---|---|---|
-| [qi-mechanism.svg](qi-mechanism.svg) | **Panel A.** An object accelerating to the right. Behind it is the Rindler horizon at c²/\|a\| (hatched region). Unruh waves in front fit up to the distant cosmic horizon; behind, only short waves fit. The radiation pressure is therefore unequal, and the net force opposes the acceleration (McCulloch 2013). **Panel B.** At very low acceleration the Rindler horizon lies beyond the cosmic horizon. Unruh waves that do not fit λ = 2Θ/n are disallowed, so inertia falls as mᵢ = m(1 − 2c²/(\|a\|Θ)) (McCulloch 2007). Not to scale. | [what-is-qi.md](../../00-overview/what-is-qi.md) |
+| [qi-mechanism.svg](qi-mechanism.svg) | **Panel A.** An object accelerating to the right. Behind it is the Rindler horizon at c²/\|a\| (hatched region). Unruh waves in front fit up to the distant cosmic horizon; behind, only short waves fit. The radiation pressure is therefore unequal, and the net force opposes the acceleration (McCulloch 2013). **Panel B.** At very low acceleration the Rindler horizon lies beyond the cosmic horizon. Unruh waves that do not fit λ = 2Θ/n are disallowed, so inertia falls as mᵢ = m(1 − 2c²/(\|a\|Θ)) (McCulloch 2007). Not to scale. *Note:* This illustrates McCulloch's original 2007/2013 Casimir-cutoff picture; his later papers (2016, 2020) and 2024 book also derive the same formula from horizon-limited quantum uncertainty and information erasure (see [what-is-qi.md](../../00-overview/what-is-qi.md) §2 and [equations.md](../../00-overview/equations.md) §4). | [what-is-qi.md](../../00-overview/what-is-qi.md) |
 | [low-acceleration-regime.svg](low-acceleration-regime.svg) | m_i/m against \|a\| on a log scale, **computed** from m_i/m = 1 − 2c²/(\|a\|Θ). There are two curves: Θ = 2c/H = 2.607 × 10²⁶ m (H = 2.3 × 10⁻¹⁸ s⁻¹, as in 2007; scale 6.9 × 10⁻¹⁰ m s⁻²) and Θ = 8.8 × 10²⁶ m (used from 2017; scale 2.0 × 10⁻¹⁰ m s⁻²). For comparison, the MOND "simple" function μ = x/(1 + x) with a₀ = 1.2 × 10⁻¹⁰ m s⁻² is shown dashed. Shaded bands mark the regions with m_i ≤ 0, which QI interprets as forbidden (a minimum acceleration). The darker band applies to both curves and the lighter band only to the old Θ. 400 points per curve; c = 2.998 × 10⁸ m s⁻¹. | [what-is-qi.md](../../00-overview/what-is-qi.md), [equations.md](../../00-overview/equations.md) |
 | [evidence-map.svg](evidence-map.svg) | QI in the centre, with the phenomena it has been applied to arranged around it and colour-coded by status as of Oct 2026. | [what-is-qi.md](../../00-overview/what-is-qi.md) |
 
@@ -52,7 +52,7 @@ flowchart TB
     QI --- G5["Proxima Cen, JuMBOs"]:::g
     QI --- A1["Wide binaries"]:::a
     QI --- A2["Flyby anomalies"]:::a
-    QI --- A3["Derivation (Renda, Dickmann)"]:::a
+    QI --- A3["Derivation (Renda, Dickmann, Junghanns)"]:::a
     QI --- A4["Capacitor thrust / IVO OTP-2"]:::a
     QI --- R1["Pioneer anomaly"]:::r
     QI --- R2["EmDrive"]:::r

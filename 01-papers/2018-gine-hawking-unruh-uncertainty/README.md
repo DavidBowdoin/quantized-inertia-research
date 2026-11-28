@@ -11,6 +11,7 @@ open_access: false
 license: all-rights-reserved
 files: [paper.pdf, citation.bib, figures/fig-2-rindler-half-sphere.png]
 status: neutral
+role: background
 tags: [unruh, uncertainty-principle]
 ---
 

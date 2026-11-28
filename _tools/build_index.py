@@ -36,6 +36,27 @@ def link(url, label):
     return f"[{label}]({url})" if url and url not in ("null", "None") else ""
 
 
+THIRD_PARTY_SURNAMES = {"gine", "pickering", "taylor", "haug", "soli", "stauffer"}
+
+
+def classify_paper(folder_name, fm):
+    """Classify a 01-papers/ folder into authoritative-qi, third-party-extension, or background."""
+    role = (fm.get("role") or "").strip().lower()
+    if role in ("authoritative-qi", "third-party-extension", "background"):
+        return role
+    authors = fm.get("authors") or []
+    if isinstance(authors, str):
+        authors = [authors]
+    if any("mcculloch" in a.lower() for a in authors):
+        return "authoritative-qi"
+    status = (fm.get("status") or "").strip().lower()
+    parts = folder_name.lower().split("-")
+    surname = parts[1] if len(parts) > 1 else ""
+    if status == "supports" or surname in THIRD_PARTY_SURNAMES:
+        return "third-party-extension"
+    return "background"
+
+
 def build_table(section):
     rows = []
     for readme in sorted((ROOT / section).glob("*/README.md")):
@@ -53,9 +74,21 @@ def build_table(section):
         ]))
         title = fm.get("title", readme.parent.name).replace("|", "\\|")
         oa = "✅" if str(fm.get("open_access")).lower() == "true" else ""
-        rows.append((str(fm.get("year", "")), f"| {fm.get('year','')} | [{title}]({readme.parent.name}/README.md) | {who} | {fm.get('venue','').replace('|','/')} | {fm.get('status','')} | {oa} | {ids} |"))
+        row_md = f"| {fm.get('year','')} | [{title}]({readme.parent.name}/README.md) | {who} | {fm.get('venue','').replace('|','/')} | {fm.get('status','')} | {oa} | {ids} |"
+        rows.append((str(fm.get("year", "")), row_md, classify_paper(readme.parent.name, fm)))
     rows.sort(key=lambda r: r[0])
     head = "| Year | Title | Authors | Venue | Status | OA | Links |\n|---|---|---|---|---|---|---|"
+    if section == "01-papers":
+        groups = [
+            ("authoritative-qi", "## Authoritative QI (Mike McCulloch, sole- and co-authored)"),
+            ("third-party-extension", "## Third-party extensions & QI proposals (not by McCulloch)"),
+            ("background", "## Observational data, reviews & related background"),
+        ]
+        parts = []
+        for key, heading in groups:
+            grp = [r[1] for r in rows if r[2] == key]
+            parts.append(f"{heading}\n\n{head}\n" + "\n".join(grp) + f"\n\n_{len(grp)} sources._")
+        return "\n\n".join(parts) + f"\n\n_Total: {len(rows)} sources._"
     return f"{head}\n" + "\n".join(r[1] for r in rows) + f"\n\n_{len(rows)} sources._"
 
 

@@ -44,6 +44,7 @@ Every source is one folder: `<section>/YYYY-firstauthorsurname-shortname/` (lowe
 - Use inline YAML lists: `authors: [Michael E. McCulloch, Jaume Giné]`.
 - Quote any title that contains a colon.
 - `status` is the source's stance on QI, not ours.
+- Optional `role:` (`authoritative-qi | third-party-extension | background`) overrides the automatic 3-tier grouping in `01-papers/INDEX.md` (e.g., use `role: background` for non-McCulloch background/observational papers that should not be grouped as third-party QI extensions).
 - `license` is the licence of **the exact PDF copy stored** (an arXiv version, a conference version and the journal version can differ).
 
 The index script parses the front-matter with a minimal parser (`key: value` and `[a, b]` only). Do not use multi-line YAML.

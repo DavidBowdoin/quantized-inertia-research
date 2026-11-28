@@ -71,7 +71,7 @@ timeline
 |---|---|---|---|
 | 2017 | Dwarf galaxies (Ap&SS 362, 57), SPARC galaxy rotations (Ap&SS 362, 149), information-loss derivation (MPLA), EmDrives with dielectrics (EPL 118) and proton radius (PiP). Θ switches to 8.8 × 10²⁶ m. | theory | [dwarfs](../01-papers/2017-mcculloch-dwarf-galaxies/README.md), [SPARC](../01-papers/2017-mcculloch-galaxy-rotations-sparc/README.md), [info](../01-papers/2017-mcculloch-information-loss/README.md), [dielectrics](../01-papers/2017-mcculloch-emdrives-dielectrics/README.md), [proton](../01-papers/2017-mcculloch-proton-radius/README.md) |
 | 2017 | Taylor (JBIS, third-party) predicts large QI forces in asymmetric laser resonators, later tested by Dresden. Koberlein publishes *Doing It Wrong*. | third-party / media | [Taylor](../01-papers/2017-taylor-laser-resonators/README.md), [Koberlein](../07-media/2017-koberlein-doing-it-wrong/README.md) |
-| 2018 | **DARPA** awards about **$1.3M over four years** (Nascent Light-Matter Interactions programme) for QI theory and thrust tests with TU Dresden and the University of Alcalá. | media | [Plymouth](../07-media/2018-plymouth-darpa/README.md), [Motherboard](../07-media/2018-motherboard-darpa-pseudoscience/README.md), [UPI](../07-media/2018-upi-darpa/README.md), [EarthSky](../07-media/2018-earthsky-darpa/README.md), [Photonics](../07-media/2018-photonics-darpa/README.md) |
+| 17 Sep 2018 | **DARPA** award announced by the University of Plymouth: about **$1.3M over four years** (Nascent Light-Matter Interactions programme) for QI theory and thrust tests with TU Dresden and the University of Alcalá. | media | [Plymouth](../07-media/2018-plymouth-darpa/README.md), [Motherboard](../07-media/2018-motherboard-darpa-pseudoscience/README.md), [UPI](../07-media/2018-upi-darpa/README.md), [EarthSky](../07-media/2018-earthsky-darpa/README.md), [Photonics](../07-media/2018-photonics-darpa/README.md) |
 | 2018 | Propellant-less propulsion (J. Space Expl.) and cold-fusion (PiP) papers. Bhatt et al. report capacitor thrust (arXiv). TU Dresden describes its SpaceDrive programme. | theory / test | [propulsion](../01-papers/2018-mcculloch-propellantless-propulsion/README.md), [cold fusion](../01-papers/2018-mcculloch-cold-fusion/README.md), [Bhatt](../04-experiments/2018-bhatt-capacitor-thrust/README.md), [SpaceDrive](../04-experiments/2018-tajmar-spacedrive/README.md) |
 | 2019 | Kößling et al. trace apparent EmDrive thrust to artefacts. | test | [2019-kossling-spacedrive-balance](../04-experiments/2019-kossling-spacedrive-balance/README.md) |
 | Aug 2019 | **Renda, *A sceptical analysis of Quantized Inertia*** (arXiv:1908.01589; MNRAS 489). Finds two major flaws in the derivation. | critique | [2019-renda-sceptical](../03-criticism/2019-renda-sceptical/README.md) |
@@ -114,9 +114,6 @@ timeline
 
 > [!UNVERIFIED]
 > The OTP-2 details (March 2025 launch, operating time, the ~600 m comparison) come only from McCulloch's account as relayed by a blog. No primary IVO or Rogue data release or peer-reviewed analysis was found.
-
-> [!UNVERIFIED]
-> The exact month of the 2018 DARPA announcement is not given in the sources collected, so only the year is listed.
 
 ## Related
 - [what-is-qi.md](what-is-qi.md) · [equations.md](equations.md) · [evidence map](../assets/diagrams/evidence-map.svg)

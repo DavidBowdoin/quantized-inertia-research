@@ -11,6 +11,7 @@ open_access: false
 license: all-rights-reserved
 files: [paper.pdf, citation.bib, figures/fig-1-shielded-volume.png]
 status: neutral
+role: background
 tags: [casimir, uncertainty-principle]
 ---
 
