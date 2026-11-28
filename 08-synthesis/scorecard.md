@@ -1,23 +1,23 @@
 ---
 title: "Quantized Inertia: scorecard"
 tags: [synthesis, scorecard]
-as_of: 2026-10-24
+as_of: 2026-11-28
 ---
 
-# Quantized Inertia: scorecard (as of October 2026)
+# Quantized Inertia: scorecard (as of November 2026)
 
-> **Editorial.** This page is our own analysis. It is built from the source READMEs and the [evidence notes](../02-evidence/INDEX.md), and every row links to them. Where we did our own arithmetic, we say so.
+> **Editorial.** This page is our own analysis. It is built from the source READMEs and the [evidence notes](../02-evidence/INDEX.md), and every row links to them. **Mike McCulloch's sole- and co-authored works** define authoritative QI; third-party extensions and external reconstructions/adaptations are kept separate. Where we did our own arithmetic, we say so.
 
 ## 1. The literature at a glance
 
 | | Count | Notes |
 |---|---|---|
-| Sources catalogued | 116 | 74 papers/preprints · 10 critiques/null results · 4 experiment reports · 28 books/press/media |
-| Theory papers by McCulloch (alone or with co-authors) | ~36 | 2007–2025. Mostly *Astrophys. Space Sci.*, *EPL*, *MNRAS*, *Progress in Physics*, *Mod. Phys. Lett.* |
-| Independent papers that **support** QI | ~6 | Pickering 2017, Taylor 2017, Giné (sole-author papers), Giné & Luciano 2020/21, Haug 2018 (viXra), Soli 2021. Giné's 2016/17/20 papers are co-authored with McCulloch, so we do not count them as independent |
-| Independent papers that **test** a QI prediction | 3–4 | Neunzig et al. 2021/22 (lasers, fibre loops), Tajmar & Schreiber 2020 (capacitors), Banik et al. 2024 (wide binaries; its QI conclusion rests on Pittordis & Sutherland 2019) |
+| Sources catalogued | 149 | 83 papers/preprints · 10 critiques/null results · 4 experiment reports · 52 books/press/media (incl. 134 YouTube videos indexed) |
+| Authoritative QI papers by McCulloch (sole- or co-authored) | 36 | 2007–2026 (34 with stored PDFs; 2 abstract-only: 2021 EPR, 2026 SSRN capacitors). Mostly *Astrophys. Space Sci.*, *EPL*, *MNRAS*, *Progress in Physics*, *Mod. Phys. Lett.* Co-authored papers (with Giné or Lucio) carry McCulloch's consent and define QI, but are not counted as independent support |
+| Independent third-party papers that **support** QI | 11 | Giné solo (2011, 2012×2, 2017), Giné & Luciano (2020, 2021, 2024), Pickering 2017, Taylor 2017, Haug 2018 (viXra), Soli 2021. Kept separate as third-party extensions |
+| Independent papers that **test** a QI prediction | 3–4 | Neunzig et al. 2021/22 (lasers, fibre loops; Dresden `PS/c` adaptation), Tajmar & Schreiber 2020 (capacitors; empirical fit to Bhatt & Becker), Banik et al. 2024 (wide binaries; QI conclusion rests on the missing peak shift in Pittordis & Sutherland 2019's Gaia DR2 ṽ distribution, no direct QI fit) |
 | Of those, positive results | **0** | The only positive lab claim (Bhatt & Becker 2018, a digital scale) is from McCulloch's own group and has not been independently replicated |
-| Published critiques of the derivation | 2 | Renda 2019 (*MNRAS*), Dickmann & Dickmann 2023 |
+| Critiques of the derivation | 3 | 2 peer-reviewed (Renda 2019 *MNRAS*, Dickmann & Dickmann 2023) + 1 unreviewed preprint (Junghanns 2026, AQFT no-go against the 2013 Casimir mechanism) |
 | Papers that cite QI in passing | many | Smolin 2017, Cadoni 2019, Iorio 2015, Turyshev 2010, Hernandez 2018: cited as one idea among many, which is not an endorsement |
 
 ## 2. Claim by claim

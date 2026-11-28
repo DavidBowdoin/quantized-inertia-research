@@ -44,8 +44,8 @@ $$
 
 Points of contention:
 
-1. **Magnitude.** Unruh radiation energy densities at ordinary accelerations are absurdly small. Critics (e.g. Koberlein, see [media](../07-media/2017-koberlein-doing-it-wrong/README.md)) argue that isotropic or near-isotropic Unruh radiation cannot by itself supply forces of the size of ordinary inertia. McCulloch's derivations rely on heuristic arguments (uncertainty principle, horizon information) rather than a standard QFT calculation of radiation pressure.
-2. **Derivation errors.** Renda (2019) argues the 2007/2013 derivation contains two major flaws and that a careful treatment with a discrete black-body Unruh spectrum yields a different $F(a)$ ([criticism folder](../03-criticism/2019-renda-sceptical/README.md)).
+1. **Magnitude.** Unruh radiation energy densities at ordinary accelerations are absurdly small. Milgrom (1999) noted in peer-reviewed work that isotropic Unruh radiation cannot cause inertia, and blog commentary (e.g. Koberlein, [media](../07-media/2017-koberlein-doing-it-wrong/README.md)) makes the same point. McCulloch replies that horizon asymmetry acts at Planck-mass scale ([2013](../01-papers/2013-mcculloch-asymmetric-casimir/README.md), [Aug 2026 blog](../07-media/2026-mcculloch-responding-criticisms/README.md)), and his later derivations use heuristic uncertainty-principle or horizon-information arguments rather than a QFT radiation-pressure integral.
+2. **Derivation critiques.** Renda (2019) critiques the **2007/2013** spectral derivations, arguing that a discrete black-body Unruh spectrum gives a different $F(a)$ and that the peak-mode energy density is invalid ([criticism folder](../03-criticism/2019-renda-sceptical/README.md)). McCulloch acknowledged the peak-only limitation and pointed to his later uncertainty/information derivations instead ([Aug 2026 blog](../07-media/2026-mcculloch-responding-criticisms/README.md)).
 3. **Anisotropy.** QI needs the Unruh field seen by a body to be anisotropic; Kholupenko's results are sometimes cited as consistent with this, but they do not test QI.
 
 ## References

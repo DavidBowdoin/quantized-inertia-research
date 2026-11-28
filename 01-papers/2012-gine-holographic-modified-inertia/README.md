@@ -23,7 +23,7 @@ tags: [holographic, verlinde, mond, cosmology]
 
 **About the stored PDF:** `paper.pdf` is the published World Scientific version (owner-supplied, local only; copyrighted). Article pages 1250208-1 to -13 are PDF pp. 1–13. Page references below use the printed article page numbers.
 
-**Authorship:** sole author Jaume Giné (Lleida), confirmed on the PDF. This predates his co-authorship with McCulloch (from 2016), but he later became a regular QI co-author.
+**Authorship:** sole author Jaume Giné (Lleida), confirmed on the PDF. This is a **third-party extension** predating his co-authorship with McCulloch (from 2016) and does not define canonical QI, though he later became a regular QI co-author.
 
 **TL;DR:** A largely review-style paper that sets Verlinde's entropic gravity next to McCulloch's MiHsC. It summarises how a holographic screen at the Hubble horizon (Easson, Frampton & Smoot) gives a modified Friedmann acceleration equation, and how Cai, Liu & Li's second "Schwarzschild" screen restores thermal equilibrium. Giné's own contribution is a justification of that second screen as the Gauss's-law mass between the test particle and the observer (Sec. 5.1). He also shows that Funkhouser's de Sitter version of Verlinde's second law reproduces Milgrom's MOND. The "first connection" with MiHsC at the end is the rearrangement of a = a_L + a_H into m_I = m_g(1 − a_H/|a|). No data are fitted.
 

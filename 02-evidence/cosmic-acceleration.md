@@ -28,15 +28,20 @@ verdict: supported-by-author-only
   $$ m_I = m_g\left(1 - \frac{2c^2}{|a|\Theta}\right) \;\Rightarrow\; a_{min} = \frac{2c^2}{\Theta} $$
 
   - "MiHsC ... predicts that an object must still accelerate: there is a minimum acceleration in nature." The paper says this is close to the acceleration attributed to dark energy.
-  - Numerically, 2c²/Θ is 6.7 × 10⁻¹⁰ m s⁻² with Θ = 2.7 × 10²⁶ m ([2012](../01-papers/2012-mcculloch-galactic-scales/README.md)). It is ≈ 2 × 10⁻¹⁰ m s⁻² with Θ = 8.8 × 10²⁶ m (2017 onward), and 4.18 × 10⁻¹⁰ m s⁻² with Pickering's Θ = 4.3 × 10²⁶ m ([2017-pickering-resonant-cavity](../01-papers/2017-pickering-resonant-cavity/README.md)).
+  - Numerically, in McCulloch's papers 2c²/Θ is 6.7 × 10⁻¹⁰ m s⁻² with Θ = 2.7 × 10²⁶ m ([2012](../01-papers/2012-mcculloch-galactic-scales/README.md)) and ≈ 2.0 × 10⁻¹⁰ m s⁻² with Θ = 8.8 × 10²⁶ m (2017 onward).
 - **Rindler-horizon route.** [McCulloch 2019, Progress in Physics](../01-papers/2019-mcculloch-rindler-horizons/README.md) argues that a photon moving through the Hubble sphere stops feeling the mass behind its Rindler horizon. The imbalance gives a = 2.45 × 10^(−11±1) m s⁻², said to agree with the cosmic acceleration and the galactic critical acceleration of ~2 × 10⁻¹⁰ m s⁻². Note the ±1 uncertainty in the exponent. The paper's text also contains a typo for the cosmic radius.
-- **Other derivations.** QI papers state that the Hubble-horizon part of QI gives "cosmic acceleration without dark energy" ([2017-mcculloch-information-loss](../01-papers/2017-mcculloch-information-loss/README.md)). Giné (2012) claims that a holographic version gives late-time acceleration "obviating the dark energy" ([2012-gine-holographic-modified-inertia](../01-papers/2012-gine-holographic-modified-inertia/README.md), abstract only; full text not accessible). Giné & Luciano (2024) use the same Hubble-scale damping to estimate Λ ≈ 2H₀²/c² ([2024-gine-luciano-discretization-lambda](../01-papers/2024-gine-luciano-discretization-lambda/README.md)).
+- **Information-loss framing.** McCulloch & Giné (2017) state that the Hubble-horizon part of QI gives "cosmic acceleration without dark energy" ([2017-mcculloch-information-loss](../01-papers/2017-mcculloch-information-loss/README.md)).
+
+### Third-party extensions (not by McCulloch)
+- **Pickering 2017** ([2017-pickering-resonant-cavity](../01-papers/2017-pickering-resonant-cavity/README.md)) proposes Θ = 4.3 × 10²⁶ m, giving 2c²/Θ = 4.18 × 10⁻¹⁰ m s⁻².
+- **Giné 2012** (sole-authored; [2012-gine-holographic-modified-inertia](../01-papers/2012-gine-holographic-modified-inertia/README.md), abstract only) claims a holographic version gives late-time acceleration "obviating the dark energy".
+- **Giné & Luciano 2024** ([2024-gine-luciano-discretization-lambda](../01-papers/2024-gine-luciano-discretization-lambda/README.md)) use Hubble-scale damping to estimate Λ ≈ 2H₀²/c².
 
 ## Independent tests, critiques and null results
 - **No expansion-history test.** No QI paper in the sources computes an expansion history H(z) or a supernova Hubble diagram. The claim is an order-of-magnitude match between a_min and "the cosmic acceleration".
 - **Coincidence warning.** Turyshev & Toth (2010) warn that a_P ≃ cH₀ is misleading in the Pioneer context ([2010-turyshev-pioneer-review](../01-papers/2010-turyshev-pioneer-review/README.md)). The same caution applies to any argument that rests on a cH match.
-- **Unstable value of Θ.** Θ has taken values from 2.6 to 8.8 × 10²⁶ m (see [galaxy-rotation](galaxy-rotation.md)), so the "predicted" minimum acceleration has varied by a factor of ~3.4. The Rindler-horizon estimate is uncertain by a factor of 10 either way.
-- **Renda 2019.** Re-computing the Unruh spectrum allowed by the cavity gives a non-linear F(a), which is 0 below a₀ and peaks at F ≈ 2.17 near 1.2 × 10⁻⁹ m s⁻². That undermines the simple linear form from which a_min is read ([2019-renda-sceptical](../03-criticism/2019-renda-sceptical/README.md)).
+- **Unstable value of Θ.** In McCulloch's papers, Θ shifted from 2.6–2.7 × 10²⁶ m to 8.8 × 10²⁶ m in 2017 (see [galaxy-rotation](galaxy-rotation.md)), so the "predicted" minimum acceleration changed by a factor of ~3.4. The Rindler-horizon estimate is uncertain by a factor of 10 either way.
+- **Renda 2019.** Re-computing the discrete Unruh spectrum of the **2007** cavity assumption gives a non-linear F(a) peaking at F ≈ 2.17 near 1.2 × 10⁻⁹ m s⁻², undermining the linear assumption from which a_min was originally read ([2019-renda-sceptical](../03-criticism/2019-renda-sceptical/README.md)). McCulloch points to his later uncertainty-principle and information-erasure derivations instead ([derivation](derivation.md)).
 - **Hernandez et al. 2019** mention McCulloch's route, in which dark-energy-like vacuum effects set the galactic scale, and call it "unsatisfactory".
 - No independent cosmological fit of QI was found in the sources.
 

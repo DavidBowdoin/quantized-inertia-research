@@ -62,8 +62,10 @@ $$ dF_x = -\frac{\pi^2 h A a}{24 c V} = -\frac{\pi^2 h a}{24 c\, l_P}, \qquad m_
 
 ## Criticisms & responses
 - **Choice of length scale.** The inertial mass in Eq. 11 depends on the arbitrary choice A/V = 1/x with x = l_P. That gives a single mass near the Planck mass rather than the masses of actual particles. The paper does not explain how electrons or protons would get their observed masses.
-- **Foundational critiques.** Renda (2019, *MNRAS* 489, 881) is a critical analysis of QI's theoretical basis, including its use of Unruh radiation and horizons; see [2019-renda-sceptical](../../03-criticism/2019-renda-sceptical/README.md).
-  - > [!UNVERIFIED] Whether Renda addresses this specific 2013 derivation in detail has not been checked here.
+- **Foundational critiques (directly targeting this 2013 derivation).**
+  - [Renda (2019, *MNRAS* 489, 881)](../../03-criticism/2019-renda-sceptical/README.md) directly critiques Eqs. 9–10 of this paper (Sect. 4), showing that substituting $u = hc/(\lambda V)$ puts all energy into the peak wavelength, which carries almost none of the energy at classical accelerations. McCulloch thanked Renda on his blog in May 2020, and in [August 2026](../../07-media/2026-mcculloch-responding-criticisms/README.md) acknowledged the peak-wavelength limitation and pointed to his 2020 information-theory paper and 2024 book instead.
+  - [Dickmann & Dickmann (2023)](../../03-criticism/2023-dickmann-casimir-contradicts/README.md) sum all modes in this 2013 asymmetric-Casimir force model and find $F \propto a^4$ rather than $F \propto a$.
+  - [Junghanns (2026, unreviewed preprint)](../../03-criticism/2026-junghanns-causal-restriction-nogo/README.md) argues from algebraic QFT that a Rindler horizon imposes no Casimir-like mode boundary (leaving McCulloch's 2016+ uncertainty/information routes outside his no-go proof).
 - **Unruh radiation itself.** The model depends on Unruh radiation being physically real and able to exert momentum on the accelerating object. This is debated. For an experimental proposal relevant to the Unruh effect, see [2023-lynch-accelerated-electron-thermometer](../2023-lynch-accelerated-electron-thermometer/README.md).
 - **Propulsion claims built on this idea.** Laboratory tests of horizon-based thrust claims include [2020-tajmar-capacitor-thrust](../../03-criticism/2020-tajmar-capacitor-thrust/README.md), [2022-neunzig-laser-resonators](../../03-criticism/2022-neunzig-laser-resonators/README.md) and [2018-bhatt-capacitor-thrust](../../04-experiments/2018-bhatt-capacitor-thrust/README.md).
 

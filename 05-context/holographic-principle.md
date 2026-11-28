@@ -36,8 +36,8 @@ $$
 
 Later QI derivations recast inertia in information/holographic language:
 
-- McCulloch & Giné (2017) derive QI from information lost behind Rindler and Hubble horizons ([source](../01-papers/2017-mcculloch-information-loss/README.md)); McCulloch (2020) from Landauer's principle ([source](../01-papers/2020-mcculloch-information-theory/README.md)).
-- Giné connects Verlinde's holographic gravity with MiHsC, the Pioneer anomaly and cosmology ([2011](../01-papers/2011-gine-pioneer-holographic/README.md), [2012 MPLA](../01-papers/2012-gine-holographic-modified-inertia/README.md), [2012 cosmology](../01-papers/2012-gine-cosmological-holographic/README.md), [2017 particle masses](../01-papers/2017-gine-inertial-mass-holographic/README.md)).
+- **Authoritative QI:** McCulloch & Giné (2017) derive QI from information lost behind Rindler and Hubble horizons ([source](../01-papers/2017-mcculloch-information-loss/README.md)); McCulloch (2020) from Landauer's principle ([source](../01-papers/2020-mcculloch-information-theory/README.md)).
+- **Third-party extensions:** Giné (sole-authored) connects Verlinde's holographic gravity with MiHsC, the Pioneer anomaly and cosmology ([2011](../01-papers/2011-gine-pioneer-holographic/README.md), [2012 MPLA](../01-papers/2012-gine-holographic-modified-inertia/README.md), [2012 cosmology](../01-papers/2012-gine-cosmological-holographic/README.md), [2017 particle masses](../01-papers/2017-gine-inertial-mass-holographic/README.md)).
 - Smolin (2017) and Cadoni & Tuveri (2019) propose horizon/quantum-gravity origins for MOND-like behaviour and cite MiHsC as related ([Smolin](../01-papers/2017-smolin-mond-quantum-gravity/README.md), [Cadoni](../01-papers/2019-cadoni-long-range-qg/README.md)).
 
 These links show QI sits within a broader, legitimate (if speculative) research theme: **horizons, information and inertia/gravity at low accelerations**. The QI-specific claims (the precise formula, propellantless thrust) are not implied by holography; they are additional hypotheses.

@@ -31,9 +31,10 @@ These bios are author-supplied (not independently audited CVs) but are mutually 
 
 ## QI work
 
-- Founding paper: [2007 MNRAS, Pioneer anomaly](../01-papers/2007-mcculloch-pioneer-anomaly/README.md). Mechanism: [2013 EPL asymmetric Casimir](../01-papers/2013-mcculloch-asymmetric-casimir/README.md). Applications to galaxies, wide binaries, flybys, EmDrive, propulsion: see `01-papers/` entries with `mcculloch_author: true`.
+- **Authority on QI:** In this repository, McCulloch's own works (sole-authored and co-authored) define what QI says. Founding paper: [2007 MNRAS, Pioneer anomaly](../01-papers/2007-mcculloch-pioneer-anomaly/README.md). Mechanism: [2013 EPL asymmetric Casimir](../01-papers/2013-mcculloch-asymmetric-casimir/README.md). Later derivations: [2016 relativity & uncertainty](../01-papers/2016-mcculloch-relativity-uncertainty/README.md), [2017 information loss](../01-papers/2017-mcculloch-information-loss/README.md), [2020 horizon widths](../01-papers/2020-mcculloch-horizon-widths/README.md), [2020 information theory](../01-papers/2020-mcculloch-information-theory/README.md). All 36 McCulloch-authored papers/preprints are listed in [01-papers/INDEX.md](../01-papers/INDEX.md).
 - He reports having published roughly 28 QI papers at "1 or 2 per year" (blog, 2026). Main venues: *MNRAS*, *EPL*, *Astrophysics and Space Science*, *Progress in Physics*, *Advances in Astrophysics*; several recent items are preprints only.
 - Principal collaborators: [Jaume Giné](jaume-gine.md) (theory), J. H. Lucio (wide binaries); experimental collaborators via the [DARPA award](darpa-2018-award.md): [Martin Tajmar](martin-tajmar.md) (TU Dresden) and José Luis Pérez-Díaz (Universidad de Alcalá).
+- Informal talks & videos: all 134 videos on his [YouTube channel](../07-media/2017-mcculloch-youtube-channel/README.md) are indexed and compared against his published papers in [qi-as-presented-2026.md](../00-overview/qi-as-presented-2026.md).
 
 ## Blog and books
 
@@ -56,7 +57,7 @@ These bios are author-supplied (not independently audited CVs) but are mutually 
 
 ## Public stance
 
-McCulloch argues QI explains inertia "for the first time", removes the need for dark matter with no adjustable parameters, and enables propellantless propulsion; he has said he has "never been able to understand the objections to QI" (Vice/Motherboard, 2018). He has also written that some in-orbit results are "not conclusive" (2026, as relayed by NextBigFuture). For the case against, see `03-criticism/` and [../05-context/conservation-of-momentum.md](../05-context/conservation-of-momentum.md).
+McCulloch argues QI explains inertia "for the first time", removes the need for dark matter with no adjustable parameters, and enables propellantless propulsion; he has said he has "never been able to understand the objections to QI" (Vice/Motherboard, 2018) and published a compact point-by-point response to nine mainstream objections in [August 2026](../07-media/2026-mcculloch-responding-criticisms/README.md). He has also written that some in-orbit results are "not conclusive" (2026, as relayed by NextBigFuture). For the case against, see `03-criticism/` and [../05-context/conservation-of-momentum.md](../05-context/conservation-of-momentum.md).
 
 ## References
 

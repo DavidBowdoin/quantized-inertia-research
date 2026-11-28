@@ -23,7 +23,7 @@ tags: [unruh, uncertainty-principle]
 
 **About the stored PDF:** `paper.pdf` is the published EPL version (owner-supplied, local only; © EPLA 2018). PDF p. 1 is a publisher cover sheet, so article pages 10001-p1 to -p4 are PDF pp. 2–5. Page references below use the printed article page numbers.
 
-**Authorship:** sole author Jaume Giné (Lleida, Inspires Research Centre), confirmed on the PDF. Giné is a frequent McCulloch co-author, but this paper does not discuss QI. It cites two McCulloch uncertainty-principle papers and his 2014 book.
+**Authorship:** sole author Jaume Giné (Lleida, Inspires Research Centre), confirmed on the PDF. **Third-party background paper** (not by McCulloch; does not define canonical QI). Giné is a frequent McCulloch co-author, but this paper does not discuss QI; it cites two McCulloch uncertainty-principle papers and his 2014 book.
 
 **TL;DR:** A four-page letter that recovers the exact Unruh temperature ħa/(2πck_B) and Hawking temperature ħc³/(8πGMk_B) from ΔpΔx ≃ ħ/2 and E = pc = k_BT. The key step is the choice of Δx. For the Unruh case Giné takes the half-circumference πc²/a of a hemispherical Rindler horizon. For the Hawking case he takes the full circumference 2πr_s of the black-hole horizon. He then derives the Bekenstein–Hawking entropy S = k_Bc³A/(4Għ) from dS = dQ/T. Earlier heuristic derivations (Scardigli 1995; McCulloch's 2014 book) are described as giving only approximate values. Later QI papers reuse the half-circumference choice to get the QI formula "exactly".
 

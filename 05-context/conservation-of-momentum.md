@@ -25,7 +25,7 @@ Noether: invariance under $\mathbf x \to \mathbf x + \boldsymbol\epsilon$ $\Righ
 Photon rocket bound and the energy argument:
 
 $$
-\left(\frac{F}{P}\right)_{\text{photon}} = \frac{1}{c}\approx 3.3\ \mu\mathrm{N\,W^{-1}}, \qquad
+\left(\frac{F}{P}\right)_{\text{photon}} = \frac{1}{c}\approx 3.3\ \mathrm{nN\,W^{-1}} = 3.3\ \mu\mathrm{N\,kW^{-1}}, \qquad
 \frac{dE_{\text{kin}}}{dt} = F v > P \ \text{ when } v > \frac{P}{F}
 $$
 
@@ -39,7 +39,7 @@ QI claims to **preserve** momentum conservation by including the horizon / Unruh
 
 1. **Where does the momentum go?** If the horizon "absorbs" momentum, it must be shown how and at what rate; a distant cosmic horizon cannot respond causally within the time of a lab experiment. Critics regard "momentum goes to the horizon" as an unfalsifiable bookkeeping device unless quantified.
 2. **Energy.** QI-claimed thrust-to-power ratios (e.g. IVO's claimed ~45–52 mN/W, [Satnews 2022](../07-media/2022-satnews-ivo/README.md)) exceed the photon-rocket bound by a factor of ~$10^7$, which would imply over-unity energy at modest speeds unless a preferred frame exists.
-3. **Experiments.** The DARPA-funded TU Dresden tests of QI-motivated laser resonators and fibre loops found no thrust at the nN level ([Neunzig, Weikert & Tajmar 2022](../03-criticism/2022-neunzig-laser-resonators/README.md)); capacitor-thrust claims ([Bhatt & Becker 2018](../04-experiments/2018-bhatt-capacitor-thrust/README.md), [McCulloch 2021](../01-papers/2021-mcculloch-symmetric-capacitors/README.md)) are constrained by [Tajmar & Schreiber 2020](../03-criticism/2020-tajmar-capacitor-thrust/README.md). In-orbit IVO tests have so far not produced a conclusive result (see [ivo-ltd.md](../06-people-orgs/ivo-ltd.md)).
+3. **Experiments.** The DARPA-funded TU Dresden tests of QI-motivated laser resonators and fibre loops found no thrust at the nN level against Dresden's `PS/c` adaptation ([Neunzig, Weikert & Tajmar 2022](../03-criticism/2022-neunzig-laser-resonators/README.md)); capacitor-thrust claims ([Bhatt & Becker 2018](../04-experiments/2018-bhatt-capacitor-thrust/README.md), [McCulloch 2021](../01-papers/2021-mcculloch-symmetric-capacitors/README.md)) are constrained by [Tajmar & Schreiber 2020](../03-criticism/2020-tajmar-capacitor-thrust/README.md) (against an empirical fit to Bhatt & Becker; see our editorial [A3 ledger](../09-analysis/a3-thrust-ledger/README.md)). In-orbit IVO tests have so far not produced a conclusive result (see [ivo-ltd.md](../06-people-orgs/ivo-ltd.md)). McCulloch replies that momentum is conserved once the Unruh field is included ([Aug 2026 blog](../07-media/2026-mcculloch-responding-criticisms/README.md)), and in 2022 revised his thrust formula to depend on carrier speed $v$ ([2022 preprint](../01-papers/2022-mcculloch-qi-thrust-casimir/README.md)).
 
 QI papers do not treat propellantless thrust as violating momentum conservation; the burden is that this claim be backed by a quantitative account of momentum transfer and reproducible, artefact-controlled thrust.
 

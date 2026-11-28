@@ -21,6 +21,7 @@ tags: []
 **TL;DR:** 2–3 lines.
 
 ## Key claims
+<!-- State whether this is authoritative QI (McCulloch sole/co-authored), a third-party extension, or an external test/critique (and which McCulloch version/equation it addresses). -->
 -
 
 ## Key equations
@@ -39,6 +40,7 @@ $$ $$
 > "…" (p. N)
 
 ## Criticisms & responses
+<!-- Separate external objections/adaptations from McCulloch's own stated response (or note if no response was found). Label our own arithmetic as "editorial check:". -->
 -
 
 ## Related

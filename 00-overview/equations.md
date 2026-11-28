@@ -1,12 +1,12 @@
 ---
 title: "Key equations of Quantized Inertia"
 type: overview
-updated: 2026-10-18
+updated: 2026-11-28
 ---
 
 # Key equations of Quantized Inertia
 
-This page collects the formulas used in the core QI/MiHsC papers. For each one it gives a short derivation sketch, defines the symbols and names the paper it comes from. The numbers were recomputed for this repository (`python3`, CODATA constants) and checked against the values printed in the papers. Where the two disagree, the difference is flagged. For the plain-language picture, see [what-is-qi.md](what-is-qi.md).
+This page collects the formulas used in **Mike McCulloch's core QI/MiHsC papers** (sole-authored and co-authored). For each one it gives a short derivation sketch, defines the symbols and names the paper it comes from. Third-party extensions and external critiques are kept separate in §7b. The numbers were recomputed for this repository (`python3`, CODATA constants) and checked against the values printed in the papers. Where the two disagree, the difference is flagged. For the plain-language picture, see [what-is-qi.md](what-is-qi.md).
 
 ## 0. Symbols and constants
 
@@ -132,11 +132,13 @@ The bracket matches the earlier papers, but the overall magnitude is about 26% t
 
 **2017** ([MPLA 32, 1750148](../01-papers/2017-mcculloch-information-loss/README.md), with Giné) derives the same bracket from information lost behind the Rindler and Hubble horizons.
 
-**2020** ([Adv. Stud. Theor. Phys. 14, 1](../01-papers/2020-mcculloch-horizon-widths/README.md), with Giné). Take Δx to be half the horizon circumference, πc²/a and πΘ/2, and use ΔEΔx ~ ħc/2:
+**2020 (horizon widths)** ([Adv. Stud. Theor. Phys. 14, 1](../01-papers/2020-mcculloch-horizon-widths/README.md), with Giné). Take Δx to be half the horizon circumference, πc²/a and πΘ/2, and use ΔEΔx ~ ħc/2:
 
 $$ \Delta E = \frac{\hbar c}{2}\left(\frac{a}{\pi c^2} - \frac{2}{\pi\Theta}\right) = \frac{\hbar a}{2\pi c}\left(1 - \frac{2c^2}{a\Theta}\right) = k_B T_{\text{Unruh}}\left(1 - \frac{2c^2}{a\Theta}\right) \;\Rightarrow\; m_i = m\left(1 - \frac{2c^2}{a\Theta}\right) $$
 
 The paper says this gives the formula "exactly".
+
+**2020 (information theory)** ([Adv. Astrophys. 5(4), 91–94](../01-papers/2020-mcculloch-information-theory/README.md)). Applies Landauer's principle to the erasure of Planck-scale information bits hidden behind the Rindler and cosmic horizons, obtaining $m_i = m(1 - 2c^2/(a\Theta))$ directly (dependent on using $\log_2$ and the paper's bit-counting convention; see [A2b](../09-analysis/a2b-derivation-trace/README.md) for a step-by-step trace). McCulloch also cites his 2024 book (unread here) as containing a corrected information-erasure derivation ([qi-as-presented-2026](qi-as-presented-2026.md) §2).
 
 **MOND comparison** ([2020](../01-papers/2020-mcculloch-horizon-widths/README.md)). MOND's "simple" interpolation function, read as modified inertia, is
 
@@ -187,20 +189,30 @@ Related numbers:
 
 ## 7. Discrepancies and inconsistencies between papers
 
+### 7a. Internal evolutions and inconsistencies within McCulloch's own papers & videos
+
 | # | Issue | Where |
 |---|---|---|
-| 1 | **The value of Θ changes.** 2c/H with H = 2.3 × 10⁻¹⁸ s⁻¹ is 2.61 × 10²⁶ m, but 2007, 2012 and 2013 print 2.7 × 10²⁶ m. The 2007 result of 6.9 × 10⁻¹⁰ matches 2.61 × 10²⁶. The 2012 result of 6.7 × 10⁻¹⁰ matches 2.7 × 10²⁶. The 2017 SPARC paper says the earlier papers used "2.6 × 10²⁶ m". From 2017 Θ = 8.8 × 10²⁶ m (co-moving diameter), which is ≈ 3.4 × larger and reduces the key scale from ≈ 6.9 to ≈ 2.0 × 10⁻¹⁰ m s⁻². [Renda 2019](../03-criticism/2019-renda-sceptical/README.md) uses Θ = 2.607 × 10²⁶ m but quotes a₀ = 2c²/Θ = 2 × 10⁻¹⁰ m s⁻², which is the 8.8 × 10²⁶ m value. | [2007](../01-papers/2007-mcculloch-pioneer-anomaly/README.md), [2012](../01-papers/2012-mcculloch-galactic-scales/README.md), [2017](../01-papers/2017-mcculloch-galaxy-rotations-sparc/README.md) |
+| 1 | **The value of Θ changes.** 2c/H with H = 2.3 × 10⁻¹⁸ s⁻¹ is 2.61 × 10²⁶ m, but 2007, 2012 and 2013 print 2.7 × 10²⁶ m. The 2007 result of 6.9 × 10⁻¹⁰ matches 2.61 × 10²⁶. The 2012 result of 6.7 × 10⁻¹⁰ matches 2.7 × 10²⁶. The 2017 SPARC paper says the earlier papers used "2.6 × 10²⁶ m". From 2017 Θ = 8.8 × 10²⁶ m (co-moving diameter), which is ≈ 3.4 × larger and reduces the key scale from ≈ 6.9 to ≈ 2.0 × 10⁻¹⁰ m s⁻². | [2007](../01-papers/2007-mcculloch-pioneer-anomaly/README.md), [2012](../01-papers/2012-mcculloch-galactic-scales/README.md), [2017](../01-papers/2017-mcculloch-galaxy-rotations-sparc/README.md) |
 | 2 | **βπ² vs 2.** The exact 2007 coefficient is βπ² ≈ 1.97–1.99. Papers from 2010 on round it to 2. In the 2016 and 2020 derivations the bracket is "2" exactly, by construction. | 2007 vs 2010+ |
-| 3 | **Overall prefactor.** The 2016 derivation gives 2πβ·m(…) (≈ 1.26 m, 26% too large). The 2020 derivation removes this by choosing Δx = half-circumference instead of radius. | [2016](../01-papers/2016-mcculloch-relativity-uncertainty/README.md), [2020](../01-papers/2020-mcculloch-horizon-widths/README.md) |
-| 4 | **The 2013 mechanism does not reproduce the 2c²/Θ coefficient if taken literally.** *Our reading:* the bracket in Eq. 8, (1/4Θ − πa/16c²), equals −(πa/16c²)(1 − 4c²/(π\|a\|Θ)). That implies a correction of ≈ 1.27 c²/(\|a\|Θ), not 2c²/(\|a\|Θ). The paper drops the term ("we can neglect this MiHsC term") and does not compare the coefficients. | [2013](../01-papers/2013-mcculloch-asymmetric-casimir/README.md) |
-| 5 | **The inertial mass in 2013 is off by a factor of two.** The 2013 Planck-scale estimate gives ≈ 2 m_P. It was corrected to ≈ 1.29 m_P in 2016 (Giné & McCulloch). Renda 2019 argues that the energy-density substitution u = hc/λV used in both is itself invalid. Dickmann & Dickmann (2023) sum all the modes and find that the net force scales as a⁴ instead of a ([critique](../03-criticism/2023-dickmann-casimir-contradicts/README.md)). | [2013](../01-papers/2013-mcculloch-asymmetric-casimir/README.md), [2016 Giné](../01-papers/2016-gine-unruh-temperatures/README.md) |
-| 6 | **The shape of F(a).** Renda's discrete-spectrum calculation gives an F(a) with a maximum F ≈ 2.17 near 1.2 × 10⁻⁹ m s⁻², not the monotonic linear F of 2007. | [Renda 2019](../03-criticism/2019-renda-sceptical/README.md) |
-| 7 | **Sign typo** in the MOND series expansion (+a₀²/a² printed as −). | [2020](../01-papers/2020-mcculloch-horizon-widths/README.md) |
-| 8 | **Wording.** Θ is called both "Hubble diameter" (2c/H) and "twice the Hubble distance". Waves are said to fit "twice the Hubble diameter" (λₙ = 2Θ/n). The 2013 figure puts the cosmic horizon at Θ/2. These are consistent if Θ = 2c/H is read as a diameter. | 2007, 2012, 2013 |
-| 9 | **Which acceleration counts (videos, 2026).** The 2010 paper uses \|a\| relative to "surrounding matter". His videos use four rules: only the mutual acceleration within a system (Proxima, wide binaries, which is how QI avoids an external field effect); all matter weighted by 1/r², an assumption he says he "added" (Tajmar's rings, Mach's bucket, flybys); the floor applied per component (dark comets); and a separate inertial mass per interaction (asteroids). The last two reintroduce something like an external field effect. | [qi-as-presented-2026](qi-as-presented-2026.md) §3 |
-| 10 | **Where the factor 2 sits (videos).** The Rindler distance is given as c²/a and as 2c²/a; the cross-scale rule as aΘ ≈ 2c² and as "something like c²". In 2016 the bracket comes from c²/a against Θ/2. | [qi-as-presented-2026](qi-as-presented-2026.md) §1 |
-| 11 | **G and the high-z scaling (videos).** G = c²Θ/(2M_universe), with M ∝ R², gives G ∝ 1/Θ. Substituted into v⁴ = 2GMc²/Θ, this makes v⁴ ∝ (1+z)² at fixed mass, not the (1+z) of 2017 that the archive's A6 analyses test. The same relation is also offered as an independent "test" of a steady-state balance. | [qi-as-presented-2026](qi-as-presented-2026.md) §5 |
-| 12 | **"No adjustment" across the Θ change.** The videos present early fits (2012 Tully–Fisher) and new ones (Dragonfly 44: 40.6 km s⁻¹ with 8.8 × 10²⁶ m, 54.5 km s⁻¹ with 2.7 × 10²⁶ m) as parameter-free without mentioning that Θ changed by 3.4× in 2017 (row 1). | [qi-as-presented-2026](qi-as-presented-2026.md) §1 |
+| 3 | **Overall prefactor and 2016 sign typo.** The 2016 derivation gives 2πβ·m(…) (≈ 1.26 m, 26% too large), and its Eq. 13 conservation law has the opposite sign to its printed Eqs. 14–20 (a typo first reported by Haug 2018b and confirmed privately by McCulloch, per Haug; traced in [A2b](../09-analysis/a2b-derivation-trace/README.md)). The 2020 horizon-width derivation removes the 26% factor by choosing Δx = half-circumference instead of radius. | [2016](../01-papers/2016-mcculloch-relativity-uncertainty/README.md), [2020](../01-papers/2020-mcculloch-horizon-widths/README.md) |
+| 4 | **The 2013 mechanism does not reproduce the 2c²/Θ coefficient if taken literally.** *Editorial check:* the bracket in Eq. 8, (1/4Θ − πa/16c²), equals −(πa/16c²)(1 − 4c²/(π\|a\|Θ)). That implies a correction of ≈ 1.27 c²/(\|a\|Θ), not 2c²/(\|a\|Θ). The paper drops the term ("we can neglect this MiHsC term") and does not compare the coefficients. | [2013](../01-papers/2013-mcculloch-asymmetric-casimir/README.md) |
+| 5 | **The 2013 inertial mass is ~2.5 m_P (revised in 2016).** The 2013 Planck-scale estimate gives ≈ 2.5 m_P ("about twice the Planck mass"). It was revised to ≈ 1.29 m_P in 2016 (Giné & McCulloch). | [2013](../01-papers/2013-mcculloch-asymmetric-casimir/README.md), [2016 Giné & McCulloch](../01-papers/2016-gine-unruh-temperatures/README.md) |
+| 6 | **Sign typo** in the MOND series expansion (+a₀²/a² printed as −). | [2020](../01-papers/2020-mcculloch-horizon-widths/README.md) |
+| 7 | **Wording.** Θ is called both "Hubble diameter" (2c/H) and "twice the Hubble distance". Waves are said to fit "twice the Hubble diameter" (λₙ = 2Θ/n). The 2013 figure puts the cosmic horizon at Θ/2. These are consistent if Θ = 2c/H is read as a diameter. | 2007, 2012, 2013 |
+| 8 | **Which acceleration counts (videos, 2026).** The 2010 paper uses \|a\| relative to "surrounding matter". His videos use four rules: only the mutual acceleration within a system (Proxima, wide binaries, which is how QI avoids an external field effect); all matter weighted by 1/r², an assumption he says he "added" (Tajmar's rings, Mach's bucket, flybys); the floor applied per component (dark comets); and a separate inertial mass per interaction (asteroids). The last two reintroduce something like an external field effect. | [qi-as-presented-2026](qi-as-presented-2026.md) §3 |
+| 9 | **Where the factor 2 sits (videos).** The Rindler distance is given as c²/a and as 2c²/a; the cross-scale rule as aΘ ≈ 2c² and as "something like c²". In 2016 the bracket comes from c²/a against Θ/2. | [qi-as-presented-2026](qi-as-presented-2026.md) §1 |
+| 10 | **G and the high-z scaling (videos).** G = c²Θ/(2M_universe), with M ∝ R², gives G ∝ 1/Θ. Substituted into v⁴ = 2GMc²/Θ, this makes v⁴ ∝ (1+z)² at fixed mass, not the (1+z) of 2017 that the archive's A6 analyses test. The same relation is also offered as an independent "test" of a steady-state balance. | [qi-as-presented-2026](qi-as-presented-2026.md) §5 |
+| 11 | **"No adjustment" across the Θ change.** The videos present early fits (2012 Tully–Fisher) and new ones (Dragonfly 44: 40.6 km s⁻¹ with 8.8 × 10²⁶ m, 54.5 km s⁻¹ with 2.7 × 10²⁶ m) as parameter-free without mentioning that Θ changed by 3.4× in 2017 (row 1). | [qi-as-presented-2026](qi-as-presented-2026.md) §1 |
+
+### 7b. External critiques, reconstructions & third-party variants (not part of McCulloch's definition of QI)
+
+| Source | What it addresses / proposes | Note |
+|---|---|---|
+| [Renda 2019](../03-criticism/2019-renda-sceptical/README.md) | Reconstructs the **2007** discrete Unruh-spectrum sum and critiques the **2013/2016** peak-wavelength energy-density substitution $u = hc/(\lambda V)$ | Renda's reconstruction gives a non-linear $F(a)$ peaking at $\approx 2.17$ near $1.2 \times 10^{-9}\text{ m s}^{-2}$ (disputed by Junghanns 2026 on polarisation counting). Renda also pairs $\Theta = 2.607 \times 10^{26}\text{ m}$ with $a_0 = 2 \times 10^{-10}\text{ m s}^{-2}$ (the $8.8 \times 10^{26}\text{ m}$ value). In Aug 2026 McCulloch acknowledged the peak-only limitation and pointed to his 2020 information-theory paper and 2024 book instead. |
+| [Dickmann & Dickmann 2023](../03-criticism/2023-dickmann-casimir-contradicts/README.md) | Sums all Unruh modes in the **2013** asymmetric-Casimir force model | Finds net force $\propto a^4$ rather than $\propto a$. No reply from McCulloch was found. |
+| [Junghanns 2026](../03-criticism/2026-junghanns-causal-restriction-nogo/README.md) (unreviewed preprint) | Algebraic QFT no-go argument against the **2013** Rindler–Casimir mode-boundary mechanism | Leaves McCulloch's 2016+ uncertainty/information routes outside the no-go proof while assessing 2016 assumptions in §10. |
+| Third-party extensions ([Pickering 2017](../01-papers/2017-pickering-resonant-cavity/README.md), [Giné & Luciano 2020](../01-papers/2020-gine-luciano-eup-modified-inertia/README.md), [Haug 2021](../01-papers/2021-haug-minimum-acceleration/README.md), etc.) | Independent parameterisations or derivations (e.g. Pickering's $\Theta = 4.3 \times 10^{26}\text{ m}$, Giné–Luciano's quadratic de Sitter EUP, Haug's $g_{\min} = 5.18 \times 10^{-11}\text{ m s}^{-2}$) | Tracked separately as third-party extensions; not attributed to McCulloch's QI. |
 
 ## Related
 - [what-is-qi.md](what-is-qi.md) · [qi-as-presented-2026.md](qi-as-presented-2026.md) · [glossary.md](glossary.md) · [timeline.md](timeline.md)

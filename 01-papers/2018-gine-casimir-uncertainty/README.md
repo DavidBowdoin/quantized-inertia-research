@@ -23,7 +23,7 @@ tags: [casimir, uncertainty-principle]
 
 **About the stored PDF:** `paper.pdf` is the published World Scientific version (owner-supplied, local only; copyrighted). Article pages 1850140-1 to -8 are PDF pp. 1–8. Page references below use the printed article page numbers.
 
-**Authorship:** sole author Jaume Giné (Lleida, Inspires Research Centre), confirmed on the PDF. Giné is a frequent McCulloch co-author. The paper does not mention QI or MiHsC; McCulloch 2013 is cited only among works on vacuum energy and cosmic acceleration (p. 1850140-2).
+**Authorship:** sole author Jaume Giné (Lleida, Inspires Research Centre), confirmed on the PDF. **Third-party background paper** (not by McCulloch; does not define canonical QI). Giné is a frequent McCulloch co-author, but this paper does not mention QI or MiHsC; McCulloch 2013 is cited only among works on vacuum energy and cosmic acceleration (p. 1850140-2).
 
 **TL;DR:** The companion to Giné's EPL paper on the Hawking and Unruh temperatures. Section 2 gets the oscillator zero-point energy ħω/2 from the uncertainty principle. Section 3 reproduces the textbook Casimir result, ΔE = −π²ħcA/(720d³) and F = −π²ħcA/(240d⁴), by the usual mode sum with Euler–Maclaurin regularisation. Section 4, the new part, tries to get the Casimir energy from AΔxΔE = ħc/2. It treats Δx as the volume from which virtual photons can reach a point on a plate, cut off at an unknown "effective radius" r_e. The result, ΔE = 3ħcA/(4πr_e³), matches the standard coefficient only if r_e is fitted: r_e³ = 540d³/π³, so r_e ≈ 2.6d. The coefficient is fitted, not derived, consistent with the abstract's "we try".
 

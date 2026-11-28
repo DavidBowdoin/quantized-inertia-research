@@ -1,12 +1,13 @@
 # 00-overview: index
 
-Start here. These notes summarise Quantized Inertia (QI, originally MiHsC) and link to the primary sources in the rest of the repository.
+Start here. These notes summarise Quantized Inertia (QI, originally MiHsC) and link to the primary sources in the rest of the repository. In this archive, **Mike McCulloch's own works** (sole- and co-authored) define what QI says; third-party extensions and external critiques or experimental adaptations are kept separate.
 
 | Note | What it covers |
 |---|---|
-| [what-is-qi.md](what-is-qi.md) | Plain-language mechanism (Unruh radiation, Rindler and cosmic horizons, Hubble-scale Casimir effect); the core formula and how it changed between papers; minimum acceleration vs MOND a₀; what QI claims to explain; the "no adjustable parameters" claim; **main objections** |
-| [equations.md](equations.md) | Symbols and constants, derivation sketches (2007, 2010–13, 2016, 2017, 2020), galaxy relations, a numerical table for each Θ, and a list of **discrepancies between papers** |
-| [timeline.md](timeline.md) | Dated timeline 2006–2026 (papers, DARPA 2018, Dresden null results 2020–22, IVO launch Nov 2023 and loss Feb 2024, second flight 2025, books 2014/2024), with a Mermaid timeline |
+| [what-is-qi.md](what-is-qi.md) | Plain-language mechanism (Unruh radiation, Rindler and cosmic horizons, later uncertainty/information derivations); McCulloch's core formula and how it evolved; minimum acceleration vs MOND a₀; what QI claims to explain; "no adjustable parameters"; **main objections & McCulloch's replies** |
+| [equations.md](equations.md) | Symbols and constants, McCulloch's derivation sketches (2007, 2010–13, 2016, 2017, 2020), galaxy relations, a numerical table for each Θ, and a split list of **internal evolutions/discrepancies** vs **external critiques** |
+| [qi-as-presented-2026.md](qi-as-presented-2026.md) | Editorial comparison of how McCulloch explains and extends QI across his 134 YouTube videos (through Nov 2026) versus his published papers |
+| [timeline.md](timeline.md) | Dated timeline 2006–2026 (McCulloch's papers, third-party extensions, DARPA 2018, Dresden null results 2020–22, IVO flights 2023–25, books 2014/2024, 2026 blog/videos), with a Mermaid timeline |
 | [glossary.md](glossary.md) | Definitions of the terms used across the repository |
 
 ## Diagrams
