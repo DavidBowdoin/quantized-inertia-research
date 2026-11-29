@@ -1093,5 +1093,66 @@
    "07-media/2017-mcculloch-youtube-channel/transcripts/"
   ],
   "note": "Cleaned YouTube auto-captions of McCulloch's own videos; no open licence. Kept local for research. videos.json (metadata only) is public."
+ },
+ {
+  "folder": "01-papers/2020-chae-sparc-external-field",
+  "pdf_license": "arXiv-nonexclusive",
+  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2009.11525&metadataPrefix=arXiv",
+  "classification": "LOCAL",
+  "files": [
+   "01-papers/2020-chae-sparc-external-field/paper.pdf",
+   "01-papers/2020-chae-sparc-external-field/figures/fig-2-golden-control-rcs.png",
+   "01-papers/2020-chae-sparc-external-field/figures/fig-3-rar-efe-residuals.png"
+  ],
+  "note": "Stored PDF is arXiv v2 (with 2021 Erratum); OAI licence is arXiv non-exclusive distribution 1.0 (ApJ version of record is CC BY 4.0, behind Cloudflare bot check)."
+ },
+ {
+  "folder": "01-papers/2021-chae-efe-cosmic-environment",
+  "pdf_license": "CC-BY-4.0",
+  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2109.04745&metadataPrefix=arXiv",
+  "classification": "PUBLIC",
+  "files": [
+   "01-papers/2021-chae-efe-cosmic-environment/paper.pdf",
+   "01-papers/2021-chae-efe-cosmic-environment/figures/fig-3-etilde-cylindrical-radius.png",
+   "01-papers/2021-chae-efe-cosmic-environment/figures/fig-7-etilde-vs-env.png"
+  ],
+  "note": "Stored PDF is arXiv v2; OAI licence CC BY 4.0 (Crossref also records CC BY 4.0)."
+ },
+ {
+  "folder": "01-papers/2022-chae-inner-outer-modified-inertia",
+  "pdf_license": "CC-BY-4.0",
+  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2207.11069&metadataPrefix=arXiv",
+  "classification": "PUBLIC",
+  "files": [
+   "01-papers/2022-chae-inner-outer-modified-inertia/paper.pdf",
+   "01-papers/2022-chae-inner-outer-modified-inertia/figures/fig-1-inner-outer-examples.png",
+   "01-papers/2022-chae-inner-outer-modified-inertia/figures/fig-6-inner-outer-rar-aqual.png",
+   "01-papers/2022-chae-inner-outer-modified-inertia/figures/fig-7-corner-inner-outer.png"
+  ],
+  "note": "Stored PDF is arXiv v3; OAI licence CC BY 4.0 (Crossref also records CC BY 4.0)."
+ },
+ {
+  "folder": "01-papers/2023-desmond-underlying-rar",
+  "pdf_license": "CC-BY-4.0",
+  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2303.11314&metadataPrefix=arXiv",
+  "classification": "PUBLIC",
+  "files": [
+   "01-papers/2023-desmond-underlying-rar/paper.pdf",
+   "01-papers/2023-desmond-underlying-rar/figures/fig-1-underlying-rar.png",
+   "01-papers/2023-desmond-underlying-rar/figures/fig-3-4-residuals-priors.png"
+  ],
+  "note": "Stored PDF is arXiv v3; OAI licence CC BY 4.0 and p. 10 states CC BY licence."
+ },
+ {
+  "folder": "01-papers/2023-stiskalek-desmond-rar-fundamentality",
+  "pdf_license": "CC-BY-4.0",
+  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2305.19978&metadataPrefix=arXiv",
+  "classification": "PUBLIC",
+  "files": [
+   "01-papers/2023-stiskalek-desmond-rar-fundamentality/paper.pdf",
+   "01-papers/2023-stiskalek-desmond-rar-fundamentality/figures/fig-2-3-partial-correlations.png",
+   "01-papers/2023-stiskalek-desmond-rar-fundamentality/figures/fig-4-5-rar-loss.png"
+  ],
+  "note": "Stored PDF is arXiv v2; OAI licence CC BY 4.0 and p. 16 states Creative Commons Attribution licence."
  }
 ]
