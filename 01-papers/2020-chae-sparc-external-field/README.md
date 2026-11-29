@@ -20,7 +20,7 @@ tags: [galaxy-rotation, sparc, mond, external-field-effect, equivalence-principl
 <!-- local-only-note -->
 > 📁 **Local only:** the stored PDF and its rendered figures are kept out of the public repository because this copy's licence (`arXiv-nonexclusive`) does not permit redistribution. Read the paper at [arXiv:2009.11525](https://arxiv.org/abs/2009.11525) · [doi:10.3847/1538-4357/abbb96](https://doi.org/10.3847/1538-4357/abbb96).
 
-**Citation:** Chae, K.-H., Lelli, F., Desmond, H., McGaugh, S. S., Li, P., & Schombert, J. M. (2020). *Testing the Strong Equivalence Principle: Detection of the External Field Effect in Rotationally Supported Galaxies*. The Astrophysical Journal, 904(1), 51. https://doi.org/10.3847/1538-4357/abbb96 (Erratum: *ApJ* 910, 81, 2021, https://doi.org/10.3847/1538-4357/abe94a). Preprint: [arXiv:2009.11525](https://arxiv.org/abs/2009.11525) (`paper.pdf` is arXiv v2, 4 March 2021, incorporating the erratum).
+**Citation:** Chae, K.-H., Lelli, F., Desmond, H., McGaugh, S. S., Li, P., & Schombert, J. M. (2020). *Testing the Strong Equivalence Principle: Detection of the External Field Effect in Rotationally Supported Galaxies*. The Astrophysical Journal, 904(1), 51. https://doi.org/10.3847/1538-4357/abbb96 (Erratum: *ApJ* 910, 81, 2021, https://doi.org/10.3847/1538-4357/abe94a). Preprint: [arXiv:2009.11525](https://arxiv.org/abs/2009.11525) (`paper.pdf` is arXiv v2, 4 March 2021, incorporating the erratum; arXiv non-exclusive licence).
 
 **TL;DR:** Chae et al. fit 153 SPARC galaxy rotation curves with a one-dimensional AQUAL-inspired external-field-effect (EFE) generalization of MOND's simple interpolating function and compare the fitted external field parameter $e = g_{\rm ext}/g_\dagger$ against all-sky 2M++ + BORG $\Lambda$CDM environmental field estimates $e_{\rm env}$ (Desmond et al. 2018). They report $8\sigma\text{–}11\sigma$ individual detections of $e > 0$ in two declining-curve "golden" galaxies (NGC 5033 and NGC 5055), null detections in isolated control galaxies (NGC 1090 and NGC 6674), and a $>4\sigma$ statistical shift toward $e > 0$ across low-acceleration galaxies ($\langle e \rangle = 0.052 \pm 0.011$ vs. $\langle e_{\rm env} \rangle = 0.034 \pm 0.001$). **Quantized Inertia is not mentioned**, making this an observational background dataset for testing QI's no-EFE claim ([A12](../../09-analysis/a12-sparc-efe/README.md)).
 
@@ -52,7 +52,7 @@ where $A_e \equiv e(1 + e/2)/(1 + e)$ and $B_e \equiv 1 + e$. For $e = 0$, $\nu_
 *Figure (local only): Fig. 3 — Stacked SPARC RAR and orthogonal residuals Δ_⊥ versus projected acceleration x_0 for fiducial SPARC mass models (left) and MCMC-fitted mass models (right). Rendered PDF p. 8.*
 
 ## Notable quotes
-> "While in GR the internal dynamics of a gravitationally-bound system is not affected by a uniform external field, our analysis indicates that external fields *do* impact the internal dynamics." (p. 11)
+> "While in GR the internal dynamics of a gravitationally-bound system is not affected by a uniform external field, our analysis indicates that external fields *do* impact the internal dynamics." (p. 12)
 
 > "Our two 'golden galaxies' NGC 5033 and NGC 5055 are no longer in exceptionally high-density environmental fields with $e_{\rm env} \sim 0.1$." (p. 15, Erratum)
 
