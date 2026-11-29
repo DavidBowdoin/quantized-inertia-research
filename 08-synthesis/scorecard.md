@@ -12,7 +12,7 @@ as_of: 2026-11-28
 
 | | Count | Notes |
 |---|---|---|
-| Sources catalogued | 149 | 83 papers/preprints · 10 critiques/null results · 4 experiment reports · 52 books/press/media (incl. 134 YouTube videos indexed) |
+| Sources catalogued | 154 | 88 papers/preprints · 10 critiques/null results · 4 experiment reports · 52 books/press/media (incl. 134 YouTube videos indexed) |
 | Authoritative QI papers by McCulloch (sole- or co-authored) | 36 | 2007–2026 (34 with stored PDFs; 2 abstract-only: 2021 EPR, 2026 SSRN capacitors). Mostly *Astrophys. Space Sci.*, *EPL*, *MNRAS*, *Progress in Physics*, *Mod. Phys. Lett.* Co-authored papers (with Giné or Lucio) carry McCulloch's consent and define QI, but are not counted as independent support |
 | Independent third-party papers that **support** QI | 11 | Giné solo (2011, 2012×2, 2017), Giné & Luciano (2020, 2021, 2024), Pickering 2017, Taylor 2017, Haug 2018 (viXra), Soli 2021. Kept separate as third-party extensions |
 | Independent papers that **test** a QI prediction | 3–4 | Neunzig et al. 2021/22 (lasers, fibre loops; Dresden `PS/c` adaptation), Tajmar & Schreiber 2020 (capacitors; empirical fit to Bhatt & Becker), Banik et al. 2024 (wide binaries; QI conclusion rests on the missing peak shift in Pittordis & Sutherland 2019's Gaia DR2 ṽ distribution, no direct QI fit) |
