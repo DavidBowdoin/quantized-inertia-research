@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="Helvetica, Arial, sans-serif" font-size="11">
+<rect width="760" height="420" fill="#ffffff"/>
+<rect x="72" y="44" width="650" height="320" fill="#fafafa" stroke="#cccccc"/>
+<text x="72" y="26" font-size="13.5" font-weight="bold" fill="#111">Milky Way Globular Cluster Velocity-Dispersion Boost vs. Internal Acceleration (155 GCs, r ≤ 0.5 r_t)</text>
+<line x1="118.4" y1="44" x2="118.4" y2="364" stroke="#eeeeee"/>
+<text x="118.4" y="381" text-anchor="middle" fill="#444">-11.5</text>
+<line x1="195.8" y1="44" x2="195.8" y2="364" stroke="#eeeeee"/>
+<text x="195.8" y="381" text-anchor="middle" fill="#444">-11.0</text>
+<line x1="273.2" y1="44" x2="273.2" y2="364" stroke="#eeeeee"/>
+<text x="273.2" y="381" text-anchor="middle" fill="#444">-10.5</text>
+<line x1="350.6" y1="44" x2="350.6" y2="364" stroke="#eeeeee"/>
+<text x="350.6" y="381" text-anchor="middle" fill="#444">-10.0</text>
+<line x1="428.0" y1="44" x2="428.0" y2="364" stroke="#eeeeee"/>
+<text x="428.0" y="381" text-anchor="middle" fill="#444">-9.5</text>
+<line x1="505.3" y1="44" x2="505.3" y2="364" stroke="#eeeeee"/>
+<text x="505.3" y="381" text-anchor="middle" fill="#444">-9.0</text>
+<line x1="582.7" y1="44" x2="582.7" y2="364" stroke="#eeeeee"/>
+<text x="582.7" y="381" text-anchor="middle" fill="#444">-8.5</text>
+<line x1="660.1" y1="44" x2="660.1" y2="364" stroke="#eeeeee"/>
+<text x="660.1" y="381" text-anchor="middle" fill="#444">-8.0</text>
+<line x1="72" y1="364.0" x2="722" y2="364.0" stroke="#eeeeee"/>
+<text x="64" y="368.0" text-anchor="end" fill="#444">0.5</text>
+<line x1="72" y1="312.4" x2="722" y2="312.4" stroke="#eeeeee"/>
+<text x="64" y="316.4" text-anchor="end" fill="#444">1.0</text>
+<line x1="72" y1="260.8" x2="722" y2="260.8" stroke="#eeeeee"/>
+<text x="64" y="264.8" text-anchor="end" fill="#444">1.5</text>
+<line x1="72" y1="209.2" x2="722" y2="209.2" stroke="#eeeeee"/>
+<text x="64" y="213.2" text-anchor="end" fill="#444">2.0</text>
+<line x1="72" y1="157.5" x2="722" y2="157.5" stroke="#eeeeee"/>
+<text x="64" y="161.5" text-anchor="end" fill="#444">2.5</text>
+<line x1="72" y1="105.9" x2="722" y2="105.9" stroke="#eeeeee"/>
+<text x="64" y="109.9" text-anchor="end" fill="#444">3.0</text>
+<line x1="72" y1="54.3" x2="722" y2="54.3" stroke="#eeeeee"/>
+<text x="64" y="58.3" text-anchor="end" fill="#444">3.5</text>
+<line x1="398.6" y1="44" x2="398.6" y2="364" stroke="#d62728" stroke-dasharray="4,4" stroke-width="1.2"/>
+<text x="403.6" y="60" font-size="10" fill="#d62728">a_Q = 2c²/Θ₀</text>
+<line x1="72" y1="312.4" x2="722" y2="312.4" stroke="#1f77b4" stroke-width="2.0"/>
+<polygon points="95.2,138.1 141.6,280.6 188.1,272.9 234.5,274.8 280.9,277.4 327.4,288.7 373.8,296.0 420.2,295.0 466.6,300.6 513.1,298.5 559.5,298.2 605.9,292.5 652.4,289.6 698.8,290.4 698.8,328.5 652.4,323.7 605.9,323.9 559.5,321.2 513.1,320.6 466.6,322.5 420.2,319.4 373.8,322.9 327.4,326.0 280.9,327.3 234.5,316.5 188.1,322.6 141.6,326.8 95.2,243.2" fill="#111111" fill-opacity="0.12"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2.3" points="95.2,65.2 141.6,149.1 188.1,184.5 234.5,209.2 280.9,241.7 327.4,264.6 373.8,280.1 420.2,292.7 466.6,300.9 513.1,305.9 559.5,308.9 605.9,310.4 652.4,311.4 698.8,311.9"/>
+<polyline fill="none" stroke="#9467bd" stroke-width="2.3" stroke-dasharray="6,3" points="95.2,163.4 141.6,254.4 188.1,264.1 234.5,268.8 280.9,286.7 327.4,291.1 373.8,295.0 420.2,299.1 466.6,303.1 513.1,306.6 559.5,308.9 605.9,310.3 652.4,311.3 698.8,311.8"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="2.3" stroke-dasharray="3,3" points="95.2,143.5 141.6,235.4 188.1,247.6 234.5,259.1 280.9,278.3 327.4,285.1 373.8,291.7 420.2,296.7 466.6,301.2 513.1,305.1 559.5,307.6 605.9,309.4 652.4,310.6 698.8,311.4"/>
+<circle cx="95.2" cy="189.1" r="4.0" fill="#111"/>
+<circle cx="141.6" cy="308.1" r="4.0" fill="#111"/>
+<circle cx="188.1" cy="300.2" r="4.0" fill="#111"/>
+<circle cx="234.5" cy="299.2" r="4.0" fill="#111"/>
+<circle cx="280.9" cy="310.6" r="4.0" fill="#111"/>
+<circle cx="327.4" cy="309.2" r="4.0" fill="#111"/>
+<circle cx="373.8" cy="309.4" r="4.0" fill="#111"/>
+<circle cx="420.2" cy="308.5" r="4.0" fill="#111"/>
+<circle cx="466.6" cy="310.1" r="4.0" fill="#111"/>
+<circle cx="513.1" cy="311.8" r="4.0" fill="#111"/>
+<circle cx="559.5" cy="311.4" r="4.0" fill="#111"/>
+<circle cx="605.9" cy="309.5" r="4.0" fill="#111"/>
+<circle cx="652.4" cy="310.0" r="4.0" fill="#111"/>
+<circle cx="698.8" cy="303.3" r="4.0" fill="#111"/>
+<text x="397.0" y="402" text-anchor="middle" font-size="12" fill="#222">Internal Newtonian acceleration log₁₀(g_N / m s⁻²)   [photometric Υ_V = 1.8 M☉/L☉]</text>
+<text x="22" y="204.0" text-anchor="middle" font-size="12" fill="#222" transform="rotate(-90 22 204.0)">Dispersion ratio σ_los / σ_Newton,Jeans</text>
+<rect x="419" y="52" width="282" height="96" fill="#ffffff" fill-opacity="0.93" stroke="#dddddd"/>
+<circle cx="438" cy="64" r="4.0" fill="#111"/>
+<text x="457" y="67.5" font-size="10.5" fill="#222">Observed Baumgardt v4 median (grey: 16–84%)</text>
+<line x1="427" y1="81" x2="449" y2="81" stroke="#1f77b4" stroke-width="2.2"/>
+<text x="457" y="84.5" font-size="10.5" fill="#222">Newtonian stellar-only baseline (ratio = 1)</text>
+<line x1="427" y1="98" x2="449" y2="98" stroke="#d62728" stroke-width="2.2"/>
+<text x="457" y="101.5" font-size="10.5" fill="#222">Published QI Eq. 8 Jeans (no EFE)</text>
+<line x1="427" y1="115" x2="449" y2="115" stroke="#ff7f0e" stroke-width="2.2" stroke-dasharray="3,3"/>
+<text x="457" y="118.5" font-size="10.5" fill="#222">Editorial QI + Galactic R1/R5 cap</text>
+<line x1="427" y1="132" x2="449" y2="132" stroke="#9467bd" stroke-width="2.2" stroke-dasharray="6,3"/>
+<text x="457" y="135.5" font-size="10.5" fill="#222">MOND + Milky Way EFE Jeans</text>
+</svg>

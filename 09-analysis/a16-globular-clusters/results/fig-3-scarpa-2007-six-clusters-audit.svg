@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390" font-family="Helvetica, Arial, sans-serif" font-size="11">
+<rect width="760" height="390" fill="#ffffff"/>
+<rect x="72" y="44" width="650" height="290" fill="#fafafa" stroke="#cccccc"/>
+<text x="72" y="26" font-size="13.5" font-weight="bold" fill="#111">Audit of Scarpa et al. (2007) Six Globular Clusters (Editorial Match to 10 Aug 2026 Video)</text>
+<line x1="72" y1="334.0" x2="722" y2="334.0" stroke="#eeeeee"/>
+<text x="64" y="338.0" text-anchor="end" fill="#444">0.0</text>
+<line x1="72" y1="288.7" x2="722" y2="288.7" stroke="#eeeeee"/>
+<text x="64" y="292.7" text-anchor="end" fill="#444">0.5</text>
+<line x1="72" y1="243.4" x2="722" y2="243.4" stroke="#eeeeee"/>
+<text x="64" y="247.4" text-anchor="end" fill="#444">1.0</text>
+<line x1="72" y1="198.1" x2="722" y2="198.1" stroke="#eeeeee"/>
+<text x="64" y="202.1" text-anchor="end" fill="#444">1.5</text>
+<line x1="72" y1="152.8" x2="722" y2="152.8" stroke="#eeeeee"/>
+<text x="64" y="156.8" text-anchor="end" fill="#444">2.0</text>
+<line x1="72" y1="107.4" x2="722" y2="107.4" stroke="#eeeeee"/>
+<text x="64" y="111.4" text-anchor="end" fill="#444">2.5</text>
+<line x1="72" y1="62.1" x2="722" y2="62.1" stroke="#eeeeee"/>
+<text x="64" y="66.1" text-anchor="end" fill="#444">3.0</text>
+<line x1="72" y1="243.4" x2="722" y2="243.4" stroke="#111" stroke-dasharray="4,3" stroke-width="1.3"/>
+<text x="22" y="189.0" text-anchor="middle" font-size="12" fill="#222" transform="rotate(-90 22 189.0)">Outer-bin ratio σ_model / σ_obs (Baumgardt v4)</text>
+<text x="126.2" y="352" text-anchor="middle" font-size="11" font-weight="bold" fill="#222">NGC 5139</text>
+<text x="126.2" y="366" text-anchor="middle" font-size="9.5" fill="#555">g_ext = 1.4 a_Q</text>
+<text x="126.2" y="379" text-anchor="middle" font-size="9.5" fill="#555">σ_obs = 7.73 km/s</text>
+<rect x="90.2" y="254.7" width="16.0" height="79.3" fill="#1f77b4" fill-opacity="0.88"/>
+<rect x="108.2" y="241.4" width="16.0" height="92.6" fill="#9467bd" fill-opacity="0.88"/>
+<rect x="126.2" y="238.5" width="16.0" height="95.5" fill="#ff7f0e" fill-opacity="0.88"/>
+<rect x="144.2" y="228.5" width="16.0" height="105.5" fill="#d62728" fill-opacity="0.88"/>
+<text x="234.5" y="352" text-anchor="middle" font-size="11" font-weight="bold" fill="#222">NGC 7078</text>
+<text x="234.5" y="366" text-anchor="middle" font-size="9.5" fill="#555">g_ext = 0.8 a_Q</text>
+<text x="234.5" y="379" text-anchor="middle" font-size="9.5" fill="#555">σ_obs = 3.67 km/s</text>
+<rect x="198.5" y="219.4" width="16.0" height="114.6" fill="#1f77b4" fill-opacity="0.88"/>
+<rect x="216.5" y="190.7" width="16.0" height="143.3" fill="#9467bd" fill-opacity="0.88"/>
+<rect x="234.5" y="186.3" width="16.0" height="147.7" fill="#ff7f0e" fill-opacity="0.88"/>
+<rect x="252.5" y="174.0" width="16.0" height="160.0" fill="#d62728" fill-opacity="0.88"/>
+<text x="342.8" y="352" text-anchor="middle" font-size="11" font-weight="bold" fill="#222">NGC 6171</text>
+<text x="342.8" y="366" text-anchor="middle" font-size="9.5" fill="#555">g_ext = 2.3 a_Q</text>
+<text x="342.8" y="379" text-anchor="middle" font-size="9.5" fill="#555">σ_obs = 2.75 km/s</text>
+<rect x="306.8" y="256.7" width="16.0" height="77.3" fill="#1f77b4" fill-opacity="0.88"/>
+<rect x="324.8" y="247.7" width="16.0" height="86.3" fill="#9467bd" fill-opacity="0.88"/>
+<rect x="342.8" y="244.1" width="16.0" height="89.9" fill="#ff7f0e" fill-opacity="0.88"/>
+<rect x="360.8" y="223.2" width="16.0" height="110.8" fill="#d62728" fill-opacity="0.88"/>
+<text x="451.2" y="352" text-anchor="middle" font-size="11" font-weight="bold" fill="#222">NGC 7099</text>
+<text x="451.2" y="366" text-anchor="middle" font-size="9.5" fill="#555">g_ext = 1.2 a_Q</text>
+<text x="451.2" y="379" text-anchor="middle" font-size="9.5" fill="#555">σ_obs = 2.42 km/s</text>
+<rect x="415.2" y="229.7" width="16.0" height="104.3" fill="#1f77b4" fill-opacity="0.88"/>
+<rect x="433.2" y="208.6" width="16.0" height="125.4" fill="#9467bd" fill-opacity="0.88"/>
+<rect x="451.2" y="203.0" width="16.0" height="131.0" fill="#ff7f0e" fill-opacity="0.88"/>
+<rect x="469.2" y="179.3" width="16.0" height="154.7" fill="#d62728" fill-opacity="0.88"/>
+<text x="559.5" y="352" text-anchor="middle" font-size="11" font-weight="bold" fill="#222">NGC 6341</text>
+<text x="559.5" y="366" text-anchor="middle" font-size="9.5" fill="#555">g_ext = 0.9 a_Q</text>
+<text x="559.5" y="379" text-anchor="middle" font-size="9.5" fill="#555">σ_obs = 3.10 km/s</text>
+<rect x="523.5" y="230.8" width="16.0" height="103.2" fill="#1f77b4" fill-opacity="0.88"/>
+<rect x="541.5" y="205.4" width="16.0" height="128.6" fill="#9467bd" fill-opacity="0.88"/>
+<rect x="559.5" y="200.8" width="16.0" height="133.2" fill="#ff7f0e" fill-opacity="0.88"/>
+<rect x="577.5" y="184.9" width="16.0" height="149.1" fill="#d62728" fill-opacity="0.88"/>
+<text x="667.8" y="352" text-anchor="middle" font-size="11" font-weight="bold" fill="#222">NGC 288</text>
+<text x="667.8" y="366" text-anchor="middle" font-size="9.5" fill="#555">g_ext = 0.7 a_Q</text>
+<text x="667.8" y="379" text-anchor="middle" font-size="9.5" fill="#555">σ_obs = 2.67 km/s</text>
+<rect x="631.8" y="253.2" width="16.0" height="80.8" fill="#1f77b4" fill-opacity="0.88"/>
+<rect x="649.8" y="230.5" width="16.0" height="103.5" fill="#9467bd" fill-opacity="0.88"/>
+<rect x="667.8" y="227.4" width="16.0" height="106.6" fill="#ff7f0e" fill-opacity="0.88"/>
+<rect x="685.8" y="218.9" width="16.0" height="115.1" fill="#d62728" fill-opacity="0.88"/>
+<rect x="82" y="50" width="245" height="76" fill="#ffffff" fill-opacity="0.93" stroke="#dddddd"/>
+<rect x="88" y="55.0" width="14" height="10" fill="#1f77b4"/>
+<text x="108" y="63.5" font-size="10.5" fill="#222">Newtonian Jeans</text>
+<rect x="88" y="71.5" width="14" height="10" fill="#9467bd"/>
+<text x="108" y="80.0" font-size="10.5" fill="#222">MOND + MW EFE</text>
+<rect x="88" y="88.0" width="14" height="10" fill="#ff7f0e"/>
+<text x="108" y="96.5" font-size="10.5" fill="#222">Editorial QI + Galactic R1</text>
+<rect x="88" y="104.5" width="14" height="10" fill="#d62728"/>
+<text x="108" y="113.0" font-size="10.5" fill="#222">Published QI Eq. 8 (no EFE)</text>
+</svg>

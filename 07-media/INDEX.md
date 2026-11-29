@@ -44,6 +44,7 @@ Status key: **supports** = argues for QI · **neutral** = cites/uses or tests re
 | 2026 | [Mysterious Drifting Asteroids](2026-mcculloch-dark-comets/README.md) | McCulloch | YouTube video (Mike McCulloch channel) | supports | ✅ |  |
 | 2026 | [Quantised Inertia & Galactic Lensing](2026-mcculloch-galactic-lensing/README.md) | McCulloch | Physics with an edge (physicsfromtheedge.blogspot.com blog) | supports | ✅ |  |
 | 2026 | [How to Make a (Safe) Black Hole in Your Garage](2026-mcculloch-garage-black-hole/README.md) | McCulloch | Physics with an edge (physicsfromtheedge.blogspot.com blog) | supports | ✅ |  |
+| 2026 | [Dark Matter Does Not Exist](2026-mcculloch-globular-clusters/README.md) | McCulloch | YouTube video (Mike McCulloch channel) | supports | ✅ |  |
 | 2026 | [QI Beats Newton in the Far Past](2026-mcculloch-high-z-galaxies/README.md) | McCulloch | YouTube video (Mike McCulloch channel) | supports | ✅ |  |
 | 2026 | [Lifters - An Easier Way to See QI?](2026-mcculloch-lifters/README.md) | McCulloch | YouTube video (Mike McCulloch channel) | supports | ✅ |  |
 | 2026 | [Light is a Quantum Pressure Wave?](2026-mcculloch-light-pressure-wave/README.md) | McCulloch | Physics with an edge (physicsfromtheedge.blogspot.com blog) | supports | ✅ |  |
@@ -60,5 +61,5 @@ Status key: **supports** = argues for QI · **neutral** = cites/uses or tests re
 | 2026 | [IVO Quantum Orbital Thrust Update](2026-nextbigfuture-ivo-update/README.md) | Wang | NextBigFuture | neutral | ✅ |  |
 | 2026 | [The IVO Drive & Quantised Inertia \| Mike McCulloch](2026-ventura-mcculloch-interview/README.md) | Ventura & McCulloch | YouTube video interview (Tim Ventura / Alternative Propulsion Engineering Conference) | supports | ✅ |  |
 
-_52 sources._
+_53 sources._
 <!-- END AUTO-INDEX -->

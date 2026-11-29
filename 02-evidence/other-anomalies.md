@@ -63,10 +63,10 @@ McCulloch has applied QI to many further phenomena; his 2024 book surveys 54 "an
 - **Status.** This is a re-derivation of a known GR result under an extra assumption, not new evidence.
 
 ## Proxima Centauri
-- See [wide-binaries](wide-binaries.md).
+- See [wide-binaries](wide-binaries.md) and editorial analysis [A15](../09-analysis/a15-solar-system-bound-criterion/README.md).
 - **QI claim** ([McCulloch 2024, MNRAS Letters 532, L67](../01-papers/2024-mcculloch-proxima-centauri/README.md)): v = (2GMc²/Θ)^¼ = 0.483 ± 0.01 km s⁻¹, against 0.53 ± 0.14 km s⁻¹ observed. Newton gives 0.344 and MOND 0.424 km s⁻¹.
 - **Critique.**
-  - Kervella, Thévenin & Lovis 2017 (A&A 598, L7) find Proxima *bound* in Newtonian gravity, on an eccentric orbit with e ≈ 0.50 and a period of ~550 kyr. The letter instead assumes a circular orbit.
+  - [Kervella, Thévenin & Lovis 2017 (*A&A* 598, L7)](../01-papers/2017-kervella-proxima-orbit/README.md) find Proxima *bound* in Newtonian gravity ($v_{\rm obs} = 0.273 \pm 0.049\text{ km s}^{-1}$ vs Newtonian escape $0.545\text{ km s}^{-1}$ at $12.95\text{ kau}$, $5.4\sigma$ bound), near apastron of an $e \approx 0.50$, $\sim 547\text{ kyr}$ orbit. McCulloch (2024)'s circular prediction ($0.483\text{ km s}^{-1}$) sits $+4.28\sigma$ above Kervella ($0.533\text{ km s}^{-1}$, $+5.31\sigma$ for circular Eq. 8 at $12.95\text{ kau}$), whereas an eccentric apastron orbit can match $0.273\text{ km s}^{-1}$ if $(a, e)$ are refitted ([A15](../09-analysis/a15-solar-system-bound-criterion/README.md)).
   - Banik & Kroupa 2019 propose a decisive astrometric test.
 
 ## Jupiter-mass binary objects (JuMBOs)
@@ -75,7 +75,7 @@ McCulloch has applied QI to many further phenomena; his 2024 book surveys 54 "an
   - QI predicts up to about 70 m s⁻¹ of excess orbital speed at 400 AU, which Doppler spectroscopy could test.
 - **Critique.**
   - The accelerations use projected separations and photometric masses with 50% assumed errors, and no velocities are measured.
-  - The QI accelerations are bounded below by 2c²/Θ *by construction*.
+  - The QI accelerations are bounded below by 2c²/Θ *by construction* (using the 2010 additive formula rather than 2017 Eq. 8; furthermore, [A15](../09-analysis/a15-solar-system-bound-criterion/README.md) notes that Fig. 1a plots relative $2GM_{\rm avg}/r^2$—6 pairs $< a_Q$ centrally, 2 pairs $>1\sigma$ below—whereas Eqs. 4–9 use single-body $GM_{\rm avg}/r^2$, placing 15 pairs below $a_Q$, and that under an illustrative, model-dependent $1{,}800\,M_\odot$ Orion Nebula Cluster core model $g_{\rm ext,ONC} \sim 1.24\text{–}5.25\,a_Q$, quenching any EFE-capped QI variant to $1.8\text{–}13.2\text{ m s}^{-1}$).
   - The objects' nature is disputed. Luhman 2024 argues many are reddened background sources, and a 2025 NIRSpec study ([arXiv:2507.03679](https://arxiv.org/abs/2507.03679)) found seven to be background sources. Both are flagged as unverified summaries in the README.
 - **Status.** A prediction that has not yet been tested, about objects that may not be binaries at all.
 
