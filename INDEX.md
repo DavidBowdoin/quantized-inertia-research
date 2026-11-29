@@ -56,6 +56,8 @@ Every note and source in the repository. Section tables with year, status and li
 
 ## [Analysis](09-analysis/INDEX.md)
 - [A1: fixed-Θ refit of the SPARC radial acceleration relation](09-analysis/a1-sparc-rar-refit/README.md)
+- [A11: Inner vs outer SPARC rotation-curve test of Modified Inertia (Chae 2022)](09-analysis/a11-inner-outer-mi/README.md)
+- [A12: External Field Effect (EFE) discriminator in SPARC rotation curves](09-analysis/a12-sparc-efe/README.md)
 - [A1b: per-galaxy SPARC rotation-curve fits, QI vs MOND](09-analysis/a1b-sparc-per-galaxy/README.md)
 - [A2b: McCulloch's later derivations traced to the galaxy predictions](09-analysis/a2b-derivation-trace/README.md)
 - [A3: ledger of QI thrust predictions against measurements](09-analysis/a3-thrust-ledger/README.md)
