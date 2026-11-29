@@ -41,7 +41,10 @@ verdict: mainstream-explained
   - Matching a_P would need H₀ ≃ 95 ± 14 km s⁻¹ Mpc⁻¹.
   - They also call the "onset" of the anomaly at the bound-to-unbound transition at Saturn "highly suspect", quite likely an artifact. McCulloch 2007 cited that onset as a possible test.
 - The review names McCulloch only once (p. 93), in a list of new-physics candidates.
-- The outer-planet and TNO ephemerides limit a constant extra acceleration on bound natural bodies ([Iorio 2015](../01-papers/2015-iorio-solar-system-anomalies/README.md)).
+- The outer-planet and TNO ephemerides limit a constant radial extra-acceleration on bound natural bodies, with Saturn-orbit bounds of $\le (1\text{–}3) \times 10^{-14}\text{ m s}^{-2}$ and Mars bounds of $\le 8 \times 10^{-14}\text{ m s}^{-2}$ from global ephemeris fits ([Iorio 2011](../01-papers/2011-iorio-rindler-solar-system/README.md), citing Folkner 2010; [Iorio 2015](../01-papers/2015-iorio-solar-system-anomalies/README.md)), while JPL DE440 + Cassini tracking separately bounds any directional Galactic external-field quadrupole to $Q_2 = (1.6 \pm 1.8) \times 10^{-27}\text{ s}^{-2}$ ([Park et al. 2026](../01-papers/2026-park-cassini-mond-constraints/README.md)).
+- **Editorial Solar System & bound-orbit unification audit ([A15](../09-analysis/a15-solar-system-bound-criterion/README.md)):**
+  - Taken without an ad-hoc bound-orbit switch, McCulloch's published 2017 Eq. 8 leaves a constant high-$g_N$ inward offset $\Delta a_r \to \frac{1}{2}a_Q = 1.02 \times 10^{-10}\text{ m s}^{-2}$ ($2.04 \times 10^{-10}$ for the 2007/2010/2025 additive law), exceeding Cassini/Saturn radial bounds by **$3{,}404\text{–}10{,}213\times$** (driving $-6.88''\text{ cy}^{-1}$ retrograde Saturn perihelion precession), Folkner's Mars global-fit bound by **$1{,}277\times$** (Iorio Table 2 perihelion bound by $14{,}590\times$), and Earth's perihelion bound by **$145{,}902\times$**.
+  - Formalising McCulloch's 2008 verbal unbound-only exemption ($E < 0 \implies m_i = m$, editorial step) saves planetary ephemerides, **but eliminates QI's dark-matter replacement in every bound galaxy, wide binary, and dwarf spheroidal**. Conversely, introducing a smooth high-$g_N$ cutoff steep enough to pass Cassini/Saturn ($n \ge 1.60\text{–}1.69$, e.g. $n = 2$ giving $\Delta a_r = 1.6 \times 10^{-16}\text{ m s}^{-2}$ at Saturn) preserves SPARC rotation curves while predicting $\Delta a_r = 2.7 \times 10^{-15}\text{ m s}^{-2}$ at $40\text{ AU}$—relinquishing QI's 2007 Pioneer claim (consistent with McCulloch's 31 Oct 2026 video placing Solar System QI onset *"thousands of AU out"* in the inner Oort cloud; editorial check: $g_N = a_Q$ at $\approx 5{,}400\text{ AU}$).
 - **McCulloch's response** (blog, 1 May 2012): six objections to the thermal model.
   - The Ulysses anomaly.
   - Noisy decay evidence.
@@ -60,7 +63,10 @@ The Pioneer anomaly was real in the tracking data. It is now explained, within s
 - [2007-mcculloch-pioneer-anomaly](../01-papers/2007-mcculloch-pioneer-anomaly/README.md)
 - [2010-turyshev-pioneer-review](../01-papers/2010-turyshev-pioneer-review/README.md)
 - [2011-gine-pioneer-holographic](../01-papers/2011-gine-pioneer-holographic/README.md)
+- [2011-iorio-rindler-solar-system](../01-papers/2011-iorio-rindler-solar-system/README.md)
 - [2015-iorio-solar-system-anomalies](../01-papers/2015-iorio-solar-system-anomalies/README.md)
+- [2026-park-cassini-mond-constraints](../01-papers/2026-park-cassini-mond-constraints/README.md)
 - [2012-turyshev-pioneer-thermal](../03-criticism/2012-turyshev-pioneer-thermal/README.md)
+- Editorial analysis: [A15](../09-analysis/a15-solar-system-bound-criterion/README.md)
 - Video (2026; the author's own, unreviewed): [2026-mcculloch-pioneer-not-thermal](../07-media/2026-mcculloch-pioneer-not-thermal/README.md), six relayed objections to the thermal explanation; see [qi-as-presented-2026](../00-overview/qi-as-presented-2026.md) §4.
 - Related evidence: [flyby-anomaly](flyby-anomaly.md), [cosmic-acceleration](cosmic-acceleration.md), [derivation](derivation.md)

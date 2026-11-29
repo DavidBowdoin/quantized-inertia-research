@@ -57,6 +57,7 @@ Avoid shadow-library sites, which infringe copyright.
 | 0 | [Wherefore the Asymmetry in QI Capacitor Thrusters?](07-media/2026-mcculloch-capacitor-asymmetry/README.md) | 2026 | Physics with an edge (physicsfromtheedge.blogspot.com blog) | [link](https://physicsfromtheedge.blogspot.com/2026/11/wherefore-asymmetry-in-qi-capacitor.html) | Ask the author |
 | 0 | [Quantised Inertia & Galactic Lensing](07-media/2026-mcculloch-galactic-lensing/README.md) | 2026 | Physics with an edge (physicsfromtheedge.blogspot.com blog) | [link](https://physicsfromtheedge.blogspot.com/2026/10/quantised-inertia-galactic-lensing.html) | Ask the author |
 | 0 | [How to Make a (Safe) Black Hole in Your Garage](07-media/2026-mcculloch-garage-black-hole/README.md) | 2026 | Physics with an edge (physicsfromtheedge.blogspot.com blog) | [link](https://physicsfromtheedge.blogspot.com/2026/05/how-to-make-safe-black-hole-in-your.html) | Ask the author |
+| 0 | [Dark Matter Does Not Exist](07-media/2026-mcculloch-globular-clusters/README.md) | 2026 | YouTube video (Mike McCulloch channel) | [link](https://www.youtube.com/watch?v=ByGvZscAGJ8) | Ask the author |
 | 0 | [Light is a Quantum Pressure Wave?](07-media/2026-mcculloch-light-pressure-wave/README.md) | 2026 | Physics with an edge (physicsfromtheedge.blogspot.com blog) | [link](https://physicsfromtheedge.blogspot.com/2026/04/light-is-quantum-pressure-wave.html) | Ask the author |
 | 0 | [Mass is Forgetting](07-media/2026-mcculloch-mass-is-forgetting/README.md) | 2026 | YouTube video (Mike McCulloch channel) | [link](https://www.youtube.com/watch?v=DXmX8gr7tG8) | Ask the author |
 | 0 | [The Pioneer Anomaly is Not Thermal](07-media/2026-mcculloch-pioneer-not-thermal/README.md) | 2026 | YouTube video (Mike McCulloch channel) | [link](https://www.youtube.com/watch?v=gw5AgPIvroQ) | Ask the author |
@@ -66,5 +67,5 @@ Avoid shadow-library sites, which infringe copyright.
 | 0 | [How Uncertainty Saves Physics](07-media/2026-mcculloch-uncertainty-saves-physics/README.md) | 2026 | YouTube video (Mike McCulloch channel) | [link](https://www.youtube.com/watch?v=IS76ImmR_8c) | Ask the author |
 | 0 | [The IVO Drive & Quantised Inertia / Mike McCulloch](07-media/2026-ventura-mcculloch-interview/README.md) | 2026 | YouTube video interview (Tim Ventura / Alternative Propulsion Engineering Conference) | [link](https://www.youtube.com/watch?v=TknPq8lbmf4) | Ask the author |
 
-_37 sources without a PDF. "Flags" = `[!UNVERIFIED]` markers in the README; higher means the full text would settle more._
+_38 sources without a PDF. "Flags" = `[!UNVERIFIED]` markers in the README; higher means the full text would settle more._
 <!-- END AUTO-MISSING -->

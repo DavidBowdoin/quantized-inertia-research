@@ -1154,5 +1154,86 @@
    "01-papers/2023-stiskalek-desmond-rar-fundamentality/figures/fig-4-5-rar-loss.png"
   ],
   "note": "Stored PDF is arXiv v2; OAI licence CC BY 4.0 and p. 16 states Creative Commons Attribution licence."
+ },
+ {
+  "folder": "01-papers/2009-jordi-palomar14-mond",
+  "pdf_license": "arXiv-nonexclusive",
+  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:0903.4448&metadataPrefix=arXiv",
+  "classification": "LOCAL",
+  "files": [
+   "01-papers/2009-jordi-palomar14-mond/paper.pdf",
+   "01-papers/2009-jordi-palomar14-mond/figures/fig-10-pal14-mass-vs-sigma.png",
+   "01-papers/2009-jordi-palomar14-mond/figures/fig-11-pal14-dispersion-profile.png"
+  ],
+  "note": "Stored PDF is arXiv v1; OAI record specifies arXiv non-exclusive distribution licence 1.0."
+ },
+ {
+  "folder": "01-papers/2011-iorio-rindler-solar-system",
+  "pdf_license": "arXiv-nonexclusive",
+  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:1012.0226&metadataPrefix=arXiv",
+  "classification": "LOCAL",
+  "files": [
+   "01-papers/2011-iorio-rindler-solar-system/paper.pdf",
+   "01-papers/2011-iorio-rindler-solar-system/figures/fig-4-5-mars-saturn-range.png"
+  ],
+  "note": "Stored PDF is arXiv v3; OAI record specifies arXiv non-exclusive distribution licence 1.0."
+ },
+ {
+  "folder": "01-papers/2011-ibata-ngc2419-gravity",
+  "pdf_license": "arXiv-nonexclusive",
+  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:1106.4909&metadataPrefix=arXiv",
+  "classification": "LOCAL",
+  "files": [
+   "01-papers/2011-ibata-ngc2419-gravity/paper.pdf",
+   "01-papers/2011-ibata-ngc2419-gravity/figures/fig-1-gc-accelerations.png",
+   "01-papers/2011-ibata-ngc2419-gravity/figures/fig-8-ngc2419-dispersion-models.png"
+  ],
+  "note": "Stored PDF is arXiv v1; OAI record specifies arXiv non-exclusive distribution licence 1.0."
+ },
+ {
+  "folder": "01-papers/2012-frank-palomar4-dispersion",
+  "pdf_license": "arXiv-nonexclusive",
+  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:1205.2693&metadataPrefix=arXiv",
+  "classification": "LOCAL",
+  "files": [
+   "01-papers/2012-frank-palomar4-dispersion/paper.pdf",
+   "01-papers/2012-frank-palomar4-dispersion/figures/fig-11-pal4-mass-vs-sigma.png",
+   "01-papers/2012-frank-palomar4-dispersion/figures/fig-12-pal4-ks-cdf.png"
+  ],
+  "note": "Stored PDF is arXiv v2; OAI record specifies arXiv non-exclusive distribution licence 1.0."
+ },
+ {
+  "folder": "01-papers/2017-kervella-proxima-orbit",
+  "pdf_license": "arXiv-nonexclusive",
+  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:1611.03495&metadataPrefix=arXiv",
+  "classification": "LOCAL",
+  "files": [
+   "01-papers/2017-kervella-proxima-orbit/paper.pdf",
+   "01-papers/2017-kervella-proxima-orbit/figures/fig-1-3-proxima-orbit-velocity.png"
+  ],
+  "note": "Stored PDF is arXiv v3; OAI record specifies arXiv non-exclusive distribution licence 1.0 (copyright ESO 2017)."
+ },
+ {
+  "folder": "01-papers/2018-baumgardt-globular-cluster-catalogue",
+  "pdf_license": "arXiv-nonexclusive",
+  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:1804.08359&metadataPrefix=arXiv",
+  "classification": "LOCAL",
+  "files": [
+   "01-papers/2018-baumgardt-globular-cluster-catalogue/paper.pdf",
+   "01-papers/2018-baumgardt-globular-cluster-catalogue/figures/fig-1-dispersion-comparison.png"
+  ],
+  "note": "Stored PDF is arXiv v2; OAI record specifies arXiv non-exclusive distribution licence 1.0."
+ },
+ {
+  "folder": "01-papers/2026-park-cassini-mond-constraints",
+  "pdf_license": "CC-BY-NC-SA-4.0",
+  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2602.17884&metadataPrefix=arXiv",
+  "classification": "LOCAL",
+  "files": [
+   "01-papers/2026-park-cassini-mond-constraints/paper.pdf",
+   "01-papers/2026-park-cassini-mond-constraints/figures/fig-3-cassini-residuals.png",
+   "01-papers/2026-park-cassini-mond-constraints/figures/fig-4-rar-vs-q2-posteriors.png"
+  ],
+  "note": "Stored PDF is arXiv v2 under CC BY-NC-SA 4.0 (APS version of record is CC BY 4.0 behind HTTP 403); kept LOCAL because NC-SA is incompatible with this repository's CC BY 4.0 redistribution licence."
  }
 ]

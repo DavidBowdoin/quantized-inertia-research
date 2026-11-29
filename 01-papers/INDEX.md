@@ -75,13 +75,19 @@ _16 sources._
 
 | Year | Title | Authors | Venue | Status | OA | Links |
 |---|---|---|---|---|---|---|
+| 2009 | [Testing Fundamental Physics with Distant Star Clusters: Analysis of Observational Data on Palomar 14](2009-jordi-palomar14-mond/README.md) | Jordi et al. | The Astronomical Journal 137(6), 4586-4596 | neutral | ✅ | [DOI](https://doi.org/10.1088/0004-6256/137/6/4586) [arXiv](https://arxiv.org/abs/0903.4448) |
 | 2010 | [The Pioneer Anomaly](2010-turyshev-pioneer-review/README.md) | Turyshev & Toth | Living Reviews in Relativity 13:4 | neutral | ✅ | [DOI](https://doi.org/10.12942/lrr-2010-4) [arXiv](https://arxiv.org/abs/1001.3686) |
+| 2011 | [The Globular Cluster NGC 2419: A Crucible for Theories of Gravity](2011-ibata-ngc2419-gravity/README.md) | Ibata et al. | The Astrophysical Journal 738(2), 186 | neutral | ✅ | [DOI](https://doi.org/10.1088/0004-637X/738/2/186) [arXiv](https://arxiv.org/abs/1106.4909) |
+| 2011 | [Solar system constraints on a Rindler-type extra-acceleration from modified gravity at large distances](2011-iorio-rindler-solar-system/README.md) | Iorio | Journal of Cosmology and Astroparticle Physics 2011(05), 019 | neutral | ✅ | [DOI](https://doi.org/10.1088/1475-7516/2011/05/019) [arXiv](https://arxiv.org/abs/1012.0226) |
+| 2012 | [The velocity dispersion and mass function of the outer halo globular cluster Palomar 4](2012-frank-palomar4-dispersion/README.md) | Frank et al. | Monthly Notices of the Royal Astronomical Society 423(3), 2917-2932 | neutral | ✅ | [DOI](https://doi.org/10.1111/j.1365-2966.2012.21105.x) [arXiv](https://arxiv.org/abs/1205.2693) |
 | 2012 | [Wide binaries as a critical test of classical gravity](2012-hernandez-wide-binaries/README.md) | Hernandez et al. | European Physical Journal C 72:1884 | neutral | ✅ | [DOI](https://doi.org/10.1140/epjc/s10052-012-1884-6) [arXiv](https://arxiv.org/abs/1105.1873) |
 | 2015 | [Gravitational anomalies in the solar system?](2015-iorio-solar-system-anomalies/README.md) | Iorio | International Journal of Modern Physics D 24(6), 1530015 | neutral | ✅ | [DOI](https://doi.org/10.1142/S0218271815300153) [arXiv](https://arxiv.org/abs/1412.7673) |
 | 2017 | [Strongly baryon-dominated disk galaxies at the peak of galaxy formation ten billion years ago](2017-genzel-baryon-dominated-discs/README.md) | Genzel et al. | Nature 543, 397–401 | neutral | ✅ | [DOI](https://doi.org/10.1038/nature21685) [arXiv](https://arxiv.org/abs/1703.04310) |
+| 2017 | [Proxima's orbit around Alpha Centauri](2017-kervella-proxima-orbit/README.md) | Kervella et al. | Astronomy & Astrophysics 598, L7 | neutral | ✅ | [DOI](https://doi.org/10.1051/0004-6361/201629930) [arXiv](https://arxiv.org/abs/1611.03495) |
 | 2017 | [Inertial frames and breakthrough propulsion physics](2017-millis-inertial-frames/README.md) | Millis | Acta Astronautica 138, 85-94 | neutral |  | [DOI](https://doi.org/10.1016/j.actaastro.2017.05.028) |
 | 2017 | [MOND as a regime of quantum gravity](2017-smolin-mond-quantum-gravity/README.md) | Smolin | Physical Review D 96, 083523 | neutral | ✅ | [DOI](https://doi.org/10.1103/PhysRevD.96.083523) [arXiv](https://arxiv.org/abs/1704.00780) |
 | 2017 | [The Evolution of the Tully–Fisher Relation between z ∼ 2.3 and z ∼ 0.9 with KMOS3D](2017-ubler-tully-fisher-evolution/README.md) | Übler et al. | The Astrophysical Journal 842, 121 | neutral | ✅ | [DOI](https://doi.org/10.3847/1538-4357/aa7558) [arXiv](https://arxiv.org/abs/1703.04321) |
+| 2018 | [A catalogue of masses, structural parameters and velocity dispersion profiles of 112 Milky Way globular clusters](2018-baumgardt-globular-cluster-catalogue/README.md) | Baumgardt & Hilker | Monthly Notices of the Royal Astronomical Society 478(2), 1520-1557 | neutral | ✅ | [DOI](https://doi.org/10.1093/mnras/sty1057) [arXiv](https://arxiv.org/abs/1804.08359) |
 | 2018 | [Casimir effect and the uncertainty principle](2018-gine-casimir-uncertainty/README.md) | Giné | Modern Physics Letters A 33(24):1850140 | neutral |  | [DOI](https://doi.org/10.1142/S0217732318501407) |
 | 2018 | [Hawking effect and Unruh effect from the uncertainty principle](2018-gine-hawking-unruh-uncertainty/README.md) | Giné | EPL 121(1):10001 | neutral |  | [DOI](https://doi.org/10.1209/0295-5075/121/10001) |
 | 2019 | [Approaching the Dark Sector through a bounding curvature criterion](2018-hernandez-bounding-curvature/README.md) | Hernandez et al. | Monthly Notices of the Royal Astronomical Society 483(1):147 | neutral | ✅ | [DOI](https://doi.org/10.1093/mnras/sty3073) [arXiv](https://arxiv.org/abs/1705.06356) |
@@ -110,9 +116,10 @@ _16 sources._
 | 2026 | [MUSE-DARK III: The evolution of the radial acceleration relation at intermediate redshifts](2026-ciocan-muse-dark-rar/README.md) | Ciocan et al. | Astronomy & Astrophysics 709, L16 | neutral | ✅ | [DOI](https://doi.org/10.1051/0004-6361/202659230) [arXiv](https://arxiv.org/abs/2604.22613) |
 | 2026 | [A Quality Framework for Testing Gravity with Wide Binaries: No Evidence for MOND](2026-cookson-wide-binary-quality/README.md) | Cookson et al. | Monthly Notices of the Royal Astronomical Society 547(2), stag342 | neutral | ✅ | [DOI](https://doi.org/10.1093/mnras/stag342) [arXiv](https://arxiv.org/abs/2602.24035) |
 | 2026 | [The redshift evolution of a0 in MUSE-DARK is degenerate with the choice of stellar mass](2026-karpov-musedark-a0z-audit/README.md) | Karpov | Zenodo (preprint, v1) | neutral | ✅ | [DOI](https://doi.org/10.5281/zenodo.22278304) |
+| 2026 | [Improved constraints on modified Newtonian gravity from Cassini radio tracking data](2026-park-cassini-mond-constraints/README.md) | Park et al. | Physical Review D 114(2), 024066 | neutral | ✅ | [DOI](https://doi.org/10.1103/r7n8-kw38) [arXiv](https://arxiv.org/abs/2602.17884) |
 | 2026 | [Reproducibility package for “No strong redshift evolution of the radial acceleration scale out to z ≈ 2.5”](2026-sentina-a0z-rc100/README.md) | Sentina | Zenodo (reproducibility package v6.2; manuscript prepared for A&A) | neutral | ✅ | [DOI](https://doi.org/10.5281/zenodo.23442383) |
 
-_36 sources._
+_43 sources._
 
-_Total: 88 sources._
+_Total: 95 sources._
 <!-- END AUTO-INDEX -->

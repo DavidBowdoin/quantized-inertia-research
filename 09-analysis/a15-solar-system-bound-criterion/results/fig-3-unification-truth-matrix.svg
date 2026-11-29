@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" font-family="Helvetica, Arial, sans-serif" font-size="11">
+<rect width="880" height="430" fill="#ffffff"/>
+<text x="20" y="28" font-size="13.5" font-weight="bold" fill="#111">A15 Unification Matrix: Nine Candidate QI Formulations Across Four Hard Constraints</text>
+<text x="20" y="46" font-size="10.5" fill="#555">No single formulation passes all four independent constraints (E1 Planets, E2 SPARC, E3 Gaia DR3 WBs, E4 Outer GCs).</text>
+<text x="413.0" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#222">E1: Planets</text>
+<text x="509.0" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#222">E2: SPARC</text>
+<text x="605.0" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#222">E3: Gaia WBs</text>
+<text x="701.0" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#222">E4: Outer GCs</text>
+<text x="797.0" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#222">Score (/4)</text>
+<text x="353" y="103" text-anchor="end" font-size="10" font-weight="bold" fill="#222">C1: Authoritative QI Eq. 8 (local g_N, no gate)</text>
+<rect x="367" y="84" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="413.0" y="103" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="463" y="84" width="92" height="30" fill="#dcfce7" stroke="#cbd5e1" rx="4"/>
+<text x="509.0" y="103" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">PASS</text>
+<rect x="559" y="84" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="605.0" y="103" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="655" y="84" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="701.0" y="103" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="751" y="84" width="92" height="30" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="797.0" y="103" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">1/4</text>
+<text x="353" y="137" text-anchor="end" font-size="10" font-weight="bold" fill="#222">C2: Authoritative Additive QI (g_N + a_Q, no gate)</text>
+<rect x="367" y="118" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="413.0" y="137" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="463" y="118" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="509.0" y="137" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="559" y="118" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="605.0" y="137" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="655" y="118" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="701.0" y="137" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="751" y="118" width="92" height="30" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="797.0" y="137" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">0/4</text>
+<text x="353" y="171" text-anchor="end" font-size="10" font-weight="bold" fill="#222">C3: 2008 Unbound-Only (E &lt; 0 -&gt; Newton, editorial)</text>
+<rect x="367" y="152" width="92" height="30" fill="#dcfce7" stroke="#cbd5e1" rx="4"/>
+<text x="413.0" y="171" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">PASS</text>
+<rect x="463" y="152" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="509.0" y="171" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="559" y="152" width="92" height="30" fill="#dcfce7" stroke="#cbd5e1" rx="4"/>
+<text x="605.0" y="171" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">PASS</text>
+<rect x="655" y="152" width="92" height="30" fill="#dcfce7" stroke="#cbd5e1" rx="4"/>
+<text x="701.0" y="171" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">PASS</text>
+<rect x="751" y="152" width="92" height="30" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="797.0" y="171" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">3/4</text>
+<text x="353" y="205" text-anchor="end" font-size="10" font-weight="bold" fill="#222">C4: Editorial Step Gate (Newton for g_N &gt;= a_Q)</text>
+<rect x="367" y="186" width="92" height="30" fill="#dcfce7" stroke="#cbd5e1" rx="4"/>
+<text x="413.0" y="205" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">PASS</text>
+<rect x="463" y="186" width="92" height="30" fill="#dcfce7" stroke="#cbd5e1" rx="4"/>
+<text x="509.0" y="205" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">PASS</text>
+<rect x="559" y="186" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="605.0" y="205" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="655" y="186" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="701.0" y="205" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="751" y="186" width="92" height="30" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="797.0" y="205" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">2/4</text>
+<text x="353" y="239" text-anchor="end" font-size="10" font-weight="bold" fill="#222">C5: Editorial Smooth n=2 High-g_N Gate</text>
+<rect x="367" y="220" width="92" height="30" fill="#dcfce7" stroke="#cbd5e1" rx="4"/>
+<text x="413.0" y="239" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">PASS</text>
+<rect x="463" y="220" width="92" height="30" fill="#dcfce7" stroke="#cbd5e1" rx="4"/>
+<text x="509.0" y="239" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">PASS</text>
+<rect x="559" y="220" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="605.0" y="239" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="655" y="220" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="701.0" y="239" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="751" y="220" width="92" height="30" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="797.0" y="239" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">2/4</text>
+<text x="353" y="273" text-anchor="end" font-size="10" font-weight="bold" fill="#222">C6: Editorial Exponential RAR-Form High-g_N Gate</text>
+<rect x="367" y="254" width="92" height="30" fill="#dcfce7" stroke="#cbd5e1" rx="4"/>
+<text x="413.0" y="273" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">PASS</text>
+<rect x="463" y="254" width="92" height="30" fill="#dcfce7" stroke="#cbd5e1" rx="4"/>
+<text x="509.0" y="273" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">PASS</text>
+<rect x="559" y="254" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="605.0" y="273" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="655" y="254" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="701.0" y="273" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="751" y="254" width="92" height="30" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="797.0" y="273" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">2/4</text>
+<text x="353" y="307" text-anchor="end" font-size="10" font-weight="bold" fill="#222">C7: Combined Galactic Cap |a|+|a'| (no gate)</text>
+<rect x="367" y="288" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="413.0" y="307" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="463" y="288" width="92" height="30" fill="#dcfce7" stroke="#cbd5e1" rx="4"/>
+<text x="509.0" y="307" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">PASS</text>
+<rect x="559" y="288" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="605.0" y="307" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="655" y="288" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="701.0" y="307" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="751" y="288" width="92" height="30" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="797.0" y="307" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">1/4</text>
+<text x="353" y="341" text-anchor="end" font-size="10" font-weight="bold" fill="#222">C8: Editorial Hybrid (n=2 Gate + Galactic EFE)</text>
+<rect x="367" y="322" width="92" height="30" fill="#dcfce7" stroke="#cbd5e1" rx="4"/>
+<text x="413.0" y="341" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">PASS</text>
+<rect x="463" y="322" width="92" height="30" fill="#dcfce7" stroke="#cbd5e1" rx="4"/>
+<text x="509.0" y="341" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">PASS</text>
+<rect x="559" y="322" width="92" height="30" fill="#fef3c7" stroke="#cbd5e1" rx="4"/>
+<text x="605.0" y="341" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400e">MARG.*</text>
+<rect x="655" y="322" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="701.0" y="341" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="751" y="322" width="92" height="30" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="797.0" y="341" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">2/4*</text>
+<text x="353" y="375" text-anchor="end" font-size="10" font-weight="bold" fill="#222">C9: Editorial Non-Local (1 - e^2) + n=2 Gate</text>
+<rect x="367" y="356" width="92" height="30" fill="#dcfce7" stroke="#cbd5e1" rx="4"/>
+<text x="413.0" y="375" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">PASS</text>
+<rect x="463" y="356" width="92" height="30" fill="#dcfce7" stroke="#cbd5e1" rx="4"/>
+<text x="509.0" y="375" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">PASS</text>
+<rect x="559" y="356" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="605.0" y="375" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="655" y="356" width="92" height="30" fill="#fee2e2" stroke="#cbd5e1" rx="4"/>
+<text x="701.0" y="375" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
+<rect x="751" y="356" width="92" height="30" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
+<text x="797.0" y="375" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">2/4</text>
+<text x="20" y="416" font-size="9.5" fill="#555">*MARG.* on C8: gamma = g_tot/g_N = 1.19 sits ~1.2 sigma above A8 Gaia DR3 [-10.5,-10.0) E2 = 1.072 (3/4 non-excluded at 2 sigma; fails E4).</text>
+</svg>

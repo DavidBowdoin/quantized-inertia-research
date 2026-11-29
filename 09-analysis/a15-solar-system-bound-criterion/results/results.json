@@ -1,0 +1,2482 @@
+{
+  "analysis_id": "A15",
+  "constants": {
+    "theta_2017_m": 8.8e+26,
+    "a_Q_2017_ms2": 2.0426254062200399e-10,
+    "g_ext_sun_ms2": 2.32e-10
+  },
+  "data_sha256": {
+    "pearson2023_2310.01231.tar.gz": "d877602f6c9ff48989e88f3bc95d0b83be3330b88775916606f51c38110553ed"
+  },
+  "acceleration_prescriptions_audit": {
+    "per_component_floor_2026": {
+      "test_circular_accel_over_aQ": 10.0,
+      "radial_accel_anisotropy_fraction": 0.03165,
+      "spurious_transverse_accel_over_aQ": 0.5413,
+      "editorial_note": "Evaluating the QI floor independently on Cartesian components (20261112/20261118 dark-comets videos) breaks 3D rotational invariance on circular orbits."
+    },
+    "pairwise_interaction_2019_2024_2026": {
+      "alpha_cen_on_sun_g_newton_ms2": 1.585846646282572e-13,
+      "alpha_cen_on_sun_eq8_boosted_ms2": 5.693685589889165e-12,
+      "saturn_tidal_from_alpha_cen_newton_ms2": 1.0943923153767953e-17,
+      "saturn_tidal_from_alpha_cen_pairwise_eq8_ms2": 1.9638432025117288e-16,
+      "symmetric_mutual_accel_a_com_ms2": 9.514435013464632e-28,
+      "editorial_asymmetric_per_body_a_com_ms2": 2.0350861024084758e-11,
+      "editorial_asymmetric_single_orbit_apsidal_dv_ms": 154.79
+    },
+    "signed_no_modulus_2026": {
+      "mi_over_m_at_plus_10aQ": 0.9,
+      "mi_over_m_at_minus_10aQ": 1.1,
+      "editorial_note": "Dropping |a| (20260826 video) changes inertial mass under spatial reflection x -> -x."
+    },
+    "microscopic_jitter_scale_note": {
+      "earth_mantle_2000K_atom_accel_ms2": 2358399930492918.5,
+      "stellar_interior_4MK_ion_accel_ms2": 3.1148678327264975e+20
+    }
+  },
+  "solar_system": {
+    "candidates": {
+      "C1_qi_eq8_local": {
+        "label": "C1: Authoritative QI Eq. 8 (local g_N, no gate)",
+        "passes_inner_middle_ephemerides": false,
+        "saturn_delta_ar_ms2": 1.0213119032129618e-10,
+        "saturn_excess_vs_1e14": 10213.119032129618,
+        "saturn_excess_vs_3e14": 3404.373010709873,
+        "saturn_precession_arcsec_cy": -6.882779307047036,
+        "mars_delta_ar_ms2": 1.0213126826919998e-10,
+        "mars_excess_vs_folkner_8e14": 1276.6408533649997,
+        "mars_excess_vs_iorio_table2_7e15": 14590.181181314283,
+        "earth_delta_ar_ms2": 1.021312694315206e-10,
+        "llr_delta_ar_ms2": 1.0213126840117192e-10,
+        "pioneer_40au_delta_ar_ms2": 1.0212986317938259e-10,
+        "planets": [
+          {
+            "body": "Mercury",
+            "a_au": 0.387098,
+            "ecc": 0.20563,
+            "g_n_ms2": 0.03957482062100158,
+            "delta_ar_ms2": 1.0213127017921621e-10,
+            "bound_ar_ms2": 1e-13,
+            "excess_ratio_ar": 1021.3127017921621,
+            "precession_arcsec_cy": -1.359013045877851,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Iorio 2011 \u00a73.1 radar (Table 2 perihelion: 2e-13)"
+          },
+          {
+            "body": "Venus",
+            "a_au": 0.723332,
+            "ecc": 0.006772,
+            "g_n_ms2": 0.011334058576247003,
+            "delta_ar_ms2": 1.0213126985084925e-10,
+            "bound_ar_ms2": 2e-13,
+            "excess_ratio_ar": 510.65634925424627,
+            "precession_arcsec_cy": -1.8982508356403878,
+            "bound_precession_arcsec_cy": 0.004,
+            "bound_source": "Iorio 2011 \u00a73.1 radar/Magellan (Table 2: 3e-13)"
+          },
+          {
+            "body": "Earth",
+            "a_au": 1.0,
+            "ecc": 0.016709,
+            "g_n_ms2": 0.0059300835189571065,
+            "delta_ar_ms2": 1.021312694315206e-10,
+            "bound_ar_ms2": 7e-16,
+            "excess_ratio_ar": 145901.81347360084,
+            "precession_arcsec_cy": -2.2316911003014166,
+            "bound_precession_arcsec_cy": 1.9e-05,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08 perihelion)"
+          },
+          {
+            "body": "Mars",
+            "a_au": 1.523679,
+            "ecc": 0.093401,
+            "g_n_ms2": 0.0025543114259735603,
+            "delta_ar_ms2": 1.0213126826919998e-10,
+            "bound_ar_ms2": 8e-14,
+            "excess_ratio_ar": 1276.6408533649997,
+            "precession_arcsec_cy": -2.743082046840532,
+            "bound_precession_arcsec_cy": 0.0002,
+            "bound_source": "Folkner 2010 global DE fit (Iorio Table 2: 7e-15; \u00a73.1: 1e-15)"
+          },
+          {
+            "body": "Jupiter",
+            "a_au": 5.2044,
+            "ecc": 0.0489,
+            "g_n_ms2": 0.0002189371566584713,
+            "delta_ar_ms2": 1.0213124648956269e-10,
+            "bound_ar_ms2": 2e-12,
+            "excess_ratio_ar": 51.06562324478135,
+            "precession_arcsec_cy": -5.085808319028152,
+            "bound_precession_arcsec_cy": 0.04,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08/EPM2008 perihelion)"
+          },
+          {
+            "body": "Saturn",
+            "a_au": 9.53707,
+            "ecc": 0.054151,
+            "g_n_ms2": 6.519748895464646e-05,
+            "delta_ar_ms2": 1.0213119032129618e-10,
+            "bound_ar_ms2": 1e-14,
+            "excess_ratio_ar": 10213.119032129618,
+            "precession_arcsec_cy": -6.882779307047036,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Folkner 2010 / Iorio 2011 \u00a73.1 Cassini (Table 2: 3e-14)"
+          },
+          {
+            "body": "Uranus",
+            "a_au": 19.18916,
+            "ecc": 0.047168,
+            "g_n_ms2": 1.6104560673254796e-05,
+            "delta_ar_ms2": 1.0213094646685113e-10,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 2.553273661671278,
+            "precession_arcsec_cy": -9.76644025064318,
+            "bound_precession_arcsec_cy": 3.9,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Neptune",
+            "a_au": 30.06992,
+            "ecc": 0.008586,
+            "g_n_ms2": 6.558375289240664e-06,
+            "delta_ar_ms2": 1.0213047509639933e-10,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 2.5532618774099833,
+            "precession_arcsec_cy": -12.238778858045594,
+            "bound_precession_arcsec_cy": 5.4,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Pluto",
+            "a_au": 39.48212,
+            "ecc": 0.248828,
+            "g_n_ms2": 3.804169696243997e-06,
+            "delta_ar_ms2": 1.0212989937894996e-10,
+            "bound_ar_ms2": 3e-11,
+            "excess_ratio_ar": 3.404329979298332,
+            "precession_arcsec_cy": -13.583263470591433,
+            "bound_precession_arcsec_cy": 4.5,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          }
+        ]
+      },
+      "C2_qi_add_local": {
+        "label": "C2: Authoritative Additive QI (g_N + a_Q, no gate)",
+        "passes_inner_middle_ephemerides": false,
+        "saturn_delta_ar_ms2": 2.0426254062200399e-10,
+        "saturn_excess_vs_1e14": 20426.254062200398,
+        "saturn_excess_vs_3e14": 6808.7513540668,
+        "saturn_precession_arcsec_cy": -13.765580193051473,
+        "mars_delta_ar_ms2": 2.0426254062200399e-10,
+        "mars_excess_vs_folkner_8e14": 2553.2817577750498,
+        "mars_excess_vs_iorio_table2_7e15": 29180.36294600057,
+        "earth_delta_ar_ms2": 2.0426254062200399e-10,
+        "llr_delta_ar_ms2": 2.0426254062200399e-10,
+        "pioneer_40au_delta_ar_ms2": 2.0426254062200399e-10,
+        "planets": [
+          {
+            "body": "Mercury",
+            "a_au": 0.387098,
+            "ecc": 0.20563,
+            "g_n_ms2": 0.03957482062100158,
+            "delta_ar_ms2": 2.0426254062200399e-10,
+            "bound_ar_ms2": 1e-13,
+            "excess_ratio_ar": 2042.6254062200398,
+            "precession_arcsec_cy": -2.7180260988442977,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Iorio 2011 \u00a73.1 radar (Table 2 perihelion: 2e-13)"
+          },
+          {
+            "body": "Venus",
+            "a_au": 0.723332,
+            "ecc": 0.006772,
+            "g_n_ms2": 0.011334058576247003,
+            "delta_ar_ms2": 2.0426254062200399e-10,
+            "bound_ar_ms2": 2e-13,
+            "excess_ratio_ar": 1021.3127031100199,
+            "precession_arcsec_cy": -3.7965017054914583,
+            "bound_precession_arcsec_cy": 0.004,
+            "bound_source": "Iorio 2011 \u00a73.1 radar/Magellan (Table 2: 3e-13)"
+          },
+          {
+            "body": "Earth",
+            "a_au": 1.0,
+            "ecc": 0.016709,
+            "g_n_ms2": 0.0059300835189571065,
+            "delta_ar_ms2": 2.0426254062200399e-10,
+            "bound_ar_ms2": 7e-16,
+            "excess_ratio_ar": 291803.6294600057,
+            "precession_arcsec_cy": -4.463382277479109,
+            "bound_precession_arcsec_cy": 1.9e-05,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08 perihelion)"
+          },
+          {
+            "body": "Mars",
+            "a_au": 1.523679,
+            "ecc": 0.093401,
+            "g_n_ms2": 0.0025543114259735603,
+            "delta_ar_ms2": 2.0426254062200399e-10,
+            "bound_ar_ms2": 8e-14,
+            "excess_ratio_ar": 2553.2817577750498,
+            "precession_arcsec_cy": -5.486164313517582,
+            "bound_precession_arcsec_cy": 0.0002,
+            "bound_source": "Folkner 2010 global DE fit (Iorio Table 2: 7e-15; \u00a73.1: 1e-15)"
+          },
+          {
+            "body": "Jupiter",
+            "a_au": 5.2044,
+            "ecc": 0.0489,
+            "g_n_ms2": 0.0002189371566584713,
+            "delta_ar_ms2": 2.0426254062200399e-10,
+            "bound_ar_ms2": 2e-12,
+            "excess_ratio_ar": 102.131270311002,
+            "precession_arcsec_cy": -10.171621386320977,
+            "bound_precession_arcsec_cy": 0.04,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08/EPM2008 perihelion)"
+          },
+          {
+            "body": "Saturn",
+            "a_au": 9.53707,
+            "ecc": 0.054151,
+            "g_n_ms2": 6.519748895464646e-05,
+            "delta_ar_ms2": 2.0426254062200399e-10,
+            "bound_ar_ms2": 1e-14,
+            "excess_ratio_ar": 20426.254062200398,
+            "precession_arcsec_cy": -13.765580193051473,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Folkner 2010 / Iorio 2011 \u00a73.1 Cassini (Table 2: 3e-14)"
+          },
+          {
+            "body": "Uranus",
+            "a_au": 19.18916,
+            "ecc": 0.047168,
+            "g_n_ms2": 1.6104560673254796e-05,
+            "delta_ar_ms2": 2.0426254062200399e-10,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 5.1065635155501,
+            "precession_arcsec_cy": -19.533004442505923,
+            "bound_precession_arcsec_cy": 3.9,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Neptune",
+            "a_au": 30.06992,
+            "ecc": 0.008586,
+            "g_n_ms2": 6.558375289240664e-06,
+            "delta_ar_ms2": 2.0426254062200399e-10,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 5.1065635155501,
+            "precession_arcsec_cy": -24.477938900197756,
+            "bound_precession_arcsec_cy": 5.4,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Pluto",
+            "a_au": 39.48212,
+            "ecc": 0.248828,
+            "g_n_ms2": 3.804169696243997e-06,
+            "delta_ar_ms2": 2.0426254062200399e-10,
+            "bound_ar_ms2": 3e-11,
+            "excess_ratio_ar": 6.8087513540668,
+            "precession_arcsec_cy": -27.16726756361729,
+            "bound_precession_arcsec_cy": 4.5,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          }
+        ]
+      },
+      "C3_unbound_only": {
+        "label": "C3: 2008 Unbound-Only Exemption (E < 0 -> Newton, editorial step)",
+        "passes_inner_middle_ephemerides": true,
+        "saturn_delta_ar_ms2": 0.0,
+        "saturn_excess_vs_1e14": 0.0,
+        "saturn_excess_vs_3e14": 0.0,
+        "saturn_precession_arcsec_cy": 0.0,
+        "mars_delta_ar_ms2": 0.0,
+        "mars_excess_vs_folkner_8e14": 0.0,
+        "mars_excess_vs_iorio_table2_7e15": 0.0,
+        "earth_delta_ar_ms2": 0.0,
+        "llr_delta_ar_ms2": 0.0,
+        "pioneer_40au_delta_ar_ms2": 2.0426254062200399e-10,
+        "planets": [
+          {
+            "body": "Mercury",
+            "a_au": 0.387098,
+            "ecc": 0.20563,
+            "g_n_ms2": 0.03957482062100158,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 1e-13,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Iorio 2011 \u00a73.1 radar (Table 2 perihelion: 2e-13)"
+          },
+          {
+            "body": "Venus",
+            "a_au": 0.723332,
+            "ecc": 0.006772,
+            "g_n_ms2": 0.011334058576247003,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 2e-13,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 0.004,
+            "bound_source": "Iorio 2011 \u00a73.1 radar/Magellan (Table 2: 3e-13)"
+          },
+          {
+            "body": "Earth",
+            "a_au": 1.0,
+            "ecc": 0.016709,
+            "g_n_ms2": 0.0059300835189571065,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 7e-16,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 1.9e-05,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08 perihelion)"
+          },
+          {
+            "body": "Mars",
+            "a_au": 1.523679,
+            "ecc": 0.093401,
+            "g_n_ms2": 0.0025543114259735603,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 8e-14,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 0.0002,
+            "bound_source": "Folkner 2010 global DE fit (Iorio Table 2: 7e-15; \u00a73.1: 1e-15)"
+          },
+          {
+            "body": "Jupiter",
+            "a_au": 5.2044,
+            "ecc": 0.0489,
+            "g_n_ms2": 0.0002189371566584713,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 2e-12,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 0.04,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08/EPM2008 perihelion)"
+          },
+          {
+            "body": "Saturn",
+            "a_au": 9.53707,
+            "ecc": 0.054151,
+            "g_n_ms2": 6.519748895464646e-05,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 1e-14,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Folkner 2010 / Iorio 2011 \u00a73.1 Cassini (Table 2: 3e-14)"
+          },
+          {
+            "body": "Uranus",
+            "a_au": 19.18916,
+            "ecc": 0.047168,
+            "g_n_ms2": 1.6104560673254796e-05,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 3.9,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Neptune",
+            "a_au": 30.06992,
+            "ecc": 0.008586,
+            "g_n_ms2": 6.558375289240664e-06,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 5.4,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Pluto",
+            "a_au": 39.48212,
+            "ecc": 0.248828,
+            "g_n_ms2": 3.804169696243997e-06,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 3e-11,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 4.5,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          }
+        ]
+      },
+      "C4_step_gate_aQ": {
+        "label": "C4: Editorial Step Gate (Newton for g_N >= a_Q)",
+        "passes_inner_middle_ephemerides": true,
+        "saturn_delta_ar_ms2": 0.0,
+        "saturn_excess_vs_1e14": 0.0,
+        "saturn_excess_vs_3e14": 0.0,
+        "saturn_precession_arcsec_cy": 0.0,
+        "mars_delta_ar_ms2": 0.0,
+        "mars_excess_vs_folkner_8e14": 0.0,
+        "mars_excess_vs_iorio_table2_7e15": 0.0,
+        "earth_delta_ar_ms2": 0.0,
+        "llr_delta_ar_ms2": 0.0,
+        "pioneer_40au_delta_ar_ms2": 0.0,
+        "planets": [
+          {
+            "body": "Mercury",
+            "a_au": 0.387098,
+            "ecc": 0.20563,
+            "g_n_ms2": 0.03957482062100158,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 1e-13,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Iorio 2011 \u00a73.1 radar (Table 2 perihelion: 2e-13)"
+          },
+          {
+            "body": "Venus",
+            "a_au": 0.723332,
+            "ecc": 0.006772,
+            "g_n_ms2": 0.011334058576247003,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 2e-13,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 0.004,
+            "bound_source": "Iorio 2011 \u00a73.1 radar/Magellan (Table 2: 3e-13)"
+          },
+          {
+            "body": "Earth",
+            "a_au": 1.0,
+            "ecc": 0.016709,
+            "g_n_ms2": 0.0059300835189571065,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 7e-16,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 1.9e-05,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08 perihelion)"
+          },
+          {
+            "body": "Mars",
+            "a_au": 1.523679,
+            "ecc": 0.093401,
+            "g_n_ms2": 0.0025543114259735603,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 8e-14,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 0.0002,
+            "bound_source": "Folkner 2010 global DE fit (Iorio Table 2: 7e-15; \u00a73.1: 1e-15)"
+          },
+          {
+            "body": "Jupiter",
+            "a_au": 5.2044,
+            "ecc": 0.0489,
+            "g_n_ms2": 0.0002189371566584713,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 2e-12,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 0.04,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08/EPM2008 perihelion)"
+          },
+          {
+            "body": "Saturn",
+            "a_au": 9.53707,
+            "ecc": 0.054151,
+            "g_n_ms2": 6.519748895464646e-05,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 1e-14,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Folkner 2010 / Iorio 2011 \u00a73.1 Cassini (Table 2: 3e-14)"
+          },
+          {
+            "body": "Uranus",
+            "a_au": 19.18916,
+            "ecc": 0.047168,
+            "g_n_ms2": 1.6104560673254796e-05,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 3.9,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Neptune",
+            "a_au": 30.06992,
+            "ecc": 0.008586,
+            "g_n_ms2": 6.558375289240664e-06,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 5.4,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Pluto",
+            "a_au": 39.48212,
+            "ecc": 0.248828,
+            "g_n_ms2": 3.804169696243997e-06,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 3e-11,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 4.5,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          }
+        ]
+      },
+      "C5_smooth_n2_gate": {
+        "label": "C5: Editorial Smooth n=2 High-g_N Gate",
+        "passes_inner_middle_ephemerides": true,
+        "saturn_delta_ar_ms2": 1.5998770109929496e-16,
+        "saturn_excess_vs_1e14": 0.015998770109929495,
+        "saturn_excess_vs_3e14": 0.005332923369976499,
+        "saturn_precession_arcsec_cy": -2.1579463448799785e-05,
+        "mars_delta_ar_ms2": 4.083604007433548e-18,
+        "mars_excess_vs_folkner_8e14": 5.104505009291935e-05,
+        "mars_excess_vs_iorio_table2_7e15": 0.0005833720010619354,
+        "earth_delta_ar_ms2": 1.758962810893659e-18,
+        "llr_delta_ar_ms2": 3.8196601651237916e-18,
+        "pioneer_40au_delta_ar_ms2": 2.814340494224296e-15,
+        "planets": [
+          {
+            "body": "Mercury",
+            "a_au": 0.387098,
+            "ecc": 0.20563,
+            "g_n_ms2": 0.03957482062100158,
+            "delta_ar_ms2": 2.6357153896494325e-19,
+            "bound_ar_ms2": 1e-13,
+            "excess_ratio_ar": 2.6357153896494323e-06,
+            "precession_arcsec_cy": -7.088595585914843e-09,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Iorio 2011 \u00a73.1 radar (Table 2 perihelion: 2e-13)"
+          },
+          {
+            "body": "Venus",
+            "a_au": 0.723332,
+            "ecc": 0.006772,
+            "g_n_ms2": 0.011334058576247003,
+            "delta_ar_ms2": 9.203054938500997e-19,
+            "bound_ar_ms2": 2e-13,
+            "excess_ratio_ar": 4.6015274692504985e-06,
+            "precession_arcsec_cy": -3.421069202761691e-08,
+            "bound_precession_arcsec_cy": 0.004,
+            "bound_source": "Iorio 2011 \u00a73.1 radar/Magellan (Table 2: 3e-13)"
+          },
+          {
+            "body": "Earth",
+            "a_au": 1.0,
+            "ecc": 0.016709,
+            "g_n_ms2": 0.0059300835189571065,
+            "delta_ar_ms2": 1.758962810893659e-18,
+            "bound_ar_ms2": 7e-16,
+            "excess_ratio_ar": 0.00251280401556237,
+            "precession_arcsec_cy": -7.687627294896173e-08,
+            "bound_precession_arcsec_cy": 1.9e-05,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08 perihelion)"
+          },
+          {
+            "body": "Mars",
+            "a_au": 1.523679,
+            "ecc": 0.093401,
+            "g_n_ms2": 0.0025543114259735603,
+            "delta_ar_ms2": 4.083604007433548e-18,
+            "bound_ar_ms2": 8e-14,
+            "excess_ratio_ar": 5.104505009291935e-05,
+            "precession_arcsec_cy": -2.1983651761271016e-07,
+            "bound_precession_arcsec_cy": 0.0002,
+            "bound_source": "Folkner 2010 global DE fit (Iorio Table 2: 7e-15; \u00a73.1: 1e-15)"
+          },
+          {
+            "body": "Jupiter",
+            "a_au": 5.2044,
+            "ecc": 0.0489,
+            "g_n_ms2": 0.0002189371566584713,
+            "delta_ar_ms2": 4.7642878598295505e-17,
+            "bound_ar_ms2": 2e-12,
+            "excess_ratio_ar": 2.3821439299147753e-05,
+            "precession_arcsec_cy": -4.747762557472442e-06,
+            "bound_precession_arcsec_cy": 0.04,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08/EPM2008 perihelion)"
+          },
+          {
+            "body": "Saturn",
+            "a_au": 9.53707,
+            "ecc": 0.054151,
+            "g_n_ms2": 6.519748895464646e-05,
+            "delta_ar_ms2": 1.5998770109929496e-16,
+            "bound_ar_ms2": 1e-14,
+            "excess_ratio_ar": 0.015998770109929495,
+            "precession_arcsec_cy": -2.1579463448799785e-05,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Folkner 2010 / Iorio 2011 \u00a73.1 Cassini (Table 2: 3e-14)"
+          },
+          {
+            "body": "Uranus",
+            "a_au": 19.18916,
+            "ecc": 0.047168,
+            "g_n_ms2": 1.6104560673254796e-05,
+            "delta_ar_ms2": 6.476920784329346e-16,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 1.6192301960823367e-05,
+            "precession_arcsec_cy": -0.0001239425394719239,
+            "bound_precession_arcsec_cy": 3.9,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Neptune",
+            "a_au": 30.06992,
+            "ecc": 0.008586,
+            "g_n_ms2": 6.558375289240664e-06,
+            "delta_ar_ms2": 1.5904543292386562e-15,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 3.976135823096641e-05,
+            "precession_arcsec_cy": -0.00038119335297796635,
+            "bound_precession_arcsec_cy": 5.4,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Pluto",
+            "a_au": 39.48212,
+            "ecc": 0.248828,
+            "g_n_ms2": 3.804169696243997e-06,
+            "delta_ar_ms2": 2.741937714913283e-15,
+            "bound_ar_ms2": 3e-11,
+            "excess_ratio_ar": 9.139792383044277e-05,
+            "precession_arcsec_cy": -0.0007406545422465594,
+            "bound_precession_arcsec_cy": 4.5,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          }
+        ]
+      },
+      "C6_exp_rar_gate": {
+        "label": "C6: Editorial Exponential High-g_N Gate (RAR-form at a_Q)",
+        "passes_inner_middle_ephemerides": true,
+        "saturn_delta_ar_ms2": 0.0,
+        "saturn_excess_vs_1e14": 0.0,
+        "saturn_excess_vs_3e14": 0.0,
+        "saturn_precession_arcsec_cy": 0.0,
+        "mars_delta_ar_ms2": 0.0,
+        "mars_excess_vs_folkner_8e14": 0.0,
+        "mars_excess_vs_iorio_table2_7e15": 0.0,
+        "earth_delta_ar_ms2": 0.0,
+        "llr_delta_ar_ms2": 0.0,
+        "pioneer_40au_delta_ar_ms2": 1.170403064203619e-64,
+        "planets": [
+          {
+            "body": "Mercury",
+            "a_au": 0.387098,
+            "ecc": 0.20563,
+            "g_n_ms2": 0.03957482062100158,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 1e-13,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Iorio 2011 \u00a73.1 radar (Table 2 perihelion: 2e-13)"
+          },
+          {
+            "body": "Venus",
+            "a_au": 0.723332,
+            "ecc": 0.006772,
+            "g_n_ms2": 0.011334058576247003,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 2e-13,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 0.004,
+            "bound_source": "Iorio 2011 \u00a73.1 radar/Magellan (Table 2: 3e-13)"
+          },
+          {
+            "body": "Earth",
+            "a_au": 1.0,
+            "ecc": 0.016709,
+            "g_n_ms2": 0.0059300835189571065,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 7e-16,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 1.9e-05,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08 perihelion)"
+          },
+          {
+            "body": "Mars",
+            "a_au": 1.523679,
+            "ecc": 0.093401,
+            "g_n_ms2": 0.0025543114259735603,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 8e-14,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 0.0002,
+            "bound_source": "Folkner 2010 global DE fit (Iorio Table 2: 7e-15; \u00a73.1: 1e-15)"
+          },
+          {
+            "body": "Jupiter",
+            "a_au": 5.2044,
+            "ecc": 0.0489,
+            "g_n_ms2": 0.0002189371566584713,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 2e-12,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 0.04,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08/EPM2008 perihelion)"
+          },
+          {
+            "body": "Saturn",
+            "a_au": 9.53707,
+            "ecc": 0.054151,
+            "g_n_ms2": 6.519748895464646e-05,
+            "delta_ar_ms2": 0.0,
+            "bound_ar_ms2": 1e-14,
+            "excess_ratio_ar": 0.0,
+            "precession_arcsec_cy": 0.0,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Folkner 2010 / Iorio 2011 \u00a73.1 Cassini (Table 2: 3e-14)"
+          },
+          {
+            "body": "Uranus",
+            "a_au": 19.18916,
+            "ecc": 0.047168,
+            "g_n_ms2": 1.6104560673254796e-05,
+            "delta_ar_ms2": 1.8274247522783302e-127,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 4.568561880695826e-117,
+            "precession_arcsec_cy": -1.2266616479413158e-110,
+            "bound_precession_arcsec_cy": 3.9,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Neptune",
+            "a_au": 30.06992,
+            "ecc": 0.008586,
+            "g_n_ms2": 6.558375289240664e-06,
+            "delta_ar_ms2": 9.939402103373686e-84,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 2.4848505258434216e-73,
+            "precession_arcsec_cy": -1.3972224812420555e-70,
+            "bound_precession_arcsec_cy": 5.4,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Pluto",
+            "a_au": 39.48212,
+            "ecc": 0.248828,
+            "g_n_ms2": 3.804169696243997e-06,
+            "delta_ar_ms2": 2.052638111832803e-65,
+            "bound_ar_ms2": 3e-11,
+            "excess_ratio_ar": 6.842127039442677e-55,
+            "precession_arcsec_cy": -4.788972317645846e-43,
+            "bound_precession_arcsec_cy": 4.5,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          }
+        ]
+      },
+      "C7_galactic_r1_nogate": {
+        "label": "C7: Combined Galactic Cap (a + g_ext, no high-g_N gate)",
+        "passes_inner_middle_ephemerides": false,
+        "saturn_delta_ar_ms2": 2.0426117383287004e-10,
+        "saturn_excess_vs_1e14": 20426.117383287004,
+        "saturn_excess_vs_3e14": 6808.705794429002,
+        "saturn_precession_arcsec_cy": -13.765395838694953,
+        "mars_delta_ar_ms2": 2.0426250573507844e-10,
+        "mars_excess_vs_folkner_8e14": 2553.2813216884806,
+        "mars_excess_vs_iorio_table2_7e15": 29180.357962154063,
+        "earth_delta_ar_ms2": 2.0426252559488255e-10,
+        "llr_delta_ar_ms2": 2.0426250798999517e-10,
+        "pioneer_40au_delta_ar_ms2": 2.0423850137939142e-10,
+        "planets": [
+          {
+            "body": "Mercury",
+            "a_au": 0.387098,
+            "ecc": 0.20563,
+            "g_n_ms2": 0.03957482062100158,
+            "delta_ar_ms2": 2.0426253837026683e-10,
+            "bound_ar_ms2": 1e-13,
+            "excess_ratio_ar": 2042.6253837026682,
+            "precession_arcsec_cy": -2.7180260382852026,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Iorio 2011 \u00a73.1 radar (Table 2 perihelion: 2e-13)"
+          },
+          {
+            "body": "Venus",
+            "a_au": 0.723332,
+            "ecc": 0.006772,
+            "g_n_ms2": 0.011334058576247003,
+            "delta_ar_ms2": 2.0426253275967563e-10,
+            "bound_ar_ms2": 2e-13,
+            "excess_ratio_ar": 1021.3126637983781,
+            "precession_arcsec_cy": -3.796501413223644,
+            "bound_precession_arcsec_cy": 0.004,
+            "bound_source": "Iorio 2011 \u00a73.1 radar/Magellan (Table 2: 3e-13)"
+          },
+          {
+            "body": "Earth",
+            "a_au": 1.0,
+            "ecc": 0.016709,
+            "g_n_ms2": 0.0059300835189571065,
+            "delta_ar_ms2": 2.0426252559488255e-10,
+            "bound_ar_ms2": 7e-16,
+            "excess_ratio_ar": 291803.60799268936,
+            "precession_arcsec_cy": -4.463381620711934,
+            "bound_precession_arcsec_cy": 1.9e-05,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08 perihelion)"
+          },
+          {
+            "body": "Mars",
+            "a_au": 1.523679,
+            "ecc": 0.093401,
+            "g_n_ms2": 0.0025543114259735603,
+            "delta_ar_ms2": 2.0426250573507844e-10,
+            "bound_ar_ms2": 8e-14,
+            "excess_ratio_ar": 2553.2813216884806,
+            "precession_arcsec_cy": -5.486162435416956,
+            "bound_precession_arcsec_cy": 0.0002,
+            "bound_source": "Folkner 2010 global DE fit (Iorio Table 2: 7e-15; \u00a73.1: 1e-15)"
+          },
+          {
+            "body": "Jupiter",
+            "a_au": 5.2044,
+            "ecc": 0.0489,
+            "g_n_ms2": 0.0002189371566584713,
+            "delta_ar_ms2": 2.0426213360185456e-10,
+            "bound_ar_ms2": 2e-12,
+            "excess_ratio_ar": 102.13106680092729,
+            "precession_arcsec_cy": -10.171580825543996,
+            "bound_precession_arcsec_cy": 0.04,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08/EPM2008 perihelion)"
+          },
+          {
+            "body": "Saturn",
+            "a_au": 9.53707,
+            "ecc": 0.054151,
+            "g_n_ms2": 6.519748895464646e-05,
+            "delta_ar_ms2": 2.0426117383287004e-10,
+            "bound_ar_ms2": 1e-14,
+            "excess_ratio_ar": 20426.117383287004,
+            "precession_arcsec_cy": -13.765395838694953,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Folkner 2010 / Iorio 2011 \u00a73.1 Cassini (Table 2: 3e-14)"
+          },
+          {
+            "body": "Uranus",
+            "a_au": 19.18916,
+            "ecc": 0.047168,
+            "g_n_ms2": 1.6104560673254796e-05,
+            "delta_ar_ms2": 2.0425700749678194e-10,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 5.106425187419549,
+            "precession_arcsec_cy": -19.531945643327692,
+            "bound_precession_arcsec_cy": 3.9,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Neptune",
+            "a_au": 30.06992,
+            "ecc": 0.008586,
+            "g_n_ms2": 6.558375289240664e-06,
+            "delta_ar_ms2": 2.042489544228496e-10,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 5.106223860571241,
+            "precession_arcsec_cy": -24.474682776598527,
+            "bound_precession_arcsec_cy": 5.4,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Pluto",
+            "a_au": 39.48212,
+            "ecc": 0.248828,
+            "g_n_ms2": 3.804169696243997e-06,
+            "delta_ar_ms2": 2.0423911971786143e-10,
+            "bound_ar_ms2": 3e-11,
+            "excess_ratio_ar": 6.8079706572620475,
+            "precession_arcsec_cy": -27.160941744042095,
+            "bound_precession_arcsec_cy": 4.5,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          }
+        ]
+      },
+      "C8_hybrid_n2_efe": {
+        "label": "C8: Editorial Hybrid (n=2 High-g_N Gate + Galactic EFE Cap)",
+        "passes_inner_middle_ephemerides": true,
+        "saturn_delta_ar_ms2": 1.5998770109790748e-16,
+        "saturn_excess_vs_1e14": 0.01599877010979075,
+        "saturn_excess_vs_3e14": 0.0053329233699302495,
+        "saturn_precession_arcsec_cy": -2.157946344842167e-05,
+        "mars_delta_ar_ms2": 4.083604007433526e-18,
+        "mars_excess_vs_folkner_8e14": 5.104505009291907e-05,
+        "mars_excess_vs_iorio_table2_7e15": 0.0005833720010619322,
+        "earth_delta_ar_ms2": 1.758962810893657e-18,
+        "llr_delta_ar_ms2": 3.819660165123772e-18,
+        "pioneer_40au_delta_ar_ms2": 2.814340486671707e-15,
+        "planets": [
+          {
+            "body": "Mercury",
+            "a_au": 0.387098,
+            "ecc": 0.20563,
+            "g_n_ms2": 0.03957482062100158,
+            "delta_ar_ms2": 2.6357153896494325e-19,
+            "bound_ar_ms2": 1e-13,
+            "excess_ratio_ar": 2.6357153896494323e-06,
+            "precession_arcsec_cy": -7.088595585914843e-09,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Iorio 2011 \u00a73.1 radar (Table 2 perihelion: 2e-13)"
+          },
+          {
+            "body": "Venus",
+            "a_au": 0.723332,
+            "ecc": 0.006772,
+            "g_n_ms2": 0.011334058576247003,
+            "delta_ar_ms2": 9.203054938500995e-19,
+            "bound_ar_ms2": 2e-13,
+            "excess_ratio_ar": 4.601527469250498e-06,
+            "precession_arcsec_cy": -3.421069202761683e-08,
+            "bound_precession_arcsec_cy": 0.004,
+            "bound_source": "Iorio 2011 \u00a73.1 radar/Magellan (Table 2: 3e-13)"
+          },
+          {
+            "body": "Earth",
+            "a_au": 1.0,
+            "ecc": 0.016709,
+            "g_n_ms2": 0.0059300835189571065,
+            "delta_ar_ms2": 1.758962810893657e-18,
+            "bound_ar_ms2": 7e-16,
+            "excess_ratio_ar": 0.0025128040155623674,
+            "precession_arcsec_cy": -7.687627294896162e-08,
+            "bound_precession_arcsec_cy": 1.9e-05,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08 perihelion)"
+          },
+          {
+            "body": "Mars",
+            "a_au": 1.523679,
+            "ecc": 0.093401,
+            "g_n_ms2": 0.0025543114259735603,
+            "delta_ar_ms2": 4.083604007433526e-18,
+            "bound_ar_ms2": 8e-14,
+            "excess_ratio_ar": 5.104505009291907e-05,
+            "precession_arcsec_cy": -2.1983651761270762e-07,
+            "bound_precession_arcsec_cy": 0.0002,
+            "bound_source": "Folkner 2010 global DE fit (Iorio Table 2: 7e-15; \u00a73.1: 1e-15)"
+          },
+          {
+            "body": "Jupiter",
+            "a_au": 5.2044,
+            "ecc": 0.0489,
+            "g_n_ms2": 0.0002189371566584713,
+            "delta_ar_ms2": 4.7642878598258866e-17,
+            "bound_ar_ms2": 2e-12,
+            "excess_ratio_ar": 2.3821439299129433e-05,
+            "precession_arcsec_cy": -4.747762557465079e-06,
+            "bound_precession_arcsec_cy": 0.04,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08/EPM2008 perihelion)"
+          },
+          {
+            "body": "Saturn",
+            "a_au": 9.53707,
+            "ecc": 0.054151,
+            "g_n_ms2": 6.519748895464646e-05,
+            "delta_ar_ms2": 1.5998770109790748e-16,
+            "bound_ar_ms2": 1e-14,
+            "excess_ratio_ar": 0.01599877010979075,
+            "precession_arcsec_cy": -2.157946344842167e-05,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Folkner 2010 / Iorio 2011 \u00a73.1 Cassini (Table 2: 3e-14)"
+          },
+          {
+            "body": "Uranus",
+            "a_au": 19.18916,
+            "ecc": 0.047168,
+            "g_n_ms2": 1.6104560673254796e-05,
+            "delta_ar_ms2": 6.4769207834087435e-16,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 1.619230195852186e-05,
+            "precession_arcsec_cy": -0.00012394253943641604,
+            "bound_precession_arcsec_cy": 3.9,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Neptune",
+            "a_au": 30.06992,
+            "ecc": 0.008586,
+            "g_n_ms2": 6.558375289240664e-06,
+            "delta_ar_ms2": 1.5904543278755507e-15,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 3.976135819688877e-05,
+            "precession_arcsec_cy": -0.0003811933523243912,
+            "bound_precession_arcsec_cy": 5.4,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Pluto",
+            "a_au": 39.48212,
+            "ecc": 0.248828,
+            "g_n_ms2": 3.804169696243997e-06,
+            "delta_ar_ms2": 2.7419377079287283e-15,
+            "bound_ar_ms2": 3e-11,
+            "excess_ratio_ar": 9.139792359762428e-05,
+            "precession_arcsec_cy": -0.0007406545376411993,
+            "bound_precession_arcsec_cy": 4.5,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          }
+        ]
+      },
+      "C9_nonlocal_ecc_n2": {
+        "label": "C9: Editorial Non-Local Eccentricity + n=2 Gate",
+        "passes_inner_middle_ephemerides": true,
+        "saturn_delta_ar_ms2": 1.5951856423558206e-16,
+        "saturn_excess_vs_1e14": 0.015951856423558206,
+        "saturn_excess_vs_3e14": 0.005317285474519403,
+        "saturn_precession_arcsec_cy": -2.1516185323460295e-05,
+        "mars_delta_ar_ms2": 4.047979680037149e-18,
+        "mars_excess_vs_folkner_8e14": 5.059974600046436e-05,
+        "mars_excess_vs_iorio_table2_7e15": 0.0005782828114338784,
+        "earth_delta_ar_ms2": 1.758471724868632e-18,
+        "llr_delta_ar_ms2": 3.8081476711895076e-18,
+        "pioneer_40au_delta_ar_ms2": 2.814340494224296e-15,
+        "planets": [
+          {
+            "body": "Mercury",
+            "a_au": 0.387098,
+            "ecc": 0.20563,
+            "g_n_ms2": 0.03957482062100158,
+            "delta_ar_ms2": 2.5242675989988306e-19,
+            "bound_ar_ms2": 1e-13,
+            "excess_ratio_ar": 2.5242675989988307e-06,
+            "precession_arcsec_cy": -6.788863558713342e-09,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Iorio 2011 \u00a73.1 radar (Table 2 perihelion: 2e-13)"
+          },
+          {
+            "body": "Venus",
+            "a_au": 0.723332,
+            "ecc": 0.006772,
+            "g_n_ms2": 0.011334058576247003,
+            "delta_ar_ms2": 9.202632886548766e-19,
+            "bound_ar_ms2": 2e-13,
+            "excess_ratio_ar": 4.601316443274383e-06,
+            "precession_arcsec_cy": -3.420912312582785e-08,
+            "bound_precession_arcsec_cy": 0.004,
+            "bound_source": "Iorio 2011 \u00a73.1 radar/Magellan (Table 2: 3e-13)"
+          },
+          {
+            "body": "Earth",
+            "a_au": 1.0,
+            "ecc": 0.016709,
+            "g_n_ms2": 0.0059300835189571065,
+            "delta_ar_ms2": 1.758471724868632e-18,
+            "bound_ar_ms2": 7e-16,
+            "excess_ratio_ar": 0.0025121024640980456,
+            "precession_arcsec_cy": -7.685480980996425e-08,
+            "bound_precession_arcsec_cy": 1.9e-05,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08 perihelion)"
+          },
+          {
+            "body": "Mars",
+            "a_au": 1.523679,
+            "ecc": 0.093401,
+            "g_n_ms2": 0.0025543114259735603,
+            "delta_ar_ms2": 4.047979680037149e-18,
+            "bound_ar_ms2": 8e-14,
+            "excess_ratio_ar": 5.059974600046436e-05,
+            "precession_arcsec_cy": -2.1791871949544338e-07,
+            "bound_precession_arcsec_cy": 0.0002,
+            "bound_source": "Folkner 2010 global DE fit (Iorio Table 2: 7e-15; \u00a73.1: 1e-15)"
+          },
+          {
+            "body": "Jupiter",
+            "a_au": 5.2044,
+            "ecc": 0.0489,
+            "g_n_ms2": 0.0002189371566584713,
+            "delta_ar_ms2": 4.7528954470562514e-17,
+            "bound_ar_ms2": 2e-12,
+            "excess_ratio_ar": 2.3764477235281256e-05,
+            "precession_arcsec_cy": -4.7364096601673966e-06,
+            "bound_precession_arcsec_cy": 0.04,
+            "bound_source": "Iorio 2011 Table 2 (INPOP08/EPM2008 perihelion)"
+          },
+          {
+            "body": "Saturn",
+            "a_au": 9.53707,
+            "ecc": 0.054151,
+            "g_n_ms2": 6.519748895464646e-05,
+            "delta_ar_ms2": 1.5951856423558206e-16,
+            "bound_ar_ms2": 1e-14,
+            "excess_ratio_ar": 0.015951856423558206,
+            "precession_arcsec_cy": -2.1516185323460295e-05,
+            "bound_precession_arcsec_cy": 0.002,
+            "bound_source": "Folkner 2010 / Iorio 2011 \u00a73.1 Cassini (Table 2: 3e-14)"
+          },
+          {
+            "body": "Uranus",
+            "a_au": 19.18916,
+            "ecc": 0.047168,
+            "g_n_ms2": 1.6104560673254796e-05,
+            "delta_ar_ms2": 6.462510799979993e-16,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 1.615627699994998e-05,
+            "precession_arcsec_cy": -0.0001236667896035263,
+            "bound_precession_arcsec_cy": 3.9,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Neptune",
+            "a_au": 30.06992,
+            "ecc": 0.008586,
+            "g_n_ms2": 6.558375289240664e-06,
+            "delta_ar_ms2": 1.5903370819061815e-15,
+            "bound_ar_ms2": 4e-11,
+            "excess_ratio_ar": 3.975842704765454e-05,
+            "precession_arcsec_cy": -0.00038116525163424733,
+            "bound_precession_arcsec_cy": 5.4,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          },
+          {
+            "body": "Pluto",
+            "a_au": 39.48212,
+            "ecc": 0.248828,
+            "g_n_ms2": 3.804169696243997e-06,
+            "delta_ar_ms2": 2.5721696171225496e-15,
+            "bound_ar_ms2": 3e-11,
+            "excess_ratio_ar": 8.573898723741832e-05,
+            "precession_arcsec_cy": -0.0006947966396802076,
+            "bound_precession_arcsec_cy": 4.5,
+            "bound_source": "Iorio 2011 Table 2 (\u00a73.2)"
+          }
+        ]
+      }
+    },
+    "cassini_q2_diagnostic": {
+      "de440_measured_q2_s2": 1.6e-27,
+      "de440_sigma_q2_s2": 1.8e-27,
+      "de440_95pct_abs_bound_s2": 5.2e-27,
+      "qi_modified_inertia_uniform_gext_q2_s2": 0.0,
+      "mond_qumond_published_range_q2_s2": [
+        2.1e-26,
+        4.1e-26
+      ],
+      "n_min_smooth_gate_saturn_iorio_3e14": 1.6044,
+      "n_min_smooth_gate_saturn_folkner_1e14": 1.6871,
+      "note": "Park et al. (2026) bound a direction-dependent Galactic quadrupole (propto r), excluding AQUAL/QUMOND modified gravity while uniform-fall modified inertia gives Q_2 = 0; radial monopole offsets are bounded separately by Iorio (2011) and Folkner (2010)."
+    }
+  },
+  "proxima_centauri": {
+    "kervella_2017_observed": {
+      "d_3d_au": 12947.0,
+      "v_obs_3d_kms": 0.273,
+      "v_obs_err_kms": 0.049,
+      "v_newton_escape_kms": 0.5447,
+      "z_obs_below_newton_escape": -5.41,
+      "kervella_newtonian_fitted_a_au": 8700.0,
+      "kervella_newtonian_fitted_ecc": 0.5,
+      "mcculloch_2024_deep_eq6_15kau_kms": 0.4825,
+      "z_mcculloch_2024_circ_vs_kervella": 4.28,
+      "mcculloch_2024_cited_anosova_v_kms": 0.53,
+      "mcculloch_2024_cited_anosova_err_kms": 0.14
+    },
+    "candidates": {
+      "C1_qi_eq8_local": {
+        "v_circ_12p95kau_kms": 0.533,
+        "z_circ_vs_kervella": 5.31,
+        "self_consistent_apastron_ecc_for_0p273kms": 0.605
+      },
+      "C2_qi_add_local": {
+        "v_circ_12p95kau_kms": 0.7375,
+        "z_circ_vs_kervella": 9.48,
+        "self_consistent_apastron_ecc_for_0p273kms": 0.671
+      },
+      "C3_unbound_only": {
+        "v_circ_12p95kau_kms": 0.3852,
+        "z_circ_vs_kervella": 2.29,
+        "self_consistent_apastron_ecc_for_0p273kms": 0.498
+      },
+      "C4_step_gate_aQ": {
+        "v_circ_12p95kau_kms": 0.4922,
+        "z_circ_vs_kervella": 4.47,
+        "self_consistent_apastron_ecc_for_0p273kms": 0.532
+      },
+      "C5_smooth_n2_gate": {
+        "v_circ_12p95kau_kms": 0.5004,
+        "z_circ_vs_kervella": 4.64,
+        "self_consistent_apastron_ecc_for_0p273kms": 0.558
+      },
+      "C6_exp_rar_gate": {
+        "v_circ_12p95kau_kms": 0.5692,
+        "z_circ_vs_kervella": 6.04,
+        "self_consistent_apastron_ecc_for_0p273kms": 0.627
+      },
+      "C7_galactic_r1_nogate": {
+        "v_circ_12p95kau_kms": 0.484,
+        "z_circ_vs_kervella": 4.31,
+        "self_consistent_apastron_ecc_for_0p273kms": 0.606
+      },
+      "C8_hybrid_n2_efe": {
+        "v_circ_12p95kau_kms": 0.4194,
+        "z_circ_vs_kervella": 2.99,
+        "self_consistent_apastron_ecc_for_0p273kms": 0.533
+      },
+      "C9_nonlocal_ecc_n2": {
+        "v_circ_12p95kau_kms": 0.5004,
+        "z_circ_vs_kervella": 4.64,
+        "self_consistent_apastron_ecc_for_0p273kms": 0.548
+      }
+    }
+  },
+  "trapezium_jumbos": {
+    "n_pairs": 42,
+    "n_below_aQ_fig1a_2GM_r2": 6,
+    "names_below_aQ_even_with_plus50pct_bar": [
+      "JuMBO 1",
+      "JuMBO 10"
+    ],
+    "n_below_aQ_even_with_plus50pct_bar": 2,
+    "n_below_aQ_eq5_single_GM_r2": 15,
+    "n_below_aQ_single_GM_r2_deprojected": 17,
+    "jumbo1_mc25_eq9_boost_ms": 66.002,
+    "onc_model_note": "Model-dependent illustrative 1,800 Msun, r_0 = 0.30 pc Plummer core + statistical (4/pi) deprojection.",
+    "onc_g_ext_model_over_aQ_min_med_max": [
+      1.244,
+      2.977,
+      5.245
+    ],
+    "candidates": {
+      "C1_qi_eq8_local": {
+        "max_rel_speed_boost_ms": 23.79,
+        "median_wide_gt300au_boost_ms": 18.03,
+        "reproduces_mc25_gt25ms_signal": false
+      },
+      "C2_qi_add_local": {
+        "max_rel_speed_boost_ms": 55.63,
+        "median_wide_gt300au_boost_ms": 38.58,
+        "reproduces_mc25_gt25ms_signal": true
+      },
+      "C3_unbound_only": {
+        "max_rel_speed_boost_ms": 0.0,
+        "median_wide_gt300au_boost_ms": 0.0,
+        "reproduces_mc25_gt25ms_signal": false
+      },
+      "C4_step_gate_aQ": {
+        "max_rel_speed_boost_ms": 15.38,
+        "median_wide_gt300au_boost_ms": 0.0,
+        "reproduces_mc25_gt25ms_signal": false
+      },
+      "C5_smooth_n2_gate": {
+        "max_rel_speed_boost_ms": 17.41,
+        "median_wide_gt300au_boost_ms": 6.64,
+        "reproduces_mc25_gt25ms_signal": false
+      },
+      "C6_exp_rar_gate": {
+        "max_rel_speed_boost_ms": 30.17,
+        "median_wide_gt300au_boost_ms": 25.12,
+        "reproduces_mc25_gt25ms_signal": true
+      },
+      "C7_galactic_r1_nogate": {
+        "max_rel_speed_boost_ms": 13.25,
+        "median_wide_gt300au_boost_ms": 10.72,
+        "reproduces_mc25_gt25ms_signal": false
+      },
+      "C8_hybrid_n2_efe": {
+        "max_rel_speed_boost_ms": 1.8,
+        "median_wide_gt300au_boost_ms": 1.05,
+        "reproduces_mc25_gt25ms_signal": false
+      },
+      "C9_nonlocal_ecc_n2": {
+        "max_rel_speed_boost_ms": 14.9,
+        "median_wide_gt300au_boost_ms": 5.21,
+        "reproduces_mc25_gt25ms_signal": false
+      }
+    },
+    "pairs": [
+      {
+        "name": "JuMBO 1",
+        "m1_msun": 0.001,
+        "m2_msun": 0.001,
+        "sep_proj_au": 357.7,
+        "a_single_gm_r2_ms2": 4.634854045102184e-11,
+        "a_rel_2gm_r2_ms2": 9.269708090204368e-11,
+        "mc25_eq9_speed_boost_ms": 66.002,
+        "consistent_c1_rel_boost_ms": 23.795,
+        "R_onc_proj_pc": 0.7,
+        "g_ext_onc_model_ms2": 2.6872419421135613e-10,
+        "g_ext_tot_model_over_aQ": 2.451,
+        "efe_c7_rel_boost_ms": 10.716,
+        "hybrid_c8_rel_boost_ms": 1.429
+      },
+      {
+        "name": "JuMBO 2",
+        "m1_msun": 0.002,
+        "m2_msun": 0.002,
+        "sep_proj_au": 114.7,
+        "a_single_gm_r2_ms2": 9.015236051508502e-10,
+        "a_rel_2gm_r2_ms2": 1.8030472103017003e-09,
+        "mc25_eq9_speed_boost_ms": 13.371,
+        "consistent_c1_rel_boost_ms": 4.783,
+        "R_onc_proj_pc": 0.679,
+        "g_ext_onc_model_ms2": 2.8313594114972674e-10,
+        "g_ext_tot_model_over_aQ": 2.522,
+        "efe_c7_rel_boost_ms": 7.136,
+        "hybrid_c8_rel_boost_ms": 0.261
+      },
+      {
+        "name": "JuMBO 3",
+        "m1_msun": 0.003,
+        "m2_msun": 0.003,
+        "sep_proj_au": 52.3,
+        "a_single_gm_r2_ms2": 6.5041690386516875e-09,
+        "a_rel_2gm_r2_ms2": 1.3008338077303375e-08,
+        "mc25_eq9_speed_boost_ms": 3.515,
+        "consistent_c1_rel_boost_ms": 1.245,
+        "R_onc_proj_pc": 0.666,
+        "g_ext_onc_model_ms2": 2.923812171624715e-10,
+        "g_ext_tot_model_over_aQ": 2.567,
+        "efe_c7_rel_boost_ms": 2.365,
+        "hybrid_c8_rel_boost_ms": 0.01
+      },
+      {
+        "name": "JuMBO 4",
+        "m1_msun": 0.002,
+        "m2_msun": 0.001,
+        "sep_proj_au": 324.4,
+        "a_single_gm_r2_ms2": 8.45285678204245e-11,
+        "a_rel_2gm_r2_ms2": 1.69057135640849e-10,
+        "mc25_eq9_speed_boost_ms": 54.337,
+        "consistent_c1_rel_boost_ms": 19.839,
+        "R_onc_proj_pc": 0.723,
+        "g_ext_onc_model_ms2": 2.5418877777460676e-10,
+        "g_ext_tot_model_over_aQ": 2.38,
+        "efe_c7_rel_boost_ms": 12.3,
+        "hybrid_c8_rel_boost_ms": 1.798
+      },
+      {
+        "name": "JuMBO 5",
+        "m1_msun": 0.003,
+        "m2_msun": 0.002,
+        "sep_proj_au": 384.3,
+        "a_single_gm_r2_ms2": 1.003860076037511e-10,
+        "a_rel_2gm_r2_ms2": 2.007720152075022e-10,
+        "mc25_eq9_speed_boost_ms": 56.373,
+        "consistent_c1_rel_boost_ms": 20.604,
+        "R_onc_proj_pc": 0.614,
+        "g_ext_onc_model_ms2": 3.3408497196920877e-10,
+        "g_ext_tot_model_over_aQ": 2.771,
+        "efe_c7_rel_boost_ms": 12.681,
+        "hybrid_c8_rel_boost_ms": 1.563
+      },
+      {
+        "name": "JuMBO 6",
+        "m1_msun": 0.003,
+        "m2_msun": 0.003,
+        "sep_proj_au": 70.2,
+        "a_single_gm_r2_ms2": 3.6101144734485866e-09,
+        "a_rel_2gm_r2_ms2": 7.220228946897173e-09,
+        "mc25_eq9_speed_boost_ms": 5.433,
+        "consistent_c1_rel_boost_ms": 1.927,
+        "R_onc_proj_pc": 0.59,
+        "g_ext_onc_model_ms2": 3.564242180503836e-10,
+        "g_ext_tot_model_over_aQ": 2.881,
+        "efe_c7_rel_boost_ms": 3.496,
+        "hybrid_c8_rel_boost_ms": 0.027
+      },
+      {
+        "name": "JuMBO 7",
+        "m1_msun": 0.001,
+        "m2_msun": 0.001,
+        "sep_proj_au": 119.0,
+        "a_single_gm_r2_ms2": 4.187742986543694e-10,
+        "a_rel_2gm_r2_ms2": 8.375485973087388e-10,
+        "mc25_eq9_speed_boost_ms": 18.973,
+        "consistent_c1_rel_boost_ms": 6.847,
+        "R_onc_proj_pc": 0.567,
+        "g_ext_onc_model_ms2": 3.794875795483081e-10,
+        "g_ext_tot_model_over_aQ": 2.994,
+        "efe_c7_rel_boost_ms": 7.754,
+        "hybrid_c8_rel_boost_ms": 0.593
+      },
+      {
+        "name": "JuMBO 8",
+        "m1_msun": 0.002,
+        "m2_msun": 0.002,
+        "sep_proj_au": 101.2,
+        "a_single_gm_r2_ms2": 1.1580916049392515e-09,
+        "a_rel_2gm_r2_ms2": 2.316183209878503e-09,
+        "mc25_eq9_speed_boost_ms": 11.203,
+        "consistent_c1_rel_boost_ms": 3.999,
+        "R_onc_proj_pc": 0.677,
+        "g_ext_onc_model_ms2": 2.844098061795201e-10,
+        "g_ext_tot_model_over_aQ": 2.528,
+        "efe_c7_rel_boost_ms": 6.289,
+        "hybrid_c8_rel_boost_ms": 0.173
+      },
+      {
+        "name": "JuMBO 9",
+        "m1_msun": 0.001,
+        "m2_msun": 0.0007,
+        "sep_proj_au": 211.5,
+        "a_single_gm_r2_ms2": 1.1268656096569802e-10,
+        "a_rel_2gm_r2_ms2": 2.2537312193139604e-10,
+        "mc25_eq9_speed_boost_ms": 40.43,
+        "consistent_c1_rel_boost_ms": 14.78,
+        "R_onc_proj_pc": 0.678,
+        "g_ext_onc_model_ms2": 2.836034620660228e-10,
+        "g_ext_tot_model_over_aQ": 2.524,
+        "efe_c7_rel_boost_ms": 10.185,
+        "hybrid_c8_rel_boost_ms": 1.401
+      },
+      {
+        "name": "JuMBO 10",
+        "m1_msun": 0.001,
+        "m2_msun": 0.001,
+        "sep_proj_au": 342.5,
+        "a_single_gm_r2_ms2": 5.055368186473035e-11,
+        "a_rel_2gm_r2_ms2": 1.011073637294607e-10,
+        "mc25_eq9_speed_boost_ms": 63.369,
+        "consistent_c1_rel_boost_ms": 22.909,
+        "R_onc_proj_pc": 0.611,
+        "g_ext_onc_model_ms2": 3.3682918450118667e-10,
+        "g_ext_tot_model_over_aQ": 2.785,
+        "efe_c7_rel_boost_ms": 9.837,
+        "hybrid_c8_rel_boost_ms": 1.133
+      },
+      {
+        "name": "JuMBO 11",
+        "m1_msun": 0.0008,
+        "m2_msun": 0.0007,
+        "sep_proj_au": 192.2,
+        "a_single_gm_r2_ms2": 1.20400541309656e-10,
+        "a_rel_2gm_r2_ms2": 2.40801082619312e-10,
+        "mc25_eq9_speed_boost_ms": 37.78,
+        "consistent_c1_rel_boost_ms": 13.811,
+        "R_onc_proj_pc": 0.527,
+        "g_ext_onc_model_ms2": 4.2432025535265557e-10,
+        "g_ext_tot_model_over_aQ": 3.213,
+        "efe_c7_rel_boost_ms": 8.519,
+        "hybrid_c8_rel_boost_ms": 0.892
+      },
+      {
+        "name": "JuMBO 12",
+        "m1_msun": 0.003,
+        "m2_msun": 0.001,
+        "sep_proj_au": 366.2,
+        "a_single_gm_r2_ms2": 8.844377243612457e-11,
+        "a_rel_2gm_r2_ms2": 1.7688754487224913e-10,
+        "mc25_eq9_speed_boost_ms": 57.023,
+        "consistent_c1_rel_boost_ms": 20.827,
+        "R_onc_proj_pc": 0.501,
+        "g_ext_onc_model_ms2": 4.567769258402671e-10,
+        "g_ext_tot_model_over_aQ": 3.372,
+        "efe_c7_rel_boost_ms": 10.538,
+        "hybrid_c8_rel_boost_ms": 1.02
+      },
+      {
+        "name": "JuMBO 13",
+        "m1_msun": 0.001,
+        "m2_msun": 0.001,
+        "sep_proj_au": 192.6,
+        "a_single_gm_r2_ms2": 1.5986793938670918e-10,
+        "a_rel_2gm_r2_ms2": 3.1973587877341836e-10,
+        "mc25_eq9_speed_boost_ms": 34.559,
+        "consistent_c1_rel_boost_ms": 12.617,
+        "R_onc_proj_pc": 0.398,
+        "g_ext_onc_model_ms2": 6.233688543292532e-10,
+        "g_ext_tot_model_over_aQ": 4.188,
+        "efe_c7_rel_boost_ms": 7.674,
+        "hybrid_c8_rel_boost_ms": 0.602
+      },
+      {
+        "name": "JuMBO 14",
+        "m1_msun": 0.009,
+        "m2_msun": 0.008,
+        "sep_proj_au": 55.6,
+        "a_single_gm_r2_ms2": 1.6305844084020772e-08,
+        "a_rel_2gm_r2_ms2": 3.2611688168041544e-08,
+        "mc25_eq9_speed_boost_ms": 2.3,
+        "consistent_c1_rel_boost_ms": 0.814,
+        "R_onc_proj_pc": 0.367,
+        "g_ext_onc_model_ms2": 6.85646570945144e-10,
+        "g_ext_tot_model_over_aQ": 4.492,
+        "efe_c7_rel_boost_ms": 1.575,
+        "hybrid_c8_rel_boost_ms": 0.003
+      },
+      {
+        "name": "JuMBO 15",
+        "m1_msun": 0.003,
+        "m2_msun": 0.002,
+        "sep_proj_au": 329.8,
+        "a_single_gm_r2_ms2": 1.3630527044627548e-10,
+        "a_rel_2gm_r2_ms2": 2.7261054089255097e-10,
+        "mc25_eq9_speed_boost_ms": 47.62,
+        "consistent_c1_rel_boost_ms": 17.401,
+        "R_onc_proj_pc": 0.482,
+        "g_ext_onc_model_ms2": 4.823457618268132e-10,
+        "g_ext_tot_model_over_aQ": 3.497,
+        "efe_c7_rel_boost_ms": 10.874,
+        "hybrid_c8_rel_boost_ms": 1.039
+      },
+      {
+        "name": "JuMBO 16",
+        "m1_msun": 0.001,
+        "m2_msun": 0.001,
+        "sep_proj_au": 273.9,
+        "a_single_gm_r2_ms2": 7.904781652074825e-11,
+        "a_rel_2gm_r2_ms2": 1.580956330414965e-10,
+        "mc25_eq9_speed_boost_ms": 50.831,
+        "consistent_c1_rel_boost_ms": 18.546,
+        "R_onc_proj_pc": 0.376,
+        "g_ext_onc_model_ms2": 6.665974162795398e-10,
+        "g_ext_tot_model_over_aQ": 4.399,
+        "efe_c7_rel_boost_ms": 7.241,
+        "hybrid_c8_rel_boost_ms": 0.506
+      },
+      {
+        "name": "JuMBO 17",
+        "m1_msun": 0.001,
+        "m2_msun": 0.0006,
+        "sep_proj_au": 194.9,
+        "a_single_gm_r2_ms2": 1.248936193771238e-10,
+        "a_rel_2gm_r2_ms2": 2.497872387542476e-10,
+        "mc25_eq9_speed_boost_ms": 37.62,
+        "consistent_c1_rel_boost_ms": 13.751,
+        "R_onc_proj_pc": 0.414,
+        "g_ext_onc_model_ms2": 5.929884600630636e-10,
+        "g_ext_tot_model_over_aQ": 4.039,
+        "efe_c7_rel_boost_ms": 7.454,
+        "hybrid_c8_rel_boost_ms": 0.601
+      },
+      {
+        "name": "JuMBO 18",
+        "m1_msun": 0.003,
+        "m2_msun": 0.002,
+        "sep_proj_au": 150.6,
+        "a_single_gm_r2_ms2": 6.536782091691362e-10,
+        "a_rel_2gm_r2_ms2": 1.3073564183382724e-09,
+        "mc25_eq9_speed_boost_ms": 17.674,
+        "consistent_c1_rel_boost_ms": 6.343,
+        "R_onc_proj_pc": 0.352,
+        "g_ext_onc_model_ms2": 7.159464629884193e-10,
+        "g_ext_tot_model_over_aQ": 4.641,
+        "efe_c7_rel_boost_ms": 7.249,
+        "hybrid_c8_rel_boost_ms": 0.344
+      },
+      {
+        "name": "JuMBO 19",
+        "m1_msun": 0.003,
+        "m2_msun": 0.002,
+        "sep_proj_au": 273.6,
+        "a_single_gm_r2_ms2": 1.9805315508552993e-10,
+        "a_rel_2gm_r2_ms2": 3.9610631017105986e-10,
+        "mc25_eq9_speed_boost_ms": 38.288,
+        "consistent_c1_rel_boost_ms": 13.95,
+        "R_onc_proj_pc": 0.372,
+        "g_ext_onc_model_ms2": 6.735165537078347e-10,
+        "g_ext_tot_model_over_aQ": 4.433,
+        "efe_c7_rel_boost_ms": 9.221,
+        "hybrid_c8_rel_boost_ms": 0.682
+      },
+      {
+        "name": "JuMBO 20",
+        "m1_msun": 0.003,
+        "m2_msun": 0.002,
+        "sep_proj_au": 149.4,
+        "a_single_gm_r2_ms2": 6.642212360423986e-10,
+        "a_rel_2gm_r2_ms2": 1.3284424720847971e-09,
+        "mc25_eq9_speed_boost_ms": 17.48,
+        "consistent_c1_rel_boost_ms": 6.273,
+        "R_onc_proj_pc": 0.264,
+        "g_ext_onc_model_ms2": 9.213558902758501e-10,
+        "g_ext_tot_model_over_aQ": 5.646,
+        "efe_c7_rel_boost_ms": 6.674,
+        "hybrid_c8_rel_boost_ms": 0.291
+      },
+      {
+        "name": "JuMBO 21",
+        "m1_msun": 0.007,
+        "m2_msun": 0.002,
+        "sep_proj_au": 200.5,
+        "a_single_gm_r2_ms2": 6.638312645966222e-10,
+        "a_rel_2gm_r2_ms2": 1.3276625291932444e-09,
+        "mc25_eq9_speed_boost_ms": 20.256,
+        "consistent_c1_rel_boost_ms": 7.269,
+        "R_onc_proj_pc": 0.211,
+        "g_ext_onc_model_ms2": 1.0318330516745003e-09,
+        "g_ext_tot_model_over_aQ": 6.187,
+        "efe_c7_rel_boost_ms": 7.432,
+        "hybrid_c8_rel_boost_ms": 0.31
+      },
+      {
+        "name": "JuMBO 22",
+        "m1_msun": 0.004,
+        "m2_msun": 0.003,
+        "sep_proj_au": 127.4,
+        "a_single_gm_r2_ms2": 1.278801482577269e-09,
+        "a_rel_2gm_r2_ms2": 2.557602965154538e-09,
+        "mc25_eq9_speed_boost_ms": 12.007,
+        "consistent_c1_rel_boost_ms": 4.282,
+        "R_onc_proj_pc": 0.34,
+        "g_ext_onc_model_ms2": 7.433861738439939e-10,
+        "g_ext_tot_model_over_aQ": 4.775,
+        "efe_c7_rel_boost_ms": 6.053,
+        "hybrid_c8_rel_boost_ms": 0.154
+      },
+      {
+        "name": "JuMBO 23",
+        "m1_msun": 0.004,
+        "m2_msun": 0.002,
+        "sep_proj_au": 314.7,
+        "a_single_gm_r2_ms2": 1.7963944789958462e-10,
+        "a_rel_2gm_r2_ms2": 3.5927889579916924e-10,
+        "mc25_eq9_speed_boost_ms": 42.475,
+        "consistent_c1_rel_boost_ms": 15.491,
+        "R_onc_proj_pc": 0.396,
+        "g_ext_onc_model_ms2": 6.266239595178775e-10,
+        "g_ext_tot_model_over_aQ": 4.204,
+        "efe_c7_rel_boost_ms": 10.028,
+        "hybrid_c8_rel_boost_ms": 0.785
+      },
+      {
+        "name": "JuMBO 24",
+        "m1_msun": 0.011,
+        "m2_msun": 0.011,
+        "sep_proj_au": 28.0,
+        "a_single_gm_r2_ms2": 8.320521846389e-08,
+        "a_rel_2gm_r2_ms2": 1.6641043692778e-07,
+        "mc25_eq9_speed_boost_ms": 0.724,
+        "consistent_c1_rel_boost_ms": 0.256,
+        "R_onc_proj_pc": 0.092,
+        "g_ext_onc_model_ms2": 8.769370255283311e-10,
+        "g_ext_tot_model_over_aQ": 5.429,
+        "efe_c7_rel_boost_ms": 0.508,
+        "hybrid_c8_rel_boost_ms": 0.0
+      },
+      {
+        "name": "JuMBO 25",
+        "m1_msun": 0.005,
+        "m2_msun": 0.004,
+        "sep_proj_au": 46.1,
+        "a_single_gm_r2_ms2": 1.2556962744670108e-08,
+        "a_rel_2gm_r2_ms2": 2.5113925489340216e-08,
+        "mc25_eq9_speed_boost_ms": 2.384,
+        "consistent_c1_rel_boost_ms": 0.844,
+        "R_onc_proj_pc": 0.175,
+        "g_ext_onc_model_ms2": 1.0712568778487899e-09,
+        "g_ext_tot_model_over_aQ": 6.38,
+        "efe_c7_rel_boost_ms": 1.594,
+        "hybrid_c8_rel_boost_ms": 0.003
+      },
+      {
+        "name": "JuMBO 26",
+        "m1_msun": 0.008,
+        "m2_msun": 0.003,
+        "sep_proj_au": 267.1,
+        "a_single_gm_r2_ms2": 4.571817189501291e-10,
+        "a_rel_2gm_r2_ms2": 9.143634379002582e-10,
+        "mc25_eq9_speed_boost_ms": 27.413,
+        "consistent_c1_rel_boost_ms": 9.882,
+        "R_onc_proj_pc": 0.205,
+        "g_ext_onc_model_ms2": 1.0410505897396827e-09,
+        "g_ext_tot_model_over_aQ": 6.232,
+        "efe_c7_rel_boost_ms": 8.416,
+        "hybrid_c8_rel_boost_ms": 0.406
+      },
+      {
+        "name": "JuMBO 27",
+        "m1_msun": 0.009,
+        "m2_msun": 0.002,
+        "sep_proj_au": 333.1,
+        "a_single_gm_r2_ms2": 2.9395940987431714e-10,
+        "a_rel_2gm_r2_ms2": 5.879188197486343e-10,
+        "mc25_eq9_speed_boost_ms": 36.535,
+        "consistent_c1_rel_boost_ms": 13.248,
+        "R_onc_proj_pc": 0.201,
+        "g_ext_onc_model_ms2": 1.0467201319687205e-09,
+        "g_ext_tot_model_over_aQ": 6.26,
+        "efe_c7_rel_boost_ms": 8.835,
+        "hybrid_c8_rel_boost_ms": 0.451
+      },
+      {
+        "name": "JuMBO 28",
+        "m1_msun": 0.011,
+        "m2_msun": 0.009,
+        "sep_proj_au": 58.9,
+        "a_single_gm_r2_ms2": 1.709398636359437e-08,
+        "a_rel_2gm_r2_ms2": 3.418797272718874e-08,
+        "mc25_eq9_speed_boost_ms": 2.312,
+        "consistent_c1_rel_boost_ms": 0.818,
+        "R_onc_proj_pc": 0.193,
+        "g_ext_onc_model_ms2": 1.0570191024690258e-09,
+        "g_ext_tot_model_over_aQ": 6.311,
+        "efe_c7_rel_boost_ms": 1.569,
+        "hybrid_c8_rel_boost_ms": 0.002
+      },
+      {
+        "name": "JuMBO 29",
+        "m1_msun": 0.012,
+        "m2_msun": 0.003,
+        "sep_proj_au": 135.0,
+        "a_single_gm_r2_ms2": 2.4404373840512442e-09,
+        "a_rel_2gm_r2_ms2": 4.8808747681024885e-09,
+        "mc25_eq9_speed_boost_ms": 9.104,
+        "consistent_c1_rel_boost_ms": 3.234,
+        "R_onc_proj_pc": 0.351,
+        "g_ext_onc_model_ms2": 7.181979195569518e-10,
+        "g_ext_tot_model_over_aQ": 4.652,
+        "efe_c7_rel_boost_ms": 5.302,
+        "hybrid_c8_rel_boost_ms": 0.066
+      },
+      {
+        "name": "JuMBO 30",
+        "m1_msun": 0.005,
+        "m2_msun": 0.002,
+        "sep_proj_au": 374.1,
+        "a_single_gm_r2_ms2": 1.483086803953177e-10,
+        "a_rel_2gm_r2_ms2": 2.966173607906354e-10,
+        "mc25_eq9_speed_boost_ms": 49.364,
+        "consistent_c1_rel_boost_ms": 18.031,
+        "R_onc_proj_pc": 0.231,
+        "g_ext_onc_model_ms2": 9.948719208687617e-10,
+        "g_ext_tot_model_over_aQ": 6.006,
+        "efe_c7_rel_boost_ms": 8.164,
+        "hybrid_c8_rel_boost_ms": 0.422
+      },
+      {
+        "name": "JuMBO 31",
+        "m1_msun": 0.007,
+        "m2_msun": 0.003,
+        "sep_proj_au": 206.7,
+        "a_single_gm_r2_ms2": 6.940056303532348e-10,
+        "a_rel_2gm_r2_ms2": 1.3880112607064696e-09,
+        "mc25_eq9_speed_boost_ms": 20.17,
+        "consistent_c1_rel_boost_ms": 7.234,
+        "R_onc_proj_pc": 0.259,
+        "g_ext_onc_model_ms2": 9.344919833439691e-10,
+        "g_ext_tot_model_over_aQ": 5.711,
+        "efe_c7_rel_boost_ms": 7.804,
+        "hybrid_c8_rel_boost_ms": 0.329
+      },
+      {
+        "name": "JuMBO 32",
+        "m1_msun": 0.004,
+        "m2_msun": 0.003,
+        "sep_proj_au": 118.0,
+        "a_single_gm_r2_ms2": 1.4906578534441133e-09,
+        "a_rel_2gm_r2_ms2": 2.9813157068882267e-09,
+        "mc25_eq9_speed_boost_ms": 10.757,
+        "consistent_c1_rel_boost_ms": 3.832,
+        "R_onc_proj_pc": 0.284,
+        "g_ext_onc_model_ms2": 8.754942790209618e-10,
+        "g_ext_tot_model_over_aQ": 5.422,
+        "efe_c7_rel_boost_ms": 5.47,
+        "hybrid_c8_rel_boost_ms": 0.118
+      },
+      {
+        "name": "JuMBO 33",
+        "m1_msun": 0.004,
+        "m2_msun": 0.004,
+        "sep_proj_au": 73.7,
+        "a_single_gm_r2_ms2": 4.367158540523869e-09,
+        "a_rel_2gm_r2_ms2": 8.734317081047738e-09,
+        "mc25_eq9_speed_boost_ms": 5.073,
+        "consistent_c1_rel_boost_ms": 1.799,
+        "R_onc_proj_pc": 0.302,
+        "g_ext_onc_model_ms2": 8.325357713171621e-10,
+        "g_ext_tot_model_over_aQ": 5.212,
+        "efe_c7_rel_boost_ms": 3.16,
+        "hybrid_c8_rel_boost_ms": 0.021
+      },
+      {
+        "name": "JuMBO 34",
+        "m1_msun": 0.005,
+        "m2_msun": 0.005,
+        "sep_proj_au": 66.4,
+        "a_single_gm_r2_ms2": 6.725240014929285e-09,
+        "a_rel_2gm_r2_ms2": 1.345048002985857e-08,
+        "mc25_eq9_speed_boost_ms": 3.896,
+        "consistent_c1_rel_boost_ms": 1.38,
+        "R_onc_proj_pc": 0.33,
+        "g_ext_onc_model_ms2": 7.670548749729486e-10,
+        "g_ext_tot_model_over_aQ": 4.891,
+        "efe_c7_rel_boost_ms": 2.542,
+        "hybrid_c8_rel_boost_ms": 0.01
+      },
+      {
+        "name": "JuMBO 35",
+        "m1_msun": 0.004,
+        "m2_msun": 0.003,
+        "sep_proj_au": 84.5,
+        "a_single_gm_r2_ms2": 2.906889807969725e-09,
+        "a_rel_2gm_r2_ms2": 5.81377961593945e-09,
+        "mc25_eq9_speed_boost_ms": 6.621,
+        "consistent_c1_rel_boost_ms": 2.35,
+        "R_onc_proj_pc": 0.338,
+        "g_ext_onc_model_ms2": 7.486359672700789e-10,
+        "g_ext_tot_model_over_aQ": 4.801,
+        "efe_c7_rel_boost_ms": 3.947,
+        "hybrid_c8_rel_boost_ms": 0.041
+      },
+      {
+        "name": "JuMBO 36",
+        "m1_msun": 0.013,
+        "m2_msun": 0.004,
+        "sep_proj_au": 363.0,
+        "a_single_gm_r2_ms2": 3.825424353799335e-10,
+        "a_rel_2gm_r2_ms2": 7.65084870759867e-10,
+        "mc25_eq9_speed_boost_ms": 34.38,
+        "consistent_c1_rel_boost_ms": 12.422,
+        "R_onc_proj_pc": 0.529,
+        "g_ext_onc_model_ms2": 4.2180678432102235e-10,
+        "g_ext_tot_model_over_aQ": 3.201,
+        "efe_c7_rel_boost_ms": 13.251,
+        "hybrid_c8_rel_boost_ms": 1.052
+      },
+      {
+        "name": "JuMBO 37",
+        "m1_msun": 0.003,
+        "m2_msun": 0.002,
+        "sep_proj_au": 317.6,
+        "a_single_gm_r2_ms2": 1.469782133724846e-10,
+        "a_rel_2gm_r2_ms2": 2.939564267449692e-10,
+        "mc25_eq9_speed_boost_ms": 45.617,
+        "consistent_c1_rel_boost_ms": 16.663,
+        "R_onc_proj_pc": 0.589,
+        "g_ext_onc_model_ms2": 3.5690668171777404e-10,
+        "g_ext_tot_model_over_aQ": 2.883,
+        "efe_c7_rel_boost_ms": 12.132,
+        "hybrid_c8_rel_boost_ms": 1.43
+      },
+      {
+        "name": "JuMBO 38",
+        "m1_msun": 0.004,
+        "m2_msun": 0.002,
+        "sep_proj_au": 213.6,
+        "a_single_gm_r2_ms2": 3.899354329238551e-10,
+        "a_rel_2gm_r2_ms2": 7.798708658477102e-10,
+        "mc25_eq9_speed_boost_ms": 26.169,
+        "consistent_c1_rel_boost_ms": 9.453,
+        "R_onc_proj_pc": 0.508,
+        "g_ext_onc_model_ms2": 4.4764141239440037e-10,
+        "g_ext_tot_model_over_aQ": 3.327,
+        "efe_c7_rel_boost_ms": 10.008,
+        "hybrid_c8_rel_boost_ms": 0.771
+      },
+      {
+        "name": "JuMBO 39",
+        "m1_msun": 0.004,
+        "m2_msun": 0.002,
+        "sep_proj_au": 251.0,
+        "a_single_gm_r2_ms2": 2.8238898636106683e-10,
+        "a_rel_2gm_r2_ms2": 5.647779727221337e-10,
+        "mc25_eq9_speed_boost_ms": 32.206,
+        "consistent_c1_rel_boost_ms": 11.684,
+        "R_onc_proj_pc": 0.476,
+        "g_ext_onc_model_ms2": 4.917198874844038e-10,
+        "g_ext_tot_model_over_aQ": 3.543,
+        "efe_c7_rel_boost_ms": 10.46,
+        "hybrid_c8_rel_boost_ms": 0.904
+      },
+      {
+        "name": "JuMBO 40",
+        "m1_msun": 0.005,
+        "m2_msun": 0.005,
+        "sep_proj_au": 164.3,
+        "a_single_gm_r2_ms2": 1.0984209820679191e-09,
+        "a_rel_2gm_r2_ms2": 2.1968419641358382e-09,
+        "mc25_eq9_speed_boost_ms": 14.627,
+        "consistent_c1_rel_boost_ms": 5.223,
+        "R_onc_proj_pc": 0.494,
+        "g_ext_onc_model_ms2": 4.657175237973206e-10,
+        "g_ext_tot_model_over_aQ": 3.416,
+        "efe_c7_rel_boost_ms": 7.675,
+        "hybrid_c8_rel_boost_ms": 0.228
+      },
+      {
+        "name": "JuMBO 41",
+        "m1_msun": 0.011,
+        "m2_msun": 0.0008,
+        "sep_proj_au": 287.2,
+        "a_single_gm_r2_ms2": 4.241867349427802e-10,
+        "a_rel_2gm_r2_ms2": 8.483734698855604e-10,
+        "mc25_eq9_speed_boost_ms": 29.32,
+        "consistent_c1_rel_boost_ms": 10.58,
+        "R_onc_proj_pc": 0.475,
+        "g_ext_onc_model_ms2": 4.924760543527657e-10,
+        "g_ext_tot_model_over_aQ": 3.547,
+        "efe_c7_rel_boost_ms": 11.298,
+        "hybrid_c8_rel_boost_ms": 0.802
+      },
+      {
+        "name": "JuMBO 42",
+        "m1_msun": 0.003,
+        "m2_msun": 0.0007,
+        "sep_proj_au": 123.3,
+        "a_single_gm_r2_ms2": 7.216382056307958e-10,
+        "a_rel_2gm_r2_ms2": 1.4432764112615916e-09,
+        "mc25_eq9_speed_boost_ms": 15.312,
+        "consistent_c1_rel_boost_ms": 5.49,
+        "R_onc_proj_pc": 0.657,
+        "g_ext_onc_model_ms2": 2.991453760417695e-10,
+        "g_ext_tot_model_over_aQ": 2.6,
+        "efe_c7_rel_boost_ms": 7.701,
+        "hybrid_c8_rel_boost_ms": 0.36
+      }
+    ]
+  },
+  "cross_regimes": {
+    "sparc_a1": {
+      "C1_qi_eq8_local": {
+        "n_points": 2693,
+        "rms_dex": 0.1456,
+        "mean_resid_obs_minus_pred_dex": -0.0491,
+        "passes_sparc_rar": true
+      },
+      "C2_qi_add_local": {
+        "n_points": 2693,
+        "rms_dex": 0.6299,
+        "mean_resid_obs_minus_pred_dex": -0.5287,
+        "passes_sparc_rar": false
+      },
+      "C3_unbound_only": {
+        "n_points": 2693,
+        "rms_dex": 0.514,
+        "mean_resid_obs_minus_pred_dex": 0.4305,
+        "passes_sparc_rar": false
+      },
+      "C4_step_gate_aQ": {
+        "n_points": 2693,
+        "rms_dex": 0.1514,
+        "mean_resid_obs_minus_pred_dex": -0.0079,
+        "passes_sparc_rar": true
+      },
+      "C5_smooth_n2_gate": {
+        "n_points": 2693,
+        "rms_dex": 0.146,
+        "mean_resid_obs_minus_pred_dex": -0.0185,
+        "passes_sparc_rar": true
+      },
+      "C6_exp_rar_gate": {
+        "n_points": 2693,
+        "rms_dex": 0.1623,
+        "mean_resid_obs_minus_pred_dex": -0.0887,
+        "passes_sparc_rar": true
+      },
+      "C7_galactic_r1_nogate": {
+        "n_points": 2693,
+        "rms_dex": 0.1583,
+        "mean_resid_obs_minus_pred_dex": -0.0845,
+        "passes_sparc_rar": true
+      },
+      "C8_hybrid_n2_efe": {
+        "n_points": 2693,
+        "rms_dex": 0.146,
+        "mean_resid_obs_minus_pred_dex": -0.0185,
+        "passes_sparc_rar": true
+      },
+      "C9_nonlocal_ecc_n2": {
+        "n_points": 2693,
+        "rms_dex": 0.1459,
+        "mean_resid_obs_minus_pred_dex": -0.0179,
+        "passes_sparc_rar": true
+      }
+    },
+    "wide_binaries_a8": {
+      "C1_qi_eq8_local": {
+        "a8_bin_log_gN": [
+          -10.5,
+          -10.0
+        ],
+        "a8_bin_n_pairs": 508,
+        "a8_bin_g_N_med_ms2": 6.279470007889553e-11,
+        "a8_bin_obs_gamma_E2": 1.0716,
+        "a8_bin_obs_gamma_hi68": 1.1698,
+        "gamma_accel_g_over_gN": 2.0622,
+        "gamma_v_sqrt": 1.4361,
+        "z_vs_a8_E2_stat": 10.09,
+        "z_vs_a8_E2w_stat": 21.92,
+        "passes_gaia_dr3_a8_1sigma": false,
+        "within_gaia_dr3_a8_2sigma": false
+      },
+      "C2_qi_add_local": {
+        "a8_bin_log_gN": [
+          -10.5,
+          -10.0
+        ],
+        "a8_bin_n_pairs": 508,
+        "a8_bin_g_N_med_ms2": 6.279470007889553e-11,
+        "a8_bin_obs_gamma_E2": 1.0716,
+        "a8_bin_obs_gamma_hi68": 1.1698,
+        "gamma_accel_g_over_gN": 4.2529,
+        "gamma_v_sqrt": 2.0622,
+        "z_vs_a8_E2_stat": 32.41,
+        "z_vs_a8_E2w_stat": 71.47,
+        "passes_gaia_dr3_a8_1sigma": false,
+        "within_gaia_dr3_a8_2sigma": false
+      },
+      "C3_unbound_only": {
+        "a8_bin_log_gN": [
+          -10.5,
+          -10.0
+        ],
+        "a8_bin_n_pairs": 508,
+        "a8_bin_g_N_med_ms2": 6.279470007889553e-11,
+        "a8_bin_obs_gamma_E2": 1.0716,
+        "a8_bin_obs_gamma_hi68": 1.1698,
+        "gamma_accel_g_over_gN": 1.0,
+        "gamma_v_sqrt": 1.0,
+        "z_vs_a8_E2_stat": -0.73,
+        "z_vs_a8_E2w_stat": -2.11,
+        "passes_gaia_dr3_a8_1sigma": true,
+        "within_gaia_dr3_a8_2sigma": true
+      },
+      "C4_step_gate_aQ": {
+        "a8_bin_log_gN": [
+          -10.5,
+          -10.0
+        ],
+        "a8_bin_n_pairs": 508,
+        "a8_bin_g_N_med_ms2": 6.279470007889553e-11,
+        "a8_bin_obs_gamma_E2": 1.0716,
+        "a8_bin_obs_gamma_hi68": 1.1698,
+        "gamma_accel_g_over_gN": 1.8036,
+        "gamma_v_sqrt": 1.343,
+        "z_vs_a8_E2_stat": 7.46,
+        "z_vs_a8_E2w_stat": 16.06,
+        "passes_gaia_dr3_a8_1sigma": false,
+        "within_gaia_dr3_a8_2sigma": false
+      },
+      "C5_smooth_n2_gate": {
+        "a8_bin_log_gN": [
+          -10.5,
+          -10.0
+        ],
+        "a8_bin_n_pairs": 508,
+        "a8_bin_g_N_med_ms2": 6.279470007889553e-11,
+        "a8_bin_obs_gamma_E2": 1.0716,
+        "a8_bin_obs_gamma_hi68": 1.1698,
+        "gamma_accel_g_over_gN": 1.8448,
+        "gamma_v_sqrt": 1.3582,
+        "z_vs_a8_E2_stat": 7.88,
+        "z_vs_a8_E2w_stat": 17.0,
+        "passes_gaia_dr3_a8_1sigma": false,
+        "within_gaia_dr3_a8_2sigma": false
+      },
+      "C6_exp_rar_gate": {
+        "a8_bin_log_gN": [
+          -10.5,
+          -10.0
+        ],
+        "a8_bin_n_pairs": 508,
+        "a8_bin_g_N_med_ms2": 6.279470007889553e-11,
+        "a8_bin_obs_gamma_E2": 1.0716,
+        "a8_bin_obs_gamma_hi68": 1.1698,
+        "gamma_accel_g_over_gN": 2.3495,
+        "gamma_v_sqrt": 1.5328,
+        "z_vs_a8_E2_stat": 13.02,
+        "z_vs_a8_E2w_stat": 28.42,
+        "passes_gaia_dr3_a8_1sigma": false,
+        "within_gaia_dr3_a8_2sigma": false
+      },
+      "C7_galactic_r1_nogate": {
+        "a8_bin_log_gN": [
+          -10.5,
+          -10.0
+        ],
+        "a8_bin_n_pairs": 508,
+        "a8_bin_g_N_med_ms2": 6.279470007889553e-11,
+        "a8_bin_obs_gamma_E2": 1.0716,
+        "a8_bin_obs_gamma_hi68": 1.1698,
+        "gamma_accel_g_over_gN": 1.6129,
+        "gamma_v_sqrt": 1.27,
+        "z_vs_a8_E2_stat": 5.51,
+        "z_vs_a8_E2w_stat": 11.75,
+        "passes_gaia_dr3_a8_1sigma": false,
+        "within_gaia_dr3_a8_2sigma": false
+      },
+      "C8_hybrid_n2_efe": {
+        "a8_bin_log_gN": [
+          -10.5,
+          -10.0
+        ],
+        "a8_bin_n_pairs": 508,
+        "a8_bin_g_N_med_ms2": 6.279470007889553e-11,
+        "a8_bin_obs_gamma_E2": 1.0716,
+        "a8_bin_obs_gamma_hi68": 1.1698,
+        "gamma_accel_g_over_gN": 1.1925,
+        "gamma_v_sqrt": 1.092,
+        "z_vs_a8_E2_stat": 1.23,
+        "z_vs_a8_E2w_stat": 2.24,
+        "passes_gaia_dr3_a8_1sigma": false,
+        "within_gaia_dr3_a8_2sigma": true
+      },
+      "C9_nonlocal_ecc_n2": {
+        "a8_bin_log_gN": [
+          -10.5,
+          -10.0
+        ],
+        "a8_bin_n_pairs": 508,
+        "a8_bin_g_N_med_ms2": 6.279470007889553e-11,
+        "a8_bin_obs_gamma_E2": 1.0716,
+        "a8_bin_obs_gamma_hi68": 1.1698,
+        "gamma_accel_g_over_gN": 1.633,
+        "gamma_v_sqrt": 1.2779,
+        "z_vs_a8_E2_stat": 5.72,
+        "z_vs_a8_E2w_stat": 12.21,
+        "passes_gaia_dr3_a8_1sigma": false,
+        "within_gaia_dr3_a8_2sigma": false
+      }
+    },
+    "outer_halo_gcs_a16": {
+      "C1_qi_eq8_local": {
+        "pal14_virial_sigma_kms": 2.005,
+        "pal14_obs_clean_baumgardt_kms": [
+          0.38,
+          0.71
+        ],
+        "pal4_virial_sigma_kms": 2.524,
+        "pal4_obs_clean_all24_kms": [
+          0.87,
+          1.15
+        ],
+        "passes_outer_halo_gcs": false
+      },
+      "C2_qi_add_local": {
+        "pal14_virial_sigma_kms": 10.934,
+        "pal14_obs_clean_baumgardt_kms": [
+          0.38,
+          0.71
+        ],
+        "pal4_virial_sigma_kms": 8.254,
+        "pal4_obs_clean_all24_kms": [
+          0.87,
+          1.15
+        ],
+        "passes_outer_halo_gcs": false
+      },
+      "C3_unbound_only": {
+        "pal14_virial_sigma_kms": 0.419,
+        "pal14_obs_clean_baumgardt_kms": [
+          0.38,
+          0.71
+        ],
+        "pal4_virial_sigma_kms": 0.882,
+        "pal4_obs_clean_all24_kms": [
+          0.87,
+          1.15
+        ],
+        "passes_outer_halo_gcs": true
+      },
+      "C4_step_gate_aQ": {
+        "pal14_virial_sigma_kms": 2.003,
+        "pal14_obs_clean_baumgardt_kms": [
+          0.38,
+          0.71
+        ],
+        "pal4_virial_sigma_kms": 2.513,
+        "pal4_obs_clean_all24_kms": [
+          0.87,
+          1.15
+        ],
+        "passes_outer_halo_gcs": false
+      },
+      "C5_smooth_n2_gate": {
+        "pal14_virial_sigma_kms": 2.003,
+        "pal14_obs_clean_baumgardt_kms": [
+          0.38,
+          0.71
+        ],
+        "pal4_virial_sigma_kms": 2.513,
+        "pal4_obs_clean_all24_kms": [
+          0.87,
+          1.15
+        ],
+        "passes_outer_halo_gcs": false
+      },
+      "C6_exp_rar_gate": {
+        "pal14_virial_sigma_kms": 2.025,
+        "pal14_obs_clean_baumgardt_kms": [
+          0.38,
+          0.71
+        ],
+        "pal4_virial_sigma_kms": 2.591,
+        "pal4_obs_clean_all24_kms": [
+          0.87,
+          1.15
+        ],
+        "passes_outer_halo_gcs": false
+      },
+      "C7_galactic_r1_nogate": {
+        "pal14_virial_sigma_kms": 1.308,
+        "pal14_obs_clean_baumgardt_kms": [
+          0.38,
+          0.71
+        ],
+        "pal4_virial_sigma_kms": 2.323,
+        "pal4_obs_clean_all24_kms": [
+          0.87,
+          1.15
+        ],
+        "passes_outer_halo_gcs": false
+      },
+      "C8_hybrid_n2_efe": {
+        "pal14_virial_sigma_kms": 1.37,
+        "pal14_obs_clean_baumgardt_kms": [
+          0.38,
+          0.71
+        ],
+        "pal4_virial_sigma_kms": 2.454,
+        "pal4_obs_clean_all24_kms": [
+          0.87,
+          1.15
+        ],
+        "passes_outer_halo_gcs": false
+      },
+      "C9_nonlocal_ecc_n2": {
+        "pal14_virial_sigma_kms": 1.837,
+        "pal14_obs_clean_baumgardt_kms": [
+          0.38,
+          0.71
+        ],
+        "pal4_virial_sigma_kms": 2.305,
+        "pal4_obs_clean_all24_kms": [
+          0.87,
+          1.15
+        ],
+        "passes_outer_halo_gcs": false
+      }
+    },
+    "a1_reference_eq8_rms": 0.1456,
+    "a8_deep_bin_reference": {
+      "log_gN_range": [
+        -10.5,
+        -10.0
+      ],
+      "n_pairs": 508,
+      "s_med_kau": 10.62,
+      "gamma_E2": 1.0716,
+      "gamma_E2_lo68": 0.9969,
+      "gamma_E2_hi68": 1.1698
+    }
+  },
+  "unification_matrix": [
+    {
+      "id": "C1_qi_eq8_local",
+      "label": "C1: Authoritative QI Eq. 8 (local g_N, no gate)",
+      "tier": "authoritative",
+      "E1_solar_system": "FAIL",
+      "E2_sparc_galaxies": "PASS",
+      "E3_gaia_wide_binaries": "FAIL",
+      "E4_outer_globular_clusters": "FAIL",
+      "hard_constraints_passed_of_4": 1,
+      "non_excluded_of_4": 1,
+      "D1_pioneer_40au": "QI-CLAIM (~2e-10)",
+      "D2_proxima_circular": "0.533 (+5.31\u03c3)",
+      "D3_trapezium_jumbos": "QUENCHED",
+      "metrics": {
+        "saturn_delta_ar_ms2": 1.0213119032129618e-10,
+        "sparc_rms_dex": 0.1456,
+        "wb_gamma_accel": 2.0622,
+        "proxima_v_circ_kms": 0.533,
+        "proxima_z_circ": 5.31,
+        "jumbo_max_boost_ms": 23.79,
+        "pal14_sigma_kms": 2.005,
+        "pal4_sigma_kms": 2.524
+      }
+    },
+    {
+      "id": "C2_qi_add_local",
+      "label": "C2: Authoritative Additive QI (g_N + a_Q, no gate)",
+      "tier": "authoritative",
+      "E1_solar_system": "FAIL",
+      "E2_sparc_galaxies": "FAIL",
+      "E3_gaia_wide_binaries": "FAIL",
+      "E4_outer_globular_clusters": "FAIL",
+      "hard_constraints_passed_of_4": 0,
+      "non_excluded_of_4": 0,
+      "D1_pioneer_40au": "QI-CLAIM (~2e-10)",
+      "D2_proxima_circular": "0.738 (+9.48\u03c3)",
+      "D3_trapezium_jumbos": "QI-SIGNAL",
+      "metrics": {
+        "saturn_delta_ar_ms2": 2.0426254062200399e-10,
+        "sparc_rms_dex": 0.6299,
+        "wb_gamma_accel": 4.2529,
+        "proxima_v_circ_kms": 0.7375,
+        "proxima_z_circ": 9.48,
+        "jumbo_max_boost_ms": 55.63,
+        "pal14_sigma_kms": 10.934,
+        "pal4_sigma_kms": 8.254
+      }
+    },
+    {
+      "id": "C3_unbound_only",
+      "label": "C3: 2008 Unbound-Only Exemption (E < 0 -> Newton, editorial step)",
+      "tier": "editorial-2008",
+      "E1_solar_system": "PASS",
+      "E2_sparc_galaxies": "FAIL",
+      "E3_gaia_wide_binaries": "PASS",
+      "E4_outer_globular_clusters": "PASS",
+      "hard_constraints_passed_of_4": 3,
+      "non_excluded_of_4": 3,
+      "D1_pioneer_40au": "QI-CLAIM (~2e-10)",
+      "D2_proxima_circular": "0.385 (+2.29\u03c3)",
+      "D3_trapezium_jumbos": "QUENCHED",
+      "metrics": {
+        "saturn_delta_ar_ms2": 0.0,
+        "sparc_rms_dex": 0.514,
+        "wb_gamma_accel": 1.0,
+        "proxima_v_circ_kms": 0.3852,
+        "proxima_z_circ": 2.29,
+        "jumbo_max_boost_ms": 0.0,
+        "pal14_sigma_kms": 0.419,
+        "pal4_sigma_kms": 0.882
+      }
+    },
+    {
+      "id": "C4_step_gate_aQ",
+      "label": "C4: Editorial Step Gate (Newton for g_N >= a_Q)",
+      "tier": "editorial",
+      "E1_solar_system": "PASS",
+      "E2_sparc_galaxies": "PASS",
+      "E3_gaia_wide_binaries": "FAIL",
+      "E4_outer_globular_clusters": "FAIL",
+      "hard_constraints_passed_of_4": 2,
+      "non_excluded_of_4": 2,
+      "D1_pioneer_40au": "NULL (thermal)",
+      "D2_proxima_circular": "0.492 (+4.47\u03c3)",
+      "D3_trapezium_jumbos": "QUENCHED",
+      "metrics": {
+        "saturn_delta_ar_ms2": 0.0,
+        "sparc_rms_dex": 0.1514,
+        "wb_gamma_accel": 1.8036,
+        "proxima_v_circ_kms": 0.4922,
+        "proxima_z_circ": 4.47,
+        "jumbo_max_boost_ms": 15.38,
+        "pal14_sigma_kms": 2.003,
+        "pal4_sigma_kms": 2.513
+      }
+    },
+    {
+      "id": "C5_smooth_n2_gate",
+      "label": "C5: Editorial Smooth n=2 High-g_N Gate",
+      "tier": "editorial",
+      "E1_solar_system": "PASS",
+      "E2_sparc_galaxies": "PASS",
+      "E3_gaia_wide_binaries": "FAIL",
+      "E4_outer_globular_clusters": "FAIL",
+      "hard_constraints_passed_of_4": 2,
+      "non_excluded_of_4": 2,
+      "D1_pioneer_40au": "NULL (thermal)",
+      "D2_proxima_circular": "0.500 (+4.64\u03c3)",
+      "D3_trapezium_jumbos": "QUENCHED",
+      "metrics": {
+        "saturn_delta_ar_ms2": 1.5998770109929496e-16,
+        "sparc_rms_dex": 0.146,
+        "wb_gamma_accel": 1.8448,
+        "proxima_v_circ_kms": 0.5004,
+        "proxima_z_circ": 4.64,
+        "jumbo_max_boost_ms": 17.41,
+        "pal14_sigma_kms": 2.003,
+        "pal4_sigma_kms": 2.513
+      }
+    },
+    {
+      "id": "C6_exp_rar_gate",
+      "label": "C6: Editorial Exponential High-g_N Gate (RAR-form at a_Q)",
+      "tier": "editorial",
+      "E1_solar_system": "PASS",
+      "E2_sparc_galaxies": "PASS",
+      "E3_gaia_wide_binaries": "FAIL",
+      "E4_outer_globular_clusters": "FAIL",
+      "hard_constraints_passed_of_4": 2,
+      "non_excluded_of_4": 2,
+      "D1_pioneer_40au": "NULL (thermal)",
+      "D2_proxima_circular": "0.569 (+6.04\u03c3)",
+      "D3_trapezium_jumbos": "QI-SIGNAL",
+      "metrics": {
+        "saturn_delta_ar_ms2": 0.0,
+        "sparc_rms_dex": 0.1623,
+        "wb_gamma_accel": 2.3495,
+        "proxima_v_circ_kms": 0.5692,
+        "proxima_z_circ": 6.04,
+        "jumbo_max_boost_ms": 30.17,
+        "pal14_sigma_kms": 2.025,
+        "pal4_sigma_kms": 2.591
+      }
+    },
+    {
+      "id": "C7_galactic_r1_nogate",
+      "label": "C7: Combined Galactic Cap (a + g_ext, no high-g_N gate)",
+      "tier": "editorial-combined",
+      "E1_solar_system": "FAIL",
+      "E2_sparc_galaxies": "PASS",
+      "E3_gaia_wide_binaries": "FAIL",
+      "E4_outer_globular_clusters": "FAIL",
+      "hard_constraints_passed_of_4": 1,
+      "non_excluded_of_4": 1,
+      "D1_pioneer_40au": "QI-CLAIM (~2e-10)",
+      "D2_proxima_circular": "0.484 (+4.31\u03c3)",
+      "D3_trapezium_jumbos": "QUENCHED",
+      "metrics": {
+        "saturn_delta_ar_ms2": 2.0426117383287004e-10,
+        "sparc_rms_dex": 0.1583,
+        "wb_gamma_accel": 1.6129,
+        "proxima_v_circ_kms": 0.484,
+        "proxima_z_circ": 4.31,
+        "jumbo_max_boost_ms": 13.25,
+        "pal14_sigma_kms": 1.308,
+        "pal4_sigma_kms": 2.323
+      }
+    },
+    {
+      "id": "C8_hybrid_n2_efe",
+      "label": "C8: Editorial Hybrid (n=2 High-g_N Gate + Galactic EFE Cap)",
+      "tier": "editorial",
+      "E1_solar_system": "PASS",
+      "E2_sparc_galaxies": "PASS",
+      "E3_gaia_wide_binaries": "MARGINAL",
+      "E4_outer_globular_clusters": "FAIL",
+      "hard_constraints_passed_of_4": 2,
+      "non_excluded_of_4": 3,
+      "D1_pioneer_40au": "NULL (thermal)",
+      "D2_proxima_circular": "0.419 (+2.99\u03c3)",
+      "D3_trapezium_jumbos": "QUENCHED",
+      "metrics": {
+        "saturn_delta_ar_ms2": 1.5998770109790748e-16,
+        "sparc_rms_dex": 0.146,
+        "wb_gamma_accel": 1.1925,
+        "proxima_v_circ_kms": 0.4194,
+        "proxima_z_circ": 2.99,
+        "jumbo_max_boost_ms": 1.8,
+        "pal14_sigma_kms": 1.37,
+        "pal4_sigma_kms": 2.454
+      }
+    },
+    {
+      "id": "C9_nonlocal_ecc_n2",
+      "label": "C9: Editorial Non-Local Eccentricity + n=2 Gate",
+      "tier": "editorial",
+      "E1_solar_system": "PASS",
+      "E2_sparc_galaxies": "PASS",
+      "E3_gaia_wide_binaries": "FAIL",
+      "E4_outer_globular_clusters": "FAIL",
+      "hard_constraints_passed_of_4": 2,
+      "non_excluded_of_4": 2,
+      "D1_pioneer_40au": "NULL (thermal)",
+      "D2_proxima_circular": "0.500 (+4.64\u03c3)",
+      "D3_trapezium_jumbos": "QUENCHED",
+      "metrics": {
+        "saturn_delta_ar_ms2": 1.5951856423558206e-16,
+        "sparc_rms_dex": 0.1459,
+        "wb_gamma_accel": 1.633,
+        "proxima_v_circ_kms": 0.5004,
+        "proxima_z_circ": 4.64,
+        "jumbo_max_boost_ms": 14.9,
+        "pal14_sigma_kms": 1.837,
+        "pal4_sigma_kms": 2.305
+      }
+    }
+  ]
+}

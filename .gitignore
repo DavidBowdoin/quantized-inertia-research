@@ -17,6 +17,9 @@ drafts/
 01-papers/2008-mcculloch-flyby-anomalies-mnras/figures/fig-1-near-geometry.png
 01-papers/2008-mcculloch-flyby-anomalies-mnras/figures/fig-2-observed-vs-predicted.png
 01-papers/2008-mcculloch-flyby-anomalies-mnras/paper.pdf
+01-papers/2009-jordi-palomar14-mond/figures/fig-10-pal14-mass-vs-sigma.png
+01-papers/2009-jordi-palomar14-mond/figures/fig-11-pal14-dispersion-profile.png
+01-papers/2009-jordi-palomar14-mond/paper.pdf
 01-papers/2010-mcculloch-minimum-accelerations/paper.pdf
 01-papers/2010-mcculloch-tajmar-effect-explained/figures/fig-1-setup-b-schematic.png
 01-papers/2010-mcculloch-tajmar-effect-explained/paper.pdf
@@ -25,10 +28,18 @@ drafts/
 01-papers/2010-turyshev-pioneer-review/figures/fig-3-rtg-electrical-heat.png
 01-papers/2010-turyshev-pioneer-review/paper.pdf
 01-papers/2011-gine-pioneer-holographic/paper.pdf
+01-papers/2011-ibata-ngc2419-gravity/figures/fig-1-gc-accelerations.png
+01-papers/2011-ibata-ngc2419-gravity/figures/fig-8-ngc2419-dispersion-models.png
+01-papers/2011-ibata-ngc2419-gravity/paper.pdf
+01-papers/2011-iorio-rindler-solar-system/figures/fig-4-5-mars-saturn-range.png
+01-papers/2011-iorio-rindler-solar-system/paper.pdf
 01-papers/2011-mcculloch-podkletnov-effect/figures/fig-1-setup-schematic.png
 01-papers/2011-mcculloch-podkletnov-effect/paper.pdf
 01-papers/2011-mcculloch-tajmar-effect/figures/fig-1-setup-a-schematic.png
 01-papers/2011-mcculloch-tajmar-effect/paper.pdf
+01-papers/2012-frank-palomar4-dispersion/figures/fig-11-pal4-mass-vs-sigma.png
+01-papers/2012-frank-palomar4-dispersion/figures/fig-12-pal4-ks-cdf.png
+01-papers/2012-frank-palomar4-dispersion/paper.pdf
 01-papers/2012-gine-cosmological-holographic/paper.pdf
 01-papers/2012-gine-holographic-modified-inertia/figures/fig-1-two-screens.png
 01-papers/2012-gine-holographic-modified-inertia/paper.pdf
@@ -49,6 +60,8 @@ drafts/
 01-papers/2016-mcculloch-relativity-uncertainty/paper.pdf
 01-papers/2017-genzel-baryon-dominated-discs/paper.pdf
 01-papers/2017-gine-inertial-mass-holographic/paper.pdf
+01-papers/2017-kervella-proxima-orbit/figures/fig-1-3-proxima-orbit-velocity.png
+01-papers/2017-kervella-proxima-orbit/paper.pdf
 01-papers/2017-mcculloch-dwarf-galaxies/figures/fig-1-velocity-dispersions.png
 01-papers/2017-mcculloch-dwarf-galaxies/paper.pdf
 01-papers/2017-mcculloch-galaxy-rotations-sparc/figures/fig-1-rar-redshift.png
@@ -61,6 +74,8 @@ drafts/
 01-papers/2017-pickering-resonant-cavity/paper.pdf
 01-papers/2017-smolin-mond-quantum-gravity/paper.pdf
 01-papers/2017-ubler-tully-fisher-evolution/paper.pdf
+01-papers/2018-baumgardt-globular-cluster-catalogue/figures/fig-1-dispersion-comparison.png
+01-papers/2018-baumgardt-globular-cluster-catalogue/paper.pdf
 01-papers/2018-gine-casimir-uncertainty/figures/fig-1-shielded-volume.png
 01-papers/2018-gine-casimir-uncertainty/paper.pdf
 01-papers/2018-gine-hawking-unruh-uncertainty/figures/fig-2-rindler-half-sphere.png
@@ -109,6 +124,9 @@ drafts/
 01-papers/2026-boufourou-estimator-forensics/figures/fig-3-gamma-vs-acceleration.png
 01-papers/2026-boufourou-estimator-forensics/paper.pdf
 01-papers/2026-karpov-musedark-a0z-audit/paper.pdf
+01-papers/2026-park-cassini-mond-constraints/figures/fig-3-cassini-residuals.png
+01-papers/2026-park-cassini-mond-constraints/figures/fig-4-rar-vs-q2-posteriors.png
+01-papers/2026-park-cassini-mond-constraints/paper.pdf
 03-criticism/2012-turyshev-pioneer-thermal/figures/fig-2-thermal-power.png
 03-criticism/2012-turyshev-pioneer-thermal/figures/fig-3-thermal-vs-anomalous.png
 03-criticism/2012-turyshev-pioneer-thermal/paper.pdf
