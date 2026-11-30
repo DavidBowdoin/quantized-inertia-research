@@ -899,7 +899,6 @@ def e3_log_likelihood(
 
 def estimate_gamma_from_template(
     vt_data: np.ndarray,
-    ens_newton: dict,
     f_multi: float,
     C: dict[str, np.ndarray],
     idx: np.ndarray,
@@ -1146,12 +1145,12 @@ def run_chae_methodology_forensics(C: dict[str, np.ndarray], seed: int = 2026113
         ic = np.where(mask_c & (C["log_gN"] >= lo) & (C["log_gN"] < hi))[0]
         if len(ic) < 10:
             continue
-        g_e2_hw = estimate_gamma_from_template(C["vt"][ic], ens_v_hw, f_hw, C, ic, rng, trunc=math.sqrt(2.0), n_boot=40, e_mode="hwang_sep")["gamma"]
-        g_e1_hw = estimate_gamma_from_template(C["vt"][ic], ens_v_hw, f_hw, C, ic, rng, trunc=None, n_boot=40, e_mode="hwang_sep")["gamma"]
+        g_e2_hw = estimate_gamma_from_template(C["vt"][ic], f_hw, C, ic, rng, trunc=math.sqrt(2.0), n_boot=40, e_mode="hwang_sep")["gamma"]
+        g_e1_hw = estimate_gamma_from_template(C["vt"][ic], f_hw, C, ic, rng, trunc=None, n_boot=40, e_mode="hwang_sep")["gamma"]
         g_e1_csve = g_e1_raw_csve = None
         if has_csv_e:
-            g_e1_csve = estimate_gamma_from_template(C["vt"][ic], ens_v_csve, f_csve, C, ic, rng, trunc=None, n_boot=40, e_mode="csv_individual")["gamma"]
-            g_e1_raw_csve = estimate_gamma_from_template(C["vt_raw"][ic], ens_v_csve, f_csve_raw, C, ic, rng, trunc=None, n_boot=40, e_mode="csv_individual")["gamma"]
+            g_e1_csve = estimate_gamma_from_template(C["vt"][ic], f_csve, C, ic, rng, trunc=None, n_boot=40, e_mode="csv_individual")["gamma"]
+            g_e1_raw_csve = estimate_gamma_from_template(C["vt_raw"][ic], f_csve_raw, C, ic, rng, trunc=None, n_boot=40, e_mode="csv_individual")["gamma"]
         rows_out.append({
             "log_gN_lo": lo,
             "log_gN_hi": hi,
@@ -1229,9 +1228,9 @@ def run_cut_analysis(
     }
 
     vt_test = C["vt"][test_idx]
-    e2_test = estimate_gamma_from_template(vt_test, ens_val, f_cal, C, test_idx, rng, trunc=math.sqrt(2.0))
-    e2w_test = estimate_gamma_from_template(vt_test, ens_val, f_cal, C, test_idx, rng, trunc=2.2)
-    e1_test = estimate_gamma_from_template(vt_test, ens_val, f_cal, C, test_idx, rng, trunc=None)
+    e2_test = estimate_gamma_from_template(vt_test, f_cal, C, test_idx, rng, trunc=math.sqrt(2.0))
+    e2w_test = estimate_gamma_from_template(vt_test, f_cal, C, test_idx, rng, trunc=2.2)
+    e1_test = estimate_gamma_from_template(vt_test, f_cal, C, test_idx, rng, trunc=None)
 
     e_band = {}
     for emode in ("hwang_sep", "thermal", "superthermal"):
@@ -1294,7 +1293,7 @@ def run_cut_analysis(
     # Also compute a separate sensitivity check on the ultra-deep bin when 30-50 kau pairs are included:
     ud_50_idx = np.where(mask & (C["s_kau"] >= 0.2) & (C["s_kau"] < 50.0) & (C["log_gN"] >= -11.8) & (C["log_gN"] < -10.5))[0]
     if len(ud_50_idx) >= 10:
-        ud_50_e2 = estimate_gamma_from_template(C["vt"][ud_50_idx], ens_val, f_cal, C, ud_50_idx, rng, trunc=math.sqrt(2.0), n_boot=150)
+        ud_50_e2 = estimate_gamma_from_template(C["vt"][ud_50_idx], f_cal, C, ud_50_idx, rng, trunc=math.sqrt(2.0), n_boot=150)
         out["wide_30_50_kau_summary"]["ultra_deep_incl_30_50_n"] = int(len(ud_50_idx))
         out["wide_30_50_kau_summary"]["ultra_deep_incl_30_50_E2"] = ud_50_e2
     bin_model_keys = (
@@ -1312,12 +1311,12 @@ def run_cut_analysis(
         m_med = float(np.median(C["mtot"][b_idx]))
         gext_med = float(np.median(C["env"]["g_ext_ms2"][b_idx]))
 
-        e2_b = estimate_gamma_from_template(v_obs, ens_val, f_cal, C, b_idx, rng, trunc=math.sqrt(2.0), n_boot=200)
-        e2w_b = estimate_gamma_from_template(v_obs, ens_val, f_cal, C, b_idx, rng, trunc=2.2, n_boot=150)
-        e1_b = estimate_gamma_from_template(v_obs, ens_val, f_cal, C, b_idx, rng, trunc=None, n_boot=150)
+        e2_b = estimate_gamma_from_template(v_obs, f_cal, C, b_idx, rng, trunc=math.sqrt(2.0), n_boot=200)
+        e2w_b = estimate_gamma_from_template(v_obs, f_cal, C, b_idx, rng, trunc=2.2, n_boot=150)
+        e1_b = estimate_gamma_from_template(v_obs, f_cal, C, b_idx, rng, trunc=None, n_boot=150)
 
-        e2_th = estimate_gamma_from_template(v_obs, ens_val, f_cal, C, b_idx, rng, trunc=math.sqrt(2.0), n_boot=40, e_mode="opik_thermal")
-        e2_st = estimate_gamma_from_template(v_obs, ens_val, f_cal, C, b_idx, rng, trunc=math.sqrt(2.0), n_boot=40, e_mode="superthermal")
+        e2_th = estimate_gamma_from_template(v_obs, f_cal, C, b_idx, rng, trunc=math.sqrt(2.0), n_boot=40, e_mode="opik_thermal")
+        e2_st = estimate_gamma_from_template(v_obs, f_cal, C, b_idx, rng, trunc=math.sqrt(2.0), n_boot=40, e_mode="superthermal")
         g_th, g_st = e2_th["gamma"], e2_st["gamma"]
 
         r_med_m = s_med * 1e3 * AU_M
@@ -1411,7 +1410,7 @@ def run_cut_analysis(
         ("aligned_with_gc_axis", cos_gc >= c_med),
     ]:
         s_idx = env_idx[sub_mask]
-        e2_s = estimate_gamma_from_template(C["vt"][s_idx], ens_val, f_cal, C, s_idx, rng, trunc=math.sqrt(2.0), n_boot=150)
+        e2_s = estimate_gamma_from_template(C["vt"][s_idx], f_cal, C, s_idx, rng, trunc=math.sqrt(2.0), n_boot=150)
         env_splits[sname] = {
             "n": int(len(s_idx)),
             "g_ext_over_a0_med": float(np.median(C["env"]["g_ext_over_a0"][s_idx])),
@@ -1444,7 +1443,6 @@ def run_dr4_injection_forecast(
     C = {**C, "is_dr4": np.array([1]), "baseline_yr": BASELINE_YR_DR4}
     mask = C["cuts"]["primary_rv_banik"]
     deep_idx = np.where(mask & (C["s_kau"] >= 2.0) & (C["s_kau"] < 30.0) & (C["log_gN"] < -10.0))[0]
-    val_idx = np.where(mask & (C["s_kau"] >= 0.2) & (C["s_kau"] < 2.0))[0]
 
     if native:
         if native_f_multi is None:
@@ -1456,8 +1454,6 @@ def run_dr4_injection_forecast(
         pm_scale_dr4 = (34.0 / 66.0) ** 1.5
         f_true_dr4 = 0.07
         n_mult_dr4 = 3
-
-    ens_val_dr4 = simulate_ensemble(C, val_idx, rng, model="newton", n_rep=6, pm_err_scale=pm_scale_dr4)
 
     truths = [
         ("newton", None),
@@ -1475,11 +1471,11 @@ def run_dr4_injection_forecast(
         )
         vt_mock = mix_samples(ens_mock_deep, f_true_dr4, rng)
         e2_rec = estimate_gamma_from_template(
-            vt_mock, ens_val_dr4, f_true_dr4, C, deep_idx, rng, trunc=math.sqrt(2.0), n_boot=120,
+            vt_mock, f_true_dr4, C, deep_idx, rng, trunc=math.sqrt(2.0), n_boot=120,
             pm_err_scale=pm_scale_dr4,
         )
         e2w_rec = estimate_gamma_from_template(
-            vt_mock, ens_val_dr4, f_true_dr4, C, deep_idx, rng, trunc=2.2, n_boot=120,
+            vt_mock, f_true_dr4, C, deep_idx, rng, trunc=2.2, n_boot=120,
             pm_err_scale=pm_scale_dr4,
         )
         nlls = {}
@@ -1515,7 +1511,7 @@ def run_dr4_injection_forecast(
             )
             v_m = mix_samples(ens_b, f_true_dr4, rng)
             rec = estimate_gamma_from_template(
-                v_m, ens_val_dr4, f_true_dr4, C, b_idx, rng, trunc=2.2, n_boot=100,
+                v_m, f_true_dr4, C, b_idx, rng, trunc=2.2, n_boot=100,
                 pm_err_scale=pm_scale_dr4,
             )
             row_b[mk] = {"gamma": rec["gamma"], "lo": rec["lo"], "hi": rec["hi"]}

@@ -188,12 +188,12 @@ class TestWideBinariesQI(unittest.TestCase):
         idx = np.arange(n)
         ens_n = wb.simulate_ensemble(C_syn, idx, rng, model="newton", n_rep=5)
         vt_n = wb.mix_samples(ens_n, 0.15, rng)
-        rec_n = wb.estimate_gamma_from_template(vt_n, ens_n, 0.15, C_syn, idx, rng, trunc=2.2, n_boot=40)
+        rec_n = wb.estimate_gamma_from_template(vt_n, 0.15, C_syn, idx, rng, trunc=2.2, n_boot=40)
         self.assertAlmostEqual(rec_n["gamma"], 1.0, delta=0.06)
 
         ens_q = wb.simulate_ensemble(C_syn, idx, rng, model="qi_ml19_perstar", n_rep=5)
         vt_q = wb.mix_samples(ens_q, 0.15, rng)
-        rec_q = wb.estimate_gamma_from_template(vt_q, ens_n, 0.15, C_syn, idx, rng, trunc=2.2, n_boot=40)
+        rec_q = wb.estimate_gamma_from_template(vt_q, 0.15, C_syn, idx, rng, trunc=2.2, n_boot=40)
         self.assertGreater(rec_q["gamma"], 2.5)
 
     def test_per_pair_eccentricity_preserved_under_separation_prior(self) -> None:

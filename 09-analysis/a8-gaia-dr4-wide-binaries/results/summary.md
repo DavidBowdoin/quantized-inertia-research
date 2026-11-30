@@ -81,9 +81,9 @@ Validation zone (`0.2–2.0 kau`, `N = 11168`): calibrated `f_multi = 0.247`, ob
 
 | Injected truth | Mock `N_deep` | Recovered `γ` (`E2`, `ṽ < √2`) | Recovered `γ` (`E2w`, `ṽ < 2.2`) | E3 best-fit model |
 |---|---:|---|---|---|
-| Newtonian gravity (γ = 1) | 2115 | 0.940 ± 0.024 | 0.942 ± 0.027 | `newton` |
-| QI editorial: n = 2 high-g_N gate + Galactic EFE cap (A15 C8) | 2115 | 1.173 ± 0.050 | 1.192 ± 0.051 | `qi_c8_hybrid_efe` |
-| MOND + Galactic EFE (g_e = 1.8 a₀, plateau γ ≈ 1.38) | 2115 | 1.381 ± 0.051 | 1.378 ± 0.036 | `mond_efe` |
-| QI editorial: McCulloch 2017 Eq. 8 applied to mutual binary g_N | 2115 | 2.822 ± 0.186 | 2.827 ± 0.095 | `qi_eq8_mutual` |
-| QI authoritative: McCulloch & Lucio 2019 per-star (Θ = 8.8×10²⁶ m) | 2115 | 3.967 ± 0.424 | 4.028 ± 0.134 | `qi_ml19_perstar` |
-| QI editorial: SPARC A1b-calibrated per-star (Θ ≈ 1.37×10²⁷ m) | 2115 | 3.672 ± 0.334 | 3.555 ± 0.138 | `qi_calibrated_a1b` |
+| Newtonian gravity (γ = 1) | 2115 | 0.974 ± 0.028 | 0.977 ± 0.029 | `newton` |
+| QI editorial: n = 2 high-g_N gate + Galactic EFE cap (A15 C8) | 2115 | 1.250 ± 0.032 | 1.247 ± 0.035 | `qi_c8_hybrid_efe` |
+| MOND + Galactic EFE (g_e = 1.8 a₀, plateau γ ≈ 1.38) | 2115 | 1.433 ± 0.049 | 1.431 ± 0.048 | `mond_efe` |
+| QI editorial: McCulloch 2017 Eq. 8 applied to mutual binary g_N | 2115 | 3.445 ± 0.225 | 3.091 ± 0.087 | `qi_eq8_mutual` |
+| QI authoritative: McCulloch & Lucio 2019 per-star (Θ = 8.8×10²⁶ m) | 2115 | 4.679 ± 0.476 | 4.422 ± 0.151 | `qi_ml19_perstar` |
+| QI editorial: SPARC A1b-calibrated per-star (Θ ≈ 1.37×10²⁷ m) | 2115 | 4.126 ± 0.354 | 3.662 ± 0.098 | `qi_calibrated_a1b` |
