@@ -490,6 +490,17 @@ class TestWideBinariesQI(unittest.TestCase):
         with self.assertRaises(ValueError):
             wb.run_dr4_injection_forecast(cat, None, seed=1, native_f_multi=None)
 
+    def test_forensics_empty_cut_and_streaming_sha256(self) -> None:
+        """run_chae_methodology_forensics returns [] on an empty cut; sha256_file matches hashlib.sha256."""
+        import hashlib
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "dr4.csv"
+            write_synthetic_dr4_csv(p, n=40)
+            self.assertEqual(wb.sha256_file(p), hashlib.sha256(p.read_bytes()).hexdigest())
+            cat = wb.load_catalog(p, is_dr4=True)
+        cat["cuts"]["chae_vp50_norv"] = np.zeros_like(cat["cuts"]["chae_vp50_norv"], dtype=bool)
+        self.assertEqual(wb.run_chae_methodology_forensics(cat, seed=3), [])
+
     def test_seed_spread_structure_on_small_catalogue(self) -> None:
         """run_seed_spread returns per-seed spreads for the test zone, g_N zones and injection-recovery."""
         with tempfile.TemporaryDirectory() as td:

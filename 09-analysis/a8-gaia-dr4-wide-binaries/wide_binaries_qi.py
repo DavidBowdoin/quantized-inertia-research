@@ -257,6 +257,12 @@ def gamma_boost(
 # 2. Data Ingestion, Extinction, Perspective Correction & Sky Angle psi
 # ============================================================================
 
+def sha256_file(path: Path) -> str:
+    """Compute a file's SHA-256 hex digest without loading the whole file into memory."""
+    with path.open("rb") as fh:
+        return hashlib.file_digest(fh, "sha256").hexdigest()
+
+
 def ensure_dr3_catalog(path: Path | None = None) -> Path:
     """Verify (or download) Chae's Gaia DR3 81,880-pair wide-binary CSV."""
     target = path or (DATA_DIR / DR3_SOURCE["filename"])
@@ -266,7 +272,7 @@ def ensure_dr3_catalog(path: Path | None = None) -> Path:
         with urllib.request.urlopen(req, timeout=120) as resp:
             target.write_bytes(resp.read())
     if path is None:
-        digest = hashlib.sha256(target.read_bytes()).hexdigest()
+        digest = sha256_file(target)
         if digest != DR3_SOURCE["sha256"]:
             raise RuntimeError(f"SHA-256 mismatch for {target}: got {digest}, expected {DR3_SOURCE['sha256']}")
     return target
@@ -1156,8 +1162,10 @@ def run_chae_methodology_forensics(C: dict[str, np.ndarray], seed: int = 2026113
     rng = np.random.default_rng(seed)
     mask_c = C["cuts"]["chae_vp50_norv"] & (C["s_kau"] >= 0.2) & (C["s_kau"] < 30.0)
     val_c = np.where(mask_c & (C["s_kau"] < 2.0))[0]
+    if len(val_c) == 0:
+        return []
     # Chae's per-pair eccentricities exist only in the Zenodo DR3 catalogue; a DR4 export has none.
-    has_csv_e = bool(np.all(np.isfinite(C["e_csv"][np.where(mask_c)[0]])))
+    has_csv_e = bool(np.any(mask_c) and np.all(np.isfinite(C["e_csv"][mask_c])))
     ens_v_hw = simulate_ensemble(C, val_c, rng, model="newton", e_mode="hwang_sep", n_rep=12)
     f_hw = fit_fmulti_validation(C["vt"][val_c], ens_v_hw)["f_multi_best"]
     f_csve = f_csve_raw = None
@@ -2356,7 +2364,7 @@ def main() -> None:
         src_meta = {
             "mode": "gaia_dr4_custom",
             "filename": cat_path.name,
-            "sha256": hashlib.sha256(cat_path.read_bytes()).hexdigest(),
+            "sha256": sha256_file(cat_path),
             "n_rows": int(len(C["s_kau"])),
         }
     else:
