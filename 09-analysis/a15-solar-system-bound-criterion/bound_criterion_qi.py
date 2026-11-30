@@ -602,8 +602,9 @@ def evaluate_sparc_and_wide_binaries_and_gcs() -> dict:
     """Evaluate all 9 candidate laws directly on:
       - SPARC `RAR.mrt` (2,693 points across 147 galaxies, fixed fiducial Upsilon_* = 0.5/0.7 as in A1)
       - Gaia DR3 wide binaries directly against A8's `primary_rv_banik` deep bin `[-10.5, -10.0)`
-        (N = 508 real pairs, s_med = 10.62 kau, g_N,med = 6.28e-11 m/s^2), comparing acceleration ratio
-        gamma = g_tot / g_N directly against A8's E2_trunc_sqrt2 acceleration ratio gamma = 1.072 (68% CI 0.997-1.170)!
+        (N = 507 real pairs, s_med = 10.60 kau, g_N,med = 6.28e-11 m/s^2), comparing acceleration ratio
+        gamma = g_tot / g_N directly against A8's E2_trunc_sqrt2 acceleration ratio (read from A8's results.json;
+        1.068, 68% CI 0.997-1.140, at the time of writing).
       - Outer-halo globular clusters Pal 14 & Pal 4 (using exact A16 parameters & full-tail Plummer virial integral)
     """
     # 1. SPARC RAR.mrt (2,693 points)

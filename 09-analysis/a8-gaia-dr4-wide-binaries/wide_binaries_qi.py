@@ -706,6 +706,24 @@ def simulate_inner_triple_kick(
     return m_out, vx_out, vy_out
 
 
+def elbadry_vp_ceiling(
+    s_kau: np.ndarray,
+    vx_obs: np.ndarray,
+    vy_obs: np.ndarray,
+    sig_vx: np.ndarray,
+    sig_vy: np.ndarray,
+) -> np.ndarray:
+    """Upstream El-Badry, Rix & Heintz (2021) proper-motion cut in velocity units (km/s).
+
+    Their Eq. 3, dmu <= dmu_orbit + 2 sigma_dmu, with dmu_orbit from Eqs. 6-7 (2.1 km/s (s / 1000 au)^-1/2,
+    a 5 Msun circular orbit) and sigma_dmu from Eq. 5: the per-axis errors projected onto the observed
+    difference vector, sigma = sqrt(sig_x^2 vx^2 + sig_y^2 vy^2) / |v|.
+    """
+    v = np.maximum(np.hypot(vx_obs, vy_obs), 1e-12)
+    sig_proj = np.sqrt((sig_vx * vx_obs) ** 2 + (sig_vy * vy_obs) ** 2) / v
+    return 2.1 * (s_kau ** -0.5) + 2.0 * sig_proj
+
+
 def simulate_ensemble(
     C: dict[str, np.ndarray],
     idx: np.ndarray,
@@ -774,12 +792,15 @@ def simulate_ensemble(
     vp_tr_obs = np.hypot(vx_tr + nx, vy_tr + ny)
     vt_tr_obs = vp_tr_obs / vc_cat
 
-    sig_vp_obs = np.hypot(sig_vx, sig_vy) / math.sqrt(2.0)
     is_dr4 = bool(C.get("is_dr4", np.array([0]))[0])
-    vp_ceil = np.full(n, 5.0) if is_dr4 else (2.1 * (s_kau ** -0.5) + 3.0 * sig_vp_obs)
+    if is_dr4:
+        ceil_bin = ceil_tr = np.full(n, 5.0)
+    else:
+        ceil_bin = elbadry_vp_ceiling(s_kau, vx_bin + nx, vy_bin + ny, sig_vx, sig_vy)
+        ceil_tr = elbadry_vp_ceiling(s_kau, vx_tr + nx, vy_tr + ny, sig_vx, sig_vy)
     if apply_elbadry_cut:
-        ok_bin = vp_bin_obs <= vp_ceil
-        ok_tr = vp_tr_obs <= vp_ceil
+        ok_bin = vp_bin_obs <= ceil_bin
+        ok_tr = vp_tr_obs <= ceil_tr
     else:
         ok_bin = np.ones(n, dtype=bool)
         ok_tr = np.ones(n, dtype=bool)
@@ -953,13 +974,18 @@ def estimate_gamma_from_template(
     vkx = np.where(has_a, vkx_a, 0.0) - np.where(has_b, vkx_b, 0.0)
     vky = np.where(has_a, vky_a, 0.0) - np.where(has_b, vky_b, 0.0)
     is_dr4 = bool(C.get("is_dr4", np.array([0]))[0])
-    vp_ceil = np.full(m, 5.0) if is_dr4 else (2.1 * (C["s_kau"][ii] ** -0.5) + 3.0 * C["sig_vp_iso"][ii] * pm_err_scale)
+    sig_vx = KAPPA * dm * C["sig_mua"][ii] * pm_err_scale
+    sig_vy = KAPPA * dm * C["sig_mud"][ii] * pm_err_scale
+    s_tpl = C["s_kau"][ii]
 
     gam_grid = np.concatenate([np.linspace(0.65, 2.0, 55), np.linspace(2.1, 10.0, 32)])
     med_grid = np.empty_like(gam_grid)
     for gi, gval in enumerate(gam_grid):
         vp_o = vc_cat * mass_boost * vt_unit * math.sqrt(gval)
-        vpo = np.hypot(vp_o * np.cos(ang) + vkx + nx, vp_o * np.sin(ang) + vky + ny)
+        vxo = vp_o * np.cos(ang) + vkx + nx
+        vyo = vp_o * np.sin(ang) + vky + ny
+        vpo = np.hypot(vxo, vyo)
+        vp_ceil = np.full(m, 5.0) if is_dr4 else elbadry_vp_ceiling(s_tpl, vxo, vyo, sig_vx, sig_vy)
         vto = (vpo / vc_cat)[vpo <= vp_ceil]
         med_grid[gi] = trunc_med(vto)
 
@@ -1103,7 +1129,7 @@ def run_exact_nonkeplerian_orbit_check(
         if bool(C.get("is_dr4", np.array([0]))[0]):
             vp_ceil = np.full(n_sys, 5.0)  # same flat ceiling as the DR4 query and simulate_ensemble in DR4 mode
         else:
-            vp_ceil = 2.1 * (s_kau ** -0.5) + 3.0 * np.hypot(sig_vx, sig_vy) / math.sqrt(2.0)
+            vp_ceil = elbadry_vp_ceiling(s_kau, vxs, vys, sig_vx, sig_vy)
         sel = (s_kau >= 2.0) & (s_kau < 30.0) & (np.log10(gn) < -10.0)
         sel_eb = sel & (vp_obs <= vp_ceil)
 

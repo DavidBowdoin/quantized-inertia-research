@@ -329,6 +329,19 @@ class TestWideBinariesQI(unittest.TestCase):
         self.assertGreater(frac[2.0][0], 0.95)                      # QI-safe: super-Keplerian binaries kept
         self.assertLess(frac[2.0][1], frac[2.0][0] - 0.1)          # El-Badry 7-D: Newtonian ceiling bites
 
+    def test_elbadry_ceiling_matches_eqs_3_5_7(self) -> None:
+        """Template ceiling = El-Badry+21 Eq. 7 orbit term + 2 sigma, with Eq. 5's error projected on the observed dv."""
+        s = np.array([4.0, 4.0, 25.0])
+        vx = np.array([0.3, 0.0, 0.2])
+        vy = np.array([0.4, 0.5, 0.0])
+        sx = np.array([0.01, 0.01, 0.05])
+        sy = np.array([0.03, 0.03, 0.02])
+        got = wb.elbadry_vp_ceiling(s, vx, vy, sx, sy)
+        sig_proj = np.sqrt((sx * vx) ** 2 + (sy * vy) ** 2) / np.hypot(vx, vy)
+        np.testing.assert_allclose(got, 2.1 / np.sqrt(s) + 2.0 * sig_proj, rtol=1e-12)
+        self.assertAlmostEqual(float(got[1]), 1.05 + 2.0 * 0.03, places=12)   # dv along Dec -> Dec error only
+        self.assertAlmostEqual(float(got[2]), 2.1 / 5.0 + 2.0 * 0.05, places=12)  # dv along RA -> RA error only
+
     def test_dr4_runs_default_to_separate_output_dir_and_release_label(self) -> None:
         """A --dr4-csv run must not overwrite the DR3 baseline in results/, and must label itself DR4."""
         self.assertEqual(wb.resolve_out_dir(None, None), wb.OUT_DIR)

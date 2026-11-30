@@ -13,69 +13,69 @@ Editorial analysis. Tests Mike McCulloch's published wide-binary equations first
 
 | Sample variant | N_val (`0.2–2`) | N_test (`2–30`) | N (`30–50`) | `f_multi` | Gate D1 | E2 `γ` (`ṽ < √2`) | E1 `γ` (full) | `Δ(−ln L)` MOND+EFE | `Δ(−ln L)` QI C8 | `Δ(−ln L)` QI Eq.8 | `Δ(−ln L)` QI ML19 |
 |---|---:|---:|---:|---:|---:|---|---|---:|---:|---:|---:|
-| `primary_rv_banik` | 11168 | 4711 | 41 | 0.247 | +1.18% | 1.036 (1.014–1.057) | 1.014 (0.989–1.040) | +55.3 | +2.2 | +196.6 | +604.9 |
-| `banik_all` | 13419 | 4925 | 41 | 0.263 | +1.23% | 1.022 (0.998–1.047) | 1.012 (0.990–1.044) | +66.4 | +4.8 | +220.0 | +658.6 |
-| `chae_vp50` | 10786 | 5394 | 117 | 0.242 | +1.12% | 1.058 (1.037–1.081) | 1.055 (1.030–1.075) | +53.6 | +0.7 | +298.5 | +824.0 |
-| `chae_vp50_norv` | 12392 | 5810 | 126 | 0.251 | +1.66% | 1.045 (1.024–1.066) | 1.051 (1.028–1.071) | +69.2 | +1.2 | +348.8 | +912.8 |
-| `strict_130pc` | 5660 | 2015 | 19 | 0.205 | +0.92% | 1.011 (0.972–1.042) | 1.010 (0.983–1.041) | +53.0 | +10.5 | +144.0 | +379.7 |
+| `primary_rv_banik` | 11168 | 4711 | 41 | 0.248 | +0.98% | 1.036 (1.014–1.057) | 1.015 (0.990–1.041) | +56.4 | +3.0 | +193.0 | +594.3 |
+| `banik_all` | 13419 | 4925 | 41 | 0.264 | +1.33% | 1.022 (0.998–1.046) | 1.014 (0.992–1.045) | +67.5 | +3.7 | +220.3 | +644.4 |
+| `chae_vp50` | 10786 | 5394 | 117 | 0.243 | +1.30% | 1.057 (1.037–1.081) | 1.057 (1.031–1.077) | +55.2 | -0.9 | +298.2 | +820.2 |
+| `chae_vp50_norv` | 12392 | 5810 | 126 | 0.252 | +1.56% | 1.045 (1.024–1.066) | 1.052 (1.030–1.073) | +65.5 | +0.8 | +349.4 | +890.3 |
+| `strict_130pc` | 5660 | 2015 | 19 | 0.206 | +0.83% | 1.011 (0.972–1.042) | 1.011 (0.984–1.042) | +49.2 | +7.9 | +135.7 | +371.9 |
 
 ## 3. Primary Binned Internal-Acceleration Test (`primary_rv_banik`, `0.2–30 kau`)
 
-Validation zone (`0.2–2.0 kau`, `N = 11168`): calibrated `f_multi = 0.247`, observed truncated median `0.5466` vs template `0.5530` (`+1.18%`, Gate D1 `< 2%` pass: `True`). Separate `30–50 kau` sensitivity check (`N = 41`, `log₁₀ g_N` med `-11.14`): observed `ṽ` median `0.554` (`< √2`: `0.538`); ultra-deep `[-11.8, -10.5)` E2 `γ` if `30–50 kau` pairs are included (`N = 239`, constant `f_multi`, higher chance-alignment sensitivity): `1.215 (1.170–1.325)`.
+Validation zone (`0.2–2.0 kau`, `N = 11168`): calibrated `f_multi = 0.248`, observed truncated median `0.5466` vs template `0.5519` (`+0.98%`, Gate D1 `< 2%` pass: `True`). Separate `30–50 kau` sensitivity check (`N = 41`, `log₁₀ g_N` med `-11.14`): observed `ṽ` median `0.554` (`< √2`: `0.538`); ultra-deep `[-11.8, -10.5)` E2 `γ` if `30–50 kau` pairs are included (`N = 239`, constant `f_multi`, higher chance-alignment sensitivity): `1.211 (1.155–1.326)`.
 
 | Bin (`log₁₀ g_N`) | N | `s̃` (kau) | E2 `γ` (`ṽ < √2`) | `f(e)` band | Pred MOND+EFE | Pred QI edit. C8 | Pred QI edit. Eq.8 | Pred QI auth. ML19 | `Δ(−ln L)` MOND+EFE | `Δ(−ln L)` QI C8 | `Δ(−ln L)` QI Eq.8 | `Δ(−ln L)` QI ML19 |
 |---|---:|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `[-8.0, -7.0)` | 5856 | 0.50 | 0.975 (0.953–0.989) | 0.91–1.01 | 1.00 | 1.00 | 1.00 | 1.02 | +0.9 | +1.9 | +2.6 | +5.7 |
-| `[-8.8, -8.0)` | 5135 | 1.21 | 0.978 (0.957–1.000) | 0.89–0.99 | 1.03 | 1.00 | 1.02 | 1.09 | +4.4 | -1.0 | +7.5 | +35.5 |
-| `[-9.4, -8.8)` | 2542 | 2.76 | 1.005 (0.974–1.036) | 0.89–1.00 | 1.12 | 1.01 | 1.11 | 1.35 | +25.5 | +2.1 | +36.0 | +163.2 |
-| `[-10.0, -9.4)` | 1406 | 5.46 | 1.062 (1.025–1.118) | 0.96–1.07 | 1.29 | 1.11 | 1.38 | 1.92 | +28.1 | +0.6 | +86.8 | +291.0 |
-| `[-10.5, -10.0)` | 507 | 10.60 | 1.050 (0.981–1.121) | 0.93–1.05 | 1.38 | 1.22 | 2.06 | 3.09 | +9.3 | +0.2 | +105.5 | +208.7 |
-| `[-11.6, -10.5)` | 198 | 19.13 | 1.251 (1.165–1.398) | 1.12–1.25 | 1.40 | 1.24 | 3.32 | 4.99 | -2.4 | -3.9 | +90.3 | +134.1 |
+| `[-8.0, -7.0)` | 5856 | 0.50 | 0.972 (0.951–0.988) | 0.92–1.02 | 1.00 | 1.00 | 1.00 | 1.02 | +1.0 | +1.6 | +2.7 | +5.3 |
+| `[-8.8, -8.0)` | 5135 | 1.21 | 0.982 (0.959–1.005) | 0.89–1.00 | 1.03 | 1.00 | 1.02 | 1.09 | +5.6 | +0.4 | +7.6 | +37.2 |
+| `[-9.4, -8.8)` | 2542 | 2.76 | 0.990 (0.954–1.022) | 0.88–1.00 | 1.12 | 1.01 | 1.11 | 1.35 | +26.5 | +3.0 | +34.4 | +167.7 |
+| `[-10.0, -9.4)` | 1406 | 5.46 | 1.045 (1.011–1.101) | 0.95–1.06 | 1.29 | 1.11 | 1.38 | 1.92 | +26.3 | +3.1 | +87.9 | +287.8 |
+| `[-10.5, -10.0)` | 507 | 10.60 | 1.068 (0.997–1.140) | 0.94–1.07 | 1.38 | 1.22 | 2.06 | 3.09 | +6.7 | +0.3 | +97.1 | +209.1 |
+| `[-11.6, -10.5)` | 198 | 19.13 | 1.248 (1.169–1.394) | 1.14–1.25 | 1.40 | 1.24 | 3.32 | 4.99 | -2.5 | -4.0 | +88.2 | +129.5 |
 
 ## 4. Direct Low-Acceleration `ṽ` Distribution Check (`g_N < 10⁻¹⁰ m s⁻²`, `N = 705`, obs median `0.585` full / `0.577` `< √2`)
 
 | Model | Upstream El-Badry survival | Predicted median `ṽ` (full / `< √2`) | `Δ(−ln L)` vs Newton (`f_multi` fixed) | `Δ(−ln L)` vs Newton (`f_multi` profiled) |
 |---|---:|---|---:|---:|
-| Newtonian gravity (γ = 1) | 100.0% | 0.556 / 0.542 | +0.0 | +0.0 |
-| QI editorial: n = 2 high-g_N gate + Galactic EFE cap (A15 C8) | 100.0% | 0.615 / 0.600 | -3.7 | -3.3 |
-| MOND + Galactic EFE (g_e = 1.8 a₀, plateau γ ≈ 1.38) | 100.0% | 0.655 / 0.635 | +4.9 | +2.6 |
-| QI editorial: combined Galactic cap a + g_ext (A15 C7, no high-g_N gate) | 100.0% | 0.723 / 0.692 | +37.7 | +27.2 |
-| QI editorial: SPARC A1b-calibrated mutual Eq. 8 (Θ ≈ 1.37×10²⁷ m) | 99.7% | 0.839 / 0.770 | +117.6 | +92.8 |
-| QI editorial: McCulloch 2017 Eq. 8 applied to mutual binary g_N | 99.1% | 0.919 / 0.813 | +185.5 | +158.9 |
-| QI editorial: SPARC A1b-calibrated per-star (Θ ≈ 1.37×10²⁷ m) | 98.0% | 1.006 / 0.851 | +262.0 | +237.6 |
-| QI authoritative: McCulloch & Lucio 2019 per-star (Θ = 8.8×10²⁶ m) | 95.9% | 1.074 / 0.877 | +335.6 | +313.2 |
-| QI authoritative: McCulloch 2025 additive law (a = g_N + 2c²/Θ) | 78.1% | 1.257 / 0.928 | +502.6 | +492.8 |
+| Newtonian gravity (γ = 1) | 100.0% | 0.558 / 0.544 | +0.0 | +0.0 |
+| QI editorial: n = 2 high-g_N gate + Galactic EFE cap (A15 C8) | 100.0% | 0.616 / 0.600 | -4.2 | -3.2 |
+| MOND + Galactic EFE (g_e = 1.8 a₀, plateau γ ≈ 1.38) | 100.0% | 0.651 / 0.633 | +3.8 | +2.3 |
+| QI editorial: combined Galactic cap a + g_ext (A15 C7, no high-g_N gate) | 100.0% | 0.720 / 0.689 | +36.5 | +27.0 |
+| QI editorial: SPARC A1b-calibrated mutual Eq. 8 (Θ ≈ 1.37×10²⁷ m) | 99.5% | 0.834 / 0.765 | +115.7 | +91.5 |
+| QI editorial: McCulloch 2017 Eq. 8 applied to mutual binary g_N | 98.8% | 0.911 / 0.812 | +180.8 | +156.4 |
+| QI editorial: SPARC A1b-calibrated per-star (Θ ≈ 1.37×10²⁷ m) | 97.4% | 0.997 / 0.850 | +258.9 | +235.1 |
+| QI authoritative: McCulloch & Lucio 2019 per-star (Θ = 8.8×10²⁶ m) | 95.1% | 1.075 / 0.877 | +332.4 | +312.0 |
+| QI authoritative: McCulloch 2025 additive law (a = g_N + 2c²/Θ) | 76.8% | 1.239 / 0.918 | +495.7 | +485.9 |
 
-## 5. Estimator & Eccentricity-Prior Sensitivity (`chae_vp50_norv`, `0.2–30 kau`; self-calibrated `f_multi`: Hwang `0.254`, Chae CSV `e` `0.276`)
+## 5. Estimator & Eccentricity-Prior Sensitivity (`chae_vp50_norv`, `0.2–30 kau`; self-calibrated `f_multi`: Hwang `0.255`, Chae CSV `e` `0.277`)
 
 | Bin (`log₁₀ g_N`) | N | `γ` E2 (Hwang `f(e)`, persp) | `γ` E1 (Hwang `f(e)`, persp) | `γ` E1 (Chae CSV `e`, self-cal, persp) | `γ` E1 (Chae CSV `e`, self-cal, raw no-persp) |
 |---|---:|---:|---:|---:|---:|
-| `[-8.0, -7.0)` | 6529 | 0.966 | 0.961 | 0.999 | 1.012 |
+| `[-8.0, -7.0)` | 6529 | 0.965 | 0.961 | 0.998 | 1.011 |
 | `[-8.8, -8.0)` | 5475 | 0.995 | 0.994 | 1.069 | 1.067 |
-| `[-9.4, -8.8)` | 2769 | 0.983 | 0.980 | 1.051 | 1.081 |
-| `[-10.0, -9.4)` | 1714 | 1.084 | 1.067 | 1.132 | 1.155 |
-| `[-10.5, -10.0)` | 851 | 1.144 | 1.103 | 1.188 | 1.249 |
-| `[-11.6, -10.5)` | 530 | 1.222 | 1.226 | 1.312 | 1.391 |
+| `[-9.4, -8.8)` | 2769 | 0.983 | 0.981 | 1.051 | 1.082 |
+| `[-10.0, -9.4)` | 1714 | 1.084 | 1.069 | 1.135 | 1.158 |
+| `[-10.5, -10.0)` | 851 | 1.144 | 1.108 | 1.192 | 1.252 |
+| `[-11.6, -10.5)` | 530 | 1.222 | 1.235 | 1.322 | 1.399 |
 
 ## 6. Exact 3D Non-Keplerian QI Orbit Check (`g_N < 10⁻¹⁰ m s⁻²`, `2–30 kau`, `N = 705`, obs med `ṽ = 0.585`, obs med `ψ = 45.6°`)
 
 | Pure-binary model | Exact 3D orbit med `ṽ` | Kepler-scaled med `ṽ` | Exact El-Badry survival | Exact 3D med `ψ` (deg) |
 |---|---:|---:|---:|---:|
 | Newtonian gravity (γ = 1) | 0.523 | 0.518 | 100.0% | 43.0° |
-| QI editorial: SPARC A1b-calibrated mutual Eq. 8 (Θ ≈ 1.37×10²⁷ m) | 0.795 | 0.805 | 96.9% | 32.7° |
-| QI editorial: McCulloch 2017 Eq. 8 applied to mutual binary g_N | 0.856 | 0.886 | 95.2% | 32.4° |
-| QI editorial: relative-coordinate simple-μ (Θ = 8.8×10²⁶ m) | 0.887 | 0.925 | 94.3% | 32.2° |
-| QI editorial: SPARC A1b-calibrated per-star (Θ ≈ 1.37×10²⁷ m) | 0.939 | 0.967 | 93.0% | 32.0° |
-| QI authoritative: McCulloch & Lucio 2019 per-star (Θ = 8.8×10²⁶ m) | 0.980 | 1.046 | 90.3% | 32.2° |
+| QI editorial: SPARC A1b-calibrated mutual Eq. 8 (Θ ≈ 1.37×10²⁷ m) | 0.792 | 0.805 | 96.4% | 32.8° |
+| QI editorial: McCulloch 2017 Eq. 8 applied to mutual binary g_N | 0.852 | 0.884 | 94.5% | 32.4° |
+| QI editorial: relative-coordinate simple-μ (Θ = 8.8×10²⁶ m) | 0.881 | 0.922 | 93.6% | 32.2° |
+| QI editorial: SPARC A1b-calibrated per-star (Θ ≈ 1.37×10²⁷ m) | 0.934 | 0.963 | 92.4% | 32.0° |
+| QI authoritative: McCulloch & Lucio 2019 per-star (Θ = 8.8×10²⁶ m) | 0.969 | 1.041 | 89.1% | 32.2° |
 
 ## 7. Galactic Environment / External-Field Orientation Split (`log₁₀ g_N < −9.5`)
 
 | Subsample | N | Median `|z_GC|` (pc) | Median `g_ext / a₀` | E2 `γ` (`16–84%`) |
 |---|---:|---:|---:|---|
-| `low_abs_z_gc` | 905 | 26.1 | 1.79 | 1.090 (1.046–1.175) |
-| `high_abs_z_gc` | 906 | 88.7 | 1.81 | 1.112 (1.056–1.162) |
-| `perp_to_gc_axis` | 905 | 64.0 | 1.80 | 1.089 (1.024–1.147) |
-| `aligned_with_gc_axis` | 906 | 44.5 | 1.80 | 1.114 (1.060–1.166) |
+| `low_abs_z_gc` | 905 | 26.1 | 1.79 | 1.092 (1.046–1.176) |
+| `high_abs_z_gc` | 906 | 88.7 | 1.81 | 1.115 (1.061–1.163) |
+| `perp_to_gc_axis` | 905 | 64.0 | 1.80 | 1.059 (0.998–1.130) |
+| `aligned_with_gc_axis` | 906 | 44.5 | 1.80 | 1.112 (1.049–1.166) |
 
 ## 8. Gaia DR4 (`2 Dec 2026`, 66-month) Synthetic Injection–Recovery (`g_N < 10⁻¹⁰ m s⁻²`)
 
