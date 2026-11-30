@@ -387,6 +387,23 @@ class TestWideBinariesQI(unittest.TestCase):
         with self.assertRaises(ValueError):
             wb.run_dr4_injection_forecast(cat, None, seed=1, native_f_multi=None)
 
+    def test_seed_spread_structure_on_small_catalogue(self) -> None:
+        """run_seed_spread returns per-seed spreads for the test zone, g_N zones and injection-recovery."""
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "dr4.csv"
+            write_synthetic_dr4_csv(p)
+            cat = wb.load_catalog(p, is_dr4=True)
+        sp = wb.run_seed_spread(cat, None, None, f_cal=0.2, n_seeds=2)
+        self.assertEqual(sp["n_seeds"], 2)
+        self.assertEqual(len(set(sp["seeds"])), 2)
+        c8 = sp["test_zone_2_30kau"]["dnll_vs_newton_fixed_f"]["qi_c8_hybrid_efe"]
+        self.assertTrue(c8["min"] <= c8["mean"] <= c8["max"] and c8["sd"] >= 0.0 and c8["n_seeds"] == 2)
+        self.assertGreater(len(sp["dnll_by_zone"]), 0)
+        for d in sp["dr4_injection_recovery"].values():
+            self.assertTrue(0 <= d["E3_identified_of_seeds"] <= 2)
+            self.assertEqual(d["E2w"]["n_seeds"], 2)
+        self.assertEqual(wb._spread([1.0, 3.0]), {"mean": 2.0, "sd": 1.414, "min": 1.0, "max": 3.0, "n_seeds": 2})
+
     def test_writers_handle_dr4_native_mode_and_missing_csv_e(self) -> None:
         """Summary and figures render n/a CSV-e columns, native §8 / Fig. 3b wording and DR4 selection labels."""
         res_path = HERE / "results" / "results.json"

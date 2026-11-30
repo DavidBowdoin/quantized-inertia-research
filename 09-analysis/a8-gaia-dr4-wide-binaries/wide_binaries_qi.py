@@ -1235,6 +1235,7 @@ def run_cut_analysis(
     a1b_scale: float | None,
     seed: int = 20261128,
     detailed: bool = True,
+    n_rep_models: int | None = None,
 ) -> dict:
     """Run validation calibration, 2-30 kau & 30-50 kau zones, and binned acceleration QI test."""
     rng = np.random.default_rng(seed)
@@ -1269,7 +1270,7 @@ def run_cut_analysis(
     models_test = {}
     for mk in MODEL_KEYS:
         ens_m = simulate_ensemble(
-            C, test_idx, rng, model=mk, e_mode="hwang_sep", n_rep=18 if detailed else 10,
+            C, test_idx, rng, model=mk, e_mode="hwang_sep", n_rep=n_rep_models or (18 if detailed else 10),
             aq_override=aq_map.get(mk),
         )
         ll = e3_log_likelihood(vt_test, ens_m, f_cal)
@@ -1454,6 +1455,7 @@ def run_dr4_injection_forecast(
     a1b_scale: float | None,
     seed: int = 20261202,
     native_f_multi: float | None = None,
+    include_binned: bool = True,
 ) -> dict:
     """Synthetic injection-recovery for Gaia DR4 (66-month baseline, flat 5 km/s ceiling).
 
@@ -1524,7 +1526,7 @@ def run_dr4_injection_forecast(
 
     dr4_bins = []
     all_sel = mask & (C["s_kau"] >= 0.2) & (C["s_kau"] < 30.0)
-    for lo, hi, label in GN_BINS:
+    for lo, hi, label in (GN_BINS if include_binned else []):
         b_idx = np.where(all_sel & (C["log_gN"] >= lo) & (C["log_gN"] < hi))[0]
         if len(b_idx) < 10:
             continue
@@ -1553,6 +1555,85 @@ def run_dr4_injection_forecast(
         "residual_f_multi_assumed": f_true_dr4,
         "deep_zone_injection_recovery": recovery,
         "dr4_binned_forecast": dr4_bins,
+    }
+
+
+def _spread(values: list[float]) -> dict[str, float]:
+    a = np.asarray(values, dtype=float)
+    return {"mean": round(float(np.mean(a)), 3), "sd": round(float(np.std(a, ddof=1)), 3) if len(a) > 1 else 0.0,
+            "min": round(float(np.min(a)), 3), "max": round(float(np.max(a)), 3), "n_seeds": int(len(a))}
+
+
+def run_seed_spread(
+    C: dict[str, np.ndarray],
+    a1_scale: float | None,
+    a1b_scale: float | None,
+    f_cal: float,
+    n_seeds: int = 8,
+    base_seed: int = 31_000,
+) -> dict:
+    """Monte Carlo seed-to-seed spread of the headline numbers (primary_rv_banik).
+
+    The bootstrap intervals elsewhere resample only the observed (or mock) pairs; they leave out the randomness
+    of the forward-model templates and of the mock generation. Rerunning with independent seeds measures it:
+      (a) 2-30 kau test zone: full calibration + E2 + Delta(-ln L) per model (run_cut_analysis, detailed=False, with
+          the main primary_rv_banik row's template size n_rep = 18);
+      (b) Delta(-ln L) vs Newton in each g_N bin and in the g_N < 1e-10 low zone, templates redrawn per seed at the
+          main run's calibrated f_multi;
+      (c) the DR4 injection-recovery deep zone (same mode as the main run), redrawn per seed.
+    """
+    seeds = [base_seed + 7919 * k for k in range(n_seeds)]
+    aq_map = {
+        "qi_calibrated_a1": a1_scale or AQ_PUBLISHED,
+        "qi_calibrated_a1b": a1b_scale or AQ_PUBLISHED,
+        "qi_eq8_a1b": a1b_scale or AQ_PUBLISHED,
+    }
+    # (a) test zone
+    tz_models = ("mond_efe", "qi_c8_hybrid_efe", "qi_eq8_a1b", "qi_eq8_mutual", "qi_ml19_perstar", "qi_mc25_additive")
+    tz = {mk: [] for mk in tz_models}
+    e2 = []
+    for sd in seeds:
+        out = run_cut_analysis(C, "primary_rv_banik", a1_scale, a1b_scale, seed=sd, detailed=False, n_rep_models=18)
+        e2.append(out["test_zone_estimators"]["E2_trunc_sqrt2"]["gamma"])
+        for mk in tz_models:
+            tz[mk].append(out["test_zone_models"][mk]["dnll_vs_newton_fixed_f"])
+    # (b) per-bin and low-zone Delta(-ln L)
+    mask = C["cuts"]["primary_rv_banik"]
+    all_sel = mask & (C["s_kau"] >= 0.2) & (C["s_kau"] < 30.0)
+    zones = [(f"[{lo:.1f}, {hi:.1f})", np.where(all_sel & (C["log_gN"] >= lo) & (C["log_gN"] < hi))[0], None)
+             for lo, hi, _ in GN_BINS]
+    zones.append(("g_N < 1e-10", np.where(all_sel & (C["log_gN"] < -10.0))[0], 55))
+    zone_models = ("mond_efe", "qi_c8_hybrid_efe", "qi_eq8_mutual", "qi_ml19_perstar")
+    per_zone = {}
+    for name, idx, n_rep_fixed in zones:
+        if len(idx) < 10:
+            continue
+        v_obs = C["vt"][idx]
+        n_rep = n_rep_fixed or max(25, min(80, 15000 // len(idx)))
+        vals = {mk: [] for mk in zone_models}
+        for sd in seeds:
+            rng = np.random.default_rng(sd)
+            nll0 = e3_log_likelihood(v_obs, simulate_ensemble(C, idx, rng, model="newton", n_rep=n_rep), f_cal)["nll_fixed_f"]
+            for mk in zone_models:
+                ens = simulate_ensemble(C, idx, rng, model=mk, n_rep=n_rep, aq_override=aq_map.get(mk))
+                vals[mk].append(e3_log_likelihood(v_obs, ens, f_cal)["nll_fixed_f"] - nll0)
+        per_zone[name] = {"n": int(len(idx)), **{mk: _spread(v) for mk, v in vals.items()}}
+    # (c) DR4 injection-recovery
+    rec = {}
+    for sd in seeds:
+        fc = run_dr4_injection_forecast(C, a1b_scale, seed=sd, native_f_multi=f_cal, include_binned=False)
+        for mk, r in fc["deep_zone_injection_recovery"].items():
+            d = rec.setdefault(mk, {"E2": [], "E2w": [], "E3_hit": 0})
+            d["E2"].append(r["E2_recovered_gamma"])
+            d["E2w"].append(r["E2_wide_recovered_gamma"])
+            d["E3_hit"] += int(r["E3_best_model"] == mk)
+    return {
+        "n_seeds": n_seeds,
+        "seeds": seeds,
+        "test_zone_2_30kau": {"E2_gamma": _spread(e2), "dnll_vs_newton_fixed_f": {mk: _spread(v) for mk, v in tz.items()}},
+        "dnll_by_zone": per_zone,
+        "dr4_injection_recovery": {mk: {"E2": _spread(d["E2"]), "E2w": _spread(d["E2w"]), "E3_identified_of_seeds": d["E3_hit"]}
+                                   for mk, d in rec.items()},
     }
 
 
@@ -2121,6 +2202,52 @@ def build_summary_markdown(res: dict) -> str:
             f"{rv['E2_recovered_gamma']:.3f} ± {rv['E2_stat_1sigma']:.3f} | "
             f"{rv['E2_wide_recovered_gamma']:.3f} ± {rv['E2_wide_stat_1sigma']:.3f} | `{rv['E3_best_model']}` |"
         )
+
+    sp = res.get("monte_carlo_seed_spread")
+    if sp:
+        n = sp["n_seeds"]
+        fmt = lambda d: f"{d['mean']:+.1f} ± {d['sd']:.1f} ({d['min']:+.1f} to {d['max']:+.1f})"
+        L += [
+            "",
+            "± values above are bootstrap intervals over the (mock) pairs of one seed. Seed-to-seed spread of the same "
+            f"mock recovery over {n} independent seeds (mean ± sd, range; E3 = seeds identifying the injected law; the "
+            "recovery is given the injected f_multi, so this is statistical spread only):",
+            "",
+            "| Injected truth | `E2` seeds | `E2w` seeds | E3 |",
+            "|---|---|---|---:|",
+        ]
+        for mk, d in sp["dr4_injection_recovery"].items():
+            L.append(
+                f"| {MODEL_LABELS[mk]} | {d['E2']['mean']:.3f} ± {d['E2']['sd']:.3f} ({d['E2']['min']:.3f}–{d['E2']['max']:.3f}) | "
+                f"{d['E2w']['mean']:.3f} ± {d['E2w']['sd']:.3f} ({d['E2w']['min']:.3f}–{d['E2w']['max']:.3f}) | {d['E3_identified_of_seeds']}/{n} |"
+            )
+        tz = sp["test_zone_2_30kau"]
+        L += [
+            "",
+            f"## 9. Monte Carlo Seed Spread (`primary_rv_banik`, {n} independent seeds)",
+            "",
+            "The tables above use one seed each. Rerunning the forward-model templates (and, for the test zone, the "
+            "`f_multi` calibration) with independent seeds at the main run's template sizes shows how much of each "
+            "`Δ(−ln L)` is Monte Carlo noise. Differences comparable to the sd here should not be read as preferences.",
+            "",
+            f"Test zone `2–30 kau`: E2 `γ` {tz['E2_gamma']['mean']:.3f} ± {tz['E2_gamma']['sd']:.3f} "
+            f"({tz['E2_gamma']['min']:.3f}–{tz['E2_gamma']['max']:.3f}).",
+            "",
+            "| Model | `Δ(−ln L)` vs Newton, `2–30 kau` (mean ± sd, range) |",
+            "|---|---|",
+        ]
+        for mk, d in tz["dnll_vs_newton_fixed_f"].items():
+            L.append(f"| {MODEL_LABELS[mk]} | {fmt(d)} |")
+        L += [
+            "",
+            "| Zone (`log₁₀ g_N`) | N | MOND+EFE | QI edit. C8 | QI edit. Eq. 8 | QI auth. ML19 |",
+            "|---|---:|---|---|---|---|",
+        ]
+        for zname, z in sp["dnll_by_zone"].items():
+            L.append(
+                f"| `{zname}` | {z['n']} | {fmt(z['mond_efe'])} | {fmt(z['qi_c8_hybrid_efe'])} | "
+                f"{fmt(z['qi_eq8_mutual'])} | {fmt(z['qi_ml19_perstar'])} |"
+            )
     return "\n".join(L) + "\n"
 
 
@@ -2187,6 +2314,9 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="A8 Gaia DR3/DR4 wide-binary Quantized Inertia analysis")
     ap.add_argument("--dr4-csv", type=Path, default=None, help="Optional Gaia DR4 CSV path (for 2 Dec 2026 execution)")
     ap.add_argument("--seed", type=int, default=20261128)
+    ap.add_argument("--spread-seeds", type=int, default=8,
+                    help="Independent seeds for the Monte Carlo seed-spread section (0 or 1 skips it; ~10 s per seed on Gaia DR3, "
+                         "longer on a larger catalogue)")
     ap.add_argument(
         "--out-dir", type=Path, default=None,
         help=("Output directory (default: this script's results/ for Gaia DR3, results/dr4/ with --dr4-csv; "
@@ -2257,6 +2387,12 @@ def main() -> None:
         C, a1b_aq, seed=20261202,
         native_f_multi=cuts_out["primary_rv_banik"]["validation_calibration"]["f_multi_best"],
     )
+    seed_spread = None
+    if args.spread_seeds > 1:
+        seed_spread = run_seed_spread(
+            C, a1_aq, a1b_aq, cuts_out["primary_rv_banik"]["validation_calibration"]["f_multi_best"],
+            n_seeds=args.spread_seeds,
+        )
 
     res = {
         "inputs": {
@@ -2280,6 +2416,7 @@ def main() -> None:
         "chae_methodology_forensics": chae_forensics,
         "exact_nonkeplerian_orbit_check": exact_orbit_check,
         "dr4_forecast": dr4_forecast,
+        "monte_carlo_seed_spread": seed_spread,
     }
 
     (out_dir / "results.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n")

@@ -87,3 +87,39 @@ Validation zone (`0.2–2.0 kau`, `N = 11168`): calibrated `f_multi = 0.248`, ob
 | QI editorial: McCulloch 2017 Eq. 8 applied to mutual binary g_N | 2115 | 3.445 ± 0.225 | 3.091 ± 0.087 | `qi_eq8_mutual` |
 | QI authoritative: McCulloch & Lucio 2019 per-star (Θ = 8.8×10²⁶ m) | 2115 | 4.679 ± 0.476 | 4.422 ± 0.151 | `qi_ml19_perstar` |
 | QI editorial: SPARC A1b-calibrated per-star (Θ ≈ 1.37×10²⁷ m) | 2115 | 4.126 ± 0.354 | 3.662 ± 0.098 | `qi_calibrated_a1b` |
+
+± values above are bootstrap intervals over the (mock) pairs of one seed. Seed-to-seed spread of the same mock recovery over 8 independent seeds (mean ± sd, range; E3 = seeds identifying the injected law; the recovery is given the injected f_multi, so this is statistical spread only):
+
+| Injected truth | `E2` seeds | `E2w` seeds | E3 |
+|---|---|---|---:|
+| Newtonian gravity (γ = 1) | 0.989 ± 0.028 (0.960–1.033) | 0.983 ± 0.028 (0.948–1.030) | 8/8 |
+| QI editorial: n = 2 high-g_N gate + Galactic EFE cap (A15 C8) | 1.221 ± 0.039 (1.170–1.280) | 1.219 ± 0.045 (1.155–1.291) | 8/8 |
+| MOND + Galactic EFE (g_e = 1.8 a₀, plateau γ ≈ 1.38) | 1.404 ± 0.052 (1.325–1.470) | 1.406 ± 0.046 (1.344–1.473) | 8/8 |
+| QI editorial: McCulloch 2017 Eq. 8 applied to mutual binary g_N | 2.974 ± 0.242 (2.648–3.299) | 2.848 ± 0.069 (2.754–2.951) | 8/8 |
+| QI authoritative: McCulloch & Lucio 2019 per-star (Θ = 8.8×10²⁶ m) | 4.854 ± 0.373 (4.040–5.180) | 4.295 ± 0.137 (4.046–4.467) | 8/8 |
+| QI editorial: SPARC A1b-calibrated per-star (Θ ≈ 1.37×10²⁷ m) | 3.941 ± 0.277 (3.572–4.389) | 3.471 ± 0.101 (3.259–3.553) | 8/8 |
+
+## 9. Monte Carlo Seed Spread (`primary_rv_banik`, 8 independent seeds)
+
+The tables above use one seed each. Rerunning the forward-model templates (and, for the test zone, the `f_multi` calibration) with independent seeds at the main run's template sizes shows how much of each `Δ(−ln L)` is Monte Carlo noise. Differences comparable to the sd here should not be read as preferences.
+
+Test zone `2–30 kau`: E2 `γ` 1.032 ± 0.005 (1.024–1.039).
+
+| Model | `Δ(−ln L)` vs Newton, `2–30 kau` (mean ± sd, range) |
+|---|---|
+| MOND + Galactic EFE (g_e = 1.8 a₀, plateau γ ≈ 1.38) | +57.7 ± 4.2 (+49.5 to +63.3) |
+| QI editorial: n = 2 high-g_N gate + Galactic EFE cap (A15 C8) | +4.2 ± 2.6 (-0.7 to +6.7) |
+| QI editorial: SPARC A1b-calibrated mutual Eq. 8 (Θ ≈ 1.37×10²⁷ m) | +111.8 ± 5.2 (+104.4 to +116.7) |
+| QI editorial: McCulloch 2017 Eq. 8 applied to mutual binary g_N | +193.6 ± 6.3 (+184.3 to +203.5) |
+| QI authoritative: McCulloch & Lucio 2019 per-star (Θ = 8.8×10²⁶ m) | +605.1 ± 6.6 (+590.6 to +613.7) |
+| QI authoritative: McCulloch 2025 additive law (a = g_N + 2c²/Θ) | +626.3 ± 5.9 (+617.0 to +633.9) |
+
+| Zone (`log₁₀ g_N`) | N | MOND+EFE | QI edit. C8 | QI edit. Eq. 8 | QI auth. ML19 |
+|---|---:|---|---|---|---|
+| `[-8.0, -7.0)` | 5856 | +0.5 ± 0.7 (-0.3 to +1.9) | -0.1 ± 1.8 (-3.0 to +2.8) | +1.2 ± 0.8 (+0.0 to +2.4) | +4.1 ± 1.0 (+2.6 to +5.4) |
+| `[-8.8, -8.0)` | 5135 | +5.7 ± 1.5 (+2.9 to +7.8) | +1.6 ± 1.4 (-0.6 to +3.5) | +7.2 ± 1.9 (+3.8 to +10.4) | +40.7 ± 2.8 (+35.5 to +45.3) |
+| `[-9.4, -8.8)` | 2542 | +27.2 ± 1.6 (+23.9 to +28.9) | +3.6 ± 0.9 (+1.8 to +4.6) | +34.7 ± 1.8 (+32.0 to +37.4) | +164.2 ± 3.3 (+158.8 to +169.1) |
+| `[-10.0, -9.4)` | 1406 | +28.0 ± 1.4 (+26.5 to +30.0) | +2.7 ± 1.6 (+0.7 to +5.1) | +86.5 ± 2.2 (+83.6 to +89.1) | +280.6 ± 4.2 (+274.3 to +285.3) |
+| `[-10.5, -10.0)` | 507 | +6.9 ± 1.3 (+5.8 to +8.8) | -0.3 ± 0.7 (-1.3 to +0.5) | +102.2 ± 2.9 (+97.4 to +106.4) | +210.1 ± 4.0 (+204.5 to +215.8) |
+| `[-11.6, -10.5)` | 198 | -2.8 ± 0.7 (-3.6 to -1.8) | -4.2 ± 0.5 (-4.9 to -3.4) | +87.9 ± 1.3 (+86.3 to +89.9) | +131.1 ± 1.1 (+129.8 to +133.3) |
+| `g_N < 1e-10` | 705 | +4.1 ± 0.6 (+3.0 to +4.7) | -4.3 ± 0.6 (-5.3 to -3.4) | +180.5 ± 2.8 (+175.9 to +184.6) | +328.0 ± 1.9 (+325.5 to +330.7) |

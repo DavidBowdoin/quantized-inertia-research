@@ -4025,5 +4025,394 @@
         }
       }
     ]
+  },
+  "monte_carlo_seed_spread": {
+    "n_seeds": 8,
+    "seeds": [
+      31000,
+      38919,
+      46838,
+      54757,
+      62676,
+      70595,
+      78514,
+      86433
+    ],
+    "test_zone_2_30kau": {
+      "E2_gamma": {
+        "mean": 1.032,
+        "sd": 0.005,
+        "min": 1.024,
+        "max": 1.039,
+        "n_seeds": 8
+      },
+      "dnll_vs_newton_fixed_f": {
+        "mond_efe": {
+          "mean": 57.696,
+          "sd": 4.207,
+          "min": 49.453,
+          "max": 63.328,
+          "n_seeds": 8
+        },
+        "qi_c8_hybrid_efe": {
+          "mean": 4.173,
+          "sd": 2.641,
+          "min": -0.664,
+          "max": 6.714,
+          "n_seeds": 8
+        },
+        "qi_eq8_a1b": {
+          "mean": 111.825,
+          "sd": 5.249,
+          "min": 104.373,
+          "max": 116.749,
+          "n_seeds": 8
+        },
+        "qi_eq8_mutual": {
+          "mean": 193.643,
+          "sd": 6.287,
+          "min": 184.316,
+          "max": 203.519,
+          "n_seeds": 8
+        },
+        "qi_ml19_perstar": {
+          "mean": 605.098,
+          "sd": 6.616,
+          "min": 590.584,
+          "max": 613.699,
+          "n_seeds": 8
+        },
+        "qi_mc25_additive": {
+          "mean": 626.342,
+          "sd": 5.907,
+          "min": 616.999,
+          "max": 633.86,
+          "n_seeds": 8
+        }
+      }
+    },
+    "dnll_by_zone": {
+      "[-8.0, -7.0)": {
+        "n": 5856,
+        "mond_efe": {
+          "mean": 0.507,
+          "sd": 0.719,
+          "min": -0.252,
+          "max": 1.875,
+          "n_seeds": 8
+        },
+        "qi_c8_hybrid_efe": {
+          "mean": -0.053,
+          "sd": 1.84,
+          "min": -2.982,
+          "max": 2.753,
+          "n_seeds": 8
+        },
+        "qi_eq8_mutual": {
+          "mean": 1.176,
+          "sd": 0.843,
+          "min": 0.035,
+          "max": 2.408,
+          "n_seeds": 8
+        },
+        "qi_ml19_perstar": {
+          "mean": 4.073,
+          "sd": 0.999,
+          "min": 2.639,
+          "max": 5.442,
+          "n_seeds": 8
+        }
+      },
+      "[-8.8, -8.0)": {
+        "n": 5135,
+        "mond_efe": {
+          "mean": 5.697,
+          "sd": 1.474,
+          "min": 2.895,
+          "max": 7.802,
+          "n_seeds": 8
+        },
+        "qi_c8_hybrid_efe": {
+          "mean": 1.649,
+          "sd": 1.412,
+          "min": -0.553,
+          "max": 3.512,
+          "n_seeds": 8
+        },
+        "qi_eq8_mutual": {
+          "mean": 7.205,
+          "sd": 1.867,
+          "min": 3.761,
+          "max": 10.378,
+          "n_seeds": 8
+        },
+        "qi_ml19_perstar": {
+          "mean": 40.725,
+          "sd": 2.827,
+          "min": 35.54,
+          "max": 45.33,
+          "n_seeds": 8
+        }
+      },
+      "[-9.4, -8.8)": {
+        "n": 2542,
+        "mond_efe": {
+          "mean": 27.183,
+          "sd": 1.601,
+          "min": 23.893,
+          "max": 28.941,
+          "n_seeds": 8
+        },
+        "qi_c8_hybrid_efe": {
+          "mean": 3.552,
+          "sd": 0.876,
+          "min": 1.827,
+          "max": 4.609,
+          "n_seeds": 8
+        },
+        "qi_eq8_mutual": {
+          "mean": 34.678,
+          "sd": 1.848,
+          "min": 31.988,
+          "max": 37.408,
+          "n_seeds": 8
+        },
+        "qi_ml19_perstar": {
+          "mean": 164.191,
+          "sd": 3.299,
+          "min": 158.808,
+          "max": 169.09,
+          "n_seeds": 8
+        }
+      },
+      "[-10.0, -9.4)": {
+        "n": 1406,
+        "mond_efe": {
+          "mean": 28.046,
+          "sd": 1.394,
+          "min": 26.499,
+          "max": 29.998,
+          "n_seeds": 8
+        },
+        "qi_c8_hybrid_efe": {
+          "mean": 2.682,
+          "sd": 1.615,
+          "min": 0.69,
+          "max": 5.111,
+          "n_seeds": 8
+        },
+        "qi_eq8_mutual": {
+          "mean": 86.469,
+          "sd": 2.227,
+          "min": 83.557,
+          "max": 89.148,
+          "n_seeds": 8
+        },
+        "qi_ml19_perstar": {
+          "mean": 280.556,
+          "sd": 4.159,
+          "min": 274.309,
+          "max": 285.251,
+          "n_seeds": 8
+        }
+      },
+      "[-10.5, -10.0)": {
+        "n": 507,
+        "mond_efe": {
+          "mean": 6.927,
+          "sd": 1.284,
+          "min": 5.754,
+          "max": 8.762,
+          "n_seeds": 8
+        },
+        "qi_c8_hybrid_efe": {
+          "mean": -0.34,
+          "sd": 0.682,
+          "min": -1.26,
+          "max": 0.52,
+          "n_seeds": 8
+        },
+        "qi_eq8_mutual": {
+          "mean": 102.156,
+          "sd": 2.906,
+          "min": 97.431,
+          "max": 106.364,
+          "n_seeds": 8
+        },
+        "qi_ml19_perstar": {
+          "mean": 210.125,
+          "sd": 3.997,
+          "min": 204.536,
+          "max": 215.759,
+          "n_seeds": 8
+        }
+      },
+      "[-11.6, -10.5)": {
+        "n": 198,
+        "mond_efe": {
+          "mean": -2.799,
+          "sd": 0.711,
+          "min": -3.551,
+          "max": -1.821,
+          "n_seeds": 8
+        },
+        "qi_c8_hybrid_efe": {
+          "mean": -4.206,
+          "sd": 0.483,
+          "min": -4.851,
+          "max": -3.36,
+          "n_seeds": 8
+        },
+        "qi_eq8_mutual": {
+          "mean": 87.936,
+          "sd": 1.268,
+          "min": 86.253,
+          "max": 89.945,
+          "n_seeds": 8
+        },
+        "qi_ml19_perstar": {
+          "mean": 131.052,
+          "sd": 1.134,
+          "min": 129.756,
+          "max": 133.315,
+          "n_seeds": 8
+        }
+      },
+      "g_N < 1e-10": {
+        "n": 705,
+        "mond_efe": {
+          "mean": 4.082,
+          "sd": 0.614,
+          "min": 2.971,
+          "max": 4.719,
+          "n_seeds": 8
+        },
+        "qi_c8_hybrid_efe": {
+          "mean": -4.301,
+          "sd": 0.58,
+          "min": -5.269,
+          "max": -3.395,
+          "n_seeds": 8
+        },
+        "qi_eq8_mutual": {
+          "mean": 180.529,
+          "sd": 2.752,
+          "min": 175.92,
+          "max": 184.563,
+          "n_seeds": 8
+        },
+        "qi_ml19_perstar": {
+          "mean": 328.048,
+          "sd": 1.879,
+          "min": 325.518,
+          "max": 330.719,
+          "n_seeds": 8
+        }
+      }
+    },
+    "dr4_injection_recovery": {
+      "newton": {
+        "E2": {
+          "mean": 0.989,
+          "sd": 0.028,
+          "min": 0.96,
+          "max": 1.033,
+          "n_seeds": 8
+        },
+        "E2w": {
+          "mean": 0.983,
+          "sd": 0.028,
+          "min": 0.948,
+          "max": 1.03,
+          "n_seeds": 8
+        },
+        "E3_identified_of_seeds": 8
+      },
+      "qi_c8_hybrid_efe": {
+        "E2": {
+          "mean": 1.221,
+          "sd": 0.039,
+          "min": 1.17,
+          "max": 1.28,
+          "n_seeds": 8
+        },
+        "E2w": {
+          "mean": 1.219,
+          "sd": 0.045,
+          "min": 1.155,
+          "max": 1.291,
+          "n_seeds": 8
+        },
+        "E3_identified_of_seeds": 8
+      },
+      "mond_efe": {
+        "E2": {
+          "mean": 1.404,
+          "sd": 0.052,
+          "min": 1.325,
+          "max": 1.47,
+          "n_seeds": 8
+        },
+        "E2w": {
+          "mean": 1.406,
+          "sd": 0.046,
+          "min": 1.344,
+          "max": 1.473,
+          "n_seeds": 8
+        },
+        "E3_identified_of_seeds": 8
+      },
+      "qi_eq8_mutual": {
+        "E2": {
+          "mean": 2.974,
+          "sd": 0.242,
+          "min": 2.648,
+          "max": 3.299,
+          "n_seeds": 8
+        },
+        "E2w": {
+          "mean": 2.848,
+          "sd": 0.069,
+          "min": 2.754,
+          "max": 2.951,
+          "n_seeds": 8
+        },
+        "E3_identified_of_seeds": 8
+      },
+      "qi_ml19_perstar": {
+        "E2": {
+          "mean": 4.854,
+          "sd": 0.373,
+          "min": 4.04,
+          "max": 5.18,
+          "n_seeds": 8
+        },
+        "E2w": {
+          "mean": 4.295,
+          "sd": 0.137,
+          "min": 4.046,
+          "max": 4.467,
+          "n_seeds": 8
+        },
+        "E3_identified_of_seeds": 8
+      },
+      "qi_calibrated_a1b": {
+        "E2": {
+          "mean": 3.941,
+          "sd": 0.277,
+          "min": 3.572,
+          "max": 4.389,
+          "n_seeds": 8
+        },
+        "E2w": {
+          "mean": 3.471,
+          "sd": 0.101,
+          "min": 3.259,
+          "max": 3.553,
+          "n_seeds": 8
+        },
+        "E3_identified_of_seeds": 8
+      }
+    }
   }
 }
