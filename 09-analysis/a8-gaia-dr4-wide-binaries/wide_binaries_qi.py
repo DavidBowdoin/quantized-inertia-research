@@ -19,6 +19,7 @@ import hashlib
 import html
 import json
 import math
+import re
 import urllib.request
 from pathlib import Path
 
@@ -634,7 +635,8 @@ def simulate_inner_triple_kick(
     s_outer_kau: np.ndarray,
     baseline_yr: float = 2.83,
     theta_res_arcsec: float = 1.0,
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    return_n_rejected: bool = False,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray] | tuple[np.ndarray, np.ndarray, np.ndarray, int]:
     """Rejection-sampled unresolved inner-binary mass splitting & photocenter kick conditioned on RUWE < 1.2.
 
     Uses dereddened absolute magnitude MagG_0 = MagG - A_G so m_true > m_cat always holds, rejects
@@ -645,6 +647,7 @@ def simulate_inner_triple_kick(
     m_out = np.empty(n, dtype=float)
     vx_out = np.empty(n, dtype=float)
     vy_out = np.empty(n, dtype=float)
+    n_rejected = 0
     todo = np.arange(n)
     while len(todo) > 0:
         k = len(todo)
@@ -679,6 +682,9 @@ def simulate_inner_triple_kick(
         vx_out[todo[ruwe_pass]] = (v_kick * np.cos(phi_k))[ruwe_pass]
         vy_out[todo[ruwe_pass]] = (v_kick * np.sin(phi_k))[ruwe_pass]
         todo = todo[~ruwe_pass]
+        n_rejected += len(todo)
+    if return_n_rejected:
+        return m_out, vx_out, vy_out, n_rejected
     return m_out, vx_out, vy_out
 
 
@@ -1548,23 +1554,76 @@ WHERE s1.source_id < s2.source_id
       * SQRT(POWER(s1.pmra - s2.pmra, 2) + POWER(s1.pmdec - s2.pmdec, 2)) < 5.0;
 """
 
+PALETTE = {
+    "surface": "#fcfcfb", "ink": "#0b0b0b", "ink2": "#52514e", "grid": "#e4e3df", "pt": "#8f8d86",
+    "s1": "#2a78d6", "s2": "#eb6834", "s3": "#1baf7a", "s4": "#eda100",
+    "s5": "#e87ba4", "s6": "#008300", "s7": "#6250d6",
+}
+_SLOT_BY_COLOR = {v: k for k, v in PALETTE.items()}
+_TAG_RE = re.compile(r"<(svg|rect|line|path|circle|polygon|text)\b([^>]*?)(/?)>")
+_ATTR_RE = re.compile(r'([a-zA-Z_:][-a-zA-Z0-9_:.]*)="([^"]*)"')
+
 STYLE = """<style>
-svg { --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --pt:#8f8d86;
-      --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; }
-@media (prefers-color-scheme: dark) {
-  svg { --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#33322f; --pt:#77756f;
-        --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; } }
-text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: var(--ink2); font-size: 12px; }
-.t { fill: var(--ink); font-size: 14px; font-weight: 600; }
-.sub { fill: var(--ink2); font-size: 11px; }
-.ax { stroke: var(--ink2); stroke-width: 1; }
-.gr { stroke: var(--grid); stroke-width: 1; }
+text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #52514e; font-size: 12px; }
+.t { fill: #0b0b0b; font-size: 14px; font-weight: 600; }
+.sub { fill: #52514e; font-size: 11px; }
+.ax { stroke: #52514e; stroke-width: 1; }
+.gr { stroke: #e4e3df; stroke-width: 1; }
 .ln { fill: none; stroke-width: 2.2; stroke-linejoin: round; }
+@media (prefers-color-scheme: dark) {
+  text, .sub { fill: #c3c2b7; }
+  .t { fill: #f0efec; }
+  .ax { stroke: #c3c2b7; }
+  .gr { stroke: #33322f; }
+  .f-surface { fill: #1a1a19; } .k-surface { stroke: #1a1a19; }
+  .f-ink { fill: #f0efec; } .k-ink { stroke: #f0efec; }
+  .f-ink2 { fill: #c3c2b7; } .k-ink2 { stroke: #c3c2b7; }
+  .f-grid { fill: #33322f; } .k-grid { stroke: #33322f; }
+  .f-pt { fill: #77756f; } .k-pt { stroke: #77756f; }
+  .f-s1 { fill: #3987e5; } .k-s1 { stroke: #3987e5; }
+  .f-s2 { fill: #d95926; } .k-s2 { stroke: #d95926; }
+  .f-s3 { fill: #199e70; } .k-s3 { stroke: #199e70; }
+  .f-s4 { fill: #c98500; } .k-s4 { stroke: #c98500; }
+  .f-s5 { fill: #d55181; } .k-s5 { stroke: #d55181; }
+  .f-s6 { fill: #008300; } .k-s6 { stroke: #008300; }
+  .f-s7 { fill: #9085e9; } .k-s7 { stroke: #9085e9; }
+}
 </style>"""
+
+
+def normalize_svg(svg_text: str) -> str:
+    def fix_tag(m: re.Match[str]) -> str:
+        tag, attr_s, slash = m.group(1), m.group(2), m.group(3)
+        attrs = dict(_ATTR_RE.findall(attr_s))
+        cls = attrs.get("class", "").split()
+        for prop, pref in (("fill", "f-"), ("stroke", "k-")):
+            if prop in attrs and attrs[prop] in _SLOT_BY_COLOR:
+                slot = _SLOT_BY_COLOR[attrs[prop]]
+                attrs[prop] = PALETTE[slot]
+                if pref + slot not in cls:
+                    cls.append(pref + slot)
+        if tag == "svg" and "font-family" not in attrs:
+            attrs["font-family"] = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
+            attrs["font-size"] = "12"
+        elif tag == "path" and "ln" in cls and "fill" not in attrs:
+            attrs["fill"] = "none"
+        elif tag == "line" and "gr" in cls and "stroke" not in attrs:
+            attrs["stroke"] = PALETTE["grid"]
+        elif tag == "line" and "ax" in cls and "stroke" not in attrs:
+            attrs["stroke"] = PALETTE["ink2"]
+        elif tag == "text" and "fill" not in attrs:
+            attrs["fill"] = PALETTE["ink"] if "t" in cls else PALETTE["ink2"]
+        if cls:
+            attrs["class"] = " ".join(cls)
+        body = " ".join(f'{k}="{v}"' for k, v in attrs.items())
+        return f"<{tag}" + (f" {body}" if body else "") + f"{slash}>"
+
+    return _TAG_RE.sub(fix_tag, svg_text)
 
 
 def write_fig1_gamma_vs_gn(res: dict, a1b_aq: float | None, path: Path) -> None:
     """SVG Fig 1: Effective gravity boost gamma(g_N) across internal-acceleration bins on Gaia DR3."""
+    P = PALETTE
     w, h, ml, mr, mt, mb = 780, 520, 68, 24, 52, 54
     xr, yr = (-7.0, -11.4), (0.6, 3.8)
     X = lambda v: ml + (v - xr[0]) / (xr[1] - xr[0]) * (w - mr - ml)
@@ -1574,7 +1633,7 @@ def write_fig1_gamma_vs_gn(res: dict, a1b_aq: float | None, path: Path) -> None:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">',
         "<title>Gaia DR3 wide-binary effective gravity boost vs internal Newtonian acceleration</title>",
         STYLE,
-        f'<rect width="{w}" height="{h}" fill="var(--surface)"/>',
+        f'<rect width="{w}" height="{h}" fill="{P["surface"]}"/>',
         f'<text class="t" x="{ml}" y="24">Gaia DR3 wide binaries (0.2–30 kau): boost γ = G_eff / G_N vs internal acceleration</text>',
         f'<text class="sub" x="{ml}" y="41">High-acceleration calibration on left → deep low-acceleration regime on right (no-EFE QI vs EFE-capped models)</text>',
         f'<text x="{(ml + w - mr) / 2}" y="{h - 12}" text-anchor="middle">log₁₀(g_N / m s⁻²)   [internal Newtonian acceleration]</text>',
@@ -1588,7 +1647,7 @@ def write_fig1_gamma_vs_gn(res: dict, a1b_aq: float | None, path: Path) -> None:
                   f'<text x="{ml - 7}" y="{Y(yv) + 4:.1f}" text-anchor="end">{yv:.1f}</text>')
 
     x_aq = math.log10(AQ_PUBLISHED)
-    el.append(f'<line x1="{X(x_aq):.1f}" x2="{X(x_aq):.1f}" y1="{mt}" y2="{h - mb}" stroke="var(--pt)" stroke-dasharray="3 3"/>'
+    el.append(f'<line x1="{X(x_aq):.1f}" x2="{X(x_aq):.1f}" y1="{mt}" y2="{h - mb}" stroke="{P["pt"]}" stroke-dasharray="3 3"/>'
               f'<text class="sub" x="{X(x_aq) + 4:.1f}" y="{mt + 14}">2c²/Θ₀</text>')
 
     lg_grid = np.linspace(xr[0], xr[1], 140)
@@ -1603,13 +1662,13 @@ def write_fig1_gamma_vs_gn(res: dict, a1b_aq: float | None, path: Path) -> None:
         da = f' stroke-dasharray="{dash}"' if dash else ""
         el.append(f'<path class="ln" d="{d}" stroke="{col}"{da}><title>{html.escape(tip, quote=False)}</title></path>')
 
-    add_curve(np.ones_like(lg_grid), "var(--ink2)", "2 3", "Newtonian gravity (γ = 1)")
-    add_curve(gamma_boost("qi_c8_hybrid_efe", r_grid, m1_g, m2_g), "var(--s6)", "4 2", "Editorial QI: C8 hybrid (n=2 gate + Galactic EFE)")
-    add_curve(gamma_boost("mond_efe", r_grid, m1_g, m2_g), "var(--s3)", "7 4", "MOND + Galactic EFE (g_e = 1.8 a₀)")
-    add_curve(gamma_boost("qi_eq8_mutual", r_grid, m1_g, m2_g), "var(--s5)", "8 3", "Editorial QI: McCulloch 2017 Eq. 8 applied to mutual binary g_N")
-    add_curve(gamma_boost("qi_ml19_perstar", r_grid, m1_g, m2_g), "var(--s2)", None, "Authoritative QI: McCulloch & Lucio 2019 per-star")
+    add_curve(np.ones_like(lg_grid), P["ink2"], "2 3", "Newtonian gravity (γ = 1)")
+    add_curve(gamma_boost("qi_c8_hybrid_efe", r_grid, m1_g, m2_g), P["s6"], "4 2", "Editorial QI: C8 hybrid (n=2 gate + Galactic EFE)")
+    add_curve(gamma_boost("mond_efe", r_grid, m1_g, m2_g), P["s3"], "7 4", "MOND + Galactic EFE (g_e = 1.8 a₀)")
+    add_curve(gamma_boost("qi_eq8_mutual", r_grid, m1_g, m2_g), P["s5"], "8 3", "Editorial QI: McCulloch 2017 Eq. 8 applied to mutual binary g_N")
+    add_curve(gamma_boost("qi_ml19_perstar", r_grid, m1_g, m2_g), P["s2"], None, "Authoritative QI: McCulloch & Lucio 2019 per-star")
     if a1b_aq:
-        add_curve(gamma_boost("qi_eq8_a1b", r_grid, m1_g, m2_g, aq_override=a1b_aq), "var(--s7)", "5 3", "Editorial QI: SPARC A1b-calibrated mutual Eq. 8")
+        add_curve(gamma_boost("qi_eq8_a1b", r_grid, m1_g, m2_g, aq_override=a1b_aq), P["s7"], "5 3", "Editorial QI: SPARC A1b-calibrated mutual Eq. 8")
 
     bins_prim = res["cuts"]["primary_rv_banik"]["binned_acceleration"]
     bins_chae = res["chae_methodology_forensics"]
@@ -1617,36 +1676,36 @@ def write_fig1_gamma_vs_gn(res: dict, a1b_aq: float | None, path: Path) -> None:
     for b in bins_prim:
         xv = b["log_gN_med"]
         s_lo, s_hi = b["E2_sys_band"]
-        el.append(f'<rect x="{X(xv) - 6:.1f}" y="{Y(s_hi):.1f}" width="12" height="{max(Y(s_lo) - Y(s_hi), 2.0):.1f}" fill="var(--s1)" opacity="0.22"/>')
+        el.append(f'<rect x="{X(xv) - 6:.1f}" y="{Y(s_hi):.1f}" width="12" height="{max(Y(s_lo) - Y(s_hi), 2.0):.1f}" fill="{P["s1"]}" opacity="0.22"/>')
 
     for b_p, b_c in zip(bins_prim, bins_chae):
         xv = b_p["log_gN_med"] + 0.05
         gv = b_c["gamma_E1_csv_e_persp"]
         el.append(
             f'<polygon points="{X(xv):.1f},{Y(gv)-4.5:.1f} {X(xv)+4.5:.1f},{Y(gv):.1f} {X(xv):.1f},{Y(gv)+4.5:.1f} {X(xv)-4.5:.1f},{Y(gv):.1f}" '
-            f'fill="var(--surface)" stroke="var(--s4)" stroke-width="1.8"><title>Chae-style CSV individual e + E1 (persp-corrected, n={b_c["n_chae_norv"]}): γ={gv:.3f}</title></polygon>'
+            f'fill="{P["surface"]}" stroke="{P["s4"]}" stroke-width="1.8"><title>Chae-style CSV individual e + E1 (persp-corrected, n={b_c["n_chae_norv"]}): γ={gv:.3f}</title></polygon>'
         )
 
     for b in bins_prim:
         xv = b["log_gN_med"]
         e2 = b["E2_trunc_sqrt2"]
         el.append(
-            f'<line x1="{X(xv):.1f}" x2="{X(xv):.1f}" y1="{Y(e2["lo"]):.1f}" y2="{Y(e2["hi"]):.1f}" stroke="var(--s1)" stroke-width="2.2"/>'
-            f'<circle cx="{X(xv):.1f}" cy="{Y(e2["gamma"]):.1f}" r="4.8" fill="var(--s1)" stroke="var(--surface)" stroke-width="1.6">'
+            f'<line x1="{X(xv):.1f}" x2="{X(xv):.1f}" y1="{Y(e2["lo"]):.1f}" y2="{Y(e2["hi"]):.1f}" stroke="{P["s1"]}" stroke-width="2.2"/>'
+            f'<circle cx="{X(xv):.1f}" cy="{Y(e2["gamma"]):.1f}" r="4.8" fill="{P["s1"]}" stroke="{P["surface"]}" stroke-width="1.6">'
             f'<title>{html.escape(b["label"], quote=False)} (n={b["n"]}): E2 γ={e2["gamma"]:.3f} [{e2["lo"]:.3f}, {e2["hi"]:.3f}]</title></circle>'
         )
 
     legend = [
-        ("QI auth.: ML19 per-star (no EFE)", "var(--s2)", None, "line"),
-        ("QI edit.: 2017 Eq. 8 mutual g_N (no EFE)", "var(--s5)", "8 3", "line"),
-        ("QI edit.: SPARC A1b mutual Eq. 8 (no EFE)", "var(--s7)", "5 3", "line"),
-        ("MOND + Galactic EFE (g_e = 1.8 a₀)", "var(--s3)", "7 4", "line"),
-        ("QI edit.: C8 n=2 + Galactic EFE cap", "var(--s6)", "4 2", "line"),
-        ("Newtonian gravity (γ = 1)", "var(--ink2)", "2 3", "line"),
-        ("Gaia DR3 E2 (ṽ < √2, primary + f(e) band)", "var(--s1)", None, "dot"),
-        ("Gaia DR3 Chae CSV-e E1 (self-cal, persp)", "var(--s4)", None, "dia"),
+        ("QI auth.: ML19 per-star (no EFE)", P["s2"], None, "line"),
+        ("QI edit.: 2017 Eq. 8 mutual g_N (no EFE)", P["s5"], "8 3", "line"),
+        ("QI edit.: SPARC A1b mutual Eq. 8 (no EFE)", P["s7"], "5 3", "line"),
+        ("MOND + Galactic EFE (g_e = 1.8 a₀)", P["s3"], "7 4", "line"),
+        ("QI edit.: C8 n=2 + Galactic EFE cap", P["s6"], "4 2", "line"),
+        ("Newtonian gravity (γ = 1)", P["ink2"], "2 3", "line"),
+        ("Gaia DR3 E2 (ṽ < √2, primary + f(e) band)", P["s1"], None, "dot"),
+        ("Gaia DR3 Chae CSV-e E1 (self-cal, persp)", P["s4"], None, "dia"),
     ]
-    el.append(f'<rect x="{ml + 10}" y="{mt + 6}" width="328" height="{12 + 18 * len(legend)}" fill="var(--surface)" opacity="0.90" stroke="var(--grid)"/>')
+    el.append(f'<rect x="{ml + 10}" y="{mt + 6}" width="328" height="{12 + 18 * len(legend)}" fill="{P["surface"]}" opacity="0.90" stroke="{P["grid"]}"/>')
     for i, (lab, col, da, kind) in enumerate(legend):
         ly = mt + 20 + 18 * i
         if kind == "line":
@@ -1656,14 +1715,15 @@ def write_fig1_gamma_vs_gn(res: dict, a1b_aq: float | None, path: Path) -> None:
             el.append(f'<rect x="{ml + 23}" y="{ly - 5}" width="16" height="10" fill="{col}" opacity="0.22"/>'
                       f'<circle cx="{ml + 31}" cy="{ly}" r="4.2" fill="{col}"/>')
         else:
-            el.append(f'<polygon points="{ml+31},{ly-4.5} {ml+35.5},{ly} {ml+31},{ly+4.5} {ml+26.5},{ly}" fill="var(--surface)" stroke="{col}" stroke-width="1.8"/>')
+            el.append(f'<polygon points="{ml+31},{ly-4.5} {ml+35.5},{ly} {ml+31},{ly+4.5} {ml+26.5},{ly}" fill="{P["surface"]}" stroke="{col}" stroke-width="1.8"/>')
         el.append(f'<text x="{ml + 52}" y="{ly + 4}">{html.escape(lab, quote=False)}</text>')
 
-    path.write_text("\n".join(el + ["</svg>"]) + "\n")
+    path.write_text(normalize_svg("\n".join(el + ["</svg>"]) + "\n"))
 
 
 def write_fig2_vtilde_hist(res: dict, path: Path) -> None:
     """SVG Fig 2: Observed vs predicted vtilde distribution at g_N < 10^-10 m/s^2."""
+    P = PALETTE
     dist = res["cuts"]["primary_rv_banik"]["low_gN_vtilde_distribution"]
     edges = np.array(dist["edges"])
     centers = 0.5 * (edges[:-1] + edges[1:])
@@ -1680,7 +1740,7 @@ def write_fig2_vtilde_hist(res: dict, path: Path) -> None:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">',
         "<title>Normalized velocity distribution in the low-acceleration regime (g_N below 10^-10 m/s^2)</title>",
         STYLE,
-        f'<rect width="{w}" height="{h}" fill="var(--surface)"/>',
+        f'<rect width="{w}" height="{h}" fill="{P["surface"]}"/>',
         f'<text class="t" x="{ml}" y="24">Direct ṽ peak-shift test at low internal acceleration (g_N &lt; 10⁻¹⁰ m s⁻², N = {n_pairs})</text>',
         f'<text class="sub" x="{ml}" y="41">Forward 3D models include RUWE-conditioned triples and identical upstream El-Badry Δv selection</text>',
         f'<text x="{(ml + w - mr) / 2}" y="{h - 12}" text-anchor="middle">scaled projected velocity ṽ = Δv_⊥ / √(G M_tot / s)</text>',
@@ -1695,23 +1755,23 @@ def write_fig2_vtilde_hist(res: dict, path: Path) -> None:
                       f'<text x="{ml - 7}" y="{Y(yv) + 4:.1f}" text-anchor="end">{yv:.1f}</text>')
 
     x_rt2 = math.sqrt(2.0)
-    el.append(f'<line x1="{X(x_rt2):.1f}" x2="{X(x_rt2):.1f}" y1="{mt}" y2="{h - mb}" stroke="var(--pt)" stroke-dasharray="3 3"/>'
+    el.append(f'<line x1="{X(x_rt2):.1f}" x2="{X(x_rt2):.1f}" y1="{mt}" y2="{h - mb}" stroke="{P["pt"]}" stroke-dasharray="3 3"/>'
               f'<text class="sub" x="{X(x_rt2) + 4:.1f}" y="{mt + 14}">ṽ = √2 (Newtonian bound ceiling)</text>')
 
     for xl, xr_b, dval, derr, c in zip(edges[:-1], edges[1:], obs_d, obs_err, centers):
         bx, bw = X(xl) + 1.0, max(X(xr_b) - X(xl) - 2.0, 2.0)
-        el.append(f'<rect x="{bx:.1f}" y="{Y(dval):.1f}" width="{bw:.1f}" height="{max(Y(0) - Y(dval), 0.0):.1f}" fill="var(--s1)" opacity="0.20"/>')
+        el.append(f'<rect x="{bx:.1f}" y="{Y(dval):.1f}" width="{bw:.1f}" height="{max(Y(0) - Y(dval), 0.0):.1f}" fill="{P["s1"]}" opacity="0.20"/>')
         cx = X(c)
-        el.append(f'<line x1="{cx:.1f}" x2="{cx:.1f}" y1="{Y(max(dval - derr, 0)):.1f}" y2="{Y(dval + derr):.1f}" stroke="var(--ink)" stroke-width="1.5"/>'
-                  f'<circle cx="{cx:.1f}" cy="{Y(dval):.1f}" r="3.2" fill="var(--ink)"/>')
+        el.append(f'<line x1="{cx:.1f}" x2="{cx:.1f}" y1="{Y(max(dval - derr, 0)):.1f}" y2="{Y(dval + derr):.1f}" stroke="{P["ink"]}" stroke-width="1.5"/>'
+                  f'<circle cx="{cx:.1f}" cy="{Y(dval):.1f}" r="3.2" fill="{P["ink"]}"/>')
 
     curves = [
-        ("newton", "Newton + calibrated triples", "var(--ink2)", "2 3"),
-        ("qi_c8_hybrid_efe", "QI edit. C8 (n=2 + Galactic EFE)", "var(--s6)", "4 2"),
-        ("mond_efe", "MOND + Galactic EFE", "var(--s3)", "7 4"),
-        ("qi_eq8_a1b", "QI edit. SPARC A1b mutual Eq. 8", "var(--s7)", "5 3"),
-        ("qi_eq8_mutual", "QI edit. 2017 Eq. 8 mutual g_N", "var(--s5)", "8 3"),
-        ("qi_ml19_perstar", "QI auth. ML19 per-star", "var(--s2)", None),
+        ("newton", "Newton + calibrated triples", P["ink2"], "2 3"),
+        ("qi_c8_hybrid_efe", "QI edit. C8 (n=2 + Galactic EFE)", P["s6"], "4 2"),
+        ("mond_efe", "MOND + Galactic EFE", P["s3"], "7 4"),
+        ("qi_eq8_a1b", "QI edit. SPARC A1b mutual Eq. 8", P["s7"], "5 3"),
+        ("qi_eq8_mutual", "QI edit. 2017 Eq. 8 mutual g_N", P["s5"], "8 3"),
+        ("qi_ml19_perstar", "QI auth. ML19 per-star", P["s2"], None),
     ]
     for mk, lab, col, da in curves:
         dens = dist["models"][mk]["density"]
@@ -1721,8 +1781,8 @@ def write_fig2_vtilde_hist(res: dict, path: Path) -> None:
         el.append(f'<path class="ln" d="{d}" stroke="{col}"{dd}><title>{html.escape(lab, quote=False)} (Δ(-ln L) vs Newton = {dnll:+.1f})</title></path>')
 
     lx = w - mr - 312
-    el.append(f'<rect x="{lx}" y="{mt + 22}" width="304" height="{26 + 18 * len(curves)}" fill="var(--surface)" opacity="0.90" stroke="var(--grid)"/>')
-    el.append(f'<circle cx="{lx + 20}" cy="{mt + 38}" r="3.5" fill="var(--ink)"/><text x="{lx + 36}" y="{mt + 42}">Gaia DR3 observed (med ṽ = {dist["obs_median_all"]:.3f})</text>')
+    el.append(f'<rect x="{lx}" y="{mt + 22}" width="304" height="{26 + 18 * len(curves)}" fill="{P["surface"]}" opacity="0.90" stroke="{P["grid"]}"/>')
+    el.append(f'<circle cx="{lx + 20}" cy="{mt + 38}" r="3.5" fill="{P["ink"]}"/><text x="{lx + 36}" y="{mt + 42}">Gaia DR3 observed (med ṽ = {dist["obs_median_all"]:.3f})</text>')
     for i, (mk, lab, col, da) in enumerate(curves):
         ly = mt + 57 + 18 * i
         dd = f' stroke-dasharray="{da}"' if da else ""
@@ -1730,17 +1790,18 @@ def write_fig2_vtilde_hist(res: dict, path: Path) -> None:
         el.append(f'<line x1="{lx + 10}" x2="{lx + 30}" y1="{ly}" y2="{ly}" stroke="{col}" stroke-width="2.2"{dd}/>'
                   f'<text x="{lx + 36}" y="{ly + 4}">{html.escape(lab, quote=False)} (Δ = {dnll:+.0f})</text>')
 
-    path.write_text("\n".join(el + ["</svg>"]) + "\n")
+    path.write_text(normalize_svg("\n".join(el + ["</svg>"]) + "\n"))
 
 
 def write_fig3_ml19_and_dr4(res: dict, path: Path) -> None:
     """SVG Fig 3: Left = McCulloch & Lucio (2019) DR2 reproduction & 1D projection check; Right = Gaia DR4 forecast."""
+    P = PALETTE
     w, h = 820, 440
     el = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">',
         "<title>Left: McCulloch &amp; Lucio (2019) Gaia DR2 reproduction; Right: Gaia DR4 66-month forecast</title>",
         STYLE,
-        f'<rect width="{w}" height="{h}" fill="var(--surface)"/>',
+        f'<rect width="{w}" height="{h}" fill="{P["surface"]}"/>',
     ]
 
     ml1, mr1, mt, mb = 58, 430, 52, 52
@@ -1768,7 +1829,7 @@ def write_fig3_ml19_and_dr4(res: dict, path: Path) -> None:
     vq_3d = ml19_qi_dv(d_m) * 1e-3
     vq_1d = vq_3d / math.sqrt(3.0)
 
-    for ys, col, da in [(vn_3d, "var(--ink2)", "2 3"), (vm_3d, "var(--s3)", "7 4"), (vq_3d, "var(--s2)", None), (vq_1d, "var(--s7)", "5 3")]:
+    for ys, col, da in [(vn_3d, P["ink2"], "2 3"), (vm_3d, P["s3"], "7 4"), (vq_3d, P["s2"], None), (vq_1d, P["s7"], "5 3")]:
         pts = [(X1(lx), Y1(yv)) for lx, yv in zip(lr, ys) if yv <= yr1[1]]
         d = " ".join(f"{'M' if i == 0 else 'L'}{px:.1f},{py:.1f}" for i, (px, py) in enumerate(pts))
         dd = f' stroke-dasharray="{da}"' if da else ""
@@ -1776,13 +1837,13 @@ def write_fig3_ml19_and_dr4(res: dict, path: Path) -> None:
 
     for b in HERNANDEZ_2019_BINS:
         lx = math.log10(b["r_med_pc"])
-        el.append(f'<circle cx="{X1(lx):.1f}" cy="{Y1(b["rms_ra_kms"]):.1f}" r="4.0" fill="var(--s1)"/>'
-                  f'<polygon points="{X1(lx):.1f},{Y1(b["rms_dec_kms"])-4.2:.1f} {X1(lx)+4.2:.1f},{Y1(b["rms_dec_kms"])+3.5:.1f} {X1(lx)-4.2:.1f},{Y1(b["rms_dec_kms"])+3.5:.1f}" fill="var(--s4)"/>')
+        el.append(f'<circle cx="{X1(lx):.1f}" cy="{Y1(b["rms_ra_kms"]):.1f}" r="4.0" fill="{P["s1"]}"/>'
+                  f'<polygon points="{X1(lx):.1f},{Y1(b["rms_dec_kms"])-4.2:.1f} {X1(lx)+4.2:.1f},{Y1(b["rms_dec_kms"])+3.5:.1f} {X1(lx)-4.2:.1f},{Y1(b["rms_dec_kms"])+3.5:.1f}" fill="{P["s4"]}"/>')
 
     for i, (lab, col, da) in enumerate([
-        ("ML19 QI 3D circular (Eq. 13)", "var(--s2)", None),
-        ("Editorial: QI 1D RMS (Eq. 13 ÷ √3)", "var(--s7)", "5 3"),
-        ("ML19 MOND+EFE (Eq. 9) / Newton", "var(--s3)", "7 4"),
+        ("ML19 QI 3D circular (Eq. 13)", P["s2"], None),
+        ("Editorial: QI 1D RMS (Eq. 13 ÷ √3)", P["s7"], "5 3"),
+        ("ML19 MOND+EFE (Eq. 9) / Newton", P["s3"], "7 4"),
     ]):
         ly = mt + 15 + 17 * i
         dd = f' stroke-dasharray="{da}"' if da else ""
@@ -1809,10 +1870,10 @@ def write_fig3_ml19_and_dr4(res: dict, path: Path) -> None:
 
     dr4_bins = res["dr4_forecast"]["dr4_binned_forecast"]
     for mk, col, lab in [
-        ("qi_ml19_perstar", "var(--s2)", "Injected QI auth. (ML19)"),
-        ("qi_eq8_mutual", "var(--s5)", "Injected QI edit. (Eq. 8 mutual)"),
-        ("mond_efe", "var(--s3)", "Injected MOND+EFE"),
-        ("newton", "var(--ink2)", "Injected Newton"),
+        ("qi_ml19_perstar", P["s2"], "Injected QI auth. (ML19)"),
+        ("qi_eq8_mutual", P["s5"], "Injected QI edit. (Eq. 8 mutual)"),
+        ("mond_efe", P["s3"], "Injected MOND+EFE"),
+        ("newton", P["ink2"], "Injected Newton"),
     ]:
         xs = [b["log_gN_med"] for b in dr4_bins]
         ys = [b[mk]["gamma"] for b in dr4_bins]
@@ -1825,15 +1886,15 @@ def write_fig3_ml19_and_dr4(res: dict, path: Path) -> None:
                       f'<circle cx="{X2(xv):.1f}" cy="{Y2(g):.1f}" r="3.8" fill="{col}"/>')
 
     for i, (lab, col) in enumerate([
-        ("Injected QI auth. (ML19)", "var(--s2)"),
-        ("Injected QI edit. (Eq. 8 mutual)", "var(--s5)"),
-        ("Injected MOND+EFE", "var(--s3)"),
-        ("Injected Newton", "var(--ink2)"),
+        ("Injected QI auth. (ML19)", P["s2"]),
+        ("Injected QI edit. (Eq. 8 mutual)", P["s5"]),
+        ("Injected MOND+EFE", P["s3"]),
+        ("Injected Newton", P["ink2"]),
     ]):
         ly = mt + 14 + 16 * i
         el.append(f'<circle cx="{ml2 + 16}" cy="{ly}" r="3.6" fill="{col}"/><text class="sub" x="{ml2 + 26}" y="{ly + 4}">{lab}</text>')
 
-    path.write_text("\n".join(el + ["</svg>"]) + "\n")
+    path.write_text(normalize_svg("\n".join(el + ["</svg>"]) + "\n"))
 
 
 def build_summary_markdown(res: dict) -> str:

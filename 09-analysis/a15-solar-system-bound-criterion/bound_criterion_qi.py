@@ -643,9 +643,10 @@ def evaluate_sparc_and_wide_binaries_and_gcs() -> dict:
     a8_res = json.loads((REPO_ROOT / "09-analysis" / "a8-gaia-dr4-wide-binaries" / "results" / "results.json").read_text())
     a8_bins = a8_res["cuts"]["primary_rv_banik"]["binned_acceleration"]
     deep_bin = next(b for b in a8_bins if b["log_gN_lo"] == -10.5 and b["log_gN_hi"] == -10.0)
-    g_wb_a8_med = 10.0 ** float(deep_bin["log_gN_med"])       # 6.279e-11 m s^-2 (s_med = 10.62 kau, N = 508)
-    a8_gamma_obs = float(deep_bin["E2_trunc_sqrt2"]["gamma"]) # 1.0716
-    a8_gamma_hi = float(deep_bin["E2_trunc_sqrt2"]["hi"])     # 1.1698 (68% upper bound; +1 sigma = 0.0982)
+    ud_bin = next((b for b in a8_bins if b["log_gN_hi"] == -10.5), None)
+    g_wb_a8_med = 10.0 ** float(deep_bin["log_gN_med"])
+    a8_gamma_obs = float(deep_bin["E2_trunc_sqrt2"]["gamma"])
+    a8_gamma_hi = float(deep_bin["E2_trunc_sqrt2"]["hi"])
     a8_sigma_hi = max(a8_gamma_hi - a8_gamma_obs, 1.0e-6)
     a8_e2w_obs = float(deep_bin["E2_wide_trunc_2p2"]["gamma"])
     a8_e2w_sigma_hi = max(float(deep_bin["E2_wide_trunc_2p2"]["hi"]) - a8_e2w_obs, 1.0e-6)
@@ -714,6 +715,8 @@ def evaluate_sparc_and_wide_binaries_and_gcs() -> dict:
             "gamma_E2": round(a8_gamma_obs, 4),
             "gamma_E2_lo68": round(float(deep_bin["E2_trunc_sqrt2"]["lo"]), 4),
             "gamma_E2_hi68": round(a8_gamma_hi, 4),
+            "ultradeep_bin_gamma_E2": round(float(ud_bin["E2_trunc_sqrt2"]["gamma"]), 4) if ud_bin else None,
+            "ultradeep_bin_n_pairs": int(ud_bin["n"]) if ud_bin else None,
         },
     }
 
@@ -777,6 +780,9 @@ def build_unification_matrix(
                 "saturn_delta_ar_ms2": s_row["saturn_delta_ar_ms2"],
                 "sparc_rms_dex": sp_row["rms_dex"],
                 "wb_gamma_accel": wb_row["gamma_accel_g_over_gN"],
+                "wb_a8_obs_e2": wb_row["a8_bin_obs_gamma_E2"],
+                "wb_z_vs_a8_e2": wb_row["z_vs_a8_E2_stat"],
+                "wb_z_vs_a8_e2w": wb_row["z_vs_a8_E2w_stat"],
                 "proxima_v_circ_kms": p_row["v_circ_12p95kau_kms"],
                 "proxima_z_circ": p_row["z_circ_vs_kervella"],
                 "jumbo_max_boost_ms": j_row["max_rel_speed_boost_ms"],
@@ -1043,9 +1049,11 @@ def write_fig3_unification_matrix(matrix: list[dict], out_path: Path) -> None:
             svg.append(f'<rect x="{cx+2}" y="{ry+2}" width="{cw-4}" height="{ch-4}" fill="{bg}" stroke="#cbd5e1" rx="4"/>')
             svg.append(f'<text x="{cx+cw/2:.1f}" y="{ry+21}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="{fg}">{short}</text>')
 
+    c8m = next(r for r in matrix if r["id"] == "C8_hybrid_n2_efe")["metrics"]
     svg.append(
         f'<text x="20" y="{H-14}" font-size="9.5" fill="#555">'
-        '*MARG.* on C8: gamma = g_tot/g_N = 1.19 sits ~1.2 sigma above A8 Gaia DR3 [-10.5,-10.0) E2 = 1.072 (3/4 non-excluded at 2 sigma; fails E4).</text>'
+        f'*MARG.* on C8: gamma = g_tot/g_N = {c8m["wb_gamma_accel"]:.2f} sits {c8m["wb_z_vs_a8_e2"]:.2f} sigma above '
+        f'A8 Gaia DR3 [-10.5,-10.0) E2 = {c8m["wb_a8_obs_e2"]:.3f} (E2w {c8m["wb_z_vs_a8_e2w"]:.2f} sigma; fails E4).</text>'
     )
     svg.append("</svg>")
     out_path.write_text("\n".join(svg) + "\n", encoding="utf-8")

@@ -18,6 +18,7 @@ import json
 import math
 import multiprocessing as mp
 import random
+import re
 import urllib.request
 from pathlib import Path
 
@@ -298,18 +299,72 @@ def boot_rep(args):
 # ---------------------------------------------------------------- SVG figures
 
 
+PALETTE = {
+    "surface": "#fcfcfb", "ink": "#0b0b0b", "ink2": "#52514e", "grid": "#e4e3df", "pt": "#8f8d86",
+    "s1": "#2a78d6", "s2": "#eb6834", "s3": "#1baf7a", "s4": "#eda100",
+    "s5": "#e87ba4", "s6": "#008300", "s7": "#6250d6",
+}
+_SLOT_BY_COLOR = {v: k for k, v in PALETTE.items()}
+_TAG_RE = re.compile(r"<(svg|rect|line|path|circle|polygon|polyline|ellipse|g|text)\b([^>]*?)(/?)>")
+_ATTR_RE = re.compile(r'([a-zA-Z_:][-a-zA-Z0-9_:.]*)="([^"]*)"')
+
 STYLE = """<style>
-svg { --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --pt:#8f8d86;
-      --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; }
-@media (prefers-color-scheme: dark) {
-  svg { --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#33322f; --pt:#77756f;
-        --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; } }
-text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: var(--ink2); font-size: 12px; }
-.t { fill: var(--ink); font-size: 14px; font-weight: 600; }
-.ax { stroke: var(--ink2); stroke-width: 1; }
-.gr { stroke: var(--grid); stroke-width: 1; }
+text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #52514e; font-size: 12px; }
+.t { fill: #0b0b0b; font-size: 14px; font-weight: 600; }
+.sub { fill: #52514e; font-size: 11px; }
+.ax { stroke: #52514e; stroke-width: 1; }
+.gr { stroke: #e4e3df; stroke-width: 1; }
 .ln { fill: none; stroke-width: 2; stroke-linejoin: round; }
+@media (prefers-color-scheme: dark) {
+  text, .sub { fill: #c3c2b7; }
+  .t { fill: #f0efec; }
+  .ax { stroke: #c3c2b7; }
+  .gr { stroke: #33322f; }
+  .f-surface { fill: #1a1a19; } .k-surface { stroke: #1a1a19; }
+  .f-ink { fill: #f0efec; } .k-ink { stroke: #f0efec; }
+  .f-ink2 { fill: #c3c2b7; } .k-ink2 { stroke: #c3c2b7; }
+  .f-grid { fill: #33322f; } .k-grid { stroke: #33322f; }
+  .f-pt { fill: #77756f; } .k-pt { stroke: #77756f; }
+  .f-s1 { fill: #3987e5; } .k-s1 { stroke: #3987e5; }
+  .f-s2 { fill: #d95926; } .k-s2 { stroke: #d95926; }
+  .f-s3 { fill: #199e70; } .k-s3 { stroke: #199e70; }
+  .f-s4 { fill: #c98500; } .k-s4 { stroke: #c98500; }
+  .f-s5 { fill: #d55181; } .k-s5 { stroke: #d55181; }
+  .f-s6 { fill: #008300; } .k-s6 { stroke: #008300; }
+  .f-s7 { fill: #9085e9; } .k-s7 { stroke: #9085e9; }
+}
 </style>"""
+
+
+def normalize_svg(svg_text):
+    """Ensure every SVG element carries valid SVG 1.1 hex presentation attributes alongside dark-mode classes."""
+    def fix_tag(m):
+        tag, attr_s, slash = m.group(1), m.group(2), m.group(3)
+        attrs = dict(_ATTR_RE.findall(attr_s))
+        cls = attrs.get("class", "").split()
+        for prop, pref in (("fill", "f-"), ("stroke", "k-")):
+            if prop in attrs and attrs[prop] in _SLOT_BY_COLOR:
+                slot = _SLOT_BY_COLOR[attrs[prop]]
+                attrs[prop] = PALETTE[slot]
+                if pref + slot not in cls:
+                    cls.append(pref + slot)
+        if tag == "svg" and "font-family" not in attrs:
+            attrs["font-family"] = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
+            attrs["font-size"] = "12"
+        elif tag == "path" and "ln" in cls and "fill" not in attrs:
+            attrs["fill"] = "none"
+        elif tag == "line" and "gr" in cls and "stroke" not in attrs:
+            attrs["stroke"] = PALETTE["grid"]
+        elif tag == "line" and "ax" in cls and "stroke" not in attrs:
+            attrs["stroke"] = PALETTE["ink2"]
+        elif tag == "text" and "fill" not in attrs:
+            attrs["fill"] = PALETTE["ink"] if "t" in cls else PALETTE["ink2"]
+        if cls:
+            attrs["class"] = " ".join(cls)
+        body = " ".join(f'{k}="{v}"' for k, v in attrs.items())
+        return f"<{tag}" + (f" {body}" if body else "") + f"{slash}>"
+
+    return _TAG_RE.sub(fix_tag, svg_text)
 
 
 class Plot:
@@ -317,7 +372,7 @@ class Plot:
         self.w, self.h, self.xr, self.yr = w, h, xr, yr
         self.l, self.r, self.t, self.b = ml, w - mr, mt, h - mb
         self.el = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">',
-                   f"<title>{title}</title>", STYLE, f'<rect width="{w}" height="{h}" fill="var(--surface)"/>',
+                   f"<title>{title}</title>", STYLE, f'<rect width="{w}" height="{h}" fill="{PALETTE["surface"]}"/>',
                    f'<text class="t" x="{ml}" y="24">{title}</text>',
                    f'<text x="{(self.l + self.r) / 2}" y="{h - 12}" text-anchor="middle">{xlabel}</text>',
                    f'<text transform="translate(16,{(self.t + self.b) / 2}) rotate(-90)" text-anchor="middle">{ylabel}</text>']
@@ -349,7 +404,7 @@ class Plot:
             f'<circle cx="{self.X(x):.1f}" cy="{self.Y(y):.1f}" r="{r}"/>' for x, y in zip(xs, ys)) + "</g>")
 
     def marker(self, x, y, color, tip):
-        self.el.append(f'<circle cx="{self.X(x):.1f}" cy="{self.Y(y):.1f}" r="5" fill="{color}" stroke="var(--surface)" '
+        self.el.append(f'<circle cx="{self.X(x):.1f}" cy="{self.Y(y):.1f}" r="5" fill="{color}" stroke="{PALETTE["surface"]}" '
                        f'stroke-width="2"><title>{tip}</title></circle>')
 
     def text(self, x, y, s, anchor="start", cls=""):
@@ -364,7 +419,7 @@ class Plot:
             self.text(x + 30, yy + 4, label)
 
     def save(self, path):
-        path.write_text("\n".join(self.el + ["</svg>"]) + "\n")
+        path.write_text(normalize_svg("\n".join(self.el + ["</svg>"]) + "\n"))
 
 
 def curve(key, la, xs):
@@ -373,19 +428,19 @@ def curve(key, la, xs):
 
 def color(key):
     slot = MODEL[key][4]
-    return f"var(--s{slot})" if slot else "var(--ink2)"
+    return PALETTE[f"s{slot}"] if slot else PALETTE["ink2"]
 
 
 def fig_rar(pts, fits, path):
     p = Plot(760, 560, (-12.3, -8.4), (-12.3, -8.4), f"SPARC radial acceleration relation: {len(pts):,} points, {len({q['gal'] for q in pts})} galaxies",
              "log₁₀ g_bar  (m s⁻²)", "log₁₀ g_obs  (m s⁻²)")
     p.axes([-12, -11, -10, -9], [-12, -11, -10, -9])
-    p.points([q["x"] for q in pts], [q["y"] for q in pts], "var(--pt)")
+    p.points([q["x"] for q in pts], [q["y"] for q in pts], PALETTE["pt"])
     xs = [-12.3 + i * 0.02 for i in range(196)]
-    p.line(xs, xs, "var(--ink2)", "4 4", "Newton: g_obs = g_bar")
+    p.line(xs, xs, PALETTE["ink2"], "4 4", "Newton: g_obs = g_bar")
     for k in ("qi_early", "qi_late", "mond_simple"):
         p.line(xs, curve(k, fits[k]["log_a"], xs), color(k), tip=MODEL[k][1])
-    p.legend([("Newton (baryons only)", "var(--ink2)", "4 4")] +
+    p.legend([("Newton (baryons only)", PALETTE["ink2"], "4 4")] +
              [(MODEL[k][1] if k != "mond_simple" else f"MOND simple μ, best fit a₀ = {fits[k]['a'] * 1e10:.2f} × 10⁻¹⁰", color(k), None)
               for k in ("qi_early", "qi_late", "mond_simple")], 290, 440)
     p.save(path)
@@ -433,18 +488,18 @@ def fig_public_bins(rows, path):
     for b in rows:
         x, y0, y1 = p.X(b["x"]), p.Y(b["y"] - b["sd"]), p.Y(b["y"] + b["sd"])
         p.el.append(f'<path d="M{x:.1f},{y0:.1f} V{y1:.1f} M{x-4:.1f},{y0:.1f} H{x+4:.1f} '
-                    f'M{x-4:.1f},{y1:.1f} H{x+4:.1f}" stroke="var(--pt)" fill="none"/>')
-        p.marker(b["x"], b["y"], "var(--pt)", f"Public mean ± within-bin SD; n = {b['n']}")
+                    f'M{x-4:.1f},{y1:.1f} H{x+4:.1f}" stroke="{PALETTE["pt"]}" fill="none"/>')
+        p.marker(b["x"], b["y"], PALETTE["pt"], f"Public mean ± within-bin SD; n = {b['n']}")
     xs = [-12.3 + i * .02 for i in range(196)]
-    p.line(xs, xs, "var(--ink2)", "4 4", "Newton (baryons only)")
+    p.line(xs, xs, PALETTE["ink2"], "4 4", "Newton (baryons only)")
     p.line(xs, curve("qi_late", math.log10(theta_to_a(THETA_LATE)), xs), color("qi_late"),
            "8 4", MODEL["qi_late"][1])
     p.line(xs, curve("rar_exp", math.log10(1.2e-10), xs), color("rar_exp"),
            tip="2017 paper's Eq. 2 reference, fixed a₀ = 1.2 × 10⁻¹⁰ m s⁻²")
-    p.legend([("Public bin mean ± one within-bin SD", "var(--pt)", None),
+    p.legend([("Public bin mean ± one within-bin SD", PALETTE["pt"], None),
               (MODEL["qi_late"][1], color("qi_late"), "8 4"),
               ("Eq. 2 reference, fixed a₀ = 1.2 × 10⁻¹⁰", color("rar_exp"), None),
-              ("Newton (baryons only)", "var(--ink2)", "4 4")], 320, 420)
+              ("Newton (baryons only)", PALETTE["ink2"], "4 4")], 320, 420)
     p.save(path)
 
 
@@ -476,7 +531,7 @@ def fig_theta(pts, best, path):
         y = p.Y(math.log10(1 + dv))
         p.el.append(f'<line class="gr" x1="{p.l}" x2="{p.r}" y1="{y:.1f}" y2="{y:.1f}"/>'
                     f'<text x="{p.l - 6}" y="{y + 4:.1f}" text-anchor="end">{dv:,}</text>')
-    p.line(lt, [math.log10(1 + v) for v in d], "var(--s3)", tip="profile likelihood, QI with Θ free")
+    p.line(lt, [math.log10(1 + v) for v in d], PALETTE["s3"], tip="profile likelihood, QI with Θ free")
     for th, k in ((THETA_EARLY, "qi_early"), (THETA_LATE, "qi_late")):
         v = math.log10(th)
         dv = profile(nu_qi, math.log10(theta_to_a(th)), pts)["m2lnl"] - lo

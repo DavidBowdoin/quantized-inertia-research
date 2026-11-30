@@ -131,8 +131,9 @@ class TestInnerOuterMi(unittest.TestCase):
         self.assertEqual(len(svg_files), 3)
         for svg_path in svg_files:
             txt = svg_path.read_text()
+            self.assertNotIn("var(--", txt)
             ET.parse(svg_path)
-            axs = re.findall(r'<line class="ax" x1="([0-9.]+)" x2="([0-9.]+)" y1="([0-9.]+)" y2="([0-9.]+)"/>', txt)
+            axs = re.findall(r'<line class="ax[^"]*" x1="([0-9.]+)" x2="([0-9.]+)" y1="([0-9.]+)" y2="([0-9.]+)"[^>]*/>', txt)
             xlo, xhi = float(axs[0][0]), float(axs[0][1])
             ylo, yhi = float(axs[1][2]), float(axs[1][3])
             for d in re.findall(r'<path[^>]*d="([^"]+)"', txt):

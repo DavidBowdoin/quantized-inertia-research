@@ -21,6 +21,7 @@ import hashlib
 import io
 import json
 import math
+import re
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -322,18 +323,70 @@ def analyse(sample, budget, edges, source_budget=False):
 
 # ---------------------------------------------------------------- figures
 
+PALETTE = {
+    "surface": "#fcfcfb", "ink": "#0b0b0b", "ink2": "#52514e", "grid": "#e4e3df", "pt": "#8f8d86",
+    "s1": "#2a78d6", "s2": "#eb6834", "s3": "#1baf7a", "s4": "#eda100",
+    "s5": "#e87ba4", "s6": "#008300", "s7": "#6250d6",
+}
+_SLOT_BY_COLOR = {v: k for k, v in PALETTE.items()}
+_TAG_RE = re.compile(r"<(svg|rect|line|path|circle|polygon|polyline|ellipse|g|text)\b([^>]*?)(/?)>")
+_ATTR_RE = re.compile(r'([a-zA-Z_:][-a-zA-Z0-9_:.]*)="([^"]*)"')
+
 STYLE = """<style>
-svg { --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --pt:#8f8d86;
-      --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; }
-@media (prefers-color-scheme: dark) {
-  svg { --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#33322f; --pt:#77756f;
-        --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; } }
-text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: var(--ink2); font-size: 12px; }
-.t { fill: var(--ink); font-size: 14px; font-weight: 600; }
-.ax { stroke: var(--ink2); stroke-width: 1; }
-.gr { stroke: var(--grid); stroke-width: 1; }
+text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #52514e; font-size: 12px; }
+.t { fill: #0b0b0b; font-size: 14px; font-weight: 600; }
+.ax { stroke: #52514e; stroke-width: 1; }
+.gr { stroke: #e4e3df; stroke-width: 1; }
 .ln { fill: none; stroke-width: 2; stroke-linejoin: round; }
+@media (prefers-color-scheme: dark) {
+  text { fill: #c3c2b7; }
+  .t { fill: #f0efec; }
+  .ax { stroke: #c3c2b7; }
+  .gr { stroke: #33322f; }
+  .f-surface { fill: #1a1a19; } .k-surface { stroke: #1a1a19; }
+  .f-ink { fill: #f0efec; } .k-ink { stroke: #f0efec; }
+  .f-ink2 { fill: #c3c2b7; } .k-ink2 { stroke: #c3c2b7; }
+  .f-grid { fill: #33322f; } .k-grid { stroke: #33322f; }
+  .f-pt { fill: #77756f; } .k-pt { stroke: #77756f; }
+  .f-s1 { fill: #3987e5; } .k-s1 { stroke: #3987e5; }
+  .f-s2 { fill: #d95926; } .k-s2 { stroke: #d95926; }
+  .f-s3 { fill: #199e70; } .k-s3 { stroke: #199e70; }
+  .f-s4 { fill: #c98500; } .k-s4 { stroke: #c98500; }
+  .f-s5 { fill: #d55181; } .k-s5 { stroke: #d55181; }
+  .f-s6 { fill: #008300; } .k-s6 { stroke: #008300; }
+  .f-s7 { fill: #9085e9; } .k-s7 { stroke: #9085e9; }
+}
 </style>"""
+
+
+def normalize_svg(svg_text):
+    def fix_tag(m):
+        tag, attr_s, slash = m.group(1), m.group(2), m.group(3)
+        attrs = dict(_ATTR_RE.findall(attr_s))
+        cls = attrs.get("class", "").split()
+        for prop, pref in (("fill", "f-"), ("stroke", "k-")):
+            if prop in attrs and attrs[prop] in _SLOT_BY_COLOR:
+                slot = _SLOT_BY_COLOR[attrs[prop]]
+                attrs[prop] = PALETTE[slot]
+                if pref + slot not in cls:
+                    cls.append(pref + slot)
+        if tag == "svg" and "font-family" not in attrs:
+            attrs["font-family"] = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
+            attrs["font-size"] = "12"
+        elif tag == "path" and "ln" in cls and "fill" not in attrs:
+            attrs["fill"] = "none"
+        elif tag == "line" and "gr" in cls and "stroke" not in attrs:
+            attrs["stroke"] = PALETTE["grid"]
+        elif tag == "line" and "ax" in cls and "stroke" not in attrs:
+            attrs["stroke"] = PALETTE["ink2"]
+        elif tag == "text" and "fill" not in attrs:
+            attrs["fill"] = PALETTE["ink"] if "t" in cls else PALETTE["ink2"]
+        if cls:
+            attrs["class"] = " ".join(cls)
+        body = " ".join(f'{k}="{v}"' for k, v in attrs.items())
+        return f"<{tag}" + (f" {body}" if body else "") + f"{slash}>"
+
+    return _TAG_RE.sub(fix_tag, svg_text)
 
 
 class Plot:
@@ -341,7 +394,7 @@ class Plot:
         self.xr, self.yr = xr, yr
         self.l, self.r, self.t, self.b = ml, w - mr, mt, h - mb
         self.el = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">',
-                   f"<title>{title}</title>", STYLE, f'<rect width="{w}" height="{h}" fill="var(--surface)"/>',
+                   f"<title>{title}</title>", STYLE, f'<rect width="{w}" height="{h}" fill="{PALETTE["surface"]}"/>',
                    f'<text class="t" x="{ml}" y="24">{title}</text>',
                    f'<text x="{(self.l + self.r) / 2}" y="{h - 12}" text-anchor="middle">{xlabel}</text>',
                    f'<text transform="translate(16,{(self.t + self.b) / 2}) rotate(-90)" text-anchor="middle">{ylabel}</text>']
@@ -370,7 +423,7 @@ class Plot:
 
     def errbar(self, x, y, lo, hi, color, tip):
         self.el.append(f'<line x1="{self.X(x):.1f}" x2="{self.X(x):.1f}" y1="{self.Y(lo):.1f}" y2="{self.Y(hi):.1f}" stroke="{color}" stroke-width="2"/>'
-                       f'<circle cx="{self.X(x):.1f}" cy="{self.Y(y):.1f}" r="5" fill="{color}" stroke="var(--surface)" stroke-width="2"><title>{tip}</title></circle>')
+                       f'<circle cx="{self.X(x):.1f}" cy="{self.Y(y):.1f}" r="5" fill="{color}" stroke="{PALETTE["surface"]}" stroke-width="2"><title>{tip}</title></circle>')
 
     def text(self, x, y, s):
         self.el.append(f'<text x="{x:.1f}" y="{y:.1f}">{s}</text>')
@@ -383,7 +436,7 @@ class Plot:
             self.text(x + 30, yy + 4, label)
 
     def save(self, path):
-        path.write_text("\n".join(self.el + ["</svg>"]) + "\n")
+        path.write_text(normalize_svg("\n".join(self.el + ["</svg>"]) + "\n"))
 
 
 SAMPLE_LABELS = {
@@ -395,7 +448,7 @@ SAMPLE_LABELS = {
 SHORT_SAMPLE = {"data_letter": "data grid, Letter-like", "data_all": "data grid, all",
                 "karpov_letter": "Karpov grid, Letter-like", "karpov_all": "Karpov grid, all"}
 SHORT_BUDGET = {"dyn": "dynamical mass", "sed": "SED mass", "sed_h2": "SED + H₂ (main seq.)", "sed_h2_sfr": "SED + H₂ (from SFR)"}
-COLORS = {"dyn": "var(--s1)", "sed": "var(--s3)", "sed_h2": "var(--s4)", "sed_h2_sfr": "var(--s5)"}
+COLORS = {"dyn": PALETTE["s1"], "sed": PALETTE["s3"], "sed_h2": PALETTE["s4"], "sed_h2_sfr": PALETTE["s5"]}
 
 
 def fig_bins(res, path):
@@ -404,9 +457,9 @@ def fig_bins(res, path):
              "redshift z", "a_Q (10⁻¹⁰ m s⁻²)")
     p.axes([0.4, 0.6, 0.8, 1.0, 1.2, 1.4], [0, 2, 4, 6, 8])  # noqa
     zz = [0.3 + i * 0.02 for i in range(61)]
-    p.line(zz, [2 * C * C * (1 + z) / THETA0 * 1e10 for z in zz], "var(--s2)", tip="published QI, Θ₀ = 8.8 × 10²⁶ m")
+    p.line(zz, [2 * C * C * (1 + z) / THETA0 * 1e10 for z in zz], PALETTE["s2"], tip="published QI, Θ₀ = 8.8 × 10²⁶ m")
     off = {"dyn": -0.02, "sed": 0.0, "sed_h2": 0.02}
-    items = [("QI published: 2c²(1+z)/Θ₀", "var(--s2)", None)]
+    items = [("QI published: 2c²(1+z)/Θ₀", PALETTE["s2"], None)]
     for b in ("dyn", "sed", "sed_h2"):
         r = base["budgets"][b]
         for i, bn in enumerate(r["bins"]):
@@ -432,7 +485,7 @@ def fig_gamma(res, path):
         p.el.append(f'<circle cx="{p.X(r["power_law"]["gamma"]):.1f}" cy="{p.Y(y):.1f}" r="5" fill="{COLORS[b]}"><title>{s}, {BUDGETS[b][0]}: γ = {r["power_law"]["gamma"]:.2f}</title></circle>')
         p.text(p.r + 10, p.Y(y) + 4, f"{SHORT_SAMPLE[s]}: {SHORT_BUDGET[b]}")
     for v in (0, 1):
-        p.line([v, v], [0, 17], "var(--ink2)", "3 3")
+        p.line([v, v], [0, 17], PALETTE["ink2"], "3 3")
     p.save(path)
 
 
@@ -446,8 +499,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--boot", type=int, default=500)
     ap.add_argument("--seed", type=int, default=20261023)
+    ap.add_argument("--plots-only", action="store_true", help="regenerate SVG figures from existing results/results.json")
     args = ap.parse_args()
     OUT.mkdir(exist_ok=True)
+    if args.plots_only:
+        res = json.loads((OUT / "results.json").read_text())
+        fig_bins(res, OUT / "fig-1-aq-per-bin.svg")
+        fig_gamma(res, OUT / "fig-2-gamma.svg")
+        return
     zips = fetch()
     params, gals, logz = read_member(zips, "params"), read_member(zips, "galaxies"), read_member(zips, "logz")
     allg = build(params, gals, logz)

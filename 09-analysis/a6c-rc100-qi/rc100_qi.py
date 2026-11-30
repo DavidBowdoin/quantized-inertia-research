@@ -21,6 +21,7 @@ import hashlib
 import io
 import json
 import math
+import re
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -230,18 +231,63 @@ def a1_scales():
 
 # ---------------------------------------------------------------- figure
 
+PALETTE = {
+    "surface": "#fcfcfb", "ink": "#0b0b0b", "ink2": "#52514e", "grid": "#e4e3df", "pt": "#8f8d86",
+    "s1": "#2a78d6", "s2": "#eb6834", "s3": "#1baf7a", "s4": "#eda100",
+    "s5": "#e87ba4", "s6": "#008300", "s7": "#6250d6",
+}
+_SLOT_BY_COLOR = {v: k for k, v in PALETTE.items()}
+_TAG_RE = re.compile(r"<(svg|rect|line|path|circle|polygon|polyline|ellipse|g|text)\b([^>]*?)(/?)>")
+_ATTR_RE = re.compile(r'([a-zA-Z_:][-a-zA-Z0-9_:.]*)="([^"]*)"')
+
 STYLE = """<style>
-svg { --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --pt:#8f8d86;
-      --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; }
-@media (prefers-color-scheme: dark) {
-  svg { --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#33322f; --pt:#77756f;
-        --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; } }
-text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: var(--ink2); font-size: 12px; }
-.t { fill: var(--ink); font-size: 14px; font-weight: 600; }
-.ax { stroke: var(--ink2); stroke-width: 1; }
-.gr { stroke: var(--grid); stroke-width: 1; }
+text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #52514e; font-size: 12px; }
+.t { fill: #0b0b0b; font-size: 14px; font-weight: 600; }
+.ax { stroke: #52514e; stroke-width: 1; }
+.gr { stroke: #e4e3df; stroke-width: 1; }
 .ln { fill: none; stroke-width: 2; stroke-linejoin: round; }
+@media (prefers-color-scheme: dark) {
+  text { fill: #c3c2b7; }
+  .t { fill: #f0efec; }
+  .ax { stroke: #c3c2b7; }
+  .gr { stroke: #33322f; }
+  .f-surface { fill: #1a1a19; } .k-surface { stroke: #1a1a19; }
+  .f-ink { fill: #f0efec; } .k-ink { stroke: #f0efec; }
+  .f-ink2 { fill: #c3c2b7; } .k-ink2 { stroke: #c3c2b7; }
+  .f-s2 { fill: #d95926; } .k-s2 { stroke: #d95926; }
+  .f-s3 { fill: #199e70; } .k-s3 { stroke: #199e70; }
+}
 </style>"""
+
+
+def normalize_svg(svg_text):
+    def fix_tag(m):
+        tag, attr_s, slash = m.group(1), m.group(2), m.group(3)
+        attrs = dict(_ATTR_RE.findall(attr_s))
+        cls = attrs.get("class", "").split()
+        for prop, pref in (("fill", "f-"), ("stroke", "k-")):
+            if prop in attrs and attrs[prop] in _SLOT_BY_COLOR:
+                slot = _SLOT_BY_COLOR[attrs[prop]]
+                attrs[prop] = PALETTE[slot]
+                if pref + slot not in cls:
+                    cls.append(pref + slot)
+        if tag == "svg" and "font-family" not in attrs:
+            attrs["font-family"] = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
+            attrs["font-size"] = "12"
+        elif tag == "path" and "ln" in cls and "fill" not in attrs:
+            attrs["fill"] = "none"
+        elif tag == "line" and "gr" in cls and "stroke" not in attrs:
+            attrs["stroke"] = PALETTE["grid"]
+        elif tag == "line" and "ax" in cls and "stroke" not in attrs:
+            attrs["stroke"] = PALETTE["ink2"]
+        elif tag == "text" and "fill" not in attrs:
+            attrs["fill"] = PALETTE["ink"] if "t" in cls else PALETTE["ink2"]
+        if cls:
+            attrs["class"] = " ".join(cls)
+        body = " ".join(f'{k}="{v}"' for k, v in attrs.items())
+        return f"<{tag}" + (f" {body}" if body else "") + f"{slash}>"
+
+    return _TAG_RE.sub(fix_tag, svg_text)
 
 
 def fig(res, path):
@@ -251,7 +297,7 @@ def fig(res, path):
     Y = lambda v: h - mb - (v - yr[0]) / (yr[1] - yr[0]) * (h - mb - mt)
     el = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">',
           "<title>QI scale fitted to RC100 dark-matter fractions, by redshift bin</title>", STYLE,
-          f'<rect width="{w}" height="{h}" fill="var(--surface)"/>',
+          f'<rect width="{w}" height="{h}" fill="{PALETTE["surface"]}"/>',
           f'<text class="t" x="{ml}" y="24">QI scale fitted to RC100 dark-matter fractions, by redshift bin</text>',
           f'<text x="{(ml + w - mr) / 2}" y="{h - 12}" text-anchor="middle">redshift z</text>',
           f'<text transform="translate(16,{(mt + h - mb) / 2}) rotate(-90)" text-anchor="middle">a_Q (10⁻¹⁰ m s⁻²)</text>']
@@ -266,19 +312,19 @@ def fig(res, path):
         da = f' stroke-dasharray="{dash}"' if dash else ""
         el.append(f'<path class="ln" d="{d}" stroke="{color}"{da}><title>{tip}</title></path>')
     m = res["main"]["models"]
-    line(2 * C * C * (1 + zz) / THETA0 * 1e10, "var(--s2)", None, "QI published")
-    line(10 ** m["qi_one_plus_z"]["params"]["log_A"] * (1 + zz) * 1e10, "var(--s3)", "6 3", "QI (1+z), amplitude fitted")
-    line(np.full_like(zz, 10 ** m["qi_constant"]["params"]["log_A"] * 1e10), "var(--ink2)", "2 3", "constant, amplitude fitted")
+    line(2 * C * C * (1 + zz) / THETA0 * 1e10, PALETTE["s2"], None, "QI published")
+    line(10 ** m["qi_one_plus_z"]["params"]["log_A"] * (1 + zz) * 1e10, PALETTE["s3"], "6 3", "QI (1+z), amplitude fitted")
+    line(np.full_like(zz, 10 ** m["qi_constant"]["params"]["log_A"] * 1e10), PALETTE["ink2"], "2 3", "constant, amplitude fitted")
     for b in res["main"]["bins"]:
         v, lo, hi = (10 ** b[k] * 1e10 for k in ("log_aq", "lo", "hi"))
-        el.append(f'<line x1="{X(b["z_med"]):.1f}" x2="{X(b["z_med"]):.1f}" y1="{Y(lo):.1f}" y2="{Y(min(hi, 9)):.1f}" stroke="var(--ink)" stroke-width="2"/>'
-                  f'<circle cx="{X(b["z_med"]):.1f}" cy="{Y(v):.1f}" r="5" fill="var(--ink)" stroke="var(--surface)" stroke-width="2"><title>{b["n"]} galaxies, z̃ = {b["z_med"]:.2f}: a_Q = {v:.2f}</title></circle>')
-    for i, (lab, col, da) in enumerate([("QI published: 2c²(1+z)/Θ₀", "var(--s2)", None), ("QI (1+z), amplitude fitted", "var(--s3)", "6 3"),
-                                        ("constant scale, amplitude fitted", "var(--ink2)", "2 3")]):
+        el.append(f'<line x1="{X(b["z_med"]):.1f}" x2="{X(b["z_med"]):.1f}" y1="{Y(lo):.1f}" y2="{Y(min(hi, 9)):.1f}" stroke="{PALETTE["ink"]}" stroke-width="2"/>'
+                  f'<circle cx="{X(b["z_med"]):.1f}" cy="{Y(v):.1f}" r="5" fill="{PALETTE["ink"]}" stroke="{PALETTE["surface"]}" stroke-width="2"><title>{b["n"]} galaxies, z̃ = {b["z_med"]:.2f}: a_Q = {v:.2f}</title></circle>')
+    for i, (lab, col, da) in enumerate([("QI published: 2c²(1+z)/Θ₀", PALETTE["s2"], None), ("QI (1+z), amplitude fitted", PALETTE["s3"], "6 3"),
+                                        ("constant scale, amplitude fitted", PALETTE["ink2"], "2 3")]):
         y = 62 + 18 * i
         dd = f' stroke-dasharray="{da}"' if da else ""
         el.append(f'<line x1="80" x2="104" y1="{y}" y2="{y}" stroke="{col}" stroke-width="2"{dd}/><text x="110" y="{y + 4}">{lab}</text>')
-    path.write_text("\n".join(el + ["</svg>"]) + "\n")
+    path.write_text(normalize_svg("\n".join(el + ["</svg>"]) + "\n"))
 
 
 # ---------------------------------------------------------------- main

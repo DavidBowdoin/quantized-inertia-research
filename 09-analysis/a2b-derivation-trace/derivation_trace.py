@@ -381,18 +381,18 @@ def fig_laws(a1, sp, path):
     p.axes([-12, -11, -10, -9], [-12, -11, -10, -9])
     for b in rows:
         x, y0, y1 = p.X(b["x"]), p.Y(b["y"] - b["sd"]), p.Y(b["y"] + b["sd"])
-        p.el.append(f'<path d="M{x:.1f},{y0:.1f} V{y1:.1f}" stroke="var(--pt)" fill="none"/>')
-        p.marker(b["x"], b["y"], "var(--pt)", f"Public bin mean ± within-bin SD; n = {b['n']}")
+        p.el.append(f'<path d="M{x:.1f},{y0:.1f} V{y1:.1f}" stroke="{a1.PALETTE["pt"]}" fill="none"/>')
+        p.marker(b["x"], b["y"], a1.PALETTE["pt"], f"Public bin mean ± within-bin SD; n = {b['n']}")
     xs = [-12.3 + i * 0.02 for i in range(196)]
-    p.line(xs, xs, "var(--ink2)", "4 4", "Newton")
-    style = {"deep": ("var(--s4)", "2 4"), "eq8": ("var(--s2)", None), "selfcons": ("var(--s1)", "8 4"),
-             "additive": ("var(--s5)", None)}
+    p.line(xs, xs, a1.PALETTE["ink2"], "4 4", "Newton")
+    style = {"deep": (a1.PALETTE["s4"], "2 4"), "eq8": (a1.PALETTE["s2"], None),
+             "selfcons": (a1.PALETTE["s1"], "8 4"), "additive": (a1.PALETTE["s5"], None)}
     for k, label, f, _ in LAWS:
         xx = [x for x in xs if k != "deep" or x <= -10.0]
         p.line(xx, [math.log10(f(10 ** x, A_Q)) for x in xx], style[k][0], style[k][1], label)
-    p.legend([("Public bin mean ± within-bin SD", "var(--pt)", None)] +
+    p.legend([("Public bin mean ± within-bin SD", a1.PALETTE["pt"], None)] +
              [(lab, style[k][0], style[k][1]) for k, lab, _, _ in LAWS] +
-             [("Newton (baryons only)", "var(--ink2)", "4 4")], 330, 420)
+             [("Newton (baryons only)", a1.PALETTE["ink2"], "4 4")], 330, 420)
     p.save(path)
 
 
@@ -403,10 +403,10 @@ def fig_theta(a1, th, path):
     p.axes([0, 1, 2, 3, 4], [0, 0.25, 0.5, 0.75, 1.0])
     zs = [i * 0.05 for i in range(93)]
     d0 = th["particle_horizon_diameter_today_m"]
-    curves = [("McCulloch 2017 Eq. 9: Θ₀/(1+z)", "var(--s2)", None, lambda z: 1 + z),
-              ("Proper particle-horizon diameter at z (editorial)", "var(--s1)", "8 4",
+    curves = [("McCulloch 2017 Eq. 9: Θ₀/(1+z)", a1.PALETTE["s2"], None, lambda z: 1 + z),
+              ("Proper particle-horizon diameter at z (editorial)", a1.PALETTE["s1"], "8 4",
                lambda z: d0 / (2 * chi_particle(z, 4000) / (1 + z))),
-              ("Hubble diameter 2c/H(z) (editorial)", "var(--s3)", "3 3", e_of_z)]
+              ("Hubble diameter 2c/H(z) (editorial)", a1.PALETTE["s3"], "3 3", e_of_z)]
     for label, col, dash, f in curves:
         p.line(zs, [math.log10(f(z)) for z in zs], col, dash, label)
     p.legend([(lab, col, dash) for lab, col, dash, _ in curves], 90, 70)

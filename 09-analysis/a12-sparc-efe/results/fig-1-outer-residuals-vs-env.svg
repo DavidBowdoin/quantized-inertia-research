@@ -1,207 +1,221 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 440" width="780" height="440" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 440" width="780" height="440" role="img" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
 <title>A12: outer low-acceleration residuals vs environmental field (SDSS baryonic LSS)</title>
 <style>
-svg { --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --pt:#8f8d86;
-      --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; }
-@media (prefers-color-scheme: dark) {
-  svg { --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#33322f; --pt:#77756f;
-        --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; } }
-text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: var(--ink2); font-size: 12px; }
-.t { fill: var(--ink); font-size: 14px; font-weight: 600; }
-.ax { stroke: var(--ink2); stroke-width: 1; }
-.gr { stroke: var(--grid); stroke-width: 1; }
+text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #52514e; font-size: 12px; }
+.t { fill: #0b0b0b; font-size: 14px; font-weight: 600; }
+.sub { fill: #52514e; font-size: 11px; }
+.ax { stroke: #52514e; stroke-width: 1; }
+.gr { stroke: #e4e3df; stroke-width: 1; }
 .ln { fill: none; stroke-width: 2; stroke-linejoin: round; }
+@media (prefers-color-scheme: dark) {
+  text, .sub { fill: #c3c2b7; }
+  .t { fill: #f0efec; }
+  .ax { stroke: #c3c2b7; }
+  .gr { stroke: #33322f; }
+  .f-surface { fill: #1a1a19; } .k-surface { stroke: #1a1a19; }
+  .f-ink { fill: #f0efec; } .k-ink { stroke: #f0efec; }
+  .f-ink2 { fill: #c3c2b7; } .k-ink2 { stroke: #c3c2b7; }
+  .f-grid { fill: #33322f; } .k-grid { stroke: #33322f; }
+  .f-pt { fill: #77756f; } .k-pt { stroke: #77756f; }
+  .f-s1 { fill: #3987e5; } .k-s1 { stroke: #3987e5; }
+  .f-s2 { fill: #d95926; } .k-s2 { stroke: #d95926; }
+  .f-s3 { fill: #199e70; } .k-s3 { stroke: #199e70; }
+  .f-s4 { fill: #c98500; } .k-s4 { stroke: #c98500; }
+  .f-s5 { fill: #d55181; } .k-s5 { stroke: #d55181; }
+  .f-s6 { fill: #008300; } .k-s6 { stroke: #008300; }
+  .f-s7 { fill: #9085e9; } .k-s7 { stroke: #9085e9; }
+}
 </style>
-<rect width="780" height="440" fill="var(--surface)"/>
-<text class="t" x="64" y="24">A12: outer low-acceleration residuals vs environmental field (SDSS baryonic LSS)</text>
-<text x="412.0" y="428" text-anchor="middle">log₁₀ e_{N,env} = log₁₀(g_{Ne,env} / a₀)  [Chae et al. 2021, max clustering]</text>
-<text transform="translate(16,217.0) rotate(-90)" text-anchor="middle">outer residual ⟨log₁₀(g_obs / g_pred)⟩  (dex, x₀ &lt; −10.6)</text>
-<line class="gr" x1="93.0" x2="93.0" y1="44" y2="390"/><text x="93.0" y="406" text-anchor="middle">-2.8</text>
-<line class="gr" x1="209.0" x2="209.0" y1="44" y2="390"/><text x="209.0" y="406" text-anchor="middle">-2.6</text>
-<line class="gr" x1="325.0" x2="325.0" y1="44" y2="390"/><text x="325.0" y="406" text-anchor="middle">-2.4</text>
-<line class="gr" x1="441.0" x2="441.0" y1="44" y2="390"/><text x="441.0" y="406" text-anchor="middle">-2.2</text>
-<line class="gr" x1="557.0" x2="557.0" y1="44" y2="390"/><text x="557.0" y="406" text-anchor="middle">-2</text>
-<line class="gr" x1="673.0" x2="673.0" y1="44" y2="390"/><text x="673.0" y="406" text-anchor="middle">-1.8</text>
-<line class="gr" x1="64" x2="760" y1="381.8" y2="381.8"/><text x="58" y="385.8" text-anchor="end">-0.4</text>
-<line class="gr" x1="64" x2="760" y1="299.4" y2="299.4"/><text x="58" y="303.4" text-anchor="end">-0.2</text>
-<line class="gr" x1="64" x2="760" y1="217.0" y2="217.0"/><text x="58" y="221.0" text-anchor="end">0</text>
-<line class="gr" x1="64" x2="760" y1="134.6" y2="134.6"/><text x="58" y="138.6" text-anchor="end">0.2</text>
-<line class="gr" x1="64" x2="760" y1="52.2" y2="52.2"/><text x="58" y="56.2" text-anchor="end">0.4</text>
-<line class="ax" x1="64" x2="760" y1="390" y2="390"/><line class="ax" x1="64" x2="64" y1="44" y2="390"/>
-<line x1="64" x2="760" y1="217.0" y2="217.0" stroke="var(--ink2)" stroke-opacity="0.45" stroke-dasharray="4 3"/>
-<line x1="414.9" x2="414.9" y1="240.3" y2="201.4" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="414.9" cy="220.8" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>D512-2: log e_N=-2.25, QI outer Δ=-0.009±0.047 dex</title></circle>
-<line x1="392.9" x2="392.9" y1="244.6" y2="201.0" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="392.9" cy="222.8" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>D564-8: log e_N=-2.28, QI outer Δ=-0.014±0.053 dex</title></circle>
-<line x1="407.9" x2="407.9" y1="232.3" y2="199.4" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="407.9" cy="215.9" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>DDO064: log e_N=-2.26, QI outer Δ=+0.003±0.040 dex</title></circle>
-<line x1="460.7" x2="460.7" y1="224.8" y2="211.7" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="460.7" cy="218.2" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>DDO154: log e_N=-2.17, QI outer Δ=-0.003±0.016 dex</title></circle>
-<line x1="444.5" x2="444.5" y1="229.2" y2="191.7" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="444.5" cy="210.5" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>DDO168: log e_N=-2.19, QI outer Δ=+0.016±0.045 dex</title></circle>
-<line x1="606.3" x2="606.3" y1="224.3" y2="208.3" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="606.3" cy="216.3" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>DDO170: log e_N=-1.92, QI outer Δ=+0.002±0.019 dex</title></circle>
-<line x1="197.4" x2="197.4" y1="233.7" y2="197.9" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="197.4" cy="215.8" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>F565-V2: log e_N=-2.62, QI outer Δ=+0.003±0.043 dex</title></circle>
-<line x1="290.8" x2="290.8" y1="221.7" y2="186.5" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="290.8" cy="204.1" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>F568-3: log e_N=-2.46, QI outer Δ=+0.031±0.043 dex</title></circle>
-<line x1="336.6" x2="336.6" y1="224.6" y2="197.2" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="336.6" cy="210.9" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>F568-V1: log e_N=-2.38, QI outer Δ=+0.015±0.033 dex</title></circle>
-<line x1="309.3" x2="309.3" y1="218.5" y2="143.0" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="309.3" cy="180.8" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>F571-8: log e_N=-2.43, QI outer Δ=+0.088±0.092 dex</title></circle>
-<line x1="488.6" x2="488.6" y1="228.8" y2="204.8" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="488.6" cy="216.8" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>F571-V1: log e_N=-2.12, QI outer Δ=+0.000±0.029 dex</title></circle>
-<line x1="431.1" x2="431.1" y1="227.2" y2="201.5" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="431.1" cy="214.4" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>F574-1: log e_N=-2.22, QI outer Δ=+0.006±0.031 dex</title></circle>
-<line x1="170.1" x2="170.1" y1="229.6" y2="200.4" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="170.1" cy="215.0" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC0100: log e_N=-2.67, QI outer Δ=+0.005±0.035 dex</title></circle>
-<line x1="347.0" x2="347.0" y1="265.8" y2="243.6" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="347.0" cy="254.7" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC2683: log e_N=-2.36, QI outer Δ=-0.092±0.027 dex</title></circle>
-<line x1="327.9" x2="327.9" y1="222.1" y2="216.9" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="327.9" cy="219.5" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC2841: log e_N=-2.40, QI outer Δ=-0.006±0.006 dex</title></circle>
-<line x1="383.0" x2="383.0" y1="232.2" y2="228.4" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="383.0" cy="230.3" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC2903: log e_N=-2.30, QI outer Δ=-0.032±0.005 dex</title></circle>
-<line x1="362.7" x2="362.7" y1="220.8" y2="216.8" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="362.7" cy="218.8" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC3198: log e_N=-2.33, QI outer Δ=-0.004±0.005 dex</title></circle>
-<line x1="416.6" x2="416.6" y1="221.5" y2="204.0" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="416.6" cy="212.7" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC3726: log e_N=-2.24, QI outer Δ=+0.010±0.021 dex</title></circle>
-<line x1="378.9" x2="378.9" y1="223.4" y2="212.8" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="378.9" cy="218.1" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC3741: log e_N=-2.31, QI outer Δ=-0.003±0.013 dex</title></circle>
-<line x1="370.2" x2="370.2" y1="225.1" y2="210.0" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="370.2" cy="217.5" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC3769: log e_N=-2.32, QI outer Δ=-0.001±0.018 dex</title></circle>
-<line x1="357.5" x2="357.5" y1="249.5" y2="219.8" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="357.5" cy="234.7" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC3893: log e_N=-2.34, QI outer Δ=-0.043±0.036 dex</title></circle>
-<line x1="327.3" x2="327.3" y1="253.4" y2="206.3" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="327.3" cy="229.8" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC3917: log e_N=-2.40, QI outer Δ=-0.031±0.057 dex</title></circle>
-<line x1="243.8" x2="243.8" y1="237.3" y2="226.5" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="243.8" cy="231.9" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC3992: log e_N=-2.54, QI outer Δ=-0.036±0.013 dex</title></circle>
-<line x1="378.9" x2="378.9" y1="214.2" y2="203.4" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="378.9" cy="208.8" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC4010: log e_N=-2.31, QI outer Δ=+0.020±0.013 dex</title></circle>
-<line x1="432.3" x2="432.3" y1="219.5" y2="214.0" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="432.3" cy="216.8" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC4013: log e_N=-2.21, QI outer Δ=+0.001±0.007 dex</title></circle>
-<line x1="399.2" x2="399.2" y1="259.8" y2="177.8" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="399.2" cy="218.8" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC4068: log e_N=-2.27, QI outer Δ=-0.004±0.099 dex</title></circle>
-<line x1="335.4" x2="335.4" y1="253.1" y2="238.9" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="335.4" cy="246.0" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC4100: log e_N=-2.38, QI outer Δ=-0.070±0.017 dex</title></circle>
-<line x1="395.8" x2="395.8" y1="280.3" y2="241.9" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="395.8" cy="261.1" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC4138: log e_N=-2.28, QI outer Δ=-0.107±0.047 dex</title></circle>
-<line x1="402.7" x2="402.7" y1="221.5" y2="207.6" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="402.7" cy="214.6" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC4157: log e_N=-2.27, QI outer Δ=+0.006±0.017 dex</title></circle>
-<line x1="394.6" x2="394.6" y1="235.9" y2="226.0" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="394.6" cy="231.0" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC4183: log e_N=-2.28, QI outer Δ=-0.034±0.012 dex</title></circle>
-<line x1="391.7" x2="391.7" y1="230.3" y2="210.0" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="391.7" cy="220.1" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC4217: log e_N=-2.29, QI outer Δ=-0.008±0.025 dex</title></circle>
-<line x1="536.1" x2="536.1" y1="218.3" y2="212.2" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="536.1" cy="215.2" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC4559: log e_N=-2.04, QI outer Δ=+0.004±0.008 dex</title></circle>
-<line x1="336.0" x2="336.0" y1="240.2" y2="234.1" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="336.0" cy="237.2" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC5033: log e_N=-2.38, QI outer Δ=-0.049±0.007 dex</title></circle>
-<line x1="467.1" x2="467.1" y1="226.9" y2="222.6" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="467.1" cy="224.8" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC5055: log e_N=-2.15, QI outer Δ=-0.019±0.005 dex</title></circle>
-<line x1="403.9" x2="403.9" y1="223.3" y2="210.4" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="403.9" cy="216.9" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC5585: log e_N=-2.26, QI outer Δ=+0.000±0.016 dex</title></circle>
-<line x1="327.9" x2="327.9" y1="235.3" y2="231.9" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="327.9" cy="233.6" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>NGC5907: log e_N=-2.40, QI outer Δ=-0.040±0.004 dex</title></circle>
-<line x1="143.5" x2="143.5" y1="221.5" y2="211.5" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="143.5" cy="216.5" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC00191: log e_N=-2.71, QI outer Δ=+0.001±0.012 dex</title></circle>
-<line x1="142.9" x2="142.9" y1="222.7" y2="211.2" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="142.9" cy="217.0" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC00634: log e_N=-2.71, QI outer Δ=+0.000±0.014 dex</title></circle>
-<line x1="214.8" x2="214.8" y1="239.6" y2="197.0" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="214.8" cy="218.3" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC00891: log e_N=-2.59, QI outer Δ=-0.003±0.052 dex</title></circle>
-<line x1="284.4" x2="284.4" y1="228.1" y2="204.4" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="284.4" cy="216.2" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC04499: log e_N=-2.47, QI outer Δ=+0.002±0.029 dex</title></circle>
-<line x1="198.0" x2="198.0" y1="231.9" y2="202.6" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="198.0" cy="217.3" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC05005: log e_N=-2.62, QI outer Δ=-0.001±0.036 dex</title></circle>
-<line x1="396.3" x2="396.3" y1="226.6" y2="207.2" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="396.3" cy="216.9" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC05414: log e_N=-2.28, QI outer Δ=+0.000±0.024 dex</title></circle>
-<line x1="337.8" x2="337.8" y1="220.0" y2="213.7" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="337.8" cy="216.8" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC05716: log e_N=-2.38, QI outer Δ=+0.000±0.008 dex</title></circle>
-<line x1="483.9" x2="483.9" y1="222.5" y2="205.9" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="483.9" cy="214.2" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC05721: log e_N=-2.13, QI outer Δ=+0.007±0.020 dex</title></circle>
-<line x1="231.6" x2="231.6" y1="253.1" y2="180.9" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="231.6" cy="217.0" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC05750: log e_N=-2.56, QI outer Δ=+0.000±0.088 dex</title></circle>
-<line x1="422.4" x2="422.4" y1="229.2" y2="208.7" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="422.4" cy="218.9" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC05764: log e_N=-2.23, QI outer Δ=-0.005±0.025 dex</title></circle>
-<line x1="447.4" x2="447.4" y1="227.0" y2="204.7" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="447.4" cy="215.9" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC05829: log e_N=-2.19, QI outer Δ=+0.003±0.027 dex</title></circle>
-<line x1="462.5" x2="462.5" y1="225.0" y2="206.5" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="462.5" cy="215.7" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC05986: log e_N=-2.16, QI outer Δ=+0.003±0.022 dex</title></circle>
-<line x1="318.0" x2="318.0" y1="228.1" y2="206.2" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="318.0" cy="217.2" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC06399: log e_N=-2.41, QI outer Δ=-0.000±0.027 dex</title></circle>
-<line x1="328.5" x2="328.5" y1="222.8" y2="209.7" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="328.5" cy="216.2" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC06446: log e_N=-2.39, QI outer Δ=+0.002±0.016 dex</title></circle>
-<line x1="550.6" x2="550.6" y1="210.0" y2="190.8" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="550.6" cy="200.4" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC06614: log e_N=-2.01, QI outer Δ=+0.040±0.023 dex</title></circle>
-<line x1="370.2" x2="370.2" y1="223.2" y2="198.5" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="370.2" cy="210.9" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC06667: log e_N=-2.32, QI outer Δ=+0.015±0.030 dex</title></circle>
-<line x1="180.6" x2="180.6" y1="220.4" y2="215.7" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="180.6" cy="218.0" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC06786: log e_N=-2.65, QI outer Δ=-0.003±0.006 dex</title></circle>
-<line x1="389.4" x2="389.4" y1="236.9" y2="184.7" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="389.4" cy="210.8" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC06818: log e_N=-2.29, QI outer Δ=+0.015±0.063 dex</title></circle>
-<line x1="345.9" x2="345.9" y1="219.7" y2="210.2" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="345.9" cy="215.0" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC06917: log e_N=-2.36, QI outer Δ=+0.005±0.011 dex</title></circle>
-<line x1="348.8" x2="348.8" y1="229.0" y2="206.7" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="348.8" cy="217.8" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC06923: log e_N=-2.36, QI outer Δ=-0.002±0.027 dex</title></circle>
-<line x1="338.3" x2="338.3" y1="225.3" y2="205.2" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="338.3" cy="215.2" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC06930: log e_N=-2.38, QI outer Δ=+0.004±0.024 dex</title></circle>
-<line x1="316.9" x2="316.9" y1="223.4" y2="211.9" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="316.9" cy="217.7" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC06983: log e_N=-2.41, QI outer Δ=-0.002±0.014 dex</title></circle>
-<line x1="421.3" x2="421.3" y1="229.4" y2="212.4" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="421.3" cy="220.9" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC07089: log e_N=-2.23, QI outer Δ=-0.009±0.021 dex</title></circle>
-<line x1="489.1" x2="489.1" y1="222.0" y2="210.2" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="489.1" cy="216.1" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC07125: log e_N=-2.12, QI outer Δ=+0.002±0.014 dex</title></circle>
-<line x1="510.0" x2="510.0" y1="228.4" y2="209.2" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="510.0" cy="218.8" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC07151: log e_N=-2.08, QI outer Δ=-0.004±0.023 dex</title></circle>
-<line x1="439.8" x2="439.8" y1="239.1" y2="185.1" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="439.8" cy="212.1" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC07232: log e_N=-2.20, QI outer Δ=+0.012±0.066 dex</title></circle>
-<line x1="707.2" x2="707.2" y1="233.0" y2="201.3" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="707.2" cy="217.1" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC07261: log e_N=-1.74, QI outer Δ=-0.000±0.038 dex</title></circle>
-<line x1="461.9" x2="461.9" y1="223.5" y2="209.8" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="461.9" cy="216.7" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC07323: log e_N=-2.16, QI outer Δ=+0.001±0.017 dex</title></circle>
-<line x1="420.1" x2="420.1" y1="217.4" y2="208.9" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="420.1" cy="213.1" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC07399: log e_N=-2.24, QI outer Δ=+0.009±0.010 dex</title></circle>
-<line x1="435.2" x2="435.2" y1="221.8" y2="210.5" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="435.2" cy="216.2" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC07524: log e_N=-2.21, QI outer Δ=+0.002±0.014 dex</title></circle>
-<line x1="424.8" x2="424.8" y1="291.0" y2="256.0" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="424.8" cy="273.5" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC07559: log e_N=-2.23, QI outer Δ=-0.137±0.042 dex</title></circle>
-<line x1="382.4" x2="382.4" y1="385.9" y2="219.7" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="382.4" cy="368.2" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC07577: log e_N=-2.30, QI outer Δ=-0.367±0.360 dex</title></circle>
-<line x1="472.9" x2="472.9" y1="226.0" y2="204.4" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="472.9" cy="215.2" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC07603: log e_N=-2.15, QI outer Δ=+0.004±0.026 dex</title></circle>
-<line x1="474.1" x2="474.1" y1="251.0" y2="224.1" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="474.1" cy="237.5" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC07690: log e_N=-2.14, QI outer Δ=-0.050±0.033 dex</title></circle>
-<line x1="383.6" x2="383.6" y1="258.3" y2="215.3" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="383.6" cy="236.8" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC07866: log e_N=-2.30, QI outer Δ=-0.048±0.052 dex</title></circle>
-<line x1="456.7" x2="456.7" y1="225.1" y2="210.2" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="456.7" cy="217.7" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC08286: log e_N=-2.17, QI outer Δ=-0.002±0.018 dex</title></circle>
-<line x1="400.4" x2="400.4" y1="223.7" y2="216.6" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="400.4" cy="220.1" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC08490: log e_N=-2.27, QI outer Δ=-0.008±0.009 dex</title></circle>
-<line x1="484.5" x2="484.5" y1="221.3" y2="211.1" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="484.5" cy="216.2" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC08550: log e_N=-2.12, QI outer Δ=+0.002±0.012 dex</title></circle>
-<line x1="221.2" x2="221.2" y1="221.2" y2="211.8" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="221.2" cy="216.5" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC08699: log e_N=-2.58, QI outer Δ=+0.001±0.011 dex</title></circle>
-<line x1="494.4" x2="494.4" y1="257.3" y2="225.3" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="494.4" cy="241.3" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC08837: log e_N=-2.11, QI outer Δ=-0.059±0.039 dex</title></circle>
-<line x1="140.0" x2="140.0" y1="219.1" y2="210.1" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="140.0" cy="214.6" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC09037: log e_N=-2.72, QI outer Δ=+0.006±0.011 dex</title></circle>
-<line x1="164.9" x2="164.9" y1="222.2" y2="217.8" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="164.9" cy="220.0" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC09133: log e_N=-2.68, QI outer Δ=-0.007±0.005 dex</title></circle>
-<line x1="228.1" x2="228.1" y1="260.7" y2="245.6" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="228.1" cy="253.1" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC12506: log e_N=-2.57, QI outer Δ=-0.088±0.018 dex</title></circle>
-<line x1="170.1" x2="170.1" y1="220.7" y2="212.6" stroke="var(--pt)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="170.1" cy="216.7" r="3.2" fill="var(--s2)" fill-opacity="0.72"><title>UGC12732: log e_N=-2.67, QI outer Δ=+0.001±0.010 dex</title></circle>
-<path class="ln" d="M93.0,232.9 L731.0,282.9" stroke="var(--s1)" stroke-dasharray="6 4"><title>Published QI (Θ = 8.8×10²⁶ m, fiducial): slope -0.110 dex/dex</title></path>
-<path class="ln" d="M93.0,222.7 L731.0,218.0" stroke="var(--s2)"><title>Published QI (Θ = 8.8×10²⁶ m, A1b fit): slope +0.010 dex/dex</title></path>
-<path class="ln" d="M93.0,219.8 L731.0,218.2" stroke="var(--s3)"><title>Editorial calibrated QI (Θ = 1.37×10²⁷ m, A1b fit): slope +0.004 dex/dex</title></path>
-<path class="ln" d="M93.0,218.8 L731.0,217.2" stroke="var(--s4)" stroke-dasharray="3 3"><title>MOND simple (A1b a₀ = 1.112×10⁻¹⁰, A1b fit): slope +0.004 dex/dex</title></path>
-<path class="ln" d="M93.0,217.3 L103.8,217.3 L114.6,217.3 L125.4,217.3 L136.3,217.3 L147.1,217.4 L157.9,217.4 L168.7,217.4 L179.5,217.4 L190.3,217.5 L201.1,217.5 L211.9,217.5 L222.8,217.5 L233.6,217.6 L244.4,217.6 L255.2,217.6 L266.0,217.7 L276.8,217.7 L287.6,217.7 L298.5,217.8 L309.3,217.8 L320.1,217.9 L330.9,217.9 L341.7,218.0 L352.5,218.0 L363.3,218.1 L374.2,218.2 L385.0,218.2 L395.8,218.3 L406.6,218.4 L417.4,218.5 L428.2,218.5 L439.0,218.6 L449.8,218.7 L460.7,218.8 L471.5,218.9 L482.3,219.1 L493.1,219.2 L503.9,219.3 L514.7,219.5 L525.5,219.6 L536.4,219.8 L547.2,219.9 L558.0,220.1 L568.8,220.3 L579.6,220.5 L590.4,220.7 L601.2,220.9 L612.1,221.2 L622.9,221.4 L633.7,221.7 L644.5,222.0 L655.3,222.3 L666.1,222.6 L676.9,223.0 L687.7,223.4 L698.6,223.8 L709.4,224.2 L720.2,224.6 L731.0,225.1" stroke="var(--s5)" stroke-dasharray="2 3"><title>Expected AQUAL EFE downturn at g_bar = 0.08 a₀</title></path>
-<line x1="76" x2="100" y1="54" y2="54" stroke="var(--s1)" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="106.0" y="58.0" text-anchor="start">Published QI (Θ = 8.8×10²⁶ m, fiducial) (slope -0.110)</text>
-<line x1="76" x2="100" y1="72" y2="72" stroke="var(--s2)" stroke-width="2"/>
-<text x="106.0" y="76.0" text-anchor="start">Published QI (Θ = 8.8×10²⁶ m, A1b fit) (slope +0.010)</text>
-<line x1="76" x2="100" y1="90" y2="90" stroke="var(--s3)" stroke-width="2"/>
-<text x="106.0" y="94.0" text-anchor="start">Editorial calibrated QI (Θ = 1.37×10²⁷ m, A1b fit) (slope +0.004)</text>
-<line x1="76" x2="100" y1="108" y2="108" stroke="var(--s4)" stroke-width="2" stroke-dasharray="3 3"/>
-<text x="106.0" y="112.0" text-anchor="start">MOND simple (A1b a₀ = 1.112×10⁻¹⁰, A1b fit) (slope +0.004)</text>
-<line x1="76" x2="100" y1="126" y2="126" stroke="var(--s5)" stroke-width="2" stroke-dasharray="2 3"/>
-<text x="106.0" y="130.0" text-anchor="start">Expected AQUAL EFE curve (g_bar = 0.08 a₀)</text>
+<rect width="780" height="440" fill="#fcfcfb" class="f-surface"/>
+<text class="t" x="64" y="24" fill="#0b0b0b">A12: outer low-acceleration residuals vs environmental field (SDSS baryonic LSS)</text>
+<text x="412.0" y="428" text-anchor="middle" fill="#52514e">log₁₀ e_{N,env} = log₁₀(g_{Ne,env} / a₀)  [Chae et al. 2021, max clustering]</text>
+<text transform="translate(16,217.0) rotate(-90)" text-anchor="middle" fill="#52514e">outer residual ⟨log₁₀(g_obs / g_pred)⟩  (dex, x₀ &lt; −10.6)</text>
+<line class="gr" x1="93.0" x2="93.0" y1="44" y2="390" stroke="#e4e3df"/><text x="93.0" y="406" text-anchor="middle" fill="#52514e">-2.8</text>
+<line class="gr" x1="209.0" x2="209.0" y1="44" y2="390" stroke="#e4e3df"/><text x="209.0" y="406" text-anchor="middle" fill="#52514e">-2.6</text>
+<line class="gr" x1="325.0" x2="325.0" y1="44" y2="390" stroke="#e4e3df"/><text x="325.0" y="406" text-anchor="middle" fill="#52514e">-2.4</text>
+<line class="gr" x1="441.0" x2="441.0" y1="44" y2="390" stroke="#e4e3df"/><text x="441.0" y="406" text-anchor="middle" fill="#52514e">-2.2</text>
+<line class="gr" x1="557.0" x2="557.0" y1="44" y2="390" stroke="#e4e3df"/><text x="557.0" y="406" text-anchor="middle" fill="#52514e">-2</text>
+<line class="gr" x1="673.0" x2="673.0" y1="44" y2="390" stroke="#e4e3df"/><text x="673.0" y="406" text-anchor="middle" fill="#52514e">-1.8</text>
+<line class="gr" x1="64" x2="760" y1="381.8" y2="381.8" stroke="#e4e3df"/><text x="58" y="385.8" text-anchor="end" fill="#52514e">-0.4</text>
+<line class="gr" x1="64" x2="760" y1="299.4" y2="299.4" stroke="#e4e3df"/><text x="58" y="303.4" text-anchor="end" fill="#52514e">-0.2</text>
+<line class="gr" x1="64" x2="760" y1="217.0" y2="217.0" stroke="#e4e3df"/><text x="58" y="221.0" text-anchor="end" fill="#52514e">0</text>
+<line class="gr" x1="64" x2="760" y1="134.6" y2="134.6" stroke="#e4e3df"/><text x="58" y="138.6" text-anchor="end" fill="#52514e">0.2</text>
+<line class="gr" x1="64" x2="760" y1="52.2" y2="52.2" stroke="#e4e3df"/><text x="58" y="56.2" text-anchor="end" fill="#52514e">0.4</text>
+<line class="ax" x1="64" x2="760" y1="390" y2="390" stroke="#52514e"/><line class="ax" x1="64" x2="64" y1="44" y2="390" stroke="#52514e"/>
+<line x1="64" x2="760" y1="217.0" y2="217.0" stroke="#52514e" stroke-opacity="0.45" stroke-dasharray="4 3" class="k-ink2"/>
+<line x1="414.9" x2="414.9" y1="240.3" y2="201.4" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="414.9" cy="220.8" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>D512-2: log e_N=-2.25, QI outer Δ=-0.009±0.047 dex</title></circle>
+<line x1="392.9" x2="392.9" y1="244.6" y2="201.0" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="392.9" cy="222.8" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>D564-8: log e_N=-2.28, QI outer Δ=-0.014±0.053 dex</title></circle>
+<line x1="407.9" x2="407.9" y1="232.3" y2="199.4" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="407.9" cy="215.9" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>DDO064: log e_N=-2.26, QI outer Δ=+0.003±0.040 dex</title></circle>
+<line x1="460.7" x2="460.7" y1="224.8" y2="211.7" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="460.7" cy="218.2" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>DDO154: log e_N=-2.17, QI outer Δ=-0.003±0.016 dex</title></circle>
+<line x1="444.5" x2="444.5" y1="229.2" y2="191.7" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="444.5" cy="210.5" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>DDO168: log e_N=-2.19, QI outer Δ=+0.016±0.045 dex</title></circle>
+<line x1="606.3" x2="606.3" y1="224.3" y2="208.3" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="606.3" cy="216.3" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>DDO170: log e_N=-1.92, QI outer Δ=+0.002±0.019 dex</title></circle>
+<line x1="197.4" x2="197.4" y1="233.7" y2="197.9" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="197.4" cy="215.8" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>F565-V2: log e_N=-2.62, QI outer Δ=+0.003±0.043 dex</title></circle>
+<line x1="290.8" x2="290.8" y1="221.7" y2="186.5" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="290.8" cy="204.1" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>F568-3: log e_N=-2.46, QI outer Δ=+0.031±0.043 dex</title></circle>
+<line x1="336.6" x2="336.6" y1="224.6" y2="197.2" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="336.6" cy="210.9" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>F568-V1: log e_N=-2.38, QI outer Δ=+0.015±0.033 dex</title></circle>
+<line x1="309.3" x2="309.3" y1="218.5" y2="143.0" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="309.3" cy="180.8" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>F571-8: log e_N=-2.43, QI outer Δ=+0.088±0.092 dex</title></circle>
+<line x1="488.6" x2="488.6" y1="228.8" y2="204.8" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="488.6" cy="216.8" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>F571-V1: log e_N=-2.12, QI outer Δ=+0.000±0.029 dex</title></circle>
+<line x1="431.1" x2="431.1" y1="227.2" y2="201.5" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="431.1" cy="214.4" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>F574-1: log e_N=-2.22, QI outer Δ=+0.006±0.031 dex</title></circle>
+<line x1="170.1" x2="170.1" y1="229.6" y2="200.4" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="170.1" cy="215.0" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC0100: log e_N=-2.67, QI outer Δ=+0.005±0.035 dex</title></circle>
+<line x1="347.0" x2="347.0" y1="265.8" y2="243.6" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="347.0" cy="254.7" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC2683: log e_N=-2.36, QI outer Δ=-0.092±0.027 dex</title></circle>
+<line x1="327.9" x2="327.9" y1="222.1" y2="216.9" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="327.9" cy="219.5" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC2841: log e_N=-2.40, QI outer Δ=-0.006±0.006 dex</title></circle>
+<line x1="383.0" x2="383.0" y1="232.2" y2="228.4" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="383.0" cy="230.3" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC2903: log e_N=-2.30, QI outer Δ=-0.032±0.005 dex</title></circle>
+<line x1="362.7" x2="362.7" y1="220.8" y2="216.8" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="362.7" cy="218.8" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC3198: log e_N=-2.33, QI outer Δ=-0.004±0.005 dex</title></circle>
+<line x1="416.6" x2="416.6" y1="221.5" y2="204.0" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="416.6" cy="212.7" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC3726: log e_N=-2.24, QI outer Δ=+0.010±0.021 dex</title></circle>
+<line x1="378.9" x2="378.9" y1="223.4" y2="212.8" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="378.9" cy="218.1" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC3741: log e_N=-2.31, QI outer Δ=-0.003±0.013 dex</title></circle>
+<line x1="370.2" x2="370.2" y1="225.1" y2="210.0" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="370.2" cy="217.5" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC3769: log e_N=-2.32, QI outer Δ=-0.001±0.018 dex</title></circle>
+<line x1="357.5" x2="357.5" y1="249.5" y2="219.8" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="357.5" cy="234.7" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC3893: log e_N=-2.34, QI outer Δ=-0.043±0.036 dex</title></circle>
+<line x1="327.3" x2="327.3" y1="253.4" y2="206.3" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="327.3" cy="229.8" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC3917: log e_N=-2.40, QI outer Δ=-0.031±0.057 dex</title></circle>
+<line x1="243.8" x2="243.8" y1="237.3" y2="226.5" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="243.8" cy="231.9" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC3992: log e_N=-2.54, QI outer Δ=-0.036±0.013 dex</title></circle>
+<line x1="378.9" x2="378.9" y1="214.2" y2="203.4" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="378.9" cy="208.8" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC4010: log e_N=-2.31, QI outer Δ=+0.020±0.013 dex</title></circle>
+<line x1="432.3" x2="432.3" y1="219.5" y2="214.0" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="432.3" cy="216.8" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC4013: log e_N=-2.21, QI outer Δ=+0.001±0.007 dex</title></circle>
+<line x1="399.2" x2="399.2" y1="259.8" y2="177.8" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="399.2" cy="218.8" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC4068: log e_N=-2.27, QI outer Δ=-0.004±0.099 dex</title></circle>
+<line x1="335.4" x2="335.4" y1="253.1" y2="238.9" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="335.4" cy="246.0" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC4100: log e_N=-2.38, QI outer Δ=-0.070±0.017 dex</title></circle>
+<line x1="395.8" x2="395.8" y1="280.3" y2="241.9" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="395.8" cy="261.1" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC4138: log e_N=-2.28, QI outer Δ=-0.107±0.047 dex</title></circle>
+<line x1="402.7" x2="402.7" y1="221.5" y2="207.6" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="402.7" cy="214.6" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC4157: log e_N=-2.27, QI outer Δ=+0.006±0.017 dex</title></circle>
+<line x1="394.6" x2="394.6" y1="235.9" y2="226.0" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="394.6" cy="231.0" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC4183: log e_N=-2.28, QI outer Δ=-0.034±0.012 dex</title></circle>
+<line x1="391.7" x2="391.7" y1="230.3" y2="210.0" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="391.7" cy="220.1" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC4217: log e_N=-2.29, QI outer Δ=-0.008±0.025 dex</title></circle>
+<line x1="536.1" x2="536.1" y1="218.3" y2="212.2" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="536.1" cy="215.2" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC4559: log e_N=-2.04, QI outer Δ=+0.004±0.008 dex</title></circle>
+<line x1="336.0" x2="336.0" y1="240.2" y2="234.1" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="336.0" cy="237.2" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC5033: log e_N=-2.38, QI outer Δ=-0.049±0.007 dex</title></circle>
+<line x1="467.1" x2="467.1" y1="226.9" y2="222.6" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="467.1" cy="224.8" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC5055: log e_N=-2.15, QI outer Δ=-0.019±0.005 dex</title></circle>
+<line x1="403.9" x2="403.9" y1="223.3" y2="210.4" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="403.9" cy="216.9" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC5585: log e_N=-2.26, QI outer Δ=+0.000±0.016 dex</title></circle>
+<line x1="327.9" x2="327.9" y1="235.3" y2="231.9" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="327.9" cy="233.6" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>NGC5907: log e_N=-2.40, QI outer Δ=-0.040±0.004 dex</title></circle>
+<line x1="143.5" x2="143.5" y1="221.5" y2="211.5" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="143.5" cy="216.5" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC00191: log e_N=-2.71, QI outer Δ=+0.001±0.012 dex</title></circle>
+<line x1="142.9" x2="142.9" y1="222.7" y2="211.2" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="142.9" cy="217.0" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC00634: log e_N=-2.71, QI outer Δ=+0.000±0.014 dex</title></circle>
+<line x1="214.8" x2="214.8" y1="239.6" y2="197.0" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="214.8" cy="218.3" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC00891: log e_N=-2.59, QI outer Δ=-0.003±0.052 dex</title></circle>
+<line x1="284.4" x2="284.4" y1="228.1" y2="204.4" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="284.4" cy="216.2" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC04499: log e_N=-2.47, QI outer Δ=+0.002±0.029 dex</title></circle>
+<line x1="198.0" x2="198.0" y1="231.9" y2="202.6" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="198.0" cy="217.3" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC05005: log e_N=-2.62, QI outer Δ=-0.001±0.036 dex</title></circle>
+<line x1="396.3" x2="396.3" y1="226.6" y2="207.2" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="396.3" cy="216.9" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC05414: log e_N=-2.28, QI outer Δ=+0.000±0.024 dex</title></circle>
+<line x1="337.8" x2="337.8" y1="220.0" y2="213.7" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="337.8" cy="216.8" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC05716: log e_N=-2.38, QI outer Δ=+0.000±0.008 dex</title></circle>
+<line x1="483.9" x2="483.9" y1="222.5" y2="205.9" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="483.9" cy="214.2" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC05721: log e_N=-2.13, QI outer Δ=+0.007±0.020 dex</title></circle>
+<line x1="231.6" x2="231.6" y1="253.1" y2="180.9" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="231.6" cy="217.0" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC05750: log e_N=-2.56, QI outer Δ=+0.000±0.088 dex</title></circle>
+<line x1="422.4" x2="422.4" y1="229.2" y2="208.7" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="422.4" cy="218.9" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC05764: log e_N=-2.23, QI outer Δ=-0.005±0.025 dex</title></circle>
+<line x1="447.4" x2="447.4" y1="227.0" y2="204.7" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="447.4" cy="215.9" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC05829: log e_N=-2.19, QI outer Δ=+0.003±0.027 dex</title></circle>
+<line x1="462.5" x2="462.5" y1="225.0" y2="206.5" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="462.5" cy="215.7" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC05986: log e_N=-2.16, QI outer Δ=+0.003±0.022 dex</title></circle>
+<line x1="318.0" x2="318.0" y1="228.1" y2="206.2" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="318.0" cy="217.2" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC06399: log e_N=-2.41, QI outer Δ=-0.000±0.027 dex</title></circle>
+<line x1="328.5" x2="328.5" y1="222.8" y2="209.7" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="328.5" cy="216.2" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC06446: log e_N=-2.39, QI outer Δ=+0.002±0.016 dex</title></circle>
+<line x1="550.6" x2="550.6" y1="210.0" y2="190.8" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="550.6" cy="200.4" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC06614: log e_N=-2.01, QI outer Δ=+0.040±0.023 dex</title></circle>
+<line x1="370.2" x2="370.2" y1="223.2" y2="198.5" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="370.2" cy="210.9" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC06667: log e_N=-2.32, QI outer Δ=+0.015±0.030 dex</title></circle>
+<line x1="180.6" x2="180.6" y1="220.4" y2="215.7" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="180.6" cy="218.0" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC06786: log e_N=-2.65, QI outer Δ=-0.003±0.006 dex</title></circle>
+<line x1="389.4" x2="389.4" y1="236.9" y2="184.7" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="389.4" cy="210.8" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC06818: log e_N=-2.29, QI outer Δ=+0.015±0.063 dex</title></circle>
+<line x1="345.9" x2="345.9" y1="219.7" y2="210.2" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="345.9" cy="215.0" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC06917: log e_N=-2.36, QI outer Δ=+0.005±0.011 dex</title></circle>
+<line x1="348.8" x2="348.8" y1="229.0" y2="206.7" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="348.8" cy="217.8" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC06923: log e_N=-2.36, QI outer Δ=-0.002±0.027 dex</title></circle>
+<line x1="338.3" x2="338.3" y1="225.3" y2="205.2" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="338.3" cy="215.2" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC06930: log e_N=-2.38, QI outer Δ=+0.004±0.024 dex</title></circle>
+<line x1="316.9" x2="316.9" y1="223.4" y2="211.9" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="316.9" cy="217.7" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC06983: log e_N=-2.41, QI outer Δ=-0.002±0.014 dex</title></circle>
+<line x1="421.3" x2="421.3" y1="229.4" y2="212.4" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="421.3" cy="220.9" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC07089: log e_N=-2.23, QI outer Δ=-0.009±0.021 dex</title></circle>
+<line x1="489.1" x2="489.1" y1="222.0" y2="210.2" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="489.1" cy="216.1" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC07125: log e_N=-2.12, QI outer Δ=+0.002±0.014 dex</title></circle>
+<line x1="510.0" x2="510.0" y1="228.4" y2="209.2" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="510.0" cy="218.8" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC07151: log e_N=-2.08, QI outer Δ=-0.004±0.023 dex</title></circle>
+<line x1="439.8" x2="439.8" y1="239.1" y2="185.1" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="439.8" cy="212.1" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC07232: log e_N=-2.20, QI outer Δ=+0.012±0.066 dex</title></circle>
+<line x1="707.2" x2="707.2" y1="233.0" y2="201.3" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="707.2" cy="217.1" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC07261: log e_N=-1.74, QI outer Δ=-0.000±0.038 dex</title></circle>
+<line x1="461.9" x2="461.9" y1="223.5" y2="209.8" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="461.9" cy="216.7" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC07323: log e_N=-2.16, QI outer Δ=+0.001±0.017 dex</title></circle>
+<line x1="420.1" x2="420.1" y1="217.4" y2="208.9" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="420.1" cy="213.1" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC07399: log e_N=-2.24, QI outer Δ=+0.009±0.010 dex</title></circle>
+<line x1="435.2" x2="435.2" y1="221.8" y2="210.5" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="435.2" cy="216.2" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC07524: log e_N=-2.21, QI outer Δ=+0.002±0.014 dex</title></circle>
+<line x1="424.8" x2="424.8" y1="291.0" y2="256.0" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="424.8" cy="273.5" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC07559: log e_N=-2.23, QI outer Δ=-0.137±0.042 dex</title></circle>
+<line x1="382.4" x2="382.4" y1="385.9" y2="219.7" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="382.4" cy="368.2" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC07577: log e_N=-2.30, QI outer Δ=-0.367±0.360 dex</title></circle>
+<line x1="472.9" x2="472.9" y1="226.0" y2="204.4" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="472.9" cy="215.2" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC07603: log e_N=-2.15, QI outer Δ=+0.004±0.026 dex</title></circle>
+<line x1="474.1" x2="474.1" y1="251.0" y2="224.1" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="474.1" cy="237.5" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC07690: log e_N=-2.14, QI outer Δ=-0.050±0.033 dex</title></circle>
+<line x1="383.6" x2="383.6" y1="258.3" y2="215.3" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="383.6" cy="236.8" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC07866: log e_N=-2.30, QI outer Δ=-0.048±0.052 dex</title></circle>
+<line x1="456.7" x2="456.7" y1="225.1" y2="210.2" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="456.7" cy="217.7" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC08286: log e_N=-2.17, QI outer Δ=-0.002±0.018 dex</title></circle>
+<line x1="400.4" x2="400.4" y1="223.7" y2="216.6" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="400.4" cy="220.1" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC08490: log e_N=-2.27, QI outer Δ=-0.008±0.009 dex</title></circle>
+<line x1="484.5" x2="484.5" y1="221.3" y2="211.1" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="484.5" cy="216.2" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC08550: log e_N=-2.12, QI outer Δ=+0.002±0.012 dex</title></circle>
+<line x1="221.2" x2="221.2" y1="221.2" y2="211.8" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="221.2" cy="216.5" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC08699: log e_N=-2.58, QI outer Δ=+0.001±0.011 dex</title></circle>
+<line x1="494.4" x2="494.4" y1="257.3" y2="225.3" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="494.4" cy="241.3" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC08837: log e_N=-2.11, QI outer Δ=-0.059±0.039 dex</title></circle>
+<line x1="140.0" x2="140.0" y1="219.1" y2="210.1" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="140.0" cy="214.6" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC09037: log e_N=-2.72, QI outer Δ=+0.006±0.011 dex</title></circle>
+<line x1="164.9" x2="164.9" y1="222.2" y2="217.8" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="164.9" cy="220.0" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC09133: log e_N=-2.68, QI outer Δ=-0.007±0.005 dex</title></circle>
+<line x1="228.1" x2="228.1" y1="260.7" y2="245.6" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="228.1" cy="253.1" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC12506: log e_N=-2.57, QI outer Δ=-0.088±0.018 dex</title></circle>
+<line x1="170.1" x2="170.1" y1="220.7" y2="212.6" stroke="#8f8d86" stroke-width="1.4" stroke-opacity="0.75" class="k-pt"/>
+<circle cx="170.1" cy="216.7" r="3.2" fill="#eb6834" fill-opacity="0.72" class="f-s2"><title>UGC12732: log e_N=-2.67, QI outer Δ=+0.001±0.010 dex</title></circle>
+<path class="ln k-s1" d="M93.0,232.9 L731.0,282.9" stroke="#2a78d6" stroke-dasharray="6 4" fill="none"><title>Published QI (Θ = 8.8×10²⁶ m, fiducial): slope -0.110 dex/dex</title></path>
+<path class="ln k-s2" d="M93.0,222.7 L731.0,218.0" stroke="#eb6834" fill="none"><title>Published QI (Θ = 8.8×10²⁶ m, A1b fit): slope +0.010 dex/dex</title></path>
+<path class="ln k-s3" d="M93.0,219.8 L731.0,218.2" stroke="#1baf7a" fill="none"><title>Editorial calibrated QI (Θ = 1.37×10²⁷ m, A1b fit): slope +0.004 dex/dex</title></path>
+<path class="ln k-s4" d="M93.0,218.8 L731.0,217.2" stroke="#eda100" stroke-dasharray="3 3" fill="none"><title>MOND simple (A1b a₀ = 1.112×10⁻¹⁰, A1b fit): slope +0.004 dex/dex</title></path>
+<path class="ln k-s5" d="M93.0,217.3 L103.8,217.3 L114.6,217.3 L125.4,217.3 L136.3,217.3 L147.1,217.4 L157.9,217.4 L168.7,217.4 L179.5,217.4 L190.3,217.5 L201.1,217.5 L211.9,217.5 L222.8,217.5 L233.6,217.6 L244.4,217.6 L255.2,217.6 L266.0,217.7 L276.8,217.7 L287.6,217.7 L298.5,217.8 L309.3,217.8 L320.1,217.9 L330.9,217.9 L341.7,218.0 L352.5,218.0 L363.3,218.1 L374.2,218.2 L385.0,218.2 L395.8,218.3 L406.6,218.4 L417.4,218.5 L428.2,218.5 L439.0,218.6 L449.8,218.7 L460.7,218.8 L471.5,218.9 L482.3,219.1 L493.1,219.2 L503.9,219.3 L514.7,219.5 L525.5,219.6 L536.4,219.8 L547.2,219.9 L558.0,220.1 L568.8,220.3 L579.6,220.5 L590.4,220.7 L601.2,220.9 L612.1,221.2 L622.9,221.4 L633.7,221.7 L644.5,222.0 L655.3,222.3 L666.1,222.6 L676.9,223.0 L687.7,223.4 L698.6,223.8 L709.4,224.2 L720.2,224.6 L731.0,225.1" stroke="#e87ba4" stroke-dasharray="2 3" fill="none"><title>Expected AQUAL EFE downturn at g_bar = 0.08 a₀</title></path>
+<line x1="76" x2="100" y1="54" y2="54" stroke="#2a78d6" stroke-width="2" stroke-dasharray="6 4" class="k-s1"/>
+<text x="106.0" y="58.0" text-anchor="start" fill="#52514e">Published QI (Θ = 8.8×10²⁶ m, fiducial) (slope -0.110)</text>
+<line x1="76" x2="100" y1="72" y2="72" stroke="#eb6834" stroke-width="2" class="k-s2"/>
+<text x="106.0" y="76.0" text-anchor="start" fill="#52514e">Published QI (Θ = 8.8×10²⁶ m, A1b fit) (slope +0.010)</text>
+<line x1="76" x2="100" y1="90" y2="90" stroke="#1baf7a" stroke-width="2" class="k-s3"/>
+<text x="106.0" y="94.0" text-anchor="start" fill="#52514e">Editorial calibrated QI (Θ = 1.37×10²⁷ m, A1b fit) (slope +0.004)</text>
+<line x1="76" x2="100" y1="108" y2="108" stroke="#eda100" stroke-width="2" stroke-dasharray="3 3" class="k-s4"/>
+<text x="106.0" y="112.0" text-anchor="start" fill="#52514e">MOND simple (A1b a₀ = 1.112×10⁻¹⁰, A1b fit) (slope +0.004)</text>
+<line x1="76" x2="100" y1="126" y2="126" stroke="#e87ba4" stroke-width="2" stroke-dasharray="2 3" class="k-s5"/>
+<text x="106.0" y="130.0" text-anchor="start" fill="#52514e">Expected AQUAL EFE curve (g_bar = 0.08 a₀)</text>
 </svg>

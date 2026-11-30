@@ -723,9 +723,10 @@ def make_figures(sdss_rows, zone_stats, quartet, mock_power, a0_mond):
         "log₁₀ e_{N,env} = log₁₀(g_{Ne,env} / a₀)  [Chae et al. 2021, max clustering]",
         "outer residual ⟨log₁₀(g_obs / g_pred)⟩  (dex, x₀ &lt; −10.6)",
     )
+    P = A1.PALETTE
     p.axes([-2.8, -2.6, -2.4, -2.2, -2.0, -1.8], [-0.4, -0.2, 0.0, 0.2, 0.4])
     y0 = p.Y(0.0)
-    p.el.append(f'<line x1="{p.l}" x2="{p.r}" y1="{y0:.1f}" y2="{y0:.1f}" stroke="var(--ink2)" stroke-opacity="0.45" stroke-dasharray="4 3"/>')
+    p.el.append(f'<line x1="{p.l}" x2="{p.r}" y1="{y0:.1f}" y2="{y0:.1f}" stroke="{P["ink2"]}" stroke-opacity="0.45" stroke-dasharray="4 3"/>')
 
     # Scatter points for Published QI (A1b refitted)
     for r in sdss_rows:
@@ -735,19 +736,19 @@ def make_figures(sdss_rows, zone_stats, quartet, mock_power, a0_mond):
         xv = r["log_eN_max"]
         yv, syv, _ = item
         yv_c = max(-0.41, min(0.41, yv))
-        draw_ebar(p, xv, max(-0.41, yv - syv), min(0.41, yv + syv), "var(--pt)")
+        draw_ebar(p, xv, max(-0.41, yv - syv), min(0.41, yv + syv), P["pt"])
         p.el.append(
-            f'<circle cx="{p.X(xv):.1f}" cy="{p.Y(yv_c):.1f}" r="3.2" fill="var(--s2)" fill-opacity="0.72">'
+            f'<circle cx="{p.X(xv):.1f}" cy="{p.Y(yv_c):.1f}" r="3.2" fill="{P["s2"]}" fill-opacity="0.72">'
             f'<title>{r["name"]}: log e_N={xv:.2f}, QI outer Δ={yv:+.3f}±{syv:.3f} dex</title></circle>'
         )
 
     # Trend lines across [-2.8, -1.7]
     x_line = [-2.80, -1.70]
     series = [
-        ("Published QI (Θ = 8.8×10²⁶ m, fiducial)", "fiducial", "qi_late", "var(--s1)", "6 4"),
-        ("Published QI (Θ = 8.8×10²⁶ m, A1b fit)", "a1b", "qi_late", "var(--s2)", None),
-        ("Editorial calibrated QI (Θ = 1.37×10²⁷ m, A1b fit)", "a1b", "qi_free", "var(--s3)", None),
-        (f"MOND simple (A1b a₀ = {a0_m_disp:.3f}×10⁻¹⁰, A1b fit)", "a1b", "mond_simple", "var(--s4)", "3 3"),
+        ("Published QI (Θ = 8.8×10²⁶ m, fiducial)", "fiducial", "qi_late", P["s1"], "6 4"),
+        ("Published QI (Θ = 8.8×10²⁶ m, A1b fit)", "a1b", "qi_late", P["s2"], None),
+        ("Editorial calibrated QI (Θ = 1.37×10²⁷ m, A1b fit)", "a1b", "qi_free", P["s3"], None),
+        (f"MOND simple (A1b a₀ = {a0_m_disp:.3f}×10⁻¹⁰, A1b fit)", "a1b", "mond_simple", P["s4"], "3 3"),
     ]
     leg = []
     for label_txt, mode, mkey, col, dash in series:
@@ -767,8 +768,8 @@ def make_figures(sdss_rows, zone_stats, quartet, mock_power, a0_mond):
     # Theoretical reference slope predicted by AQUAL EFE around y ~ 0.08
     xs_th = np.linspace(-2.80, -1.70, 60)
     ys_aqual = [math.log10(float(nu_aqual_efe(0.08, 10.0 ** x) / nu_mond_simple(0.08))) for x in xs_th]
-    p.line(xs_th.tolist(), ys_aqual, "var(--s5)", dash="2 3", tip="Expected AQUAL EFE downturn at g_bar = 0.08 a₀")
-    leg.append(("Expected AQUAL EFE curve (g_bar = 0.08 a₀)", "var(--s5)", "2 3"))
+    p.line(xs_th.tolist(), ys_aqual, P["s5"], dash="2 3", tip="Expected AQUAL EFE downturn at g_bar = 0.08 a₀")
+    leg.append(("Expected AQUAL EFE curve (g_bar = 0.08 a₀)", P["s5"], "2 3"))
     p.legend(leg, 76, 54)
     p.save(OUT / "fig-1-outer-residuals-vs-env.svg")
 
@@ -781,18 +782,18 @@ def make_figures(sdss_rows, zone_stats, quartet, mock_power, a0_mond):
     )
     p.axes([], [-0.3, -0.2, -0.1, 0.0, 0.1, 0.2])
     y0 = p.Y(0.0)
-    p.el.append(f'<line x1="{p.l}" x2="{p.r}" y1="{y0:.1f}" y2="{y0:.1f}" stroke="var(--ink2)" stroke-opacity="0.45" stroke-dasharray="4 3"/>')
+    p.el.append(f'<line x1="{p.l}" x2="{p.r}" y1="{y0:.1f}" y2="{y0:.1f}" stroke="{P["ink2"]}" stroke-opacity="0.45" stroke-dasharray="4 3"/>')
     sep_x = p.X(4.55)
-    p.el.append(f'<line x1="{sep_x:.1f}" x2="{sep_x:.1f}" y1="{p.t}" y2="{p.b}" stroke="var(--ink2)" stroke-opacity="0.30"/>')
+    p.el.append(f'<line x1="{sep_x:.1f}" x2="{sep_x:.1f}" y1="{p.t}" y2="{p.b}" stroke="{P["ink2"]}" stroke-opacity="0.30"/>')
 
     zone_labels = ["&lt;11 Mpc", "11–30 Mpc", "30–60 (void)", "≥60 (wall)"]
     for zi, zrec in enumerate(zone_stats, 1):
         p.text(p.X(zi), p.b + 16, zone_labels[zi - 1], "middle")
         for dx, mkey, col, mlab in (
-            (-0.18, "qi_late_fid", "var(--s1)", "Published QI (fiducial)"),
-            (-0.06, "qi_late_a1b", "var(--s2)", "Published QI (A1b)"),
-            (+0.06, "qi_free_a1b", "var(--s3)", "Editorial calibrated QI (A1b)"),
-            (+0.18, "mond_a1b", "var(--s4)", f"MOND simple (A1b a₀={a0_m_disp:.3f})"),
+            (-0.18, "qi_late_fid", P["s1"], "Published QI (fiducial)"),
+            (-0.06, "qi_late_a1b", P["s2"], "Published QI (A1b)"),
+            (+0.06, "qi_free_a1b", P["s3"], "Editorial calibrated QI (A1b)"),
+            (+0.18, "mond_a1b", P["s4"], f"MOND simple (A1b a₀={a0_m_disp:.3f})"),
         ):
             med, lo, hi = zrec[mkey]
             draw_ebar(p, zi + dx, max(-0.29, lo), min(0.24, hi), col)
@@ -804,20 +805,20 @@ def make_figures(sdss_rows, zone_stats, quartet, mock_power, a0_mond):
         p.text(p.X(qi_idx), p.b + 16, gl, "middle")
         qr = quartet[gn]
         for dx, mkey, col, mlab in (
-            (-0.18, "qi_late_fid", "var(--s1)", "Published QI (fiducial)"),
-            (-0.06, "qi_late_a1b", "var(--s2)", "Published QI (A1b)"),
-            (+0.06, "qi_free_a1b", "var(--s3)", "Editorial calibrated QI (A1b)"),
-            (+0.18, "mond_a1b", "var(--s4)", f"MOND simple (A1b a₀={a0_m_disp:.3f})"),
+            (-0.18, "qi_late_fid", P["s1"], "Published QI (fiducial)"),
+            (-0.06, "qi_late_a1b", P["s2"], "Published QI (A1b)"),
+            (+0.06, "qi_free_a1b", P["s3"], "Editorial calibrated QI (A1b)"),
+            (+0.18, "mond_a1b", P["s4"], f"MOND simple (A1b a₀={a0_m_disp:.3f})"),
         ):
             val, se = qr[mkey]
             draw_ebar(p, qi_idx + dx, max(-0.29, val - se), min(0.24, val + se), col)
             p.marker(qi_idx + dx, max(-0.29, min(0.24, val)), col, f"{gn} — {mlab}: {val:+.3f}±{se:.3f} dex")
 
     p.legend([
-        ("Published QI (fiducial D₀, i₀, Υ★)", "var(--s1)", None),
-        ("Published QI (A1b nuisance fit)", "var(--s2)", None),
-        ("Editorial calibrated QI (Θ_A1b, A1b fit)", "var(--s3)", None),
-        (f"MOND simple (A1b a₀ = {a0_m_disp:.3f}×10⁻¹⁰, A1b fit)", "var(--s4)", None),
+        ("Published QI (fiducial D₀, i₀, Υ★)", P["s1"], None),
+        ("Published QI (A1b nuisance fit)", P["s2"], None),
+        ("Editorial calibrated QI (Θ_A1b, A1b fit)", P["s3"], None),
+        (f"MOND simple (A1b a₀ = {a0_m_disp:.3f}×10⁻¹⁰, A1b fit)", P["s4"], None),
     ], 76, 54)
     p.save(OUT / "fig-2-cosmic-web-zones-and-quartet.svg")
 
@@ -832,10 +833,10 @@ def make_figures(sdss_rows, zone_stats, quartet, mock_power, a0_mond):
     bins = np.linspace(-0.26, 0.24, 41)
     ctrs = 0.5 * (bins[:-1] + bins[1:])
     for scen, mode, col, dash, lab in (
-        ("mond_aqual_efe", "fiducial", "var(--s5)", "5 3", "Injected MOND+AQUAL EFE (fiducial)"),
-        ("mond_aqual_efe", "a1b", "var(--s4)", None, "Injected MOND+AQUAL EFE (after A1b refit)"),
-        ("qi_no_efe", "a1b", "var(--s2)", None, "Injected Published QI, no EFE (after A1b refit)"),
-        ("lcdm_pos_env", "a1b", "var(--s3)", "3 3", "Editorial +0.06 toy, ΛCDM sign (after A1b refit)"),
+        ("mond_aqual_efe", "fiducial", P["s5"], "5 3", "Injected MOND+AQUAL EFE (fiducial)"),
+        ("mond_aqual_efe", "a1b", P["s4"], None, "Injected MOND+AQUAL EFE (after A1b refit)"),
+        ("qi_no_efe", "a1b", P["s2"], None, "Injected Published QI, no EFE (after A1b refit)"),
+        ("lcdm_pos_env", "a1b", P["s3"], "3 3", "Editorial +0.06 toy, ΛCDM sign (after A1b refit)"),
     ):
         arr = np.array(mock_power[scen][mode]["slopes"])
         h, _ = np.histogram(arr, bins=bins)
@@ -844,19 +845,19 @@ def make_figures(sdss_rows, zone_stats, quartet, mock_power, a0_mond):
 
     # Observed vertical markers (positioned in clear whitespace away from legend and central A1b peak)
     for obs_val, col, lab, tx_fn, dy, anchor in (
-        (mock_power["observed"]["qi_late_fid_slope"], "var(--s1)", "Observed QI (fiducial)", lambda xo: xo - 6, 132, "end"),
-        (mock_power["observed"]["qi_late_a1b_slope"], "var(--s2)", "Observed QI (A1b)", lambda xo: xo + 24, 22, "start"),
-        (mock_power["observed"]["mond_a1b_slope"], "var(--s4)", "Observed MOND (A1b)", lambda xo: xo + 32, 42, "start"),
+        (mock_power["observed"]["qi_late_fid_slope"], P["s1"], "Observed QI (fiducial)", lambda xo: xo - 6, 132, "end"),
+        (mock_power["observed"]["qi_late_a1b_slope"], P["s2"], "Observed QI (A1b)", lambda xo: xo + 24, 22, "start"),
+        (mock_power["observed"]["mond_a1b_slope"], P["s4"], "Observed MOND (A1b)", lambda xo: xo + 32, 42, "start"),
     ):
         xo = p.X(obs_val)
         p.el.append(f'<line x1="{xo:.1f}" x2="{xo:.1f}" y1="{p.t}" y2="{p.b}" stroke="{col}" stroke-width="2" stroke-dasharray="2 2"/>')
         p.text(tx_fn(xo), p.t + dy, f"{lab}: {obs_val:+.3f}", anchor)
 
     p.legend([
-        ("Injected MOND+EFE (fiducial)", "var(--s5)", "5 3"),
-        ("Injected MOND+EFE (A1b refit)", "var(--s4)", None),
-        ("Injected QI no-EFE (A1b refit)", "var(--s2)", None),
-        ("Editorial +0.06 toy, ΛCDM sign (A1b)", "var(--s3)", "3 3"),
+        ("Injected MOND+EFE (fiducial)", P["s5"], "5 3"),
+        ("Injected MOND+EFE (A1b refit)", P["s4"], None),
+        ("Injected QI no-EFE (A1b refit)", P["s2"], None),
+        ("Editorial +0.06 toy, ΛCDM sign (A1b)", P["s3"], "3 3"),
     ], 76, 54)
     p.save(OUT / "fig-3-mock-power-distributions.svg")
 
@@ -865,7 +866,7 @@ def make_figures(sdss_rows, zone_stats, quartet, mock_power, a0_mond):
 # Main analysis orchestration
 # ---------------------------------------------------------------------------
 
-def run_a12(boot=1000, n_mocks=300, seed=20261128, procs=4):
+def run_a12(boot=1000, n_mocks=300, seed=20261128, procs=4, plots_only=False):
     sparc_sums = A1.fetch()
     efe_sums = fetch_efe_tables()
     env_sdss, rc_fit_21 = parse_chae2021_tables(DATA / "RCLSSr1.tex")
@@ -951,6 +952,11 @@ def run_a12(boot=1000, n_mocks=300, seed=20261128, procs=4):
 
     sdss_rows = [r for r in galaxy_records if r["in_sdss"]]
     print(f"SDSS sample: {len(sdss_rows)} quality-cut galaxies (of 109 in Chae 2021 Table 3).", flush=True)
+    if plots_only:
+        cached = json.loads((OUT / "results.json").read_text())
+        make_figures(sdss_rows, cached["cosmic_web_zones"], cached["golden_control_quartet"],
+                     cached["mock_power"], a0_mond)
+        return cached
 
     # 1. Correlation matrix across models, residual modes, and environmental catalogues
     rng = np.random.default_rng(seed)
@@ -1453,8 +1459,9 @@ def main():
     ap.add_argument("--mocks", type=int, default=300)
     ap.add_argument("--seed", type=int, default=20261128)
     ap.add_argument("--procs", type=int, default=max(1, (mp.cpu_count() or 2) - 1))
+    ap.add_argument("--plots-only", action="store_true", help="regenerate SVG figures using cached results/results.json")
     args = ap.parse_args()
-    res = run_a12(boot=args.boot, n_mocks=args.mocks, seed=args.seed, procs=args.procs)
+    res = run_a12(boot=args.boot, n_mocks=args.mocks, seed=args.seed, procs=args.procs, plots_only=args.plots_only)
     print((OUT / "summary.md").read_text())
 
 

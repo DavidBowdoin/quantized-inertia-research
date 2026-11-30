@@ -169,8 +169,8 @@ def profile_galaxy(args):
     return g["name"], model, vals.tolist(), pars
 
 
-COLOR = {"qi_early": "var(--s1)", "qi_late": "var(--s2)", "qi": "var(--s3)", "mond_simple": "var(--s4)",
-         "mond_standard": "var(--s5)", "rar_exp": "var(--s7)"}
+COLOR = {"qi_early": A1.PALETTE["s1"], "qi_late": A1.PALETTE["s2"], "qi": A1.PALETTE["s3"],
+         "mond_simple": A1.PALETTE["s4"], "mond_standard": A1.PALETTE["s5"], "rar_exp": A1.PALETTE["s7"]}
 
 
 def figures(fits, grids, total, diag, best_la_gal):
@@ -223,7 +223,7 @@ def figures(fits, grids, total, diag, best_la_gal):
         if c:
             x0, x1 = p.X(lo_e) + 1, p.X(hi_e) - 1
             p.el.append(f'<rect x="{x0:.1f}" y="{p.Y(c):.1f}" width="{x1 - x0:.1f}" height="{p.Y(0) - p.Y(c):.1f}" rx="2" '
-                        f'fill="var(--s3)"><title>log Θ {lo_e:.2f}–{hi_e:.2f}: {c} galaxies</title></rect>')
+                        f'fill="{A1.PALETTE["s3"]}"><title>log Θ {lo_e:.2f}–{hi_e:.2f}: {c} galaxies</title></rect>')
     for th, lab, k in ((A1.THETA_EARLY, "older Θ = 2.6 × 10²⁶ m", "qi_early"),
                        (A1.THETA_LATE, "published Θ = 8.8 × 10²⁶ m", "qi_late"),
                        (fits["qi"]["theta_equiv_m"], f"global best {fits['qi']['theta_equiv_m'] / 1e27:.2f} × 10²⁷ m", "qi")):

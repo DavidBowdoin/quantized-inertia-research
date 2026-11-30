@@ -1056,9 +1056,10 @@ def make_figures(fid_curves, split_chae, stacked_res, etilde_res, matched_res, a
         "orthogonal RAR residual Δ_⊥  (dex; negative = below isolated curve)",
         "normalised point density (1,413 inner vs 1,684 outer points)",
     )
+    P = A1.PALETTE
     p.axes([-0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5], [0.0, 0.25, 0.5, 0.75, 1.0])
     x0_px = p.X(0.0)
-    p.el.append(f'<line x1="{x0_px:.1f}" x2="{x0_px:.1f}" y1="{p.t}" y2="{p.b}" stroke="var(--ink2)" stroke-opacity="0.45" stroke-dasharray="4 3"/>')
+    p.el.append(f'<line x1="{x0_px:.1f}" x2="{x0_px:.1f}" y1="{p.t}" y2="{p.b}" stroke="{P["ink2"]}" stroke-opacity="0.45" stroke-dasharray="4 3"/>')
 
     bins = np.linspace(-0.50, 0.50, 41)
     ctrs = 0.5 * (bins[:-1] + bins[1:])
@@ -1076,20 +1077,20 @@ def make_figures(fid_curves, split_chae, stacked_res, etilde_res, matched_res, a
     mo_in, mo_out = get_dp_split(nu_mond_simple, math.log10(A0_CANON))
 
     for arr, col, dash, lab in (
-        (qi_out, "var(--s2)", None, f"Published QI outer (mean {np.mean(qi_out):+.3f} dex)"),
-        (qi_in, "var(--s1)", "6 3", f"Published QI inner (mean {np.mean(qi_in):+.3f} dex)"),
-        (mo_out, "var(--s4)", None, f"MOND simple outer (mean {np.mean(mo_out):+.3f} dex)"),
-        (mo_in, "var(--s5)", "3 3", f"MOND simple inner (mean {np.mean(mo_in):+.3f} dex)"),
+        (qi_out, P["s2"], None, f"Published QI outer (mean {np.mean(qi_out):+.3f} dex)"),
+        (qi_in, P["s1"], "6 3", f"Published QI inner (mean {np.mean(qi_in):+.3f} dex)"),
+        (mo_out, P["s4"], None, f"MOND simple outer (mean {np.mean(mo_out):+.3f} dex)"),
+        (mo_in, P["s5"], "3 3", f"MOND simple inner (mean {np.mean(mo_in):+.3f} dex)"),
     ):
         h, _ = np.histogram(arr, bins=bins)
         hn = (h / max(1, h.max())).tolist()
         p.line(ctrs.tolist(), hn, col, dash=dash, tip=lab)
 
     p.legend([
-        (f"Published QI outer (mean {np.mean(qi_out):+.3f})", "var(--s2)", None),
-        (f"Published QI inner (mean {np.mean(qi_in):+.3f})", "var(--s1)", "6 3"),
-        (f"MOND simple outer (mean {np.mean(mo_out):+.3f})", "var(--s4)", None),
-        (f"MOND simple inner (mean {np.mean(mo_in):+.3f})", "var(--s5)", "3 3"),
+        (f"Published QI outer (mean {np.mean(qi_out):+.3f})", P["s2"], None),
+        (f"Published QI inner (mean {np.mean(qi_in):+.3f})", P["s1"], "6 3"),
+        (f"MOND simple outer (mean {np.mean(mo_out):+.3f})", P["s4"], None),
+        (f"MOND simple inner (mean {np.mean(mo_in):+.3f})", P["s5"], "3 3"),
     ], 76, 52)
     p.save(OUT / "fig-1-inner-outer-rar-residuals.svg")
 
@@ -1101,14 +1102,14 @@ def make_figures(fid_curves, split_chae, stacked_res, etilde_res, matched_res, a
         "bin-centred ⟨log₁₀ g_obs⟩  (m s⁻², evaluated at exact bin midpoint)",
     )
     p.axes([-11.5, -11.0, -10.5, -10.0, -9.5, -9.0], [-11.0, -10.5, -10.0, -9.5, -9.0])
-    p.line([-11.3, -8.9], [-11.3, -8.9], "var(--ink2)", dash="2 4", tip="Newtonian g_obs = g_bar")
+    p.line([-11.3, -8.9], [-11.3, -8.9], P["ink2"], dash="2 4", tip="Newtonian g_obs = g_bar")
 
     xg = np.linspace(-11.85, -8.95, 120)
     for fn, la, col, dash, lab in (
-        (nu_qi, math.log10(AQ_LATE), "var(--s1)", None, "Published QI (Θ₀ = 8.8×10²⁶ m)"),
-        (nu_qi, math.log10(scales["aq_a1b"]), "var(--s3)", "6 3", "Editorial calibrated QI (Θ = 1.37×10²⁷ m)"),
-        (nu_mond_simple, math.log10(A0_CANON), "var(--s4)", "3 3", "MOND simple (a₀ = 1.20×10⁻¹⁰)"),
-        (nu_mond_standard, math.log10(A0_CANON), "var(--s5)", "2 2", "MOND standard (a₀ = 1.20×10⁻¹⁰)"),
+        (nu_qi, math.log10(AQ_LATE), P["s1"], None, "Published QI (Θ₀ = 8.8×10²⁶ m)"),
+        (nu_qi, math.log10(scales["aq_a1b"]), P["s3"], "6 3", "Editorial calibrated QI (Θ = 1.37×10²⁷ m)"),
+        (nu_mond_simple, math.log10(A0_CANON), P["s4"], "3 3", "MOND simple (a₀ = 1.20×10⁻¹⁰)"),
+        (nu_mond_standard, math.log10(A0_CANON), P["s5"], "2 2", "MOND standard (a₀ = 1.20×10⁻¹⁰)"),
     ):
         yg = (xg + np.log10(fn(10.0 ** (xg - la)))).tolist()
         p.line(xg.tolist(), yg, col, dash=dash, tip=lab)
@@ -1117,25 +1118,25 @@ def make_figures(fid_curves, split_chae, stacked_res, etilde_res, matched_res, a
         xc = b["log_gbar_center"]
         yi, yo = b["mean_log_gobs_in_centred"], b["mean_log_gobs_out_centred"]
         si, so = b["se_in_galaxy_cluster"], b["se_out_galaxy_cluster"]
-        draw_ebar(p, xc - 0.03, yo - so, yo + so, "var(--s2)")
-        p.marker(xc - 0.03, yo, "var(--s2)", f"Outer at log g_bar={xc:.2f}: {yo:.3f}±{so:.3f} (N={b['n_outer']})")
-        draw_ebar(p, xc + 0.03, yi - si, yi + si, "var(--s1)")
-        p.marker(xc + 0.03, yi, "var(--s1)", f"Inner at log g_bar={xc:.2f}: {yi:.3f}±{si:.3f} (N={b['n_inner']}, Δ={b['diff_centred_in_minus_out_dex']:+.3f})")
+        draw_ebar(p, xc - 0.03, yo - so, yo + so, P["s2"])
+        p.marker(xc - 0.03, yo, P["s2"], f"Outer at log g_bar={xc:.2f}: {yo:.3f}±{so:.3f} (N={b['n_outer']})")
+        draw_ebar(p, xc + 0.03, yi - si, yi + si, P["s1"])
+        p.marker(xc + 0.03, yi, P["s1"], f"Inner at log g_bar={xc:.2f}: {yi:.3f}±{si:.3f} (N={b['n_inner']}, Δ={b['diff_centred_in_minus_out_dex']:+.3f})")
 
     p.legend([
-        ("Published QI Eq. 8 (Θ₀ = 8.8×10²⁶ m)", "var(--s1)", None),
-        ("Editorial calibrated QI Eq. 8 (Θ = 1.37×10²⁷ m)", "var(--s3)", "6 3"),
-        ("MOND simple (a₀ = 1.20×10⁻¹⁰)", "var(--s4)", "3 3"),
-        ("MOND standard (a₀ = 1.20×10⁻¹⁰)", "var(--s5)", "2 2"),
-        ("Newtonian g_obs = g_bar", "var(--ink2)", "2 4"),
+        ("Published QI Eq. 8 (Θ₀ = 8.8×10²⁶ m)", P["s1"], None),
+        ("Editorial calibrated QI Eq. 8 (Θ = 1.37×10²⁷ m)", P["s3"], "6 3"),
+        ("MOND simple (a₀ = 1.20×10⁻¹⁰)", P["s4"], "3 3"),
+        ("MOND standard (a₀ = 1.20×10⁻¹⁰)", P["s5"], "2 2"),
+        ("Newtonian g_obs = g_bar", P["ink2"], "2 4"),
     ], 76, 52)
     for idx_m, (mlab_pt, mcol_pt) in enumerate((
-        ("Observed outer flat points (±1σ cluster SE)", "var(--s2)"),
-        ("Observed inner rising points (±1σ cluster SE)", "var(--s1)"),
+        ("Observed outer flat points (±1σ cluster SE)", P["s2"]),
+        ("Observed inner rising points (±1σ cluster SE)", P["s1"]),
     )):
         ly = 52 + 18 * (5 + idx_m)
         p.el.append(f'<line x1="88" x2="88" y1="{ly - 6}" y2="{ly + 6}" stroke="{mcol_pt}" stroke-width="1.5"/>')
-        p.el.append(f'<circle cx="88" cy="{ly}" r="4.2" fill="{mcol_pt}" stroke="var(--surface)" stroke-width="1.5"/>')
+        p.el.append(f'<circle cx="88" cy="{ly}" r="4.2" fill="{mcol_pt}" stroke="{P["surface"]}" stroke-width="1.5"/>')
         p.text(106, ly + 4, mlab_pt, "start")
     p.save(OUT / "fig-2-matched-gbar-inner-vs-outer.svg")
 
@@ -1148,7 +1149,7 @@ def make_figures(fid_curves, split_chae, stacked_res, etilde_res, matched_res, a
     )
     p.axes([], [-0.15, -0.10, -0.05, 0.0, 0.05])
     y0 = p.Y(0.0)
-    p.el.append(f'<line x1="{p.l}" x2="{p.r}" y1="{y0:.1f}" y2="{y0:.1f}" stroke="var(--ink2)" stroke-opacity="0.45" stroke-dasharray="4 3"/>')
+    p.el.append(f'<line x1="{p.l}" x2="{p.r}" y1="{y0:.1f}" y2="{y0:.1f}" stroke="{P["ink2"]}" stroke-opacity="0.45" stroke-dasharray="4 3"/>')
 
     paired_regime = {
         mk: dict(
@@ -1170,10 +1171,10 @@ def make_figures(fid_curves, split_chae, stacked_res, etilde_res, matched_res, a
     for xi, (rlab, rdict) in enumerate(regimes, 1):
         p.text(p.X(xi), p.b + 16, rlab, "middle")
         for dx, mk, col, mlab in (
-            (-0.18, "qi_late", "var(--s1)", "Published QI (Θ₀ = 8.8×10²⁶)"),
-            (-0.06, "qi_a1b", "var(--s3)", "Editorial calibrated QI (Θ_A1b)"),
-            (+0.06, "mond_simple_canon", "var(--s4)", "MOND simple"),
-            (+0.18, "mond_standard", "var(--s5)", "MOND standard"),
+            (-0.18, "qi_late", P["s1"], "Published QI (Θ₀ = 8.8×10²⁶)"),
+            (-0.06, "qi_a1b", P["s3"], "Editorial calibrated QI (Θ_A1b)"),
+            (+0.06, "mond_simple_canon", P["s4"], "MOND simple"),
+            (+0.18, "mond_standard", P["s5"], "MOND standard"),
         ):
             if mk not in rdict:
                 continue
@@ -1184,10 +1185,10 @@ def make_figures(fid_curves, split_chae, stacked_res, etilde_res, matched_res, a
             p.marker(xi + dx, max(-0.175, min(0.075, val)), col, f"{rlab} — {mlab}: {val:+.4f}±{se:.4f} dex")
 
     p.legend([
-        ("Published QI Eq. 8 (Θ₀ = 8.8×10²⁶ m)", "var(--s1)", None),
-        ("Editorial calibrated QI (Θ_A1b)", "var(--s3)", None),
-        ("MOND simple (a₀ = 1.20×10⁻¹⁰)", "var(--s4)", None),
-        ("MOND standard (a₀ = 1.20×10⁻¹⁰)", "var(--s5)", None),
+        ("Published QI Eq. 8 (Θ₀ = 8.8×10²⁶ m)", P["s1"], None),
+        ("Editorial calibrated QI (Θ_A1b)", P["s3"], None),
+        ("MOND simple (a₀ = 1.20×10⁻¹⁰)", P["s4"], None),
+        ("MOND standard (a₀ = 1.20×10⁻¹⁰)", P["s5"], None),
     ], 76, 52)
     p.save(OUT / "fig-3-splits-subsamples-and-a1b.svg")
 

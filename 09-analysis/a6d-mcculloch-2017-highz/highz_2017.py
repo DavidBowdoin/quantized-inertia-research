@@ -17,6 +17,7 @@ Run:  python3 -I 09-analysis/a6d-mcculloch-2017-highz/highz_2017.py
 """
 import json
 import math
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -82,12 +83,49 @@ def uebler():
     return out, within
 
 
+PALETTE = {"surface": "#fcfcfb", "ink": "#0b0b0b", "ink2": "#52514e", "grid": "#e4e3df",
+           "s1": "#2a78d6", "s2": "#eb6834", "s3": "#1baf7a"}
+_SLOT_BY_COLOR = {v: k for k, v in PALETTE.items()}
+_TAG_RE = re.compile(r"<(svg|rect|line|path|circle|text)\b([^>]*?)(/?)>")
+_ATTR_RE = re.compile(r'([a-zA-Z_:][-a-zA-Z0-9_:.]*)="([^"]*)"')
+
 STYLE = """<style>
-svg { --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; }
-@media (prefers-color-scheme: dark) { svg { --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#33322f; --s1:#3987e5; --s2:#d95926; --s3:#199e70; } }
-text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: var(--ink2); font-size: 12px; }
-.t { fill: var(--ink); font-size: 14px; font-weight: 600; }
+text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #52514e; font-size: 12px; }
+.t { fill: #0b0b0b; font-size: 14px; font-weight: 600; }
+@media (prefers-color-scheme: dark) {
+  text { fill: #c3c2b7; }
+  .t { fill: #f0efec; }
+  .f-surface { fill: #1a1a19; } .k-surface { stroke: #1a1a19; }
+  .k-ink2 { stroke: #c3c2b7; }
+  .k-grid { stroke: #33322f; }
+  .f-s1 { fill: #3987e5; } .k-s1 { stroke: #3987e5; }
+  .f-s2 { fill: #d95926; } .k-s2 { stroke: #d95926; }
+}
 </style>"""
+
+
+def normalize_svg(svg_text):
+    def fix_tag(m):
+        tag, attr_s, slash = m.group(1), m.group(2), m.group(3)
+        attrs = dict(_ATTR_RE.findall(attr_s))
+        cls = attrs.get("class", "").split()
+        for prop, pref in (("fill", "f-"), ("stroke", "k-")):
+            if prop in attrs and attrs[prop] in _SLOT_BY_COLOR:
+                slot = _SLOT_BY_COLOR[attrs[prop]]
+                attrs[prop] = PALETTE[slot]
+                if pref + slot not in cls:
+                    cls.append(pref + slot)
+        if tag == "svg" and "font-family" not in attrs:
+            attrs["font-family"] = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
+            attrs["font-size"] = "12"
+        elif tag == "text" and "fill" not in attrs:
+            attrs["fill"] = PALETTE["ink"] if "t" in cls else PALETTE["ink2"]
+        if cls:
+            attrs["class"] = " ".join(cls)
+        body = " ".join(f'{k}="{v}"' for k, v in attrs.items())
+        return f"<{tag}" + (f" {body}" if body else "") + f"{slash}>"
+
+    return _TAG_RE.sub(fix_tag, svg_text)
 
 
 def fig(rows, path):
@@ -97,30 +135,30 @@ def fig(rows, path):
     Y = lambda v: h - mb - (v - lo) / (hi - lo) * (h - mt - mb)
     el = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">',
           "<title>Genzel et al. 2017: Fig. 2 reference and QI conditional on NFW-derived baryons</title>", STYLE,
-          f'<rect width="{w}" height="{h}" fill="var(--surface)"/>',
+          f'<rect width="{w}" height="{h}" fill="{PALETTE["surface"]}"/>',
           f'<text class="t" x="{ml}" y="24">Genzel 2017: conditional QI comparison (10⁻¹⁰ m s⁻²)</text>',
           f'<text x="{(ml + w - mr) / 2}" y="{h - 12}" text-anchor="middle">observed v_c²/R₁/₂</text>',
           f'<text transform="translate(16,{(mt + h - mb) / 2}) rotate(-90)" text-anchor="middle">QI reference / conditional prediction</text>']
     for v in (2, 5, 8, 11, 14, 17):
-        el.append(f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="{mt}" y2="{h - mb}" stroke="var(--grid)"/>'
+        el.append(f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="{mt}" y2="{h - mb}" stroke="{PALETTE["grid"]}"/>'
                   f'<text x="{X(v):.1f}" y="{h - mb + 16}" text-anchor="middle">{v}</text>'
-                  f'<line x1="{ml}" x2="{w - mr}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="var(--grid)"/>'
+                  f'<line x1="{ml}" x2="{w - mr}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{PALETTE["grid"]}"/>'
                   f'<text x="{ml - 6}" y="{Y(v) + 4:.1f}" text-anchor="end">{v}</text>')
-    el.append(f'<line x1="{X(lo):.1f}" y1="{Y(lo):.1f}" x2="{X(hi):.1f}" y2="{Y(hi):.1f}" stroke="var(--ink2)" stroke-dasharray="3 3"/>')
+    el.append(f'<line x1="{X(lo):.1f}" y1="{Y(lo):.1f}" x2="{X(hi):.1f}" y2="{Y(hi):.1f}" stroke="{PALETTE["ink2"]}" stroke-dasharray="3 3"/>')
     for r in rows:
         x = r["g_obs_n1"] * 1e10
-        for key, col, lab in (("a_min", "var(--s2)", "2017 Fig. 2 reference 2c²(1+z)/Θ₀; not a rotational floor"),
-                              ("g_qi_eq8", "var(--s1)", "2017 Eq. 8 with Genzel's NFW-derived baryonic acceleration")):
+        for key, col, lab in (("a_min", PALETTE["s2"], "2017 Fig. 2 reference 2c²(1+z)/Θ₀; not a rotational floor"),
+                              ("g_qi_eq8", PALETTE["s1"], "2017 Eq. 8 with Genzel's NFW-derived baryonic acceleration")):
             y = r[key] * 1e10
-            el.append(f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="5" fill="{col}" stroke="var(--surface)" stroke-width="2">'
+            el.append(f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="5" fill="{col}" stroke="{PALETTE["surface"]}" stroke-width="2">'
                       f'<title>{r["name"]} (z = {r["z"]}): {lab} = {y:.2f}; observed {x:.2f}</title></circle>')
         el.append(f'<text x="{X(x) + 7:.1f}" y="{Y(r["a_min"] * 1e10) - 6:.1f}">{r["z"]}</text>')
-    for i, (lab, col) in enumerate((("Fig. 2 reference: 2c²(1+z)/Θ₀", "var(--s2)"),
-                                    ("Eq. 8 with Genzel's NFW-derived baryons", "var(--s1)"))):
+    for i, (lab, col) in enumerate((("Fig. 2 reference: 2c²(1+z)/Θ₀", PALETTE["s2"]),
+                                    ("Eq. 8 with Genzel's NFW-derived baryons", PALETTE["s1"]))):
         y = 64 + 18 * i
         el.append(f'<circle cx="{ml + 22}" cy="{y}" r="5" fill="{col}"/><text x="{ml + 34}" y="{y + 4}">{lab}</text>')
     el.append(f'<text x="{X(11):.1f}" y="{Y(10.2):.1f}">line of agreement</text>')
-    path.write_text("\n".join(el + ["</svg>"]) + "\n")
+    path.write_text(normalize_svg("\n".join(el + ["</svg>"]) + "\n"))
 
 
 def main():

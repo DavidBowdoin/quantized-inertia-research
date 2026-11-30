@@ -113,10 +113,13 @@ class TestWideBinariesQI(unittest.TestCase):
         m_tr, _, _ = wb.simulate_inner_triple_kick(rng, mg0, np.full(400, 100.0), np.full(400, 5.0))
         self.assertTrue(np.all(m_tr > m_cat))
 
-        # At d = 2 pc, a short-period (P_in ~ 1 yr, a_in ~ 1 AU) unequal pair has alpha_pb >> 0.75 mas and must be rejected;
-        # surviving systems at 2 pc can only have tiny inner separations (and thus higher-speed sinc-averaged kicks or extreme flux ratios).
-        m_near, _, _ = wb.simulate_inner_triple_kick(rng, np.full(200, 6.0), np.full(200, 2.0), np.full(200, 5.0))
+        # At d = 2 pc, a_max = 2 AU so every candidate inner orbit has P_in < 2.83 yr, yet unequal pairs with
+        # a_in ~ 0.1-2 AU have wobble_mas >= 0.75 and must be rejected on RUWE < 1.2 (n_rejected > 100 for 200 draws).
+        m_near, _, _, n_rej = wb.simulate_inner_triple_kick(
+            rng, np.full(200, 6.0), np.full(200, 2.0), np.full(200, 5.0), return_n_rejected=True
+        )
         self.assertEqual(len(m_near), 200)
+        self.assertGreater(n_rej, 100)
 
         # Verify Chae (2023, p. 11) csv_individual truncated Gaussian uses full (e - e0), (e1 - e) 1-sigma widths on (0.001, 0.999)
         C_e = {
@@ -217,6 +220,7 @@ class TestWideBinariesQI(unittest.TestCase):
         ):
             svg_path = HERE / "results" / svg_name
             if svg_path.exists():
+                self.assertNotIn("var(--", svg_path.read_text())
                 root = ET.parse(svg_path).getroot()
                 self.assertTrue(root.tag.endswith("svg"))
 

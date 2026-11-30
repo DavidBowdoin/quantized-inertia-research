@@ -80,8 +80,8 @@ class TestBoundCriterionQI(unittest.TestCase):
 
     def test_no_candidate_passes_all_four_hard_constraints(self):
         """Verify 0 of the 9 candidates pass or remain non-excluded across all 4 hard constraints
-        (E1, E2, E3, E4), C8 has mild tension on E3 (MARGINAL, gamma = 1.19 ~ 1.2-1.6 sigma above A8)
-        and fails E4 (Outer GCs), while C3 passes 3/4 by sacrificing SPARC galaxy rotation curves.
+        (E1, E2, E3, E4), C8 sits at the ~2.0 sigma marginal/fail boundary on E3 (gamma = 1.19 vs A8
+        [-10.5, -10.0) E2 = 1.050) and fails E4 (Outer GCs), while C3 passes 3/4 by sacrificing SPARC.
         """
         res = bc.run_all(write_outputs=False)
         mat = {r["id"]: r for r in res["unification_matrix"]}
@@ -92,8 +92,14 @@ class TestBoundCriterionQI(unittest.TestCase):
         self.assertEqual(mat["C8_hybrid_n2_efe"]["hard_constraints_passed_of_4"], 2)
         self.assertEqual(mat["C8_hybrid_n2_efe"]["non_excluded_of_4"], 3)
         self.assertEqual(mat["C8_hybrid_n2_efe"]["E3_gaia_wide_binaries"], "MARGINAL")
+        self.assertTrue(1.0 < mat["C8_hybrid_n2_efe"]["metrics"]["wb_z_vs_a8_e2"] <= 2.0)
         self.assertEqual(mat["C8_hybrid_n2_efe"]["E4_outer_globular_clusters"], "FAIL")
         self.assertAlmostEqual(mat["C1_qi_eq8_local"]["metrics"]["pal14_sigma_kms"] / 2.004, 1.0, delta=0.025)
+
+        fig3 = Path(__file__).resolve().parent / "results" / "fig-3-unification-truth-matrix.svg"
+        if fig3.exists():
+            txt = fig3.read_text(encoding="utf-8")
+            self.assertIn(f'{mat["C8_hybrid_n2_efe"]["metrics"]["wb_z_vs_a8_e2"]:.2f} sigma', txt)
 
 
 if __name__ == "__main__":

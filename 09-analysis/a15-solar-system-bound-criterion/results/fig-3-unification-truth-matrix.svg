@@ -106,5 +106,5 @@
 <text x="701.0" y="375" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#991b1b">FAIL</text>
 <rect x="751" y="356" width="92" height="30" fill="#f8fafc" stroke="#cbd5e1" rx="4"/>
 <text x="797.0" y="375" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">2/4</text>
-<text x="20" y="416" font-size="9.5" fill="#555">*MARG.* on C8: gamma = g_tot/g_N = 1.19 sits ~1.2 sigma above A8 Gaia DR3 [-10.5,-10.0) E2 = 1.072 (3/4 non-excluded at 2 sigma; fails E4).</text>
+<text x="20" y="416" font-size="9.5" fill="#555">*MARG.* on C8: gamma = g_tot/g_N = 1.19 sits 1.99 sigma above A8 Gaia DR3 [-10.5,-10.0) E2 = 1.050 (E2w 2.07 sigma; fails E4).</text>
 </svg>

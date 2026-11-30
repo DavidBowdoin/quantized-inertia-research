@@ -1,86 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" width="820" height="440" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" width="820" height="440" role="img" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
 <title>Left: McCulloch &amp; Lucio (2019) Gaia DR2 reproduction; Right: Gaia DR4 66-month forecast</title>
 <style>
-svg { --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --pt:#8f8d86;
-      --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; }
-@media (prefers-color-scheme: dark) {
-  svg { --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#33322f; --pt:#77756f;
-        --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; } }
-text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: var(--ink2); font-size: 12px; }
-.t { fill: var(--ink); font-size: 14px; font-weight: 600; }
-.sub { fill: var(--ink2); font-size: 11px; }
-.ax { stroke: var(--ink2); stroke-width: 1; }
-.gr { stroke: var(--grid); stroke-width: 1; }
+text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #52514e; font-size: 12px; }
+.t { fill: #0b0b0b; font-size: 14px; font-weight: 600; }
+.sub { fill: #52514e; font-size: 11px; }
+.ax { stroke: #52514e; stroke-width: 1; }
+.gr { stroke: #e4e3df; stroke-width: 1; }
 .ln { fill: none; stroke-width: 2.2; stroke-linejoin: round; }
+@media (prefers-color-scheme: dark) {
+  text, .sub { fill: #c3c2b7; }
+  .t { fill: #f0efec; }
+  .ax { stroke: #c3c2b7; }
+  .gr { stroke: #33322f; }
+  .f-surface { fill: #1a1a19; } .k-surface { stroke: #1a1a19; }
+  .f-ink { fill: #f0efec; } .k-ink { stroke: #f0efec; }
+  .f-ink2 { fill: #c3c2b7; } .k-ink2 { stroke: #c3c2b7; }
+  .f-grid { fill: #33322f; } .k-grid { stroke: #33322f; }
+  .f-pt { fill: #77756f; } .k-pt { stroke: #77756f; }
+  .f-s1 { fill: #3987e5; } .k-s1 { stroke: #3987e5; }
+  .f-s2 { fill: #d95926; } .k-s2 { stroke: #d95926; }
+  .f-s3 { fill: #199e70; } .k-s3 { stroke: #199e70; }
+  .f-s4 { fill: #c98500; } .k-s4 { stroke: #c98500; }
+  .f-s5 { fill: #d55181; } .k-s5 { stroke: #d55181; }
+  .f-s6 { fill: #008300; } .k-s6 { stroke: #008300; }
+  .f-s7 { fill: #9085e9; } .k-s7 { stroke: #9085e9; }
+}
 </style>
-<rect width="820" height="440" fill="var(--surface)"/>
-<text class="t" x="58" y="24">(a) McCulloch &amp; Lucio (2019) DR2 check</text>
-<text class="sub" x="58" y="40">3D circular Eq. 13 vs 1D RMS projection (÷√3)</text>
-<text x="224.0" y="428" text-anchor="middle">log₁₀(separation Δr / pc)</text>
-<text transform="translate(16,220.0) rotate(-90)" text-anchor="middle">velocity (km s⁻¹)</text>
-<line class="gr" x1="100.8" x2="100.8" y1="52" y2="388"/><text x="100.8" y="405" text-anchor="middle">-2</text>
-<line class="gr" x1="207.9" x2="207.9" y1="52" y2="388"/><text x="207.9" y="405" text-anchor="middle">-1</text>
-<line class="gr" x1="315.0" x2="315.0" y1="52" y2="388"/><text x="315.0" y="405" text-anchor="middle">0</text>
-<line class="gr" x1="58" x2="390" y1="388.0" y2="388.0"/><text x="52" y="392.0" text-anchor="end">0.0</text>
-<line class="gr" x1="58" x2="390" y1="288.4" y2="288.4"/><text x="52" y="292.4" text-anchor="end">0.4</text>
-<line class="gr" x1="58" x2="390" y1="188.9" y2="188.9"/><text x="52" y="192.9" text-anchor="end">0.8</text>
-<line class="gr" x1="58" x2="390" y1="89.3" y2="89.3"/><text x="52" y="93.3" text-anchor="end">1.2</text>
-<path class="ln" d="M58.0,128.6 L61.4,137.7 L64.7,146.6 L68.1,155.1 L71.4,163.4 L74.8,171.3 L78.1,179.0 L81.5,186.4 L84.8,193.6 L88.2,200.4 L91.5,207.1 L94.9,213.5 L98.2,219.7 L101.6,225.6 L104.9,231.4 L108.3,236.9 L111.7,242.3 L115.0,247.4 L118.4,252.4 L121.7,257.2 L125.1,261.8 L128.4,266.3 L131.8,270.6 L135.1,274.8 L138.5,278.8 L141.8,282.7 L145.2,286.4 L148.5,290.0 L151.9,293.4 L155.3,296.8 L158.6,300.0 L162.0,303.1 L165.3,306.1 L168.7,309.0 L172.0,311.8 L175.4,314.5 L178.7,317.1 L182.1,319.6 L185.4,322.1 L188.8,324.4 L192.1,326.7 L195.5,328.8 L198.8,330.9 L202.2,332.9 L205.6,334.9 L208.9,336.8 L212.3,338.6 L215.6,340.3 L219.0,342.0 L222.3,343.7 L225.7,345.2 L229.0,346.7 L232.4,348.2 L235.7,349.6 L239.1,351.0 L242.4,352.3 L245.8,353.5 L249.2,354.8 L252.5,355.9 L255.9,357.1 L259.2,358.2 L262.6,359.2 L265.9,360.2 L269.3,361.2 L272.6,362.2 L276.0,363.1 L279.3,364.0 L282.7,364.8 L286.0,365.6 L289.4,366.4 L292.7,367.2 L296.1,367.9 L299.5,368.6 L302.8,369.3 L306.2,370.0 L309.5,370.6 L312.9,371.2 L316.2,371.8 L319.6,372.4 L322.9,373.0 L326.3,373.5 L329.6,374.0 L333.0,374.5 L336.3,375.0 L339.7,375.4 L343.1,375.9 L346.4,376.3 L349.8,376.7 L353.1,377.1 L356.5,377.5 L359.8,377.9 L363.2,378.2 L366.5,378.6 L369.9,378.9 L373.2,379.2 L376.6,379.6 L379.9,379.9 L383.3,380.1 L386.6,380.4 L390.0,380.7" stroke="var(--ink2)" stroke-dasharray="2 3"/>
-<path class="ln" d="M58.0,125.2 L61.4,134.1 L64.7,142.5 L68.1,150.7 L71.4,158.4 L74.8,165.9 L78.1,173.0 L81.5,179.9 L84.8,186.4 L88.2,192.6 L91.5,198.6 L94.9,204.2 L98.2,209.7 L101.6,214.8 L104.9,219.7 L108.3,224.4 L111.7,228.9 L115.0,233.2 L118.4,237.2 L121.7,241.1 L125.1,244.9 L128.4,248.5 L131.8,251.9 L135.1,255.3 L138.5,258.5 L141.8,261.6 L145.2,264.6 L148.5,267.6 L151.9,270.5 L155.3,273.3 L158.6,276.1 L162.0,278.9 L165.3,281.6 L168.7,284.3 L172.0,287.0 L175.4,289.6 L178.7,292.2 L182.1,294.8 L185.4,297.4 L188.8,299.9 L192.1,302.4 L195.5,304.9 L198.8,307.4 L202.2,309.8 L205.6,312.2 L208.9,314.6 L212.3,316.9 L215.6,319.2 L219.0,321.4 L222.3,323.6 L225.7,325.7 L229.0,327.8 L232.4,329.8 L235.7,331.7 L239.1,333.6 L242.4,335.5 L245.8,337.3 L249.2,339.0 L252.5,340.7 L255.9,342.4 L259.2,344.0 L262.6,345.5 L265.9,347.0 L269.3,348.4 L272.6,349.8 L276.0,351.1 L279.3,352.4 L282.7,353.7 L286.0,354.9 L289.4,356.1 L292.7,357.2 L296.1,358.3 L299.5,359.3 L302.8,360.3 L306.2,361.3 L309.5,362.2 L312.9,363.2 L316.2,364.0 L319.6,364.9 L322.9,365.7 L326.3,366.5 L329.6,367.3 L333.0,368.0 L336.3,368.7 L339.7,369.4 L343.1,370.0 L346.4,370.7 L349.8,371.3 L353.1,371.9 L356.5,372.4 L359.8,373.0 L363.2,373.5 L366.5,374.0 L369.9,374.5 L373.2,375.0 L376.6,375.5 L379.9,375.9 L383.3,376.3 L386.6,376.8 L390.0,377.2" stroke="var(--s3)" stroke-dasharray="7 4"/>
-<path class="ln" d="M58.0,122.9 L61.4,131.5 L64.7,139.7 L68.1,147.5 L71.4,155.0 L74.8,162.1 L78.1,168.8 L81.5,175.3 L84.8,181.3 L88.2,187.1 L91.5,192.5 L94.9,197.7 L98.2,202.5 L101.6,207.0 L104.9,211.3 L108.3,215.3 L111.7,219.0 L115.0,222.5 L118.4,225.7 L121.7,228.8 L125.1,231.6 L128.4,234.2 L131.8,236.6 L135.1,238.9 L138.5,241.0 L141.8,242.9 L145.2,244.7 L148.5,246.4 L151.9,248.0 L155.3,249.4 L158.6,250.7 L162.0,252.0 L165.3,253.1 L168.7,254.2 L172.0,255.1 L175.4,256.0 L178.7,256.9 L182.1,257.7 L185.4,258.4 L188.8,259.0 L192.1,259.7 L195.5,260.2 L198.8,260.8 L202.2,261.3 L205.6,261.7 L208.9,262.2 L212.3,262.5 L215.6,262.9 L219.0,263.3 L222.3,263.6 L225.7,263.9 L229.0,264.1 L232.4,264.4 L235.7,264.6 L239.1,264.8 L242.4,265.0 L245.8,265.2 L249.2,265.4 L252.5,265.6 L255.9,265.7 L259.2,265.9 L262.6,266.0 L265.9,266.1 L269.3,266.2 L272.6,266.3 L276.0,266.4 L279.3,266.5 L282.7,266.6 L286.0,266.7 L289.4,266.8 L292.7,266.8 L296.1,266.9 L299.5,266.9 L302.8,267.0 L306.2,267.1 L309.5,267.1 L312.9,267.1 L316.2,267.2 L319.6,267.2 L322.9,267.3 L326.3,267.3 L329.6,267.3 L333.0,267.3 L336.3,267.4 L339.7,267.4 L343.1,267.4 L346.4,267.4 L349.8,267.5 L353.1,267.5 L356.5,267.5 L359.8,267.5 L363.2,267.5 L366.5,267.5 L369.9,267.6 L373.2,267.6 L376.6,267.6 L379.9,267.6 L383.3,267.6 L386.6,267.6 L390.0,267.6" stroke="var(--s2)"/>
-<path class="ln" d="M58.0,234.9 L61.4,239.9 L64.7,244.6 L68.1,249.2 L71.4,253.5 L74.8,257.6 L78.1,261.5 L81.5,265.2 L84.8,268.7 L88.2,272.0 L91.5,275.1 L94.9,278.1 L98.2,280.9 L101.6,283.5 L104.9,286.0 L108.3,288.3 L111.7,290.4 L115.0,292.4 L118.4,294.3 L121.7,296.1 L125.1,297.7 L128.4,299.2 L131.8,300.6 L135.1,301.9 L138.5,303.1 L141.8,304.2 L145.2,305.3 L148.5,306.3 L151.9,307.1 L155.3,308.0 L158.6,308.7 L162.0,309.5 L165.3,310.1 L168.7,310.7 L172.0,311.3 L175.4,311.8 L178.7,312.3 L182.1,312.7 L185.4,313.2 L188.8,313.5 L192.1,313.9 L195.5,314.2 L198.8,314.5 L202.2,314.8 L205.6,315.1 L208.9,315.3 L212.3,315.6 L215.6,315.8 L219.0,316.0 L222.3,316.2 L225.7,316.3 L229.0,316.5 L232.4,316.6 L235.7,316.8 L239.1,316.9 L242.4,317.0 L245.8,317.1 L249.2,317.2 L252.5,317.3 L255.9,317.4 L259.2,317.5 L262.6,317.6 L265.9,317.6 L269.3,317.7 L272.6,317.8 L276.0,317.8 L279.3,317.9 L282.7,317.9 L286.0,318.0 L289.4,318.0 L292.7,318.0 L296.1,318.1 L299.5,318.1 L302.8,318.1 L306.2,318.2 L309.5,318.2 L312.9,318.2 L316.2,318.2 L319.6,318.3 L322.9,318.3 L326.3,318.3 L329.6,318.3 L333.0,318.3 L336.3,318.4 L339.7,318.4 L343.1,318.4 L346.4,318.4 L349.8,318.4 L353.1,318.4 L356.5,318.4 L359.8,318.4 L363.2,318.4 L366.5,318.5 L369.9,318.5 L373.2,318.5 L376.6,318.5 L379.9,318.5 L383.3,318.5 L386.6,318.5 L390.0,318.5" stroke="var(--s7)" stroke-dasharray="5 3"/>
-<circle cx="98.0" cy="257.3" r="4.0" fill="var(--s1)"/><polygon points="98.0,305.4 102.2,313.1 93.8,313.1" fill="var(--s4)"/>
-<circle cx="154.2" cy="333.0" r="4.0" fill="var(--s1)"/><polygon points="154.2,284.7 158.4,292.4 150.0,292.4" fill="var(--s4)"/>
-<circle cx="234.0" cy="269.0" r="4.0" fill="var(--s1)"/><polygon points="234.0,208.3 238.2,216.0 229.8,216.0" fill="var(--s4)"/>
-<circle cx="314.1" cy="105.3" r="4.0" fill="var(--s1)"/><polygon points="314.1,198.1 318.3,205.8 309.9,205.8" fill="var(--s4)"/>
-<circle cx="364.1" cy="178.2" r="4.0" fill="var(--s1)"/><polygon points="364.1,138.1 368.3,145.8 359.9,145.8" fill="var(--s4)"/>
-<line x1="66" x2="86" y1="67" y2="67" stroke="var(--s2)" stroke-width="2"/><text class="sub" x="91" y="71">ML19 QI 3D circular (Eq. 13)</text>
-<line x1="66" x2="86" y1="84" y2="84" stroke="var(--s7)" stroke-width="2" stroke-dasharray="5 3"/><text class="sub" x="91" y="88">Editorial: QI 1D RMS (Eq. 13 ÷ √3)</text>
-<line x1="66" x2="86" y1="101" y2="101" stroke="var(--s3)" stroke-width="2" stroke-dasharray="7 4"/><text class="sub" x="91" y="105">ML19 MOND+EFE (Eq. 9) / Newton</text>
-<text class="t" x="468" y="24">(b) Gaia DR4 (66-mo, 2 Dec 2026) power forecast</text>
-<text class="sub" x="468" y="40">Recovered γ_E2w when Newton, MOND+EFE, Eq. 8, or ML19 is injected</text>
-<text x="633.0" y="428" text-anchor="middle">log₁₀(g_N / m s⁻²)</text>
-<text transform="translate(432,220.0) rotate(-90)" text-anchor="middle">recovered γ (DR4 mock)</text>
-<line class="gr" x1="505.5" x2="505.5" y1="52" y2="388"/><text x="505.5" y="405" text-anchor="middle">-7.5</text>
-<line class="gr" x1="580.5" x2="580.5" y1="52" y2="388"/><text x="580.5" y="405" text-anchor="middle">-8.5</text>
-<line class="gr" x1="655.5" x2="655.5" y1="52" y2="388"/><text x="655.5" y="405" text-anchor="middle">-9.5</text>
-<line class="gr" x1="730.5" x2="730.5" y1="52" y2="388"/><text x="730.5" y="405" text-anchor="middle">-10.5</text>
-<line class="gr" x1="468" x2="798" y1="353.2" y2="353.2"/><text x="462" y="357.2" text-anchor="end">1.0</text>
-<line class="gr" x1="468" x2="798" y1="295.3" y2="295.3"/><text x="462" y="299.3" text-anchor="end">1.5</text>
-<line class="gr" x1="468" x2="798" y1="237.4" y2="237.4"/><text x="462" y="241.4" text-anchor="end">2.0</text>
-<line class="gr" x1="468" x2="798" y1="179.4" y2="179.4"/><text x="462" y="183.4" text-anchor="end">2.5</text>
-<line class="gr" x1="468" x2="798" y1="121.5" y2="121.5"/><text x="462" y="125.5" text-anchor="end">3.0</text>
-<line class="gr" x1="468" x2="798" y1="63.6" y2="63.6"/><text x="462" y="67.6" text-anchor="end">3.5</text>
-<path class="ln" d="M514.4,347.9 L570.0,336.5 L623.2,290.5 L666.2,200.8 L708.2,68.3 L746.1,52.0" stroke="var(--s2)"/>
-<line x1="514.4" x2="514.4" y1="349.1" y2="346.7" stroke="var(--s2)" stroke-width="2.2"/><circle cx="514.4" cy="347.9" r="3.8" fill="var(--s2)"/>
-<line x1="570.0" x2="570.0" y1="337.5" y2="335.2" stroke="var(--s2)" stroke-width="2.2"/><circle cx="570.0" cy="336.5" r="3.8" fill="var(--s2)"/>
-<line x1="623.2" x2="623.2" y1="294.2" y2="287.7" stroke="var(--s2)" stroke-width="2.2"/><circle cx="623.2" cy="290.5" r="3.8" fill="var(--s2)"/>
-<line x1="666.2" x2="666.2" y1="204.7" y2="194.3" stroke="var(--s2)" stroke-width="2.2"/><circle cx="666.2" cy="200.8" r="3.8" fill="var(--s2)"/>
-<line x1="708.2" x2="708.2" y1="88.5" y2="52.0" stroke="var(--s2)" stroke-width="2.2"/><circle cx="708.2" cy="68.3" r="3.8" fill="var(--s2)"/>
-<line x1="746.1" x2="746.1" y1="52.0" y2="52.0" stroke="var(--s2)" stroke-width="2.2"/><circle cx="746.1" cy="52.0" r="3.8" fill="var(--s2)"/>
-<path class="ln" d="M514.4,352.5 L570.0,345.8 L623.2,328.0 L666.2,285.9 L708.2,170.7 L746.1,52.0" stroke="var(--s5)"/>
-<line x1="514.4" x2="514.4" y1="353.5" y2="351.5" stroke="var(--s5)" stroke-width="2.2"/><circle cx="514.4" cy="352.5" r="3.8" fill="var(--s5)"/>
-<line x1="570.0" x2="570.0" y1="347.0" y2="344.6" stroke="var(--s5)" stroke-width="2.2"/><circle cx="570.0" cy="345.8" r="3.8" fill="var(--s5)"/>
-<line x1="623.2" x2="623.2" y1="330.0" y2="326.1" stroke="var(--s5)" stroke-width="2.2"/><circle cx="623.2" cy="328.0" r="3.8" fill="var(--s5)"/>
-<line x1="666.2" x2="666.2" y1="291.2" y2="282.0" stroke="var(--s5)" stroke-width="2.2"/><circle cx="666.2" cy="285.9" r="3.8" fill="var(--s5)"/>
-<line x1="708.2" x2="708.2" y1="181.4" y2="157.3" stroke="var(--s5)" stroke-width="2.2"/><circle cx="708.2" cy="170.7" r="3.8" fill="var(--s5)"/>
-<line x1="746.1" x2="746.1" y1="52.0" y2="52.0" stroke="var(--s5)" stroke-width="2.2"/><circle cx="746.1" cy="52.0" r="3.8" fill="var(--s5)"/>
-<path class="ln" d="M514.4,350.3 L570.0,345.9 L623.2,333.1 L666.2,309.3 L708.2,306.8 L746.1,305.7" stroke="var(--s3)"/>
-<line x1="514.4" x2="514.4" y1="351.6" y2="349.4" stroke="var(--s3)" stroke-width="2.2"/><circle cx="514.4" cy="350.3" r="3.8" fill="var(--s3)"/>
-<line x1="570.0" x2="570.0" y1="347.3" y2="344.8" stroke="var(--s3)" stroke-width="2.2"/><circle cx="570.0" cy="345.9" r="3.8" fill="var(--s3)"/>
-<line x1="623.2" x2="623.2" y1="335.8" y2="331.1" stroke="var(--s3)" stroke-width="2.2"/><circle cx="623.2" cy="333.1" r="3.8" fill="var(--s3)"/>
-<line x1="666.2" x2="666.2" y1="314.0" y2="306.1" stroke="var(--s3)" stroke-width="2.2"/><circle cx="666.2" cy="309.3" r="3.8" fill="var(--s3)"/>
-<line x1="708.2" x2="708.2" y1="308.9" y2="299.0" stroke="var(--s3)" stroke-width="2.2"/><circle cx="708.2" cy="306.8" r="3.8" fill="var(--s3)"/>
-<line x1="746.1" x2="746.1" y1="320.2" y2="295.9" stroke="var(--s3)" stroke-width="2.2"/><circle cx="746.1" cy="305.7" r="3.8" fill="var(--s3)"/>
-<path class="ln" d="M514.4,353.2 L570.0,351.5 L623.2,350.3 L666.2,355.2 L708.2,357.2 L746.1,348.6" stroke="var(--ink2)"/>
-<line x1="514.4" x2="514.4" y1="354.3" y2="351.9" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="514.4" cy="353.2" r="3.8" fill="var(--ink2)"/>
-<line x1="570.0" x2="570.0" y1="352.7" y2="350.7" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="570.0" cy="351.5" r="3.8" fill="var(--ink2)"/>
-<line x1="623.2" x2="623.2" y1="352.2" y2="349.0" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="623.2" cy="350.3" r="3.8" fill="var(--ink2)"/>
-<line x1="666.2" x2="666.2" y1="357.9" y2="352.7" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="666.2" cy="355.2" r="3.8" fill="var(--ink2)"/>
-<line x1="708.2" x2="708.2" y1="361.5" y2="352.4" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="708.2" cy="357.2" r="3.8" fill="var(--ink2)"/>
-<line x1="746.1" x2="746.1" y1="355.0" y2="340.5" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="746.1" cy="348.6" r="3.8" fill="var(--ink2)"/>
-<circle cx="484" cy="66" r="3.6" fill="var(--s2)"/><text class="sub" x="494" y="70">Injected QI auth. (ML19)</text>
-<circle cx="484" cy="82" r="3.6" fill="var(--s5)"/><text class="sub" x="494" y="86">Injected QI edit. (Eq. 8 mutual)</text>
-<circle cx="484" cy="98" r="3.6" fill="var(--s3)"/><text class="sub" x="494" y="102">Injected MOND+EFE</text>
-<circle cx="484" cy="114" r="3.6" fill="var(--ink2)"/><text class="sub" x="494" y="118">Injected Newton</text>
+<rect width="820" height="440" fill="#fcfcfb" class="f-surface"/>
+<text class="t" x="58" y="24" fill="#0b0b0b">(a) McCulloch &amp; Lucio (2019) DR2 check</text>
+<text class="sub" x="58" y="40" fill="#52514e">3D circular Eq. 13 vs 1D RMS projection (÷√3)</text>
+<text x="224.0" y="428" text-anchor="middle" fill="#52514e">log₁₀(separation Δr / pc)</text>
+<text transform="translate(16,220.0) rotate(-90)" text-anchor="middle" fill="#52514e">velocity (km s⁻¹)</text>
+<line class="gr" x1="100.8" x2="100.8" y1="52" y2="388" stroke="#e4e3df"/><text x="100.8" y="405" text-anchor="middle" fill="#52514e">-2</text>
+<line class="gr" x1="207.9" x2="207.9" y1="52" y2="388" stroke="#e4e3df"/><text x="207.9" y="405" text-anchor="middle" fill="#52514e">-1</text>
+<line class="gr" x1="315.0" x2="315.0" y1="52" y2="388" stroke="#e4e3df"/><text x="315.0" y="405" text-anchor="middle" fill="#52514e">0</text>
+<line class="gr" x1="58" x2="390" y1="388.0" y2="388.0" stroke="#e4e3df"/><text x="52" y="392.0" text-anchor="end" fill="#52514e">0.0</text>
+<line class="gr" x1="58" x2="390" y1="288.4" y2="288.4" stroke="#e4e3df"/><text x="52" y="292.4" text-anchor="end" fill="#52514e">0.4</text>
+<line class="gr" x1="58" x2="390" y1="188.9" y2="188.9" stroke="#e4e3df"/><text x="52" y="192.9" text-anchor="end" fill="#52514e">0.8</text>
+<line class="gr" x1="58" x2="390" y1="89.3" y2="89.3" stroke="#e4e3df"/><text x="52" y="93.3" text-anchor="end" fill="#52514e">1.2</text>
+<path class="ln k-ink2" d="M58.0,128.6 L61.4,137.7 L64.7,146.6 L68.1,155.1 L71.4,163.4 L74.8,171.3 L78.1,179.0 L81.5,186.4 L84.8,193.6 L88.2,200.4 L91.5,207.1 L94.9,213.5 L98.2,219.7 L101.6,225.6 L104.9,231.4 L108.3,236.9 L111.7,242.3 L115.0,247.4 L118.4,252.4 L121.7,257.2 L125.1,261.8 L128.4,266.3 L131.8,270.6 L135.1,274.8 L138.5,278.8 L141.8,282.7 L145.2,286.4 L148.5,290.0 L151.9,293.4 L155.3,296.8 L158.6,300.0 L162.0,303.1 L165.3,306.1 L168.7,309.0 L172.0,311.8 L175.4,314.5 L178.7,317.1 L182.1,319.6 L185.4,322.1 L188.8,324.4 L192.1,326.7 L195.5,328.8 L198.8,330.9 L202.2,332.9 L205.6,334.9 L208.9,336.8 L212.3,338.6 L215.6,340.3 L219.0,342.0 L222.3,343.7 L225.7,345.2 L229.0,346.7 L232.4,348.2 L235.7,349.6 L239.1,351.0 L242.4,352.3 L245.8,353.5 L249.2,354.8 L252.5,355.9 L255.9,357.1 L259.2,358.2 L262.6,359.2 L265.9,360.2 L269.3,361.2 L272.6,362.2 L276.0,363.1 L279.3,364.0 L282.7,364.8 L286.0,365.6 L289.4,366.4 L292.7,367.2 L296.1,367.9 L299.5,368.6 L302.8,369.3 L306.2,370.0 L309.5,370.6 L312.9,371.2 L316.2,371.8 L319.6,372.4 L322.9,373.0 L326.3,373.5 L329.6,374.0 L333.0,374.5 L336.3,375.0 L339.7,375.4 L343.1,375.9 L346.4,376.3 L349.8,376.7 L353.1,377.1 L356.5,377.5 L359.8,377.9 L363.2,378.2 L366.5,378.6 L369.9,378.9 L373.2,379.2 L376.6,379.6 L379.9,379.9 L383.3,380.1 L386.6,380.4 L390.0,380.7" stroke="#52514e" stroke-dasharray="2 3" fill="none"/>
+<path class="ln k-s3" d="M58.0,125.2 L61.4,134.1 L64.7,142.5 L68.1,150.7 L71.4,158.4 L74.8,165.9 L78.1,173.0 L81.5,179.9 L84.8,186.4 L88.2,192.6 L91.5,198.6 L94.9,204.2 L98.2,209.7 L101.6,214.8 L104.9,219.7 L108.3,224.4 L111.7,228.9 L115.0,233.2 L118.4,237.2 L121.7,241.1 L125.1,244.9 L128.4,248.5 L131.8,251.9 L135.1,255.3 L138.5,258.5 L141.8,261.6 L145.2,264.6 L148.5,267.6 L151.9,270.5 L155.3,273.3 L158.6,276.1 L162.0,278.9 L165.3,281.6 L168.7,284.3 L172.0,287.0 L175.4,289.6 L178.7,292.2 L182.1,294.8 L185.4,297.4 L188.8,299.9 L192.1,302.4 L195.5,304.9 L198.8,307.4 L202.2,309.8 L205.6,312.2 L208.9,314.6 L212.3,316.9 L215.6,319.2 L219.0,321.4 L222.3,323.6 L225.7,325.7 L229.0,327.8 L232.4,329.8 L235.7,331.7 L239.1,333.6 L242.4,335.5 L245.8,337.3 L249.2,339.0 L252.5,340.7 L255.9,342.4 L259.2,344.0 L262.6,345.5 L265.9,347.0 L269.3,348.4 L272.6,349.8 L276.0,351.1 L279.3,352.4 L282.7,353.7 L286.0,354.9 L289.4,356.1 L292.7,357.2 L296.1,358.3 L299.5,359.3 L302.8,360.3 L306.2,361.3 L309.5,362.2 L312.9,363.2 L316.2,364.0 L319.6,364.9 L322.9,365.7 L326.3,366.5 L329.6,367.3 L333.0,368.0 L336.3,368.7 L339.7,369.4 L343.1,370.0 L346.4,370.7 L349.8,371.3 L353.1,371.9 L356.5,372.4 L359.8,373.0 L363.2,373.5 L366.5,374.0 L369.9,374.5 L373.2,375.0 L376.6,375.5 L379.9,375.9 L383.3,376.3 L386.6,376.8 L390.0,377.2" stroke="#1baf7a" stroke-dasharray="7 4" fill="none"/>
+<path class="ln k-s2" d="M58.0,122.9 L61.4,131.5 L64.7,139.7 L68.1,147.5 L71.4,155.0 L74.8,162.1 L78.1,168.8 L81.5,175.3 L84.8,181.3 L88.2,187.1 L91.5,192.5 L94.9,197.7 L98.2,202.5 L101.6,207.0 L104.9,211.3 L108.3,215.3 L111.7,219.0 L115.0,222.5 L118.4,225.7 L121.7,228.8 L125.1,231.6 L128.4,234.2 L131.8,236.6 L135.1,238.9 L138.5,241.0 L141.8,242.9 L145.2,244.7 L148.5,246.4 L151.9,248.0 L155.3,249.4 L158.6,250.7 L162.0,252.0 L165.3,253.1 L168.7,254.2 L172.0,255.1 L175.4,256.0 L178.7,256.9 L182.1,257.7 L185.4,258.4 L188.8,259.0 L192.1,259.7 L195.5,260.2 L198.8,260.8 L202.2,261.3 L205.6,261.7 L208.9,262.2 L212.3,262.5 L215.6,262.9 L219.0,263.3 L222.3,263.6 L225.7,263.9 L229.0,264.1 L232.4,264.4 L235.7,264.6 L239.1,264.8 L242.4,265.0 L245.8,265.2 L249.2,265.4 L252.5,265.6 L255.9,265.7 L259.2,265.9 L262.6,266.0 L265.9,266.1 L269.3,266.2 L272.6,266.3 L276.0,266.4 L279.3,266.5 L282.7,266.6 L286.0,266.7 L289.4,266.8 L292.7,266.8 L296.1,266.9 L299.5,266.9 L302.8,267.0 L306.2,267.1 L309.5,267.1 L312.9,267.1 L316.2,267.2 L319.6,267.2 L322.9,267.3 L326.3,267.3 L329.6,267.3 L333.0,267.3 L336.3,267.4 L339.7,267.4 L343.1,267.4 L346.4,267.4 L349.8,267.5 L353.1,267.5 L356.5,267.5 L359.8,267.5 L363.2,267.5 L366.5,267.5 L369.9,267.6 L373.2,267.6 L376.6,267.6 L379.9,267.6 L383.3,267.6 L386.6,267.6 L390.0,267.6" stroke="#eb6834" fill="none"/>
+<path class="ln k-s7" d="M58.0,234.9 L61.4,239.9 L64.7,244.6 L68.1,249.2 L71.4,253.5 L74.8,257.6 L78.1,261.5 L81.5,265.2 L84.8,268.7 L88.2,272.0 L91.5,275.1 L94.9,278.1 L98.2,280.9 L101.6,283.5 L104.9,286.0 L108.3,288.3 L111.7,290.4 L115.0,292.4 L118.4,294.3 L121.7,296.1 L125.1,297.7 L128.4,299.2 L131.8,300.6 L135.1,301.9 L138.5,303.1 L141.8,304.2 L145.2,305.3 L148.5,306.3 L151.9,307.1 L155.3,308.0 L158.6,308.7 L162.0,309.5 L165.3,310.1 L168.7,310.7 L172.0,311.3 L175.4,311.8 L178.7,312.3 L182.1,312.7 L185.4,313.2 L188.8,313.5 L192.1,313.9 L195.5,314.2 L198.8,314.5 L202.2,314.8 L205.6,315.1 L208.9,315.3 L212.3,315.6 L215.6,315.8 L219.0,316.0 L222.3,316.2 L225.7,316.3 L229.0,316.5 L232.4,316.6 L235.7,316.8 L239.1,316.9 L242.4,317.0 L245.8,317.1 L249.2,317.2 L252.5,317.3 L255.9,317.4 L259.2,317.5 L262.6,317.6 L265.9,317.6 L269.3,317.7 L272.6,317.8 L276.0,317.8 L279.3,317.9 L282.7,317.9 L286.0,318.0 L289.4,318.0 L292.7,318.0 L296.1,318.1 L299.5,318.1 L302.8,318.1 L306.2,318.2 L309.5,318.2 L312.9,318.2 L316.2,318.2 L319.6,318.3 L322.9,318.3 L326.3,318.3 L329.6,318.3 L333.0,318.3 L336.3,318.4 L339.7,318.4 L343.1,318.4 L346.4,318.4 L349.8,318.4 L353.1,318.4 L356.5,318.4 L359.8,318.4 L363.2,318.4 L366.5,318.5 L369.9,318.5 L373.2,318.5 L376.6,318.5 L379.9,318.5 L383.3,318.5 L386.6,318.5 L390.0,318.5" stroke="#6250d6" stroke-dasharray="5 3" fill="none"/>
+<circle cx="98.0" cy="257.3" r="4.0" fill="#2a78d6" class="f-s1"/><polygon points="98.0,305.4 102.2,313.1 93.8,313.1" fill="#eda100" class="f-s4"/>
+<circle cx="154.2" cy="333.0" r="4.0" fill="#2a78d6" class="f-s1"/><polygon points="154.2,284.7 158.4,292.4 150.0,292.4" fill="#eda100" class="f-s4"/>
+<circle cx="234.0" cy="269.0" r="4.0" fill="#2a78d6" class="f-s1"/><polygon points="234.0,208.3 238.2,216.0 229.8,216.0" fill="#eda100" class="f-s4"/>
+<circle cx="314.1" cy="105.3" r="4.0" fill="#2a78d6" class="f-s1"/><polygon points="314.1,198.1 318.3,205.8 309.9,205.8" fill="#eda100" class="f-s4"/>
+<circle cx="364.1" cy="178.2" r="4.0" fill="#2a78d6" class="f-s1"/><polygon points="364.1,138.1 368.3,145.8 359.9,145.8" fill="#eda100" class="f-s4"/>
+<line x1="66" x2="86" y1="67" y2="67" stroke="#eb6834" stroke-width="2" class="k-s2"/><text class="sub" x="91" y="71" fill="#52514e">ML19 QI 3D circular (Eq. 13)</text>
+<line x1="66" x2="86" y1="84" y2="84" stroke="#6250d6" stroke-width="2" stroke-dasharray="5 3" class="k-s7"/><text class="sub" x="91" y="88" fill="#52514e">Editorial: QI 1D RMS (Eq. 13 ÷ √3)</text>
+<line x1="66" x2="86" y1="101" y2="101" stroke="#1baf7a" stroke-width="2" stroke-dasharray="7 4" class="k-s3"/><text class="sub" x="91" y="105" fill="#52514e">ML19 MOND+EFE (Eq. 9) / Newton</text>
+<text class="t" x="468" y="24" fill="#0b0b0b">(b) Gaia DR4 (66-mo, 2 Dec 2026) power forecast</text>
+<text class="sub" x="468" y="40" fill="#52514e">Recovered γ_E2w when Newton, MOND+EFE, Eq. 8, or ML19 is injected</text>
+<text x="633.0" y="428" text-anchor="middle" fill="#52514e">log₁₀(g_N / m s⁻²)</text>
+<text transform="translate(432,220.0) rotate(-90)" text-anchor="middle" fill="#52514e">recovered γ (DR4 mock)</text>
+<line class="gr" x1="505.5" x2="505.5" y1="52" y2="388" stroke="#e4e3df"/><text x="505.5" y="405" text-anchor="middle" fill="#52514e">-7.5</text>
+<line class="gr" x1="580.5" x2="580.5" y1="52" y2="388" stroke="#e4e3df"/><text x="580.5" y="405" text-anchor="middle" fill="#52514e">-8.5</text>
+<line class="gr" x1="655.5" x2="655.5" y1="52" y2="388" stroke="#e4e3df"/><text x="655.5" y="405" text-anchor="middle" fill="#52514e">-9.5</text>
+<line class="gr" x1="730.5" x2="730.5" y1="52" y2="388" stroke="#e4e3df"/><text x="730.5" y="405" text-anchor="middle" fill="#52514e">-10.5</text>
+<line class="gr" x1="468" x2="798" y1="353.2" y2="353.2" stroke="#e4e3df"/><text x="462" y="357.2" text-anchor="end" fill="#52514e">1.0</text>
+<line class="gr" x1="468" x2="798" y1="295.3" y2="295.3" stroke="#e4e3df"/><text x="462" y="299.3" text-anchor="end" fill="#52514e">1.5</text>
+<line class="gr" x1="468" x2="798" y1="237.4" y2="237.4" stroke="#e4e3df"/><text x="462" y="241.4" text-anchor="end" fill="#52514e">2.0</text>
+<line class="gr" x1="468" x2="798" y1="179.4" y2="179.4" stroke="#e4e3df"/><text x="462" y="183.4" text-anchor="end" fill="#52514e">2.5</text>
+<line class="gr" x1="468" x2="798" y1="121.5" y2="121.5" stroke="#e4e3df"/><text x="462" y="125.5" text-anchor="end" fill="#52514e">3.0</text>
+<line class="gr" x1="468" x2="798" y1="63.6" y2="63.6" stroke="#e4e3df"/><text x="462" y="67.6" text-anchor="end" fill="#52514e">3.5</text>
+<path class="ln k-s2" d="M514.4,347.9 L570.0,336.5 L623.2,290.5 L666.2,200.8 L708.2,68.3 L746.1,52.0" stroke="#eb6834" fill="none"/>
+<line x1="514.4" x2="514.4" y1="349.1" y2="346.7" stroke="#eb6834" stroke-width="2.2" class="k-s2"/><circle cx="514.4" cy="347.9" r="3.8" fill="#eb6834" class="f-s2"/>
+<line x1="570.0" x2="570.0" y1="337.5" y2="335.2" stroke="#eb6834" stroke-width="2.2" class="k-s2"/><circle cx="570.0" cy="336.5" r="3.8" fill="#eb6834" class="f-s2"/>
+<line x1="623.2" x2="623.2" y1="294.2" y2="287.7" stroke="#eb6834" stroke-width="2.2" class="k-s2"/><circle cx="623.2" cy="290.5" r="3.8" fill="#eb6834" class="f-s2"/>
+<line x1="666.2" x2="666.2" y1="204.7" y2="194.3" stroke="#eb6834" stroke-width="2.2" class="k-s2"/><circle cx="666.2" cy="200.8" r="3.8" fill="#eb6834" class="f-s2"/>
+<line x1="708.2" x2="708.2" y1="88.5" y2="52.0" stroke="#eb6834" stroke-width="2.2" class="k-s2"/><circle cx="708.2" cy="68.3" r="3.8" fill="#eb6834" class="f-s2"/>
+<line x1="746.1" x2="746.1" y1="52.0" y2="52.0" stroke="#eb6834" stroke-width="2.2" class="k-s2"/><circle cx="746.1" cy="52.0" r="3.8" fill="#eb6834" class="f-s2"/>
+<path class="ln k-s5" d="M514.4,352.5 L570.0,345.8 L623.2,328.0 L666.2,285.9 L708.2,170.7 L746.1,52.0" stroke="#e87ba4" fill="none"/>
+<line x1="514.4" x2="514.4" y1="353.5" y2="351.5" stroke="#e87ba4" stroke-width="2.2" class="k-s5"/><circle cx="514.4" cy="352.5" r="3.8" fill="#e87ba4" class="f-s5"/>
+<line x1="570.0" x2="570.0" y1="347.0" y2="344.6" stroke="#e87ba4" stroke-width="2.2" class="k-s5"/><circle cx="570.0" cy="345.8" r="3.8" fill="#e87ba4" class="f-s5"/>
+<line x1="623.2" x2="623.2" y1="330.0" y2="326.1" stroke="#e87ba4" stroke-width="2.2" class="k-s5"/><circle cx="623.2" cy="328.0" r="3.8" fill="#e87ba4" class="f-s5"/>
+<line x1="666.2" x2="666.2" y1="291.2" y2="282.0" stroke="#e87ba4" stroke-width="2.2" class="k-s5"/><circle cx="666.2" cy="285.9" r="3.8" fill="#e87ba4" class="f-s5"/>
+<line x1="708.2" x2="708.2" y1="181.4" y2="157.3" stroke="#e87ba4" stroke-width="2.2" class="k-s5"/><circle cx="708.2" cy="170.7" r="3.8" fill="#e87ba4" class="f-s5"/>
+<line x1="746.1" x2="746.1" y1="52.0" y2="52.0" stroke="#e87ba4" stroke-width="2.2" class="k-s5"/><circle cx="746.1" cy="52.0" r="3.8" fill="#e87ba4" class="f-s5"/>
+<path class="ln k-s3" d="M514.4,350.3 L570.0,345.9 L623.2,333.1 L666.2,309.3 L708.2,306.8 L746.1,305.7" stroke="#1baf7a" fill="none"/>
+<line x1="514.4" x2="514.4" y1="351.6" y2="349.4" stroke="#1baf7a" stroke-width="2.2" class="k-s3"/><circle cx="514.4" cy="350.3" r="3.8" fill="#1baf7a" class="f-s3"/>
+<line x1="570.0" x2="570.0" y1="347.3" y2="344.8" stroke="#1baf7a" stroke-width="2.2" class="k-s3"/><circle cx="570.0" cy="345.9" r="3.8" fill="#1baf7a" class="f-s3"/>
+<line x1="623.2" x2="623.2" y1="335.8" y2="331.1" stroke="#1baf7a" stroke-width="2.2" class="k-s3"/><circle cx="623.2" cy="333.1" r="3.8" fill="#1baf7a" class="f-s3"/>
+<line x1="666.2" x2="666.2" y1="314.0" y2="306.1" stroke="#1baf7a" stroke-width="2.2" class="k-s3"/><circle cx="666.2" cy="309.3" r="3.8" fill="#1baf7a" class="f-s3"/>
+<line x1="708.2" x2="708.2" y1="308.9" y2="299.0" stroke="#1baf7a" stroke-width="2.2" class="k-s3"/><circle cx="708.2" cy="306.8" r="3.8" fill="#1baf7a" class="f-s3"/>
+<line x1="746.1" x2="746.1" y1="320.2" y2="295.9" stroke="#1baf7a" stroke-width="2.2" class="k-s3"/><circle cx="746.1" cy="305.7" r="3.8" fill="#1baf7a" class="f-s3"/>
+<path class="ln k-ink2" d="M514.4,353.2 L570.0,351.5 L623.2,350.3 L666.2,355.2 L708.2,357.2 L746.1,348.6" stroke="#52514e" fill="none"/>
+<line x1="514.4" x2="514.4" y1="354.3" y2="351.9" stroke="#52514e" stroke-width="2.2" class="k-ink2"/><circle cx="514.4" cy="353.2" r="3.8" fill="#52514e" class="f-ink2"/>
+<line x1="570.0" x2="570.0" y1="352.7" y2="350.7" stroke="#52514e" stroke-width="2.2" class="k-ink2"/><circle cx="570.0" cy="351.5" r="3.8" fill="#52514e" class="f-ink2"/>
+<line x1="623.2" x2="623.2" y1="352.2" y2="349.0" stroke="#52514e" stroke-width="2.2" class="k-ink2"/><circle cx="623.2" cy="350.3" r="3.8" fill="#52514e" class="f-ink2"/>
+<line x1="666.2" x2="666.2" y1="357.9" y2="352.7" stroke="#52514e" stroke-width="2.2" class="k-ink2"/><circle cx="666.2" cy="355.2" r="3.8" fill="#52514e" class="f-ink2"/>
+<line x1="708.2" x2="708.2" y1="361.5" y2="352.4" stroke="#52514e" stroke-width="2.2" class="k-ink2"/><circle cx="708.2" cy="357.2" r="3.8" fill="#52514e" class="f-ink2"/>
+<line x1="746.1" x2="746.1" y1="355.0" y2="340.5" stroke="#52514e" stroke-width="2.2" class="k-ink2"/><circle cx="746.1" cy="348.6" r="3.8" fill="#52514e" class="f-ink2"/>
+<circle cx="484" cy="66" r="3.6" fill="#eb6834" class="f-s2"/><text class="sub" x="494" y="70" fill="#52514e">Injected QI auth. (ML19)</text>
+<circle cx="484" cy="82" r="3.6" fill="#e87ba4" class="f-s5"/><text class="sub" x="494" y="86" fill="#52514e">Injected QI edit. (Eq. 8 mutual)</text>
+<circle cx="484" cy="98" r="3.6" fill="#1baf7a" class="f-s3"/><text class="sub" x="494" y="102" fill="#52514e">Injected MOND+EFE</text>
+<circle cx="484" cy="114" r="3.6" fill="#52514e" class="f-ink2"/><text class="sub" x="494" y="118" fill="#52514e">Injected Newton</text>
 </svg>

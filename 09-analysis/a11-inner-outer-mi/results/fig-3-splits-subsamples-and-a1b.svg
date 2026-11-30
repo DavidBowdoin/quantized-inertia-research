@@ -1,106 +1,120 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 440" width="780" height="440" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 440" width="780" height="440" role="img" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
 <title>A11: inner-minus-outer offset Δ_⊥(in − out) across splits, subsamples, and A1b fits</title>
 <style>
-svg { --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --grid:#e4e3df; --pt:#8f8d86;
-      --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; }
-@media (prefers-color-scheme: dark) {
-  svg { --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --grid:#33322f; --pt:#77756f;
-        --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; } }
-text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: var(--ink2); font-size: 12px; }
-.t { fill: var(--ink); font-size: 14px; font-weight: 600; }
-.ax { stroke: var(--ink2); stroke-width: 1; }
-.gr { stroke: var(--grid); stroke-width: 1; }
+text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #52514e; font-size: 12px; }
+.t { fill: #0b0b0b; font-size: 14px; font-weight: 600; }
+.sub { fill: #52514e; font-size: 11px; }
+.ax { stroke: #52514e; stroke-width: 1; }
+.gr { stroke: #e4e3df; stroke-width: 1; }
 .ln { fill: none; stroke-width: 2; stroke-linejoin: round; }
+@media (prefers-color-scheme: dark) {
+  text, .sub { fill: #c3c2b7; }
+  .t { fill: #f0efec; }
+  .ax { stroke: #c3c2b7; }
+  .gr { stroke: #33322f; }
+  .f-surface { fill: #1a1a19; } .k-surface { stroke: #1a1a19; }
+  .f-ink { fill: #f0efec; } .k-ink { stroke: #f0efec; }
+  .f-ink2 { fill: #c3c2b7; } .k-ink2 { stroke: #c3c2b7; }
+  .f-grid { fill: #33322f; } .k-grid { stroke: #33322f; }
+  .f-pt { fill: #77756f; } .k-pt { stroke: #77756f; }
+  .f-s1 { fill: #3987e5; } .k-s1 { stroke: #3987e5; }
+  .f-s2 { fill: #d95926; } .k-s2 { stroke: #d95926; }
+  .f-s3 { fill: #199e70; } .k-s3 { stroke: #199e70; }
+  .f-s4 { fill: #c98500; } .k-s4 { stroke: #c98500; }
+  .f-s5 { fill: #d55181; } .k-s5 { stroke: #d55181; }
+  .f-s6 { fill: #008300; } .k-s6 { stroke: #008300; }
+  .f-s7 { fill: #9085e9; } .k-s7 { stroke: #9085e9; }
+}
 </style>
-<rect width="780" height="440" fill="var(--surface)"/>
-<text class="t" x="64" y="24">A11: inner-minus-outer offset Δ_⊥(in − out) across splits, subsamples, and A1b fits</text>
-<text x="412.0" y="428" text-anchor="middle">test regime (error bars = galaxy-level 1σ SE)</text>
-<text transform="translate(16,217.0) rotate(-90)" text-anchor="middle">⟨Δ_⊥⟩_inner − ⟨Δ_⊥⟩_outer  (dex)</text>
-<line class="gr" x1="64" x2="760" y1="350.1" y2="350.1"/><text x="58" y="354.1" text-anchor="end">-0.15</text>
-<line class="gr" x1="64" x2="760" y1="283.5" y2="283.5"/><text x="58" y="287.5" text-anchor="end">-0.1</text>
-<line class="gr" x1="64" x2="760" y1="217.0" y2="217.0"/><text x="58" y="221.0" text-anchor="end">-0.05</text>
-<line class="gr" x1="64" x2="760" y1="150.5" y2="150.5"/><text x="58" y="154.5" text-anchor="end">0</text>
-<line class="gr" x1="64" x2="760" y1="83.9" y2="83.9"/><text x="58" y="87.9" text-anchor="end">0.05</text>
-<line class="ax" x1="64" x2="760" y1="390" y2="390"/><line class="ax" x1="64" x2="64" y1="44" y2="390"/>
-<line x1="64" x2="760" y1="150.5" y2="150.5" stroke="var(--ink2)" stroke-opacity="0.45" stroke-dasharray="4 3"/>
-<text x="114.9" y="406.0" text-anchor="middle">Chae Fig.2</text>
-<line x1="99.6" x2="99.6" y1="252.5" y2="211.6" stroke="var(--s1)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="99.6" cy="232.0" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Chae Fig.2 — Published QI (Θ₀ = 8.8×10²⁶): -0.0613±0.0154 dex</title></circle>
-<line x1="109.8" x2="109.8" y1="247.4" y2="207.0" stroke="var(--s3)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="109.8" cy="227.2" r="5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>Chae Fig.2 — Editorial calibrated QI (Θ_A1b): -0.0577±0.0152 dex</title></circle>
-<line x1="120.0" x2="120.0" y1="240.7" y2="201.4" stroke="var(--s4)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="120.0" cy="221.1" r="5" fill="var(--s4)" stroke="var(--surface)" stroke-width="2"><title>Chae Fig.2 — MOND simple: -0.0530±0.0147 dex</title></circle>
-<line x1="130.2" x2="130.2" y1="251.6" y2="211.5" stroke="var(--s5)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="130.2" cy="231.5" r="5" fill="var(--s5)" stroke="var(--surface)" stroke-width="2"><title>Chae Fig.2 — MOND standard: -0.0609±0.0151 dex</title></circle>
-<text x="199.8" y="406.0" text-anchor="middle">Paired 92</text>
-<line x1="184.5" x2="184.5" y1="164.6" y2="129.7" stroke="var(--s1)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="184.5" cy="147.2" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Paired 92 — Published QI (Θ₀ = 8.8×10²⁶): +0.0025±0.0131 dex</title></circle>
-<line x1="194.7" x2="194.7" y1="183.8" y2="148.9" stroke="var(--s3)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="194.7" cy="166.3" r="5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>Paired 92 — Editorial calibrated QI (Θ_A1b): -0.0119±0.0131 dex</title></circle>
-<line x1="204.9" x2="204.9" y1="187.0" y2="152.0" stroke="var(--s4)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="204.9" cy="169.5" r="5" fill="var(--s4)" stroke="var(--surface)" stroke-width="2"><title>Paired 92 — MOND simple: -0.0143±0.0132 dex</title></circle>
-<line x1="215.1" x2="215.1" y1="181.4" y2="146.4" stroke="var(--s5)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="215.1" cy="163.9" r="5" fill="var(--s5)" stroke="var(--surface)" stroke-width="2"><title>Paired 92 — MOND standard: -0.0101±0.0132 dex</title></circle>
-<text x="284.7" y="406.0" text-anchor="middle">Alg. plat.</text>
-<line x1="269.4" x2="269.4" y1="202.2" y2="162.3" stroke="var(--s1)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="269.4" cy="182.2" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Alg. plat. — Published QI (Θ₀ = 8.8×10²⁶): -0.0239±0.0150 dex</title></circle>
-<line x1="279.6" x2="279.6" y1="214.6" y2="180.6" stroke="var(--s3)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="279.6" cy="197.6" r="5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>Alg. plat. — Editorial calibrated QI (Θ_A1b): -0.0354±0.0128 dex</title></circle>
-<line x1="289.8" x2="289.8" y1="216.6" y2="182.2" stroke="var(--s4)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="289.8" cy="199.4" r="5" fill="var(--s4)" stroke="var(--surface)" stroke-width="2"><title>Alg. plat. — MOND simple: -0.0367±0.0129 dex</title></circle>
-<line x1="300.0" x2="300.0" y1="212.5" y2="177.1" stroke="var(--s5)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="300.0" cy="194.8" r="5" fill="var(--s5)" stroke="var(--surface)" stroke-width="2"><title>Alg. plat. — MOND standard: -0.0333±0.0133 dex</title></circle>
-<text x="369.6" y="406.0" text-anchor="middle">2.5 R_d</text>
-<line x1="354.3" x2="354.3" y1="169.4" y2="134.8" stroke="var(--s1)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="354.3" cy="152.1" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>2.5 R_d — Published QI (Θ₀ = 8.8×10²⁶): -0.0012±0.0130 dex</title></circle>
-<line x1="364.5" x2="364.5" y1="198.5" y2="163.7" stroke="var(--s3)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="364.5" cy="181.1" r="5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>2.5 R_d — Editorial calibrated QI (Θ_A1b): -0.0230±0.0131 dex</title></circle>
-<line x1="374.7" x2="374.7" y1="200.5" y2="165.4" stroke="var(--s4)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="374.7" cy="182.9" r="5" fill="var(--s4)" stroke="var(--surface)" stroke-width="2"><title>2.5 R_d — MOND simple: -0.0244±0.0132 dex</title></circle>
-<line x1="384.8" x2="384.8" y1="192.9" y2="159.9" stroke="var(--s5)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="384.8" cy="176.4" r="5" fill="var(--s5)" stroke="var(--surface)" stroke-width="2"><title>2.5 R_d — MOND standard: -0.0195±0.0124 dex</title></circle>
-<text x="454.4" y="406.0" text-anchor="middle">Pure disc</text>
-<line x1="439.2" x2="439.2" y1="244.6" y2="197.6" stroke="var(--s1)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="439.2" cy="221.1" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Pure disc — Published QI (Θ₀ = 8.8×10²⁶): -0.0531±0.0177 dex</title></circle>
-<line x1="449.3" x2="449.3" y1="245.7" y2="197.9" stroke="var(--s3)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="449.3" cy="221.8" r="5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>Pure disc — Editorial calibrated QI (Θ_A1b): -0.0536±0.0180 dex</title></circle>
-<line x1="459.5" x2="459.5" y1="245.6" y2="198.8" stroke="var(--s4)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="459.5" cy="222.2" r="5" fill="var(--s4)" stroke="var(--surface)" stroke-width="2"><title>Pure disc — MOND simple: -0.0539±0.0176 dex</title></circle>
-<line x1="469.7" x2="469.7" y1="245.0" y2="196.5" stroke="var(--s5)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="469.7" cy="220.8" r="5" fill="var(--s5)" stroke="var(--surface)" stroke-width="2"><title>Pure disc — MOND standard: -0.0528±0.0182 dex</title></circle>
-<text x="539.3" y="406.0" text-anchor="middle">Gas-rich</text>
-<line x1="524.0" x2="524.0" y1="353.8" y2="262.5" stroke="var(--s1)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="524.0" cy="308.2" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Gas-rich — Published QI (Θ₀ = 8.8×10²⁶): -0.1185±0.0343 dex</title></circle>
-<line x1="534.2" x2="534.2" y1="343.9" y2="252.6" stroke="var(--s3)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="534.2" cy="298.2" r="5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>Gas-rich — Editorial calibrated QI (Θ_A1b): -0.1110±0.0343 dex</title></circle>
-<line x1="544.4" x2="544.4" y1="330.2" y2="237.5" stroke="var(--s4)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="544.4" cy="283.8" r="5" fill="var(--s4)" stroke="var(--surface)" stroke-width="2"><title>Gas-rich — MOND simple: -0.1002±0.0348 dex</title></circle>
-<line x1="554.6" x2="554.6" y1="348.1" y2="261.8" stroke="var(--s5)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="554.6" cy="304.9" r="5" fill="var(--s5)" stroke="var(--surface)" stroke-width="2"><title>Gas-rich — MOND standard: -0.1161±0.0324 dex</title></circle>
-<text x="624.2" y="406.0" text-anchor="middle">A1b full</text>
-<line x1="608.9" x2="608.9" y1="179.6" y2="162.0" stroke="var(--s1)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="608.9" cy="170.8" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>A1b full — Published QI (Θ₀ = 8.8×10²⁶): -0.0153±0.0066 dex</title></circle>
-<line x1="619.1" x2="619.1" y1="183.9" y2="165.7" stroke="var(--s3)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="619.1" cy="174.8" r="5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>A1b full — Editorial calibrated QI (Θ_A1b): -0.0183±0.0068 dex</title></circle>
-<line x1="629.3" x2="629.3" y1="185.7" y2="167.8" stroke="var(--s4)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="629.3" cy="176.7" r="5" fill="var(--s4)" stroke="var(--surface)" stroke-width="2"><title>A1b full — MOND simple: -0.0197±0.0067 dex</title></circle>
-<line x1="639.5" x2="639.5" y1="181.6" y2="164.1" stroke="var(--s5)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="639.5" cy="172.8" r="5" fill="var(--s5)" stroke="var(--surface)" stroke-width="2"><title>A1b full — MOND standard: -0.0168±0.0066 dex</title></circle>
-<text x="709.1" y="406.0" text-anchor="middle">Out→In (pool)</text>
-<line x1="693.8" x2="693.8" y1="213.3" y2="178.9" stroke="var(--s1)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="693.8" cy="196.1" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Out→In (pool) — Published QI (Θ₀ = 8.8×10²⁶): -0.0343±0.0129 dex</title></circle>
-<line x1="704.0" x2="704.0" y1="223.5" y2="190.9" stroke="var(--s3)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="704.0" cy="207.2" r="5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>Out→In (pool) — Editorial calibrated QI (Θ_A1b): -0.0426±0.0122 dex</title></circle>
-<line x1="714.2" x2="714.2" y1="233.2" y2="197.7" stroke="var(--s4)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="714.2" cy="215.4" r="5" fill="var(--s4)" stroke="var(--surface)" stroke-width="2"><title>Out→In (pool) — MOND simple: -0.0488±0.0134 dex</title></circle>
-<line x1="724.4" x2="724.4" y1="216.1" y2="180.2" stroke="var(--s5)" stroke-width="1.4" stroke-opacity="0.75"/>
-<circle cx="724.4" cy="198.1" r="5" fill="var(--s5)" stroke="var(--surface)" stroke-width="2"><title>Out→In (pool) — MOND standard: -0.0358±0.0135 dex</title></circle>
-<line x1="76" x2="100" y1="52" y2="52" stroke="var(--s1)" stroke-width="2"/>
-<text x="106.0" y="56.0" text-anchor="start">Published QI Eq. 8 (Θ₀ = 8.8×10²⁶ m)</text>
-<line x1="76" x2="100" y1="70" y2="70" stroke="var(--s3)" stroke-width="2"/>
-<text x="106.0" y="74.0" text-anchor="start">Editorial calibrated QI (Θ_A1b)</text>
-<line x1="76" x2="100" y1="88" y2="88" stroke="var(--s4)" stroke-width="2"/>
-<text x="106.0" y="92.0" text-anchor="start">MOND simple (a₀ = 1.20×10⁻¹⁰)</text>
-<line x1="76" x2="100" y1="106" y2="106" stroke="var(--s5)" stroke-width="2"/>
-<text x="106.0" y="110.0" text-anchor="start">MOND standard (a₀ = 1.20×10⁻¹⁰)</text>
+<rect width="780" height="440" fill="#fcfcfb" class="f-surface"/>
+<text class="t" x="64" y="24" fill="#0b0b0b">A11: inner-minus-outer offset Δ_⊥(in − out) across splits, subsamples, and A1b fits</text>
+<text x="412.0" y="428" text-anchor="middle" fill="#52514e">test regime (error bars = galaxy-level 1σ SE)</text>
+<text transform="translate(16,217.0) rotate(-90)" text-anchor="middle" fill="#52514e">⟨Δ_⊥⟩_inner − ⟨Δ_⊥⟩_outer  (dex)</text>
+<line class="gr" x1="64" x2="760" y1="350.1" y2="350.1" stroke="#e4e3df"/><text x="58" y="354.1" text-anchor="end" fill="#52514e">-0.15</text>
+<line class="gr" x1="64" x2="760" y1="283.5" y2="283.5" stroke="#e4e3df"/><text x="58" y="287.5" text-anchor="end" fill="#52514e">-0.1</text>
+<line class="gr" x1="64" x2="760" y1="217.0" y2="217.0" stroke="#e4e3df"/><text x="58" y="221.0" text-anchor="end" fill="#52514e">-0.05</text>
+<line class="gr" x1="64" x2="760" y1="150.5" y2="150.5" stroke="#e4e3df"/><text x="58" y="154.5" text-anchor="end" fill="#52514e">0</text>
+<line class="gr" x1="64" x2="760" y1="83.9" y2="83.9" stroke="#e4e3df"/><text x="58" y="87.9" text-anchor="end" fill="#52514e">0.05</text>
+<line class="ax" x1="64" x2="760" y1="390" y2="390" stroke="#52514e"/><line class="ax" x1="64" x2="64" y1="44" y2="390" stroke="#52514e"/>
+<line x1="64" x2="760" y1="150.5" y2="150.5" stroke="#52514e" stroke-opacity="0.45" stroke-dasharray="4 3" class="k-ink2"/>
+<text x="114.9" y="406.0" text-anchor="middle" fill="#52514e">Chae Fig.2</text>
+<line x1="99.6" x2="99.6" y1="252.5" y2="211.6" stroke="#2a78d6" stroke-width="1.4" stroke-opacity="0.75" class="k-s1"/>
+<circle cx="99.6" cy="232.0" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" class="f-s1 k-surface"><title>Chae Fig.2 — Published QI (Θ₀ = 8.8×10²⁶): -0.0613±0.0154 dex</title></circle>
+<line x1="109.8" x2="109.8" y1="247.4" y2="207.0" stroke="#1baf7a" stroke-width="1.4" stroke-opacity="0.75" class="k-s3"/>
+<circle cx="109.8" cy="227.2" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2" class="f-s3 k-surface"><title>Chae Fig.2 — Editorial calibrated QI (Θ_A1b): -0.0577±0.0152 dex</title></circle>
+<line x1="120.0" x2="120.0" y1="240.7" y2="201.4" stroke="#eda100" stroke-width="1.4" stroke-opacity="0.75" class="k-s4"/>
+<circle cx="120.0" cy="221.1" r="5" fill="#eda100" stroke="#fcfcfb" stroke-width="2" class="f-s4 k-surface"><title>Chae Fig.2 — MOND simple: -0.0530±0.0147 dex</title></circle>
+<line x1="130.2" x2="130.2" y1="251.6" y2="211.5" stroke="#e87ba4" stroke-width="1.4" stroke-opacity="0.75" class="k-s5"/>
+<circle cx="130.2" cy="231.5" r="5" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2" class="f-s5 k-surface"><title>Chae Fig.2 — MOND standard: -0.0609±0.0151 dex</title></circle>
+<text x="199.8" y="406.0" text-anchor="middle" fill="#52514e">Paired 92</text>
+<line x1="184.5" x2="184.5" y1="164.6" y2="129.7" stroke="#2a78d6" stroke-width="1.4" stroke-opacity="0.75" class="k-s1"/>
+<circle cx="184.5" cy="147.2" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" class="f-s1 k-surface"><title>Paired 92 — Published QI (Θ₀ = 8.8×10²⁶): +0.0025±0.0131 dex</title></circle>
+<line x1="194.7" x2="194.7" y1="183.8" y2="148.9" stroke="#1baf7a" stroke-width="1.4" stroke-opacity="0.75" class="k-s3"/>
+<circle cx="194.7" cy="166.3" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2" class="f-s3 k-surface"><title>Paired 92 — Editorial calibrated QI (Θ_A1b): -0.0119±0.0131 dex</title></circle>
+<line x1="204.9" x2="204.9" y1="187.0" y2="152.0" stroke="#eda100" stroke-width="1.4" stroke-opacity="0.75" class="k-s4"/>
+<circle cx="204.9" cy="169.5" r="5" fill="#eda100" stroke="#fcfcfb" stroke-width="2" class="f-s4 k-surface"><title>Paired 92 — MOND simple: -0.0143±0.0132 dex</title></circle>
+<line x1="215.1" x2="215.1" y1="181.4" y2="146.4" stroke="#e87ba4" stroke-width="1.4" stroke-opacity="0.75" class="k-s5"/>
+<circle cx="215.1" cy="163.9" r="5" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2" class="f-s5 k-surface"><title>Paired 92 — MOND standard: -0.0101±0.0132 dex</title></circle>
+<text x="284.7" y="406.0" text-anchor="middle" fill="#52514e">Alg. plat.</text>
+<line x1="269.4" x2="269.4" y1="202.2" y2="162.3" stroke="#2a78d6" stroke-width="1.4" stroke-opacity="0.75" class="k-s1"/>
+<circle cx="269.4" cy="182.2" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" class="f-s1 k-surface"><title>Alg. plat. — Published QI (Θ₀ = 8.8×10²⁶): -0.0239±0.0150 dex</title></circle>
+<line x1="279.6" x2="279.6" y1="214.6" y2="180.6" stroke="#1baf7a" stroke-width="1.4" stroke-opacity="0.75" class="k-s3"/>
+<circle cx="279.6" cy="197.6" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2" class="f-s3 k-surface"><title>Alg. plat. — Editorial calibrated QI (Θ_A1b): -0.0354±0.0128 dex</title></circle>
+<line x1="289.8" x2="289.8" y1="216.6" y2="182.2" stroke="#eda100" stroke-width="1.4" stroke-opacity="0.75" class="k-s4"/>
+<circle cx="289.8" cy="199.4" r="5" fill="#eda100" stroke="#fcfcfb" stroke-width="2" class="f-s4 k-surface"><title>Alg. plat. — MOND simple: -0.0367±0.0129 dex</title></circle>
+<line x1="300.0" x2="300.0" y1="212.5" y2="177.1" stroke="#e87ba4" stroke-width="1.4" stroke-opacity="0.75" class="k-s5"/>
+<circle cx="300.0" cy="194.8" r="5" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2" class="f-s5 k-surface"><title>Alg. plat. — MOND standard: -0.0333±0.0133 dex</title></circle>
+<text x="369.6" y="406.0" text-anchor="middle" fill="#52514e">2.5 R_d</text>
+<line x1="354.3" x2="354.3" y1="169.4" y2="134.8" stroke="#2a78d6" stroke-width="1.4" stroke-opacity="0.75" class="k-s1"/>
+<circle cx="354.3" cy="152.1" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" class="f-s1 k-surface"><title>2.5 R_d — Published QI (Θ₀ = 8.8×10²⁶): -0.0012±0.0130 dex</title></circle>
+<line x1="364.5" x2="364.5" y1="198.5" y2="163.7" stroke="#1baf7a" stroke-width="1.4" stroke-opacity="0.75" class="k-s3"/>
+<circle cx="364.5" cy="181.1" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2" class="f-s3 k-surface"><title>2.5 R_d — Editorial calibrated QI (Θ_A1b): -0.0230±0.0131 dex</title></circle>
+<line x1="374.7" x2="374.7" y1="200.5" y2="165.4" stroke="#eda100" stroke-width="1.4" stroke-opacity="0.75" class="k-s4"/>
+<circle cx="374.7" cy="182.9" r="5" fill="#eda100" stroke="#fcfcfb" stroke-width="2" class="f-s4 k-surface"><title>2.5 R_d — MOND simple: -0.0244±0.0132 dex</title></circle>
+<line x1="384.8" x2="384.8" y1="192.9" y2="159.9" stroke="#e87ba4" stroke-width="1.4" stroke-opacity="0.75" class="k-s5"/>
+<circle cx="384.8" cy="176.4" r="5" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2" class="f-s5 k-surface"><title>2.5 R_d — MOND standard: -0.0195±0.0124 dex</title></circle>
+<text x="454.4" y="406.0" text-anchor="middle" fill="#52514e">Pure disc</text>
+<line x1="439.2" x2="439.2" y1="244.6" y2="197.6" stroke="#2a78d6" stroke-width="1.4" stroke-opacity="0.75" class="k-s1"/>
+<circle cx="439.2" cy="221.1" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" class="f-s1 k-surface"><title>Pure disc — Published QI (Θ₀ = 8.8×10²⁶): -0.0531±0.0177 dex</title></circle>
+<line x1="449.3" x2="449.3" y1="245.7" y2="197.9" stroke="#1baf7a" stroke-width="1.4" stroke-opacity="0.75" class="k-s3"/>
+<circle cx="449.3" cy="221.8" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2" class="f-s3 k-surface"><title>Pure disc — Editorial calibrated QI (Θ_A1b): -0.0536±0.0180 dex</title></circle>
+<line x1="459.5" x2="459.5" y1="245.6" y2="198.8" stroke="#eda100" stroke-width="1.4" stroke-opacity="0.75" class="k-s4"/>
+<circle cx="459.5" cy="222.2" r="5" fill="#eda100" stroke="#fcfcfb" stroke-width="2" class="f-s4 k-surface"><title>Pure disc — MOND simple: -0.0539±0.0176 dex</title></circle>
+<line x1="469.7" x2="469.7" y1="245.0" y2="196.5" stroke="#e87ba4" stroke-width="1.4" stroke-opacity="0.75" class="k-s5"/>
+<circle cx="469.7" cy="220.8" r="5" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2" class="f-s5 k-surface"><title>Pure disc — MOND standard: -0.0528±0.0182 dex</title></circle>
+<text x="539.3" y="406.0" text-anchor="middle" fill="#52514e">Gas-rich</text>
+<line x1="524.0" x2="524.0" y1="353.8" y2="262.5" stroke="#2a78d6" stroke-width="1.4" stroke-opacity="0.75" class="k-s1"/>
+<circle cx="524.0" cy="308.2" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" class="f-s1 k-surface"><title>Gas-rich — Published QI (Θ₀ = 8.8×10²⁶): -0.1185±0.0343 dex</title></circle>
+<line x1="534.2" x2="534.2" y1="343.9" y2="252.6" stroke="#1baf7a" stroke-width="1.4" stroke-opacity="0.75" class="k-s3"/>
+<circle cx="534.2" cy="298.2" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2" class="f-s3 k-surface"><title>Gas-rich — Editorial calibrated QI (Θ_A1b): -0.1110±0.0343 dex</title></circle>
+<line x1="544.4" x2="544.4" y1="330.2" y2="237.5" stroke="#eda100" stroke-width="1.4" stroke-opacity="0.75" class="k-s4"/>
+<circle cx="544.4" cy="283.8" r="5" fill="#eda100" stroke="#fcfcfb" stroke-width="2" class="f-s4 k-surface"><title>Gas-rich — MOND simple: -0.1002±0.0348 dex</title></circle>
+<line x1="554.6" x2="554.6" y1="348.1" y2="261.8" stroke="#e87ba4" stroke-width="1.4" stroke-opacity="0.75" class="k-s5"/>
+<circle cx="554.6" cy="304.9" r="5" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2" class="f-s5 k-surface"><title>Gas-rich — MOND standard: -0.1161±0.0324 dex</title></circle>
+<text x="624.2" y="406.0" text-anchor="middle" fill="#52514e">A1b full</text>
+<line x1="608.9" x2="608.9" y1="179.6" y2="162.0" stroke="#2a78d6" stroke-width="1.4" stroke-opacity="0.75" class="k-s1"/>
+<circle cx="608.9" cy="170.8" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" class="f-s1 k-surface"><title>A1b full — Published QI (Θ₀ = 8.8×10²⁶): -0.0153±0.0066 dex</title></circle>
+<line x1="619.1" x2="619.1" y1="183.9" y2="165.7" stroke="#1baf7a" stroke-width="1.4" stroke-opacity="0.75" class="k-s3"/>
+<circle cx="619.1" cy="174.8" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2" class="f-s3 k-surface"><title>A1b full — Editorial calibrated QI (Θ_A1b): -0.0183±0.0068 dex</title></circle>
+<line x1="629.3" x2="629.3" y1="185.7" y2="167.8" stroke="#eda100" stroke-width="1.4" stroke-opacity="0.75" class="k-s4"/>
+<circle cx="629.3" cy="176.7" r="5" fill="#eda100" stroke="#fcfcfb" stroke-width="2" class="f-s4 k-surface"><title>A1b full — MOND simple: -0.0197±0.0067 dex</title></circle>
+<line x1="639.5" x2="639.5" y1="181.6" y2="164.1" stroke="#e87ba4" stroke-width="1.4" stroke-opacity="0.75" class="k-s5"/>
+<circle cx="639.5" cy="172.8" r="5" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2" class="f-s5 k-surface"><title>A1b full — MOND standard: -0.0168±0.0066 dex</title></circle>
+<text x="709.1" y="406.0" text-anchor="middle" fill="#52514e">Out→In (pool)</text>
+<line x1="693.8" x2="693.8" y1="213.3" y2="178.9" stroke="#2a78d6" stroke-width="1.4" stroke-opacity="0.75" class="k-s1"/>
+<circle cx="693.8" cy="196.1" r="5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2" class="f-s1 k-surface"><title>Out→In (pool) — Published QI (Θ₀ = 8.8×10²⁶): -0.0343±0.0129 dex</title></circle>
+<line x1="704.0" x2="704.0" y1="223.5" y2="190.9" stroke="#1baf7a" stroke-width="1.4" stroke-opacity="0.75" class="k-s3"/>
+<circle cx="704.0" cy="207.2" r="5" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2" class="f-s3 k-surface"><title>Out→In (pool) — Editorial calibrated QI (Θ_A1b): -0.0426±0.0122 dex</title></circle>
+<line x1="714.2" x2="714.2" y1="233.2" y2="197.7" stroke="#eda100" stroke-width="1.4" stroke-opacity="0.75" class="k-s4"/>
+<circle cx="714.2" cy="215.4" r="5" fill="#eda100" stroke="#fcfcfb" stroke-width="2" class="f-s4 k-surface"><title>Out→In (pool) — MOND simple: -0.0488±0.0134 dex</title></circle>
+<line x1="724.4" x2="724.4" y1="216.1" y2="180.2" stroke="#e87ba4" stroke-width="1.4" stroke-opacity="0.75" class="k-s5"/>
+<circle cx="724.4" cy="198.1" r="5" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2" class="f-s5 k-surface"><title>Out→In (pool) — MOND standard: -0.0358±0.0135 dex</title></circle>
+<line x1="76" x2="100" y1="52" y2="52" stroke="#2a78d6" stroke-width="2" class="k-s1"/>
+<text x="106.0" y="56.0" text-anchor="start" fill="#52514e">Published QI Eq. 8 (Θ₀ = 8.8×10²⁶ m)</text>
+<line x1="76" x2="100" y1="70" y2="70" stroke="#1baf7a" stroke-width="2" class="k-s3"/>
+<text x="106.0" y="74.0" text-anchor="start" fill="#52514e">Editorial calibrated QI (Θ_A1b)</text>
+<line x1="76" x2="100" y1="88" y2="88" stroke="#eda100" stroke-width="2" class="k-s4"/>
+<text x="106.0" y="92.0" text-anchor="start" fill="#52514e">MOND simple (a₀ = 1.20×10⁻¹⁰)</text>
+<line x1="76" x2="100" y1="106" y2="106" stroke="#e87ba4" stroke-width="2" class="k-s5"/>
+<text x="106.0" y="110.0" text-anchor="start" fill="#52514e">MOND standard (a₀ = 1.20×10⁻¹⁰)</text>
 </svg>

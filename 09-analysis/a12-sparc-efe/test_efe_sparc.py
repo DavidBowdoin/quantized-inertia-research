@@ -139,6 +139,7 @@ class TestEfeSparc(unittest.TestCase):
         svg_files = sorted(out_dir.glob("fig-*.svg"))
         self.assertEqual(len(svg_files), 3)
         for svg_path in svg_files:
+            self.assertNotIn("var(--", svg_path.read_text())
             tree = ET.parse(svg_path)
             root = tree.getroot()
             vb = [float(x) for x in root.attrib["viewBox"].split()]

@@ -11,6 +11,7 @@ equation number); nothing is downloaded. The script
 Run: python3 -I 09-analysis/a3-thrust-ledger/thrust_ledger.py
 """
 import csv
+import html
 import json
 import math
 import sys
@@ -571,15 +572,15 @@ def figure(res, path):
             last = r["kind"]
         pos.append(y)
         y += 1
-    h = 110 + 22 * y + 50
+    h = round(110 + 22 * y + 50)
     p = a1.Plot(1120, h, (-11.2, 0.2), (y - 0.4, 0), "QI thrust comparisons per reported watt (optical, microwave or electrical)",
                 "log₁₀ (force / reported power)   (N/W; not wall-plug efficiency)", "", ml=430, mt=96, mb=50)
     p.axes(list(range(-11, 1)), [])
     xp = math.log10(PHOTON)
-    p.el.append(f'<line x1="{p.X(xp):.1f}" x2="{p.X(xp):.1f}" y1="{p.t}" y2="{p.b}" stroke="var(--ink2)" '
+    p.el.append(f'<line x1="{p.X(xp):.1f}" x2="{p.X(xp):.1f}" y1="{p.t}" y2="{p.b}" stroke="{a1.PALETTE["ink2"]}" '
                 f'stroke-dasharray="4 4"><title>Photon rocket, 1/c = 3.34 nN/W</title></line>')
     p.text(p.X(xp), p.t - 6, "photon rocket, 1/c", anchor="middle")
-    col = {"pred": "var(--s1)", "upper": "var(--s2)", "claim": "var(--s3)"}
+    col = {"pred": a1.PALETTE["s1"], "upper": a1.PALETTE["s2"], "claim": a1.PALETTE["s3"]}
     heads = {"controlled": "Controlled nulls (TU Dresden): conditional predictions vs descriptive bounds",
              "claimed": "Author comparisons with existing thrust claims", "informal": "Unpublished and company claims"}
 
@@ -596,7 +597,7 @@ def figure(res, path):
         if r["kind"] != last:
             p.text(8, yy - 16, heads[r["kind"]], cls="t")
             last = r["kind"]
-        p.text(p.l - 8, yy + 4, r["label"].replace("&", "&amp;"), anchor="end")
+        p.text(p.l - 8, yy + 4, html.escape(r["label"], quote=False), anchor="end")
         for vals, key in ((r["pred"], "pred"), (r["obs"], "upper" if r["kind"] == "controlled" else "claim")):
             vals = [math.log10(v) for v in vals if v > 0]
             if not vals:
