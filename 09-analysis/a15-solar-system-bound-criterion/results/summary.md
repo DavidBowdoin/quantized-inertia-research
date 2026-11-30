@@ -8,7 +8,7 @@
 | C2: Authoritative Additive QI (g_N + a_Q, no gate) | **FAIL** (`2.0e-10`) | **FAIL** (`0.630`) | **FAIL** (`4.25`) | **FAIL** (`10.93/8.25`) | **0/4** | QI-CLAIM (~2e-10) | 0.738 (+9.48σ) | QI-SIGNAL (`55.6`) |
 | C3: 2008 Unbound-Only Exemption (E < 0 -> Newton, editorial step) | **PASS** (`0.0e+00`) | **FAIL** (`0.514`) | **PASS** (`1.00`) | **PASS** (`0.42/0.88`) | **3/4** | QI-CLAIM (~2e-10) | 0.385 (+2.29σ) | QUENCHED (`0.0`) |
 | C4: Editorial Step Gate (Newton for g_N >= a_Q) | **PASS** (`0.0e+00`) | **PASS** (`0.151`) | **FAIL** (`1.80`) | **FAIL** (`2.00/2.51`) | **2/4** | NULL (thermal) | 0.492 (+4.47σ) | QUENCHED (`15.4`) |
-| C5: Editorial Smooth n=2 High-g_N Gate | **PASS** (`1.6e-16`) | **PASS** (`0.146`) | **FAIL** (`1.84`) | **FAIL** (`2.00/2.51`) | **2/4** | NULL (thermal) | 0.500 (+4.64σ) | QUENCHED (`17.4`) |
+| C5: Editorial Smooth n=2 High-g_N Gate | **PASS** (`1.6e-16`) | **PASS** (`0.146`) | **FAIL** (`1.85`) | **FAIL** (`2.00/2.51`) | **2/4** | NULL (thermal) | 0.500 (+4.64σ) | QUENCHED (`17.4`) |
 | C6: Editorial Exponential High-g_N Gate (RAR-form at a_Q) | **PASS** (`0.0e+00`) | **PASS** (`0.162`) | **FAIL** (`2.35`) | **FAIL** (`2.02/2.59`) | **2/4** | NULL (thermal) | 0.569 (+6.04σ) | QI-SIGNAL (`30.2`) |
 | C7: Combined Galactic Cap (a + g_ext, no high-g_N gate) | **FAIL** (`2.0e-10`) | **PASS** (`0.158`) | **FAIL** (`1.61`) | **FAIL** (`1.31/2.32`) | **1/4** | QI-CLAIM (~2e-10) | 0.484 (+4.31σ) | QUENCHED (`13.2`) |
 | C8: Editorial Hybrid (n=2 High-g_N Gate + Galactic EFE Cap) | **PASS** (`1.6e-16`) | **PASS** (`0.146`) | **MARGINAL** (`1.19`) | **FAIL** (`1.37/2.45`) | **2/4 (+1 marg.)** | NULL (thermal) | 0.419 (+2.99σ) | QUENCHED (`1.8`) |

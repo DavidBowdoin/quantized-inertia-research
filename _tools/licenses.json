@@ -1235,5 +1235,29 @@
    "01-papers/2026-park-cassini-mond-constraints/figures/fig-4-rar-vs-q2-posteriors.png"
   ],
   "note": "Stored PDF is arXiv v2 under CC BY-NC-SA 4.0 (APS version of record is CC BY 4.0 behind HTTP 403); kept LOCAL because NC-SA is incompatible with this repository's CC BY 4.0 redistribution licence."
+ },
+ {
+  "folder": "01-papers/2026-chae-3d-wide-binaries",
+  "pdf_license": "CC-BY-4.0",
+  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2601.21728&metadataPrefix=arXiv",
+  "classification": "PUBLIC",
+  "files": [
+   "01-papers/2026-chae-3d-wide-binaries/paper.pdf",
+   "01-papers/2026-chae-3d-wide-binaries/figures/fig-16-gamma-posteriors.png",
+   "01-papers/2026-chae-3d-wide-binaries/figures/fig-18-gamma-vs-gn.png"
+  ],
+  "note": "Stored PDF is arXiv v4; OAI licence CC BY 4.0."
+ },
+ {
+  "folder": "01-papers/2026-saad-3d-wide-binaries",
+  "pdf_license": "CC-BY-4.0",
+  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2603.11015&metadataPrefix=arXiv",
+  "classification": "PUBLIC",
+  "files": [
+   "01-papers/2026-saad-3d-wide-binaries/paper.pdf",
+   "01-papers/2026-saad-3d-wide-binaries/figures/fig-2-3-gamma-posteriors-and-model.png",
+   "01-papers/2026-saad-3d-wide-binaries/figures/fig-9-injection-recovery.png"
+  ],
+  "note": "Stored PDF is OJA/arXiv v2; arXiv OAI and Crossref (10.33232/001c.170182) record CC BY 4.0."
  }
 ]

@@ -38,7 +38,7 @@ text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fil
 <line x1="66" x2="86" y1="84" y2="84" stroke="var(--s7)" stroke-width="2" stroke-dasharray="5 3"/><text class="sub" x="91" y="88">Editorial: QI 1D RMS (Eq. 13 ÷ √3)</text>
 <line x1="66" x2="86" y1="101" y2="101" stroke="var(--s3)" stroke-width="2" stroke-dasharray="7 4"/><text class="sub" x="91" y="105">ML19 MOND+EFE (Eq. 9) / Newton</text>
 <text class="t" x="468" y="24">(b) Gaia DR4 (66-mo, 2 Dec 2026) power forecast</text>
-<text class="sub" x="468" y="40">Recovered γ_E2w when Newton, MOND+EFE, or QI is injected</text>
+<text class="sub" x="468" y="40">Recovered γ_E2w when Newton, MOND+EFE, Eq. 8, or ML19 is injected</text>
 <text x="633.0" y="428" text-anchor="middle">log₁₀(g_N / m s⁻²)</text>
 <text transform="translate(432,220.0) rotate(-90)" text-anchor="middle">recovered γ (DR4 mock)</text>
 <line class="gr" x1="505.5" x2="505.5" y1="52" y2="388"/><text x="505.5" y="405" text-anchor="middle">-7.5</text>
@@ -51,28 +51,36 @@ text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fil
 <line class="gr" x1="468" x2="798" y1="179.4" y2="179.4"/><text x="462" y="183.4" text-anchor="end">2.5</text>
 <line class="gr" x1="468" x2="798" y1="121.5" y2="121.5"/><text x="462" y="125.5" text-anchor="end">3.0</text>
 <line class="gr" x1="468" x2="798" y1="63.6" y2="63.6"/><text x="462" y="67.6" text-anchor="end">3.5</text>
-<path class="ln" d="M514.4,350.0 L570.0,335.8 L623.1,288.1 L666.1,215.5 L708.2,52.0 L745.9,52.0" stroke="var(--s2)"/>
-<line x1="514.4" x2="514.4" y1="351.6" y2="348.6" stroke="var(--s2)" stroke-width="2.2"/><circle cx="514.4" cy="350.0" r="3.8" fill="var(--s2)"/>
-<line x1="570.0" x2="570.0" y1="336.9" y2="334.1" stroke="var(--s2)" stroke-width="2.2"/><circle cx="570.0" cy="335.8" r="3.8" fill="var(--s2)"/>
-<line x1="623.1" x2="623.1" y1="291.3" y2="285.9" stroke="var(--s2)" stroke-width="2.2"/><circle cx="623.1" cy="288.1" r="3.8" fill="var(--s2)"/>
-<line x1="666.1" x2="666.1" y1="218.1" y2="211.0" stroke="var(--s2)" stroke-width="2.2"/><circle cx="666.1" cy="215.5" r="3.8" fill="var(--s2)"/>
-<line x1="708.2" x2="708.2" y1="52.0" y2="52.0" stroke="var(--s2)" stroke-width="2.2"/><circle cx="708.2" cy="52.0" r="3.8" fill="var(--s2)"/>
-<line x1="745.9" x2="745.9" y1="52.0" y2="52.0" stroke="var(--s2)" stroke-width="2.2"/><circle cx="745.9" cy="52.0" r="3.8" fill="var(--s2)"/>
-<path class="ln" d="M514.4,352.6 L570.0,348.9 L623.1,332.8 L666.1,320.0 L708.2,313.3 L745.9,316.6" stroke="var(--s3)"/>
-<line x1="514.4" x2="514.4" y1="353.9" y2="351.2" stroke="var(--s3)" stroke-width="2.2"/><circle cx="514.4" cy="352.6" r="3.8" fill="var(--s3)"/>
-<line x1="570.0" x2="570.0" y1="350.1" y2="347.2" stroke="var(--s3)" stroke-width="2.2"/><circle cx="570.0" cy="348.9" r="3.8" fill="var(--s3)"/>
-<line x1="623.1" x2="623.1" y1="334.8" y2="330.8" stroke="var(--s3)" stroke-width="2.2"/><circle cx="623.1" cy="332.8" r="3.8" fill="var(--s3)"/>
-<line x1="666.1" x2="666.1" y1="323.2" y2="317.1" stroke="var(--s3)" stroke-width="2.2"/><circle cx="666.1" cy="320.0" r="3.8" fill="var(--s3)"/>
-<line x1="708.2" x2="708.2" y1="316.5" y2="306.3" stroke="var(--s3)" stroke-width="2.2"/><circle cx="708.2" cy="313.3" r="3.8" fill="var(--s3)"/>
-<line x1="745.9" x2="745.9" y1="324.5" y2="302.7" stroke="var(--s3)" stroke-width="2.2"/><circle cx="745.9" cy="316.6" r="3.8" fill="var(--s3)"/>
-<path class="ln" d="M514.4,354.9 L570.0,355.2 L623.1,355.8 L666.1,357.9 L708.2,357.6 L745.9,349.7" stroke="var(--ink2)"/>
-<line x1="514.4" x2="514.4" y1="356.3" y2="354.2" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="514.4" cy="354.9" r="3.8" fill="var(--ink2)"/>
-<line x1="570.0" x2="570.0" y1="356.4" y2="353.8" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="570.0" cy="355.2" r="3.8" fill="var(--ink2)"/>
-<line x1="623.1" x2="623.1" y1="357.5" y2="354.0" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="623.1" cy="355.8" r="3.8" fill="var(--ink2)"/>
-<line x1="666.1" x2="666.1" y1="360.2" y2="354.5" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="666.1" cy="357.9" r="3.8" fill="var(--ink2)"/>
-<line x1="708.2" x2="708.2" y1="359.9" y2="353.5" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="708.2" cy="357.6" r="3.8" fill="var(--ink2)"/>
-<line x1="745.9" x2="745.9" y1="354.5" y2="342.5" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="745.9" cy="349.7" r="3.8" fill="var(--ink2)"/>
-<circle cx="484" cy="67" r="3.8" fill="var(--s2)"/><text class="sub" x="494" y="71">Injected QI (ML19)</text>
-<circle cx="484" cy="84" r="3.8" fill="var(--s3)"/><text class="sub" x="494" y="88">Injected MOND+EFE</text>
-<circle cx="484" cy="101" r="3.8" fill="var(--ink2)"/><text class="sub" x="494" y="105">Injected Newton</text>
+<path class="ln" d="M514.4,347.9 L570.0,336.5 L623.2,290.5 L666.2,200.8 L708.2,68.3 L746.1,52.0" stroke="var(--s2)"/>
+<line x1="514.4" x2="514.4" y1="349.1" y2="346.7" stroke="var(--s2)" stroke-width="2.2"/><circle cx="514.4" cy="347.9" r="3.8" fill="var(--s2)"/>
+<line x1="570.0" x2="570.0" y1="337.5" y2="335.2" stroke="var(--s2)" stroke-width="2.2"/><circle cx="570.0" cy="336.5" r="3.8" fill="var(--s2)"/>
+<line x1="623.2" x2="623.2" y1="294.2" y2="287.7" stroke="var(--s2)" stroke-width="2.2"/><circle cx="623.2" cy="290.5" r="3.8" fill="var(--s2)"/>
+<line x1="666.2" x2="666.2" y1="204.7" y2="194.3" stroke="var(--s2)" stroke-width="2.2"/><circle cx="666.2" cy="200.8" r="3.8" fill="var(--s2)"/>
+<line x1="708.2" x2="708.2" y1="88.5" y2="52.0" stroke="var(--s2)" stroke-width="2.2"/><circle cx="708.2" cy="68.3" r="3.8" fill="var(--s2)"/>
+<line x1="746.1" x2="746.1" y1="52.0" y2="52.0" stroke="var(--s2)" stroke-width="2.2"/><circle cx="746.1" cy="52.0" r="3.8" fill="var(--s2)"/>
+<path class="ln" d="M514.4,352.5 L570.0,345.8 L623.2,328.0 L666.2,285.9 L708.2,170.7 L746.1,52.0" stroke="var(--s5)"/>
+<line x1="514.4" x2="514.4" y1="353.5" y2="351.5" stroke="var(--s5)" stroke-width="2.2"/><circle cx="514.4" cy="352.5" r="3.8" fill="var(--s5)"/>
+<line x1="570.0" x2="570.0" y1="347.0" y2="344.6" stroke="var(--s5)" stroke-width="2.2"/><circle cx="570.0" cy="345.8" r="3.8" fill="var(--s5)"/>
+<line x1="623.2" x2="623.2" y1="330.0" y2="326.1" stroke="var(--s5)" stroke-width="2.2"/><circle cx="623.2" cy="328.0" r="3.8" fill="var(--s5)"/>
+<line x1="666.2" x2="666.2" y1="291.2" y2="282.0" stroke="var(--s5)" stroke-width="2.2"/><circle cx="666.2" cy="285.9" r="3.8" fill="var(--s5)"/>
+<line x1="708.2" x2="708.2" y1="181.4" y2="157.3" stroke="var(--s5)" stroke-width="2.2"/><circle cx="708.2" cy="170.7" r="3.8" fill="var(--s5)"/>
+<line x1="746.1" x2="746.1" y1="52.0" y2="52.0" stroke="var(--s5)" stroke-width="2.2"/><circle cx="746.1" cy="52.0" r="3.8" fill="var(--s5)"/>
+<path class="ln" d="M514.4,350.3 L570.0,345.9 L623.2,333.1 L666.2,309.3 L708.2,306.8 L746.1,305.7" stroke="var(--s3)"/>
+<line x1="514.4" x2="514.4" y1="351.6" y2="349.4" stroke="var(--s3)" stroke-width="2.2"/><circle cx="514.4" cy="350.3" r="3.8" fill="var(--s3)"/>
+<line x1="570.0" x2="570.0" y1="347.3" y2="344.8" stroke="var(--s3)" stroke-width="2.2"/><circle cx="570.0" cy="345.9" r="3.8" fill="var(--s3)"/>
+<line x1="623.2" x2="623.2" y1="335.8" y2="331.1" stroke="var(--s3)" stroke-width="2.2"/><circle cx="623.2" cy="333.1" r="3.8" fill="var(--s3)"/>
+<line x1="666.2" x2="666.2" y1="314.0" y2="306.1" stroke="var(--s3)" stroke-width="2.2"/><circle cx="666.2" cy="309.3" r="3.8" fill="var(--s3)"/>
+<line x1="708.2" x2="708.2" y1="308.9" y2="299.0" stroke="var(--s3)" stroke-width="2.2"/><circle cx="708.2" cy="306.8" r="3.8" fill="var(--s3)"/>
+<line x1="746.1" x2="746.1" y1="320.2" y2="295.9" stroke="var(--s3)" stroke-width="2.2"/><circle cx="746.1" cy="305.7" r="3.8" fill="var(--s3)"/>
+<path class="ln" d="M514.4,353.2 L570.0,351.5 L623.2,350.3 L666.2,355.2 L708.2,357.2 L746.1,348.6" stroke="var(--ink2)"/>
+<line x1="514.4" x2="514.4" y1="354.3" y2="351.9" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="514.4" cy="353.2" r="3.8" fill="var(--ink2)"/>
+<line x1="570.0" x2="570.0" y1="352.7" y2="350.7" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="570.0" cy="351.5" r="3.8" fill="var(--ink2)"/>
+<line x1="623.2" x2="623.2" y1="352.2" y2="349.0" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="623.2" cy="350.3" r="3.8" fill="var(--ink2)"/>
+<line x1="666.2" x2="666.2" y1="357.9" y2="352.7" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="666.2" cy="355.2" r="3.8" fill="var(--ink2)"/>
+<line x1="708.2" x2="708.2" y1="361.5" y2="352.4" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="708.2" cy="357.2" r="3.8" fill="var(--ink2)"/>
+<line x1="746.1" x2="746.1" y1="355.0" y2="340.5" stroke="var(--ink2)" stroke-width="2.2"/><circle cx="746.1" cy="348.6" r="3.8" fill="var(--ink2)"/>
+<circle cx="484" cy="66" r="3.6" fill="var(--s2)"/><text class="sub" x="494" y="70">Injected QI auth. (ML19)</text>
+<circle cx="484" cy="82" r="3.6" fill="var(--s5)"/><text class="sub" x="494" y="86">Injected QI edit. (Eq. 8 mutual)</text>
+<circle cx="484" cy="98" r="3.6" fill="var(--s3)"/><text class="sub" x="494" y="102">Injected MOND+EFE</text>
+<circle cx="484" cy="114" r="3.6" fill="var(--ink2)"/><text class="sub" x="494" y="118">Injected Newton</text>
 </svg>

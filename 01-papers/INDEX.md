@@ -112,14 +112,16 @@ _16 sources._
 | 2025 | [Dark matter fraction in disk-like galaxies over the past 10 Gyr](2025-sharma-dark-matter-fraction/README.md) | Sharma et al. | Astronomy & Astrophysics 699, A164 | neutral | ✅ | [DOI](https://doi.org/10.1051/0004-6361/202347922) [arXiv](https://arxiv.org/abs/2309.04541) |
 | 2026 | [Is the acceleration scale of the radial acceleration relation tracking the cosmic expansion rate?](2026-alcock-rar-scale-hubble/README.md) | Alcock | Monthly Notices of the Royal Astronomical Society 551(4), stag1485 (Letter) | neutral | ✅ | [DOI](https://doi.org/10.1093/mnras/stag1485) [arXiv](https://arxiv.org/abs/2609.38796) |
 | 2026 | [Estimator forensics for the wide-binary gravity test: the eccentricity-triple coupling manufactures a pseudo-signal, and a pre-registered protocol for Gaia DR4](2026-boufourou-estimator-forensics/README.md) | Boufourou | arXiv preprint (not peer-reviewed) | neutral | ✅ | [arXiv](https://arxiv.org/abs/2608.24556) |
+| 2026 | [Detection of Gravitational Anomaly at Low Acceleration from a Highest-quality Sample of 36 Wide Binaries with Accurate 3D Velocities](2026-chae-3d-wide-binaries/README.md) | Chae et al. | arXiv preprint (AASTeX7 draft, v4) | neutral | ✅ | [arXiv](https://arxiv.org/abs/2601.21728) |
 | 2026 | [Revisiting Data Quality Control and Multiple-star Modeling in Wide Binary Gravity Tests: Confirmation of MOND-type Gravitational Anomaly at Low Acceleration](2026-chae-wide-binary-anomaly/README.md) | Chae & Yoon | arXiv preprint (submitted to the AAS journals) | neutral | ✅ | [arXiv](https://arxiv.org/abs/2607.14450) |
 | 2026 | [MUSE-DARK III: The evolution of the radial acceleration relation at intermediate redshifts](2026-ciocan-muse-dark-rar/README.md) | Ciocan et al. | Astronomy & Astrophysics 709, L16 | neutral | ✅ | [DOI](https://doi.org/10.1051/0004-6361/202659230) [arXiv](https://arxiv.org/abs/2604.22613) |
 | 2026 | [A Quality Framework for Testing Gravity with Wide Binaries: No Evidence for MOND](2026-cookson-wide-binary-quality/README.md) | Cookson et al. | Monthly Notices of the Royal Astronomical Society 547(2), stag342 | neutral | ✅ | [DOI](https://doi.org/10.1093/mnras/stag342) [arXiv](https://arxiv.org/abs/2602.24035) |
 | 2026 | [The redshift evolution of a0 in MUSE-DARK is degenerate with the choice of stellar mass](2026-karpov-musedark-a0z-audit/README.md) | Karpov | Zenodo (preprint, v1) | neutral | ✅ | [DOI](https://doi.org/10.5281/zenodo.22278304) |
 | 2026 | [Improved constraints on modified Newtonian gravity from Cassini radio tracking data](2026-park-cassini-mond-constraints/README.md) | Park et al. | Physical Review D 114(2), 024066 | neutral | ✅ | [DOI](https://doi.org/10.1103/r7n8-kw38) [arXiv](https://arxiv.org/abs/2602.17884) |
+| 2026 | [No Gravitational Anomaly in Wide Binaries from Forward Modeling of 3D Orbits](2026-saad-3d-wide-binaries/README.md) | Saad & Ting | The Open Journal of Astrophysics 9 (September 2026) | neutral | ✅ | [DOI](https://doi.org/10.33232/001c.170182) [arXiv](https://arxiv.org/abs/2603.11015) |
 | 2026 | [Reproducibility package for “No strong redshift evolution of the radial acceleration scale out to z ≈ 2.5”](2026-sentina-a0z-rc100/README.md) | Sentina | Zenodo (reproducibility package v6.2; manuscript prepared for A&A) | neutral | ✅ | [DOI](https://doi.org/10.5281/zenodo.23442383) |
 
-_43 sources._
+_45 sources._
 
-_Total: 95 sources._
+_Total: 97 sources._
 <!-- END AUTO-INDEX -->
