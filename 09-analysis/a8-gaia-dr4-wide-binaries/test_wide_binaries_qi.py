@@ -329,6 +329,30 @@ class TestWideBinariesQI(unittest.TestCase):
         self.assertGreater(frac[2.0][0], 0.95)                      # QI-safe: super-Keplerian binaries kept
         self.assertLess(frac[2.0][1], frac[2.0][0] - 0.1)          # El-Badry 7-D: Newtonian ceiling bites
 
+    def test_dr4_pairs_reuses_sky_kdtree(self) -> None:
+        """compute_r_chance builds the 3D sky cKDTree once and reuses it across density and shifted searches."""
+        from unittest.mock import patch
+        import dr4_pairs as dp
+        S = self._synthetic_stars(13, 15000, 40, (0.3, 3.0), lambda s: 0.7 * 29.78 * np.sqrt(1.2 / (s * 1000.0)))
+        sky_builds = 0
+        real_ckdtree = dp.cKDTree
+
+        def counting_tree(data, *args, **kwargs):
+            nonlocal sky_builds
+            if np.asarray(data).ndim == 2 and np.asarray(data).shape[1] == 3:
+                sky_builds += 1
+            return real_ckdtree(data, *args, **kwargs)
+
+        with patch.object(dp, "cKDTree", side_effect=counting_tree):
+            res = dp.compute_r_chance(S, n_real=5, seed=7)
+        self.assertEqual(sky_builds, 1)
+        # Standalone calls without prebuilt u/tree match
+        np.testing.assert_array_equal(dp.local_density_per_deg2(S), dp.local_density_per_deg2(S, u=dp.unit_vectors(S["ra"], S["dec"]), tree=real_ckdtree(dp.unit_vectors(S["ra"], S["dec"]))))
+        ci, cj, cth = dp.candidate_pairs(S, S["ra"], S["dec"], shifted=False)
+        np.testing.assert_array_equal(ci, res["i"])
+        np.testing.assert_array_equal(cj, res["j"])
+        np.testing.assert_allclose(cth, res["theta_as"], rtol=0.0, atol=0.0)
+
     def test_elbadry_ceiling_matches_eqs_3_5_7(self) -> None:
         """Template ceiling = El-Badry+21 Eq. 7 orbit term + 2 sigma, with Eq. 5's error projected on the observed dv."""
         s = np.array([4.0, 4.0, 25.0])

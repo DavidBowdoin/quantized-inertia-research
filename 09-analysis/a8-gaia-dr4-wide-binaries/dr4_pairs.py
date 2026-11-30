@@ -140,6 +140,8 @@ def candidate_pairs(
     search_ra: np.ndarray,
     search_dec: np.ndarray,
     shifted: bool,
+    u_true: np.ndarray | None = None,
+    tree: cKDTree | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Return (i, j, theta_arcsec) for pairs passing A8's pair cuts.
 
@@ -147,9 +149,11 @@ def candidate_pairs(
     i < j is kept (each pair once); for a shifted control every ordered (i, j), i != j, is kept.
     """
     plx = S["parallax"]
-    u_true = unit_vectors(S["ra"], S["dec"])
-    u_search = unit_vectors(search_ra, search_dec)
-    tree = cKDTree(u_true)
+    if u_true is None:
+        u_true = unit_vectors(S["ra"], S["dec"])
+    u_search = u_true if (not shifted and search_ra is S["ra"] and search_dec is S["dec"]) else unit_vectors(search_ra, search_dec)
+    if tree is None:
+        tree = cKDTree(u_true)
     # 50 kau subtends 50 * parallax[mas] arcsec at star i's distance. Search 20% wider (the partner's parallax is
     # not known yet; with parallax_over_error > 100 consistent pairs differ by ~2%), then cut s < 50 kau using the
     # mean parallax (the former query cut on star 1's parallax and reported s_kau with the mean; negligible here).
@@ -172,10 +176,17 @@ def candidate_pairs(
     return ii[ok], jj[ok], theta_as[ok]
 
 
-def local_density_per_deg2(S: dict[str, np.ndarray], radius_deg: float = 1.0) -> np.ndarray:
+def local_density_per_deg2(
+    S: dict[str, np.ndarray],
+    radius_deg: float = 1.0,
+    u: np.ndarray | None = None,
+    tree: cKDTree | None = None,
+) -> np.ndarray:
     """Sources of the downloaded sample within radius_deg of each star, per deg^2 (editorial Sigma proxy)."""
-    u = unit_vectors(S["ra"], S["dec"])
-    tree = cKDTree(u)
+    if u is None:
+        u = unit_vectors(S["ra"], S["dec"])
+    if tree is None:
+        tree = cKDTree(u)
     counts = tree.query_ball_point(u, r=chord(math.radians(radius_deg)), return_length=True)
     # Fraction of the cap inside the |b| > 15 deg footprint (flat-sky circular-segment approximation)
     h = np.clip((np.abs(S["b"]) - 15.0) / radius_deg, -1.0, 1.0)
@@ -261,15 +272,17 @@ def compute_r_chance(
     if n_real < 1:
         raise ValueError("need at least one shifted realisation")
     rng = np.random.default_rng(seed)
-    sigma = local_density_per_deg2(S)
-    ci, cj, cth = candidate_pairs(S, S["ra"], S["dec"], shifted=False)
+    u_true = unit_vectors(S["ra"], S["dec"])
+    sky_tree = cKDTree(u_true)
+    sigma = local_density_per_deg2(S, u=u_true, tree=sky_tree)
+    ci, cj, cth = candidate_pairs(S, S["ra"], S["dec"], shifted=False, u_true=u_true, tree=sky_tree)
     real_keys = set(zip(np.minimum(ci, cj).tolist(), np.maximum(ci, cj).tolist()))
 
     sh_i, sh_j, sh_th = [], [], []
     for _ in range(n_real):
         ra_s = (S["ra"] + 0.5 / np.cos(np.deg2rad(S["dec"]))) % 360.0
         dec_s = np.clip(S["dec"] + rng.uniform(-0.5, 0.5, len(S["dec"])), -89.999, 89.999)
-        si, sj, sth = candidate_pairs(S, ra_s, dec_s, shifted=True)
+        si, sj, sth = candidate_pairs(S, ra_s, dec_s, shifted=True, u_true=u_true, tree=sky_tree)
         if len(si):
             lo, hi = np.minimum(si, sj), np.maximum(si, sj)
             fresh = np.fromiter(((a, b) not in real_keys for a, b in zip(lo.tolist(), hi.tolist())), dtype=bool, count=len(si))
