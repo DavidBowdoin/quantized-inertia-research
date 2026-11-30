@@ -58,9 +58,8 @@ $$ v = \sqrt{\frac{GM}{r} + \frac{2c^2 r}{\Theta}} $$
 
 ## Criticisms & responses
 - **Nature of JuMBOs disputed:**
-  - Luhman (2024, AJ 168, 230) re-analysed the JWST photometry. He concluded that many JuMBO candidates are probably reddened background sources, and that the photometry suggests at most one promising substellar binary, whose components do not approach Jupiter mass. The summary is via [Wikipedia: Jupiter-mass binary object](https://en.wikipedia.org/wiki/Jupiter-mass_binary_object).
-  - A 2025 JWST/NIRSpec study of Orion brown-dwarf candidates ([arXiv:2507.03679](https://arxiv.org/abs/2507.03679)) reported that seven NIRSpec targets previously identified as JuMBOs are background sources rather than brown dwarfs.
-  - > [!UNVERIFIED] Details of these two studies were taken from search summaries, not checked against their full texts.
+  - Luhman (2024, *AJ* 168, 230, doi:10.3847/1538-3881/ad812a, [arXiv:2410.10406](https://arxiv.org/abs/2410.10406)) re-analysed the JWST/NIRCam photometry of the Orion Nebula Cluster and concluded that most JuMBO components do not have the colours expected for brown dwarfs at Orion's distance, indicating they are likely reddened background sources rather than planetary-mass cluster binaries.
+  - Luhman (2025, *MNRAS Letters*, [arXiv:2507.03679](https://arxiv.org/abs/2507.03679), *JWST Spectra of Brown Dwarf Candidates in the Orion Nebula Cluster*) analysed archival JWST/NIRSpec spectra of ~200 ONC targets and found that all seven targets previously identified as JuMBOs are background sources rather than brown dwarfs or planetary-mass cluster members.
 - **Formation:** Portegies Zwart & Hochart (2025, Nat. Astron.), which the paper cites as its ref. 6, argue that wide JuMBOs cannot form by standard routes. The paper uses this as motivation.
 - **Method (factual):**
   - The "levelling off" is in Newtonian accelerations computed from *projected* separations and photometric masses, with 50% assumed errors. No velocities are measured.

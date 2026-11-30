@@ -59,7 +59,7 @@ None (the paper contains no figures).
 - McCulloch's later paper [2020-mcculloch-information-theory](../2020-mcculloch-information-theory/README.md) says of this approach that "there is no good justification for using the width instead of the area".
 - Factual notes: the choice of half-circumference for Δx is adopted from Giné (2018) rather than derived. The labels Δx₁ and Δx₂ are swapped partway through Section 2 of the text. As printed, the MoND series in Eq. 15 has a sign error in the a₀²/a² term. These points do not change the first-order result.
 - The general critique of QI's uncertainty-principle reasoning and its claimed MoND equivalence is in [Renda 2019](../../03-criticism/2019-renda-sceptical/README.md).
-- Venue: Hikari Ltd journals have been listed on Beall's list of potential predatory publishers. > [!UNVERIFIED] The current status of this specific journal was not checked.
+- Venue: Hikari Ltd journals have been listed on Beall's list of potential predatory publishers. *Advanced Studies in Theoretical Physics* was discontinued from Scopus in 2016 (coverage ended at Vol. 10, issues 5–8) and is not indexed in DOAJ.
 
 ## Related
 - Evidence: [derivation](../../02-evidence/derivation.md), [galaxy-rotation](../../02-evidence/galaxy-rotation.md)

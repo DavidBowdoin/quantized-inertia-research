@@ -80,8 +80,7 @@ Terms used across this repository, in alphabetical order. Formulas are in [equat
 
 **Tajmar effect.** Anomalous gyroscope accelerations reported near spinning, cryogenically cooled rings (Tajmar et al., around 2006–2008). QI modelled it in 2010–11. It has not been established.
 
-> [!UNVERIFIED]
-> Whether later work by Tajmar's own group or others failed to reproduce the Tajmar effect is not documented in the sources collected so far.
+An independent replication attempt in a lead superconductor reported a null result (Graham et al. 2008, *Physica C* 468, 383–387, doi:10.1016/j.physc.2007.11.011), and Tajmar's own later evaluation with improved thermal and vibration isolation concluded that the earlier signals were experimental artefacts and fell below the noise level (Tajmar 2011, *Superconductor Science and Technology* 24, 125011).
 
 **Unruh effect / Unruh radiation.** The prediction of quantum field theory (Fulling 1973, Davies 1975, Unruh 1976) that a uniformly accelerating observer sees the vacuum as a thermal bath at T = ħa/(2πck_B). Direct observation is not established in mainstream physics (and McCulloch's 2013 paper conceded this; in his 2026 videos he cites Bell, Smolyaninov and Lynch et al. 2021 while noting the last is "still debated"). Its possible anisotropy is studied independently by Kholupenko et al. ([Part I](../01-papers/2019-kholupenko-unruh-anisotropy-1/README.md)).
 

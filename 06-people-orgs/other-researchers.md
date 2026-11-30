@@ -26,8 +26,7 @@ Astrophysicist at Sejong University (Seoul), per his papers. His 2023 *ApJ* pape
 ### Keith A. Pickering — third-party extension
 Author of *The Universe as a Resonant Cavity: a Small Step Towards Unification of MoND and MiHsC* (*Advances in Astrophysics* 2(1), 2017), which models the cosmos as a resonant cavity with $\Theta = 4.3 \times 10^{26}\text{ m}$, linking MiHsC to MOND phenomenology. Not co-authored with McCulloch (third-party extension; does not define canonical QI), though cited by McCulloch (2017). Folder: [../01-papers/2017-pickering-resonant-cavity](../01-papers/2017-pickering-resonant-cavity/README.md). Stance: **supportive extension**.
 
-> [!UNVERIFIED]
-> Pickering's affiliation/background was not verified.
+Pickering lists no institutional affiliation on the paper (giving a residential address in Watertown, Minnesota) and works as an independent researcher.
 
 ### Travis S. Taylor — third-party laser-resonator proposal
 Author of *Propulsive Forces using High-Q Asymmetric High Energy Laser Resonators* (*JBIS* 70, 238, 2017), a third-party engineering proposal (not by McCulloch) applying QI to predict very large forces from asymmetric Fabry–Pérot laser resonators. Vice/Motherboard (2018) describes him as a US Army physicist and reports that the DARPA-funded German experiment was based on his design. TU Dresden's tests of such set-ups found no thrust at the nN level ([Neunzig et al. 2022](../03-criticism/2022-neunzig-laser-resonators/README.md)). Folder: [../01-papers/2017-taylor-laser-resonators](../01-papers/2017-taylor-laser-resonators/README.md). Stance: **supportive prediction, later tested negative**.
@@ -35,14 +34,12 @@ Author of *Propulsive Forces using High-Q Asymmetric High Energy Laser Resonator
 ### Espen Gaarder Haug — third-party Planck-mass reinterpretations
 Researcher who writes extensively on Planck-scale physics. Not a McCulloch co-author (third-party extensions; do not define canonical QI). He reinterpreted McCulloch's uncertainty-principle derivation of Newtonian gravity in terms of Planck masses (viXra:1803.0045, 2018; [source](../01-papers/2018-haug-mcculloch-derivation/README.md)) and asked whether standard physics yields a minimum acceleration $g_{\min} \approx 5.18 \times 10^{-11}\text{ m s}^{-2}$ (*J. High Energy Phys. Grav. Cosmol.* 7(2), 2021; [source](../01-papers/2021-haug-minimum-acceleration/README.md)). Both venues are low-impact (viXra; an SCIRP journal). Stance: **sympathetic**.
 
-> [!UNVERIFIED]
-> Haug's institutional affiliation (often given as the Norwegian University of Life Sciences) was not confirmed from a primary source in this session.
+Haug is a professor at the School of Economics and Business, Norwegian University of Life Sciences (NMBU), with a PhD from NTNU and a background in quantitative finance alongside his independent physics publications.
 
 ### Giuseppe Gaetano Luciano — third-party extended uncertainty principles
 Theoretical physicist and frequent co-author of Jaume Giné (not a McCulloch co-author; third-party extensions that do not define canonical QI). Together they derived QI-like modified inertia from extended uncertainty principles tied to a minimum cosmic acceleration and fixed the MOND transition constant (*EPJC* 80, 1039, 2020; [source](../01-papers/2020-gine-luciano-eup-modified-inertia/README.md)) and proposed two models of inertia from quantum fluctuations / asymmetric Casimir-like damping (*Results in Physics*, 2021; [source](../01-papers/2021-gine-luciano-inertia-fluctuations/README.md)). Stance: **supportive theoretical development**.
 
-> [!UNVERIFIED]
-> Luciano's current affiliation was not verified.
+Luciano is a postdoctoral / senior postdoctoral fellow at the Universitat de Lleida (Escola Politècnica Superior, Department of Chemistry, Physics and Environmental and Soil Sciences; active 2024–2026), having previously held a research fellowship at the University of Salerno / INFN Gruppo Collegato di Salerno (2019–2022).
 
 ### E. E. Kholupenko — anisotropy of Unruh radiation
 Astrophysicist at the Ioffe Institute (St Petersburg), per his earlier papers. His three-part series *On the possible anisotropy of the Unruh radiation* (*Gravitation and Cosmology*, 2019, 2022, 2025) shows that with finite integration volume, finite information-propagation speed, a definite start of acceleration, or a screened directional detector, Unruh radiation can be anisotropic and non-thermal, with brightness temperatures exceeding $T_U$. QI relies on such anisotropy, and Part I cites McCulloch, but the papers are not tests of QI. Folders: [part 1](../01-papers/2019-kholupenko-unruh-anisotropy-1/README.md), [part 2](../01-papers/2022-kholupenko-unruh-anisotropy-2/README.md), [part 3](../01-papers/2025-kholupenko-unruh-anisotropy-3/README.md). Stance: **relevant/neutral**.

@@ -21,8 +21,10 @@ Private US company developing the **"IVO Quantum Drive"**, a propellantless, pur
 
 For scale: 50 mN/W is about **15 million times** (~$10^7$) the photon-rocket limit of $1/c \approx 3.3$ nN/W (= 3.3 µN/kW) (see [conservation-of-momentum.md](../05-context/conservation-of-momentum.md)), and orders of magnitude above the nN-level null limits from TU Dresden's tests of QI-motivated devices ([Neunzig et al. 2022](../03-criticism/2022-neunzig-laser-resonators/README.md)).
 
+Patent filing: Richard Marion Mansell filed US Patent Application **US20230208321A1** / international **WO2023122673A1** (*"Thrust Production via Quantized Inertia"*, priority 23 Dec 2021, published 29 Jun 2023), describing a multilayer capacitive stack with conductive dampeners.
+
 > [!UNVERIFIED]
-> IVO's bench-thrust figures, the "1,000-hour stress test" and "100 hours of vacuum chamber testing" are company statements reported in the press. No independent, peer-reviewed measurement of IVO hardware was found. Patent numbers were not located.
+> IVO's bench-thrust figures, the "1,000-hour stress test" and "100 hours of vacuum chamber testing" are company statements reported in the press. No independent, peer-reviewed measurement of IVO hardware was found.
 
 ## In-orbit tests
 

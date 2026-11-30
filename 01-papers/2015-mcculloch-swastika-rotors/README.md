@@ -67,7 +67,7 @@ $$ a = \frac{KDh\rho C^2}{m} $$
 - Editorial note: extracting net work from Brownian motion (thermal equilibrium) with a passive rotor would contradict the second law of thermodynamics; this is the point of Feynman's well-known ratchet-and-pawl analysis. Extracting usable energy from the quantum vacuum ground state raises the same kind of objection. The paper does not discuss either issue. Ocean waves and sound are not in equilibrium, so the wave-energy proposal itself is not affected by this objection.
 - Editorial note: the paper calls the shape "a swastika, or Greek letter Chi"; the figure shows a four-armed hooked cross (a gammadion), not the letter χ.
 - Editorial note: the sheltering argument is qualitative. It assumes the sheltered corners suppress the incident waves, but gives no wave-mechanical calculation (diffraction, reflection from the arm faces, or which wavelengths "fit") to show that a net torque survives.
-  > [!UNVERIFIED] The paper's reading of Chakrabarty et al. (2013), that boomerang colloids move "towards their concave sides", has not been checked against that paper.
+- Editorial note on Chakrabarty et al. (2013, *PRL* 111, 160603, *Brownian Motion of Boomerang Colloidal Particles*): that study reports a crossover from short-time faster diffusion to long-time slower diffusion driven by translation–rotation coupling around the particle's centre of hydrodynamic stress along its angle bisector, not net sustained drift "towards their concave sides" from wave sheltering.
 - Venue: Progress in Physics is a low-impact, rapid-turnaround journal (this paper was accepted three days after submission, p. 140).
 
 ## Related

@@ -38,7 +38,7 @@ tags: [press, ivo, propulsion, in-space-test]
 - Enthusiastic and somewhat promotional, but gives real space to scepticism; frames the flight as decisive either way.
 
 ## Notes
-> [!UNVERIFIED] The Universe Today page shows no explicit date; the syndicated copy on Inverse states it was originally published 26 March 2023.
+- Originally published on *Universe Today* on 19 March 2023 (by Matthew Williams); the syndicated copy on *Inverse* appeared on 26 March 2023.
 
 ## Criticisms & responses
 - No independent, peer-reviewed measurement of IVO Quantum Drive thrust has been published (as of the sources reviewed). Lab tests of related capacitor-based QI thrust claims at TU Dresden found no thrust beyond artefacts: [2020-tajmar-capacitor-thrust](../../03-criticism/2020-tajmar-capacitor-thrust/README.md).

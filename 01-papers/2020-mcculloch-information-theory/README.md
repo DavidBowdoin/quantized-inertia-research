@@ -59,7 +59,7 @@ Dividing by the object length Θ/2l_P gives Eq. 9, which is identical in form to
 
 ## Criticisms & responses
 - Factual notes on the derivation: the exact coefficient depends on two choices. One is replacing ln 2 with log₂ 2 = 1. The other is counting bits as horizon *distance* in Planck lengths (with the cosmic horizon taken as Θ/2) and then dividing by an object length of Θ/2l_P. The paper argues for these choices but does not derive them from first principles.
-- A later revision, *Quantised Inertia from Information Theory (Corrected)* (ResearchGate, 2022, publication 345459726), appears to update this paper. > [!UNVERIFIED] The changes in that revision have not been checked here.
+- A later ResearchGate revision, *Quantised Inertia from Information Theory (Corrected)* (`QIinfo2.pdf`, publication 345459726, dated **5 July 2023**), was checked against this published November 2020 *Advances in Astrophysics* paper: its derivation and all nine equations (Eqs. 1–9, including $\log_2 2 = 1$, $N_1 = \Theta/(2l_P)$, $N_2 = c^2/(al_P)$, and dividing by $\Theta/(2l_P)$) are **identical** to this published version. The 2023 preprint updates citations (adding Lynch et al. 2021, Hernandez et al. 2022, and Tajmar & Schreiber 2020), acknowledges DARPA grant `HR001118C0125`, and notes that an earlier 2020 draft contained errors.
 - The broader critique of QI's mathematical foundations is in [Renda 2019](../../03-criticism/2019-renda-sceptical/README.md), which this paper cites.
 - Venue: Isaac Scientific Publishing's *Advances in Astrophysics* is a small open-access journal. > [!UNVERIFIED] Its review standards were not assessed.
 

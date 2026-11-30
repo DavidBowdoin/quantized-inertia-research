@@ -34,7 +34,7 @@ Sources differ slightly: McCulloch says he recruited Tajmar to his "DARPA-funded
 | Final report | None found | — |
 
 > [!UNVERIFIED]
-> No DARPA final report, programme-manager statement, or contract number was found. A NextBigFuture article (Jan 2024) states, in contradictory passages, both that nothing further had been allocated and that DARPA was spending US$17 million in 2024 on a programme called "Otter" relevant to QI space drives (attributed to a McCulloch interview). This was not corroborated by any DARPA source and should not be relied on.
+> No DARPA final report or programme-manager statement for the 2018 award (grant `HR001118C0125`, acknowledged in McCulloch's 2021 capacitor and 2023 information-theory preprints) was found. (A NextBigFuture article from Jan 2024 also claimed in contradictory passages that DARPA was spending US\$17 million in 2024 on a programme called "Otter" relevant to QI space drives; DARPA's actual **Otter** programme is a conventional **Air-Breathing Electric Propulsion (ABEP)** initiative for Very Low Earth Orbit with prime contractor Redwire Corporation, not a QI thruster programme.)
 
 **Summary:** the only peer-reviewed experimental output identified from the DARPA-funded programme is a null result (Dresden); the Spanish result remains unpublished, described by McCulloch himself as inconclusive (2020) and later as "an artefact" (2022).
 

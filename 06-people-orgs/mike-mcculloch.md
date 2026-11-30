@@ -41,12 +41,9 @@ These bios are author-supplied (not independently audited CVs) but are mutually 
 - Blog: **"Physics from the Edge"** (page heading "Physics with an edge"), https://physicsfromtheedge.blogspot.com/, with archive posts from 2008 onward.
 - Books (as listed on his blog):
   - *Physics from the Edge: A New Cosmological Model for Inertia* (World Scientific, 2014), https://doi.org/10.1142/9122 — see [07-media](../07-media/2014-mcculloch-physics-from-edge/README.md)
-  - *Falling Up: How to get to Proxima Centauri* (science fiction, 2021)
-  - *Hacking the Cosmos* (science fiction, 2023)
-  - *Quantised Accelerations: From Anomalies to New Physics* (2024) — see [07-media](../07-media/2024-mcculloch-quantised-accelerations/README.md)
-
-> [!UNVERIFIED]
-> Publishers/ISBNs of *Falling Up*, *Hacking the Cosmos* and *Quantised Accelerations* were not verified.
+  - *Falling Up: How to get to Proxima Centauri* (science fiction, 2021; ISBN-13 978-1739893606 / ISBN-10 1739893603)
+  - *Hacking the Cosmos: What You Can See is What You Get* (science fiction, 2023; ISBN-13 978-1739893613 / ISBN-10 1739893611)
+  - *Quantised Accelerations: From Anomalies to New Physics* (Polaris Books, 15 July 2024, 224 pp.; ISBN-13 979-8990282315 paperback, 979-8990282322 digital) — see [07-media](../07-media/2024-mcculloch-quantised-accelerations/README.md)
 
 ## Funding and industry links
 

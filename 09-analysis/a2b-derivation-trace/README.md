@@ -62,7 +62,7 @@ The later routes use uncertainty or information assumptions instead of reproduci
 - **Cosmology:** flat ΛCDM with Planck 2018 values (H₀ = 67.66 km s⁻¹ Mpc⁻¹, Ω_m = 0.3111) and radiation for N_eff = 3.046 massless neutrinos (an approximation).
 - **Not available:**
   - The 2024 book, which the 2026 blog post cites for a "more robust" uncertainty-principle derivation. > [!UNVERIFIED] Its derivation has not been checked.
-  - A 2022 "Corrected" revision of the 2020 information paper (ResearchGate). > [!UNVERIFIED]
+- **Checked revision (no change to A2b):** The ResearchGate *Quantised Inertia from Information Theory (Corrected)* preprint (`QIinfo2.pdf`, pub. 345459726, dated 5 July 2023) was compared against the published November 2020 *Advances in Astrophysics* paper; its Section 2 derivation and Eqs. 1–9 are identical, so A2b's audit of the 2020 information-theory route applies unchanged.
 
 ## Method
 - **Routes.** The functions `route_*` reproduce the printed mass expressions, which some papers write as dm/m rather than m_i/m. For expressions linear in 1/a, P and κ in P(1 − κc²/(aΘ)) are recovered from two accelerations and checked to ~10⁻¹⁵ over 2.5c²/Θ < a < 10³ m s⁻². This is an algebraic check of the expression, not an extension of the 2017 approximation's domain. The unlinearised area route is reported separately. The variants change the choices listed in Table 1; the combined ħ/2 and half-circumference variant changes two at once. `check_2016_conservation` separately checks the mass change against Eq. 13.

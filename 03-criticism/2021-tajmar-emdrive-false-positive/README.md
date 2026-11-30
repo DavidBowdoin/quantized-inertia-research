@@ -41,8 +41,9 @@ The stored PDF is the published journal version (12 pages). It was retrieved fro
 ## Key equations
 Photon-thrust benchmark:
 $$ F_{\rm photon} = \frac{P}{c} \approx 3.3\ {\rm nN/W} $$
-The paper's Eq. (1) is Shawyer's thrust formula with a design factor. The QI prediction is said to be "similar" with a design factor near 1.
-> [!UNVERIFIED] Exact typeset form of the paper's Eq. (1); see the PDF, p. 2.
+The paper's Eq. (1) (p. 2, journal p. 32) is Shawyer's thrust formula with a design factor:
+$$ F = \frac{2 \cdot P \cdot Q_u \cdot D_f}{c} $$
+where $P$ is the input power to the cavity, $Q_u$ the unloaded quality factor (= stored energy divided by energy lost per cycle), and $D_f$ the design factor (0.56 for a NASA-type geometry to 0.91 for further optimized designs). The QI prediction is said to be "similar" with a design factor near 1.
 
 ## Data used
 - Thrust-balance time series: an attocube IDS3010 interferometer with a 10 Hz low-pass filter; voice-coil calibration; profiles classified into sectors (off / ramp-up / on / ramp-down) with drift compensation (Fig. 4).
@@ -71,8 +72,7 @@ The paper's Eq. (1) is Shawyer's thrust formula with a design factor. The QI pre
 - **McCulloch's responses.** No blog post specifically about this paper was found. In earlier and later posts:
   - 24 May 2018, responding to Tajmar's 2018 preliminary results: Tajmar "does not yet even have a working emdrive and is looking at some sort of Lorentz force". QI expected 0.19 mN for that set-up against 0.004 mN observed ([blog](https://physicsfromtheedge.blogspot.com/2018/05/emdrive-trial-by-media.html)). He also argued that NASA's thrust followed the cavity orientation rather than the cabling, so it was not a Lorentz force.
   - 23 Jan 2022: he revised his interpretation. EmDrive thrust "may now not be due to the Unruh waves from the microwaves but from the Unruh waves seen by electrons accelerated by the microwaves in the metal walls, if you make a resonance". He wrote that "QI still predicts the emdrive (top right)" in his predicted-versus-observed plot, which includes Shawyer, Tajmar, Madrid and Moddel data ([blog](https://physicsfromtheedge.blogspot.com/2022/01/learning-from-experiments.html)).
-- **Press coverage:** Popular Mechanics, Big Think and Slashdot reported in April 2021 (on the conference version) that the measurements refute EMDrive claims. Tajmar is quoted in Popular Mechanics as attributing earlier signals to heating that warped the balance's fastening elements.
-  > [!UNVERIFIED] Exact wording of Tajmar's press quotes; secondary sources only.
+- **Press coverage:** Popular Mechanics, Gizmodo, Big Think and Slashdot reported in March–April 2021 (on the conference version) that the measurements refute EMDrive claims. In an interview with *Grenzwissenschaft-Aktuell* (*GreWi*, translated in Gizmodo and Popular Mechanics), Tajmar stated: *"When power flows into the EmDrive, the engine warms up. This also causes the fastening elements on the scale to warp, causing the scale to move to a new zero point. We were able to prevent that in an improved structure. Our measurements refute all EmDrive claims by at least 3 orders of magnitude."*
 - **Remaining issues:** EMDrive proponents (Shawyer) have argued about required Q and pre-load conditions. The paper addresses pre-load (torsion springs) and notes its Q was lower by an order of magnitude. It argues this "still rules out anomalous thrusts by at least two orders of magnitude according to Shawyer's Eq. (1)". See also the follow-up with a spherical end-cap and superconducting cavity in [2022-neunzig-emdrive-thrust](../2022-neunzig-emdrive-thrust/README.md).
 
 ## Related

@@ -33,8 +33,10 @@ tags: [emdrive, amateur, indirect, null-result, pendulum, not-peer-reviewed]
 - **Conclusion:** "The corresponding theoretical approach has thus been wholly or partially falsified."
 
 ## Key equations
-The PDF text layer does not preserve the pendulum equations (1)–(2) legibly. The paper describes them as the standard small-angle result: the shift x₀ of the oscillation mid-point is proportional to a small horizontal force F′, with scale factor mg/L ≈ 13 µN/µm for m = 4 kg and L = 3 m.
-> [!UNVERIFIED] Exact typeset form of Eqs. (1)–(2); not reproduced here.
+From the rendered PDF (p. 2), Eqs. (1)–(2) give the small-angle pendulum restoring force and the static equilibrium shift $x_0$ under an external horizontal force $F'$ (typeset in the paper with `*` for multiplication and `x0` unsubscripted; note the sign flip between the left- and right-hand sides of Eq. 1):
+$$ F = m \cdot g \cdot \frac{\sin(\alpha)}{\cos(\alpha)} \approx -m \cdot g \cdot \frac{x}{L} \qquad (1) $$
+$$ F' + F(x_0) = 0 \implies F' = -F(x_0) \implies F' = x_0 \cdot \frac{m \cdot g}{L} \qquad (2) $$
+with scale factor $mg/L \approx 13\ \mu\text{N}/\mu\text{m}$ for $m = 4\text{ kg}$ and $L = 3\text{ m}$.
 
 ## Data used
 - Laser-displacement time series sampled at 100 Hz. Mid-points of each oscillation cycle were extracted to detect steady forces.

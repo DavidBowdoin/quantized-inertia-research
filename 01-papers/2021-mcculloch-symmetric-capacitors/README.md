@@ -21,8 +21,7 @@ tags: [propulsion, capacitor-thrust, preprint, field-emission]
 
 **Citation:** McCulloch, M. E. (2021). *Thrust from Symmetric Capacitors using Quantised Inertia*. ResearchGate preprint 353481953 (not peer-reviewed). https://www.researchgate.net/publication/353481953_Thrust_from_Symmetric_Capacitors_using_Quantised_Inertia
 
-**About the stored PDF:** `paper.pdf` is a 7-page LaTeX preprint dated **July 27, 2021** on its title page (the PDF metadata gives the same creation date). It gives a Plymouth University affiliation and acknowledges DARPA grant HR001118C0125 (p. 5). It is a **non-peer-reviewed preprint**: no journal, DOI or arXiv identifier appears in it. Page numbers below are the PDF's own page numbers (pp. 1–7).
-> [!UNVERIFIED] McCulloch's blog says the preprint was submitted to a journal (JPC) and that a "Version 2" exists on ResearchGate. Whether the stored July 2021 copy is that version, or an earlier one, cannot be told from the PDF. No published journal version was found as of 2026-10.
+**About the stored PDF:** `paper.pdf` is a 7-page LaTeX preprint dated **July 27, 2021** on its title page (Version 1; the PDF metadata gives the same creation date). It gives a Plymouth University affiliation and acknowledges DARPA grant `HR001118C0125` (p. 5). It is a **non-peer-reviewed preprint**: no journal, DOI or arXiv identifier appears in it. Page numbers below are the PDF's own page numbers (pp. 1–7). A separate **Version 2** (`capacitors5.pdf`, dated **August 6, 2021**, 7 pp.) is hosted on ResearchGate under the same publication record (`353481953`); no published journal version was found.
 
 **TL;DR:** McCulloch applies QI to the anode-directed thrust that Becker & Bhatt (2018) reported from symmetric field-emission capacitors. An electron leaving the cathode sees a Rindler horizon behind it. The capacitor plates in front of it damp ("deselect") the Unruh waves between them, so the usual QI gradient is reversed and the electron gets an extra forward push, which it passes to the anode. From the uncertainty principle he derives a force per electron of ħc/(2ns²), multiplies by the number of electrons, and compares the result with Becker & Bhatt's thrust-versus-separation data, which he says it fits within the error bars. He says Becker & Bhatt's own QI derivation was flawed, and calls the device "a potential launch system" at a claimed 120 N/kW.
 
@@ -44,10 +43,10 @@ $$ F = \frac{\hbar c}{2ns}\left(\frac{1}{R} - \frac{1}{s}\right) $$
 The 1/R term is dropped because R (about 2 cm) is much larger than s; McCulloch says including it changes the result by at most 1% (p. 3). The force is multiplied by N_e = I/q, which for I = 10 µA is 6.25 × 10¹³ (Eq. 6, p. 3):
 $$ F = \frac{N_e\,\hbar c}{2ns^2} $$
 
-**The blog formula F = 0.00014 IA/d² is not in this version.** Eq. 6 contains no plate area A and no numerical coefficient of that kind. The force depends on current, refractive index and separation, and not on voltage or area.
-- Editorial check: the formula follows from the later preprint [2022-mcculloch-qi-thrust-casimir](../2022-mcculloch-qi-thrust-casimir/README.md). Its Eq. 5, with P = IV, Q = 1 and v² = q_eV/(2m_e) (as in its Sect. 7), gives F = (π²/240)(2m_ec/q_e) · IA/d². In SI units the coefficient is 1.40 × 10⁻⁴. Voltage cancels out. So the blog's "McCulloch (2021)" formula matches the 2022 model, not Eq. 6 of this July 2021 copy. It may come from a later ResearchGate version of this preprint.
-  > [!UNVERIFIED] Whether the "Version 2" on ResearchGate contains F = 0.00014 IA/d² has not been checked.
-- Editorial check: N_e = I/q is a rate (electrons per second), not a number, so Eq. 6 as written does not have units of force without an implicit time factor of 1 s.
+**The blog formula $F = 0.00014\,IA/d^2$ is not in the July 27, 2021 Version 1 copy, but appears in ResearchGate Version 2 (August 6, 2021, `capacitors5.pdf`).** In Version 1, Eq. 6 contains no plate area $A$ and depends on current, refractive index and separation. In **Version 2** (pp. 2–3), McCulloch replaces the uncertainty-principle derivation with a Casimir-effect analogy, substituting $\hbar \to E\tau = Pd^2/v^2 = 2Pd^2 m_e/(q_e V)$ into $F = \hbar c \pi^2 A / (240 d^4)$ to obtain Eq. 5:
+$$ F = \frac{0.082\,I A m_e c}{q_e d^2} \sim \frac{0.00014\,I A}{d^2} $$
+where voltage cancels because $P = IV$. This is the same Casimir-analogy formula carried forward into [2022-mcculloch-qi-thrust-casimir](../2022-mcculloch-qi-thrust-casimir/README.md).
+- Editorial check: in Version 1, $N_e = I/q$ is a rate (electrons per second), not a number, so Eq. 6 as written does not have units of force without an implicit time factor of 1 s.
 
 ## Data used
 - Becker & Bhatt's (2018) thrust-versus-plate-separation data, which they "kindly provided" (Acknowledgements, p. 5): 5000 V, 10 µA, polyethylene dielectric ([2018-bhatt-capacitor-thrust](../../04-experiments/2018-bhatt-capacitor-thrust/README.md)).
