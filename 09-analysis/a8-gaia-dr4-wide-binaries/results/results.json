@@ -1,5 +1,6 @@
 {
   "inputs": {
+    "release": "Gaia DR3",
     "source": {
       "filename": "gaia_dr3_MSMS_d200pc_ruwe.csv",
       "url": "https://zenodo.org/api/records/10986733/files/gaia_dr3_MSMS_d200pc_ruwe.csv/content",

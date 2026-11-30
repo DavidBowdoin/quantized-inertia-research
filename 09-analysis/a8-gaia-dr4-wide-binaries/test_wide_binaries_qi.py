@@ -211,6 +211,33 @@ class TestWideBinariesQI(unittest.TestCase):
             expected_m1 = float(10.0 ** wb.poly_eval(wb.POLY_MV, np.array([8.0]))[0])
             self.assertAlmostEqual(float(cat["M1"][0]), expected_m1, places=10)
 
+    def test_dr4_runs_default_to_separate_output_dir_and_release_label(self) -> None:
+        """A --dr4-csv run must not overwrite the DR3 baseline in results/, and must label itself DR4."""
+        self.assertEqual(wb.resolve_out_dir(None, None), wb.OUT_DIR)
+        self.assertEqual(wb.resolve_out_dir(Path("x.csv"), None), wb.DR4_OUT_DIR)
+        self.assertNotEqual(wb.DR4_OUT_DIR, wb.OUT_DIR)
+        self.assertEqual(wb.resolve_out_dir(Path("x.csv"), Path("/tmp/a8")), Path("/tmp/a8"))
+        self.assertEqual(wb.release_label({"inputs": {"release": "Gaia DR4"}}), "Gaia DR4")
+        self.assertEqual(wb.release_label({}), "Gaia DR3")
+
+    def test_writers_use_release_label_not_hardcoded_dr3(self) -> None:
+        """Summary and figure writers must name the loaded release (catches hard-coded 'Gaia DR3' text)."""
+        res_path = HERE / "results" / "results.json"
+        if not res_path.exists():
+            self.skipTest("results/results.json not generated yet")
+        import json
+        res = json.loads(res_path.read_text())
+        res["inputs"]["release"] = "Gaia DR4"
+        res["inputs"]["source"] = {"filename": "dr4.csv", "sha256": "0" * 64, "n_rows": 1}
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            wb.write_fig1_gamma_vs_gn(res, res["inputs"]["constants"]["a_Q_a1b_sparc_ms2"], tdp / "f1.svg")
+            wb.write_fig2_vtilde_hist(res, tdp / "f2.svg")
+            texts = [(tdp / "f1.svg").read_text(), (tdp / "f2.svg").read_text(), wb.build_summary_markdown(res)]
+        for txt in texts:
+            self.assertIn("Gaia DR4", txt)
+            self.assertNotIn("Gaia DR3", txt)
+
     def test_generated_svgs_are_well_formed_xml(self) -> None:
         """Verify all SVG figures in results/ parse cleanly as strict XML."""
         for svg_name in (

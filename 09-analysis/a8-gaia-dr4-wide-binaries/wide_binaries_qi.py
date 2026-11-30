@@ -29,7 +29,8 @@ from scipy.optimize import minimize_scalar
 HERE = Path(__file__).resolve().parent
 ANALYSIS_ROOT = HERE.parent
 DATA_DIR = HERE / "data"
-OUT_DIR = HERE / "results"
+OUT_DIR = HERE / "results"          # DR3 baseline outputs (cited by README.md)
+DR4_OUT_DIR = OUT_DIR / "dr4"      # default for --dr4-csv runs, so the DR3 baseline is never overwritten
 
 # Physical constants (CODATA / IAU nominal)
 C_LIGHT = 299_792_458.0
@@ -1591,6 +1592,11 @@ text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fil
 </style>"""
 
 
+def release_label(res: dict) -> str:
+    """Human-readable Gaia data-release label for figure titles and summary headings."""
+    return str(res.get("inputs", {}).get("release", "Gaia DR3"))
+
+
 def normalize_svg(svg_text: str) -> str:
     def fix_tag(m: re.Match[str]) -> str:
         tag, attr_s, slash = m.group(1), m.group(2), m.group(3)
@@ -1622,8 +1628,9 @@ def normalize_svg(svg_text: str) -> str:
 
 
 def write_fig1_gamma_vs_gn(res: dict, a1b_aq: float | None, path: Path) -> None:
-    """SVG Fig 1: Effective gravity boost gamma(g_N) across internal-acceleration bins on Gaia DR3."""
+    """SVG Fig 1: Effective gravity boost gamma(g_N) across internal-acceleration bins (Gaia DR3 or DR4)."""
     P = PALETTE
+    rel = release_label(res)
     w, h, ml, mr, mt, mb = 780, 520, 68, 24, 52, 54
     xr, yr = (-7.0, -11.4), (0.6, 3.8)
     X = lambda v: ml + (v - xr[0]) / (xr[1] - xr[0]) * (w - mr - ml)
@@ -1631,10 +1638,10 @@ def write_fig1_gamma_vs_gn(res: dict, a1b_aq: float | None, path: Path) -> None:
 
     el = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">',
-        "<title>Gaia DR3 wide-binary effective gravity boost vs internal Newtonian acceleration</title>",
+        f"<title>{rel} wide-binary effective gravity boost vs internal Newtonian acceleration</title>",
         STYLE,
         f'<rect width="{w}" height="{h}" fill="{P["surface"]}"/>',
-        f'<text class="t" x="{ml}" y="24">Gaia DR3 wide binaries (0.2–30 kau): boost γ = G_eff / G_N vs internal acceleration</text>',
+        f'<text class="t" x="{ml}" y="24">{rel} wide binaries (0.2–30 kau): boost γ = G_eff / G_N vs internal acceleration</text>',
         f'<text class="sub" x="{ml}" y="41">High-acceleration calibration on left → deep low-acceleration regime on right (no-EFE QI vs EFE-capped models)</text>',
         f'<text x="{(ml + w - mr) / 2}" y="{h - 12}" text-anchor="middle">log₁₀(g_N / m s⁻²)   [internal Newtonian acceleration]</text>',
         f'<text transform="translate(18,{(mt + h - mb) / 2}) rotate(-90)" text-anchor="middle">effective boost γ = G_eff / G_N</text>',
@@ -1702,8 +1709,8 @@ def write_fig1_gamma_vs_gn(res: dict, a1b_aq: float | None, path: Path) -> None:
         ("MOND + Galactic EFE (g_e = 1.8 a₀)", P["s3"], "7 4", "line"),
         ("QI edit.: C8 n=2 + Galactic EFE cap", P["s6"], "4 2", "line"),
         ("Newtonian gravity (γ = 1)", P["ink2"], "2 3", "line"),
-        ("Gaia DR3 E2 (ṽ < √2, primary + f(e) band)", P["s1"], None, "dot"),
-        ("Gaia DR3 Chae CSV-e E1 (self-cal, persp)", P["s4"], None, "dia"),
+        (f"{rel} E2 (ṽ < √2, primary + f(e) band)", P["s1"], None, "dot"),
+        (f"{rel} Chae CSV-e E1 (self-cal, persp)", P["s4"], None, "dia"),
     ]
     el.append(f'<rect x="{ml + 10}" y="{mt + 6}" width="328" height="{12 + 18 * len(legend)}" fill="{P["surface"]}" opacity="0.90" stroke="{P["grid"]}"/>')
     for i, (lab, col, da, kind) in enumerate(legend):
@@ -1724,6 +1731,7 @@ def write_fig1_gamma_vs_gn(res: dict, a1b_aq: float | None, path: Path) -> None:
 def write_fig2_vtilde_hist(res: dict, path: Path) -> None:
     """SVG Fig 2: Observed vs predicted vtilde distribution at g_N < 10^-10 m/s^2."""
     P = PALETTE
+    rel = release_label(res)
     dist = res["cuts"]["primary_rv_banik"]["low_gN_vtilde_distribution"]
     edges = np.array(dist["edges"])
     centers = 0.5 * (edges[:-1] + edges[1:])
@@ -1782,7 +1790,7 @@ def write_fig2_vtilde_hist(res: dict, path: Path) -> None:
 
     lx = w - mr - 312
     el.append(f'<rect x="{lx}" y="{mt + 22}" width="304" height="{26 + 18 * len(curves)}" fill="{P["surface"]}" opacity="0.90" stroke="{P["grid"]}"/>')
-    el.append(f'<circle cx="{lx + 20}" cy="{mt + 38}" r="3.5" fill="{P["ink"]}"/><text x="{lx + 36}" y="{mt + 42}">Gaia DR3 observed (med ṽ = {dist["obs_median_all"]:.3f})</text>')
+    el.append(f'<circle cx="{lx + 20}" cy="{mt + 38}" r="3.5" fill="{P["ink"]}"/><text x="{lx + 36}" y="{mt + 42}">{rel} observed (med ṽ = {dist["obs_median_all"]:.3f})</text>')
     for i, (mk, lab, col, da) in enumerate(curves):
         ly = mt + 57 + 18 * i
         dd = f' stroke-dasharray="{da}"' if da else ""
@@ -1901,8 +1909,12 @@ def build_summary_markdown(res: dict) -> str:
     """Render reproducible summary.md from computed results dict."""
     p = res["cuts"]["primary_rv_banik"]
     cal = p["validation_calibration"]
+    src = res.get("inputs", {}).get("source", {})
     L = [
         "# A8 results (generated by wide_binaries_qi.py; do not edit)",
+        "",
+        f"Data release: **{release_label(res)}** · input `{src.get('filename', 'unknown')}` "
+        f"(`{src.get('n_rows', '?')}` rows, SHA-256 `{str(src.get('sha256', ''))[:12]}…`).",
         "",
         "Editorial analysis. Tests Mike McCulloch's published wide-binary equations first "
         "(`McCulloch & Lucio 2019`, `McCulloch 2024`, `McCulloch 2025`), separating editorial "
@@ -1925,7 +1937,7 @@ def build_summary_markdown(res: dict) -> str:
         f"Newtonian parabolic escape speed `{res['part_a_proxima']['v_newton_escape_15kau_kms']:.3f} km/s` "
         f"(`{res['part_a_proxima']['v_newton_escape_13kau_kervella_kms']:.3f} km/s` at Kervella et al. 2017's `13.0 kau`).",
         "",
-        "## 2. Gaia DR3 Validation Gate, `30–50 kau` Tail & Sample-Cut Sensitivity (`2–30 kau` test zone)",
+        f"## 2. {release_label(res)} Validation Gate, `30–50 kau` Tail & Sample-Cut Sensitivity (`2–30 kau` test zone)",
         "",
         "| Sample variant | N_val (`0.2–2`) | N_test (`2–30`) | N (`30–50`) | `f_multi` | Gate D1 | E2 `γ` (`ṽ < √2`) | E1 `γ` (full) | `Δ(−ln L)` MOND+EFE | `Δ(−ln L)` QI C8 | `Δ(−ln L)` QI Eq.8 | `Δ(−ln L)` QI ML19 |",
         "|---|---:|---:|---:|---:|---:|---|---|---:|---:|---:|---:|",
@@ -2104,13 +2116,29 @@ def write_binned_csv(binned: list[dict], path: Path) -> None:
             })
 
 
+def resolve_out_dir(dr4_csv: Path | None, out_dir: Path | None) -> Path:
+    """Explicit --out-dir wins; otherwise DR4 runs go to results/dr4/ and DR3 runs to results/."""
+    if out_dir is not None:
+        return out_dir
+    return DR4_OUT_DIR if dr4_csv is not None else OUT_DIR
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="A8 Gaia DR3/DR4 wide-binary Quantized Inertia analysis")
     ap.add_argument("--dr4-csv", type=Path, default=None, help="Optional Gaia DR4 CSV path (for 2 Dec 2026 execution)")
     ap.add_argument("--seed", type=int, default=20261128)
+    ap.add_argument(
+        "--out-dir", type=Path, default=None,
+        help=("Output directory (default: this script's results/ for Gaia DR3, results/dr4/ with --dr4-csv; "
+              "a relative path is taken from the current working directory). DR4 runs may not target results/ itself."),
+    )
     args = ap.parse_args()
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    is_dr4 = args.dr4_csv is not None
+    out_dir = resolve_out_dir(args.dr4_csv, args.out_dir)
+    if is_dr4 and out_dir.resolve() == OUT_DIR.resolve():
+        ap.error(f"--out-dir {out_dir} is the committed Gaia DR3 baseline directory; choose another directory for DR4 output")
+    out_dir.mkdir(parents=True, exist_ok=True)
     a1_aq, a1b_aq = load_sparc_scales()
 
     d_20kau_m = 20000.0 * AU_M
@@ -2131,10 +2159,16 @@ def main() -> None:
     }
     part_a_prox = proxima_predictions()
 
-    if args.dr4_csv is not None:
+    if is_dr4:
         cat_path = args.dr4_csv
         C = load_catalog(cat_path, is_dr4=True)
-        src_meta = {"mode": "gaia_dr4_custom", "path": str(cat_path), "n_rows": int(len(C["s_kau"]))}
+        # Record basename + SHA-256 only: results/dr4/ is tracked, so never publish a local absolute path.
+        src_meta = {
+            "mode": "gaia_dr4_custom",
+            "filename": cat_path.name,
+            "sha256": hashlib.sha256(cat_path.read_bytes()).hexdigest(),
+            "n_rows": int(len(C["s_kau"])),
+        }
     else:
         cat_path = ensure_dr3_catalog()
         C = load_catalog(cat_path, is_dr4=False)
@@ -2163,6 +2197,7 @@ def main() -> None:
 
     res = {
         "inputs": {
+            "release": "Gaia DR4" if is_dr4 else "Gaia DR3",
             "source": src_meta,
             "constants": {
                 "c_ms": C_LIGHT,
@@ -2184,15 +2219,16 @@ def main() -> None:
         "dr4_forecast": dr4_forecast,
     }
 
-    (OUT_DIR / "results.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n")
-    (OUT_DIR / "gaia_dr4_wide_binaries.adql").write_text(DR4_ADQL_QUERY)
-    write_binned_csv(cuts_out["primary_rv_banik"]["binned_acceleration"], OUT_DIR / "binned_acceleration.csv")
-    write_fig1_gamma_vs_gn(res, a1b_aq, OUT_DIR / "fig-1-gamma-vs-acceleration.svg")
-    write_fig2_vtilde_hist(res, OUT_DIR / "fig-2-low-gn-vtilde-distributions.svg")
-    write_fig3_ml19_and_dr4(res, OUT_DIR / "fig-3-ml19-and-dr4-forecast.svg")
+    (out_dir / "results.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n")
+    (out_dir / "gaia_dr4_wide_binaries.adql").write_text(DR4_ADQL_QUERY)
+    write_binned_csv(cuts_out["primary_rv_banik"]["binned_acceleration"], out_dir / "binned_acceleration.csv")
+    write_fig1_gamma_vs_gn(res, a1b_aq, out_dir / "fig-1-gamma-vs-acceleration.svg")
+    write_fig2_vtilde_hist(res, out_dir / "fig-2-low-gn-vtilde-distributions.svg")
+    write_fig3_ml19_and_dr4(res, out_dir / "fig-3-ml19-and-dr4-forecast.svg")
     md = build_summary_markdown(res)
-    (OUT_DIR / "summary.md").write_text(md)
+    (out_dir / "summary.md").write_text(md)
     print(md)
+    print(f"\nWrote outputs to {out_dir}")
 
 
 if __name__ == "__main__":

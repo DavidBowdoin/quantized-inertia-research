@@ -103,6 +103,8 @@ Replacing the dereddened $M_V$ mass polynomial with Chae's dereddened $M_J$ poly
 # When Gaia DR4 opens on 2026-12-02, verify column names in results/gaia_dr4_wide_binaries.adql,
 # populate empirical R_chance on the exported CSV, and run:
 .venv/bin/python -I 09-analysis/a8-gaia-dr4-wide-binaries/wide_binaries_qi.py --dr4-csv path/to/gaia_dr4_wb.csv
+# DR4 outputs go to results/dr4/ (labelled "Gaia DR4"), leaving the DR3 baseline in results/ untouched;
+# pass --out-dir to write elsewhere.
 ```
 
 ## Related
