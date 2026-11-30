@@ -392,6 +392,46 @@ class TestWideBinariesQI(unittest.TestCase):
         self.assertTrue(np.all(np.isfinite(res["R"])))
         self.assertTrue(np.all(np.isfinite(res["R_elbadry7d"])))
 
+    def test_dr4_pairs_velocity_cut_is_symmetric_in_row_order(self) -> None:
+        """candidate_pairs uses mean-parallax distance for v_ok, so the 5 km/s cut is independent of row order."""
+        import dr4_pairs as dp
+        # Two stars with d_1 = 99.01 pc (plx = 10.1), d_2 = 101.01 pc (plx = 9.9), d_mean = 100.0 pc.
+        # Both pass d_ok (|d1 - d2| = 2.0 pc < 3 * sqrt(0.98^2 + 1.02^2 + 0.04) = 4.29 pc).
+        def make_pair(v_at_dmean: float) -> dict[str, np.ndarray]:
+            dmu = v_at_dmean / (dp.KAPPA * 100.0)
+            return {
+                "source_id": np.array([1, 2], dtype=np.int64),
+                "ra": np.array([10.0, 10.01]),
+                "dec": np.array([20.0, 20.0]),
+                "b": np.array([60.0, 60.0]),
+                "parallax": np.array([10.1, 9.9]),
+                "parallax_error": np.array([0.1, 0.1]),
+                "pmra": np.array([0.0, dmu]),
+                "pmra_error": np.array([0.02, 0.02]),
+                "pmdec": np.array([0.0, 0.0]),
+                "pmdec_error": np.array([0.02, 0.02]),
+                "phot_g_mean_mag": np.array([10.0, 11.0]),
+                "bp_rp": np.array([1.5, 1.5]),
+                "ruwe": np.array([1.0, 1.0]),
+                "radial_velocity": np.array([np.nan, np.nan]),
+                "radial_velocity_error": np.array([np.nan, np.nan]),
+                "ag_gspphot": np.array([0.0, 0.0]),
+                "ipd_frac_multi_peak": np.array([0.0, 0.0]),
+                "non_single_star": np.array([0.0, 0.0]),
+            }
+
+        # Case 1: v(d_mean) = 4.98 < 5.0, while v(d_1) = 4.93 < 5.0 < v(d_2) = 5.03 -> kept in both orders
+        S_keep = make_pair(4.98)
+        S_keep_rev = {k: v[::-1].copy() for k, v in S_keep.items()}
+        self.assertEqual(len(dp.candidate_pairs(S_keep, S_keep["ra"], S_keep["dec"], shifted=False)[0]), 1)
+        self.assertEqual(len(dp.candidate_pairs(S_keep_rev, S_keep_rev["ra"], S_keep_rev["dec"], shifted=False)[0]), 1)
+
+        # Case 2: v(d_mean) = 5.02 > 5.0, while v(d_1) = 4.97 < 5.0 < v(d_2) = 5.07 -> rejected in both orders
+        S_drop = make_pair(5.02)
+        S_drop_rev = {k: v[::-1].copy() for k, v in S_drop.items()}
+        self.assertEqual(len(dp.candidate_pairs(S_drop, S_drop["ra"], S_drop["dec"], shifted=False)[0]), 0)
+        self.assertEqual(len(dp.candidate_pairs(S_drop_rev, S_drop_rev["ra"], S_drop_rev["dec"], shifted=False)[0]), 0)
+
     def test_elbadry_ceiling_matches_eqs_3_5_7(self) -> None:
         """Template ceiling = El-Badry+21 Eq. 7 orbit term + 2 sigma, with Eq. 5's error projected on the observed dv."""
         s = np.array([4.0, 4.0, 25.0])

@@ -172,13 +172,14 @@ def candidate_pairs(
     ii, jj = ii[keep], jj[keep]
     cosang = np.clip(np.sum(u_search[ii] * u_true[jj], axis=1), -1.0, 1.0)
     theta_as = np.arccos(cosang) * ARCSEC_PER_RAD
-    s_kau = theta_as * (1000.0 / (0.5 * (plx[ii] + plx[jj]))) / 1000.0
+    d_mean = 1000.0 / (0.5 * (plx[ii] + plx[jj]))
+    s_kau = theta_as * d_mean / 1000.0
     d_i, d_j = 1000.0 / plx[ii], 1000.0 / plx[jj]
     sd_i = 1000.0 * S["parallax_error"][ii] / plx[ii] ** 2
     sd_j = 1000.0 * S["parallax_error"][jj] / plx[jj] ** 2
     d_ok = np.abs(d_i - d_j) < 3.0 * np.sqrt(sd_i ** 2 + sd_j ** 2 + 0.04)
     dmu = np.hypot(S["pmra"][ii] - S["pmra"][jj], S["pmdec"][ii] - S["pmdec"][jj])
-    v_ok = KAPPA * d_i * dmu < VP_MAX_KMS
+    v_ok = KAPPA * d_mean * dmu < VP_MAX_KMS
     ok = (s_kau < S_MAX_KAU) & d_ok & v_ok & (theta_as > 0.0)
     return ii[ok], jj[ok], theta_as[ok]
 
