@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Evolution of the cosmic horizon scale Theta and implied acceleration scale a_Q in QI papers</title>
+<desc id="d">Chronological plot (2007-2026) of McCulloch's published horizon scale Theta and implied a_Q = 2c^2/Theta, showing the 3.4x shift in 2017 alongside MOND a_0, editorial SPARC-calibrated Theta (A1/A1b), and third-party Pickering (2017) plotted separately.</desc>
+<rect width="920" height="480" fill="#ffffff"/>
+<text x="460" y="30" text-anchor="middle" font-size="18.5" font-weight="bold" fill="#1a1a1a">How QI's cosmic horizon scale Θ (and a_Q = 2c²/Θ) shifted across papers</text>
+<text x="460" y="50" text-anchor="middle" font-size="12" fill="#555">Authoritative McCulloch papers (purple) vs. third-party proposal (grey) and editorial SPARC calibration band (green)</text>
+<rect x="90" y="109.5" width="730" height="39.4" fill="#e6f4ea" opacity="0.85"/>
+<text x="98" y="133.2" font-size="11" font-weight="bold" fill="#2e7d32">Editorial A1/A1b SPARC-calibrated band (Θ ≈ 12–14 × 10²⁶ m; a_Q ≈ 1.3–1.5 × 10⁻¹⁰)</text>
+<line x1="90" y1="90.2" x2="820" y2="90.2" stroke="#1565c0" stroke-width="1.8" stroke-dasharray="5,4"/>
+<text x="98" y="85.2" font-size="11" font-weight="bold" fill="#1565c0">MOND a₀ = 1.2 × 10⁻¹⁰ m s⁻² (equiv. Θ = 15.0 × 10²⁶ m)</text>
+<line x1="90" y1="385.0" x2="820" y2="385.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="80" y="389.0" text-anchor="end" font-size="11.5" fill="#333">0</text>
+<line x1="90" y1="345.6" x2="820" y2="345.6" stroke="#e6e6e6" stroke-width="1"/>
+<text x="80" y="349.6" text-anchor="end" font-size="11.5" fill="#333">2</text>
+<line x1="90" y1="306.3" x2="820" y2="306.3" stroke="#e6e6e6" stroke-width="1"/>
+<text x="80" y="310.3" text-anchor="end" font-size="11.5" fill="#333">4</text>
+<line x1="90" y1="266.9" x2="820" y2="266.9" stroke="#e6e6e6" stroke-width="1"/>
+<text x="80" y="270.9" text-anchor="end" font-size="11.5" fill="#333">6</text>
+<line x1="90" y1="227.6" x2="820" y2="227.6" stroke="#e6e6e6" stroke-width="1"/>
+<text x="80" y="231.6" text-anchor="end" font-size="11.5" fill="#333">8</text>
+<line x1="90" y1="188.2" x2="820" y2="188.2" stroke="#e6e6e6" stroke-width="1"/>
+<text x="80" y="192.2" text-anchor="end" font-size="11.5" fill="#333">10</text>
+<line x1="90" y1="148.9" x2="820" y2="148.9" stroke="#e6e6e6" stroke-width="1"/>
+<text x="80" y="152.9" text-anchor="end" font-size="11.5" fill="#333">12</text>
+<line x1="90" y1="109.5" x2="820" y2="109.5" stroke="#e6e6e6" stroke-width="1"/>
+<text x="80" y="113.5" text-anchor="end" font-size="11.5" fill="#333">14</text>
+<line x1="820" y1="333.8" x2="826" y2="333.8" stroke="#555" stroke-width="1.2"/>
+<text x="830" y="337.8" font-size="10.8" fill="#555">6.9</text>
+<line x1="820" y1="298.4" x2="826" y2="298.4" stroke="#555" stroke-width="1.2"/>
+<text x="830" y="302.4" font-size="10.8" fill="#555">4.1</text>
+<line x1="820" y1="211.8" x2="826" y2="211.8" stroke="#555" stroke-width="1.2"/>
+<text x="830" y="215.8" font-size="10.8" fill="#555">2.0</text>
+<line x1="820" y1="148.9" x2="826" y2="148.9" stroke="#555" stroke-width="1.2"/>
+<text x="830" y="152.9" font-size="10.8" fill="#555">1.5</text>
+<line x1="820" y1="89.8" x2="826" y2="89.8" stroke="#555" stroke-width="1.2"/>
+<text x="830" y="93.8" font-size="10.8" fill="#555">1.2</text>
+<line x1="161.2" y1="80" x2="161.2" y2="385" stroke="#efefef" stroke-width="1"/>
+<line x1="161.2" y1="385" x2="161.2" y2="390" stroke="#333" stroke-width="1.2"/>
+<text x="161.2" y="405" text-anchor="middle" font-size="11.5" fill="#333">2008</text>
+<line x1="232.4" y1="80" x2="232.4" y2="385" stroke="#efefef" stroke-width="1"/>
+<line x1="232.4" y1="385" x2="232.4" y2="390" stroke="#333" stroke-width="1.2"/>
+<text x="232.4" y="405" text-anchor="middle" font-size="11.5" fill="#333">2010</text>
+<line x1="303.7" y1="80" x2="303.7" y2="385" stroke="#efefef" stroke-width="1"/>
+<line x1="303.7" y1="385" x2="303.7" y2="390" stroke="#333" stroke-width="1.2"/>
+<text x="303.7" y="405" text-anchor="middle" font-size="11.5" fill="#333">2012</text>
+<line x1="374.9" y1="80" x2="374.9" y2="385" stroke="#efefef" stroke-width="1"/>
+<line x1="374.9" y1="385" x2="374.9" y2="390" stroke="#333" stroke-width="1.2"/>
+<text x="374.9" y="405" text-anchor="middle" font-size="11.5" fill="#333">2014</text>
+<line x1="446.1" y1="80" x2="446.1" y2="385" stroke="#efefef" stroke-width="1"/>
+<line x1="446.1" y1="385" x2="446.1" y2="390" stroke="#333" stroke-width="1.2"/>
+<text x="446.1" y="405" text-anchor="middle" font-size="11.5" fill="#333">2016</text>
+<line x1="517.3" y1="80" x2="517.3" y2="385" stroke="#efefef" stroke-width="1"/>
+<line x1="517.3" y1="385" x2="517.3" y2="390" stroke="#333" stroke-width="1.2"/>
+<text x="517.3" y="405" text-anchor="middle" font-size="11.5" fill="#333">2018</text>
+<line x1="588.5" y1="80" x2="588.5" y2="385" stroke="#efefef" stroke-width="1"/>
+<line x1="588.5" y1="385" x2="588.5" y2="390" stroke="#333" stroke-width="1.2"/>
+<text x="588.5" y="405" text-anchor="middle" font-size="11.5" fill="#333">2020</text>
+<line x1="659.8" y1="80" x2="659.8" y2="385" stroke="#efefef" stroke-width="1"/>
+<line x1="659.8" y1="385" x2="659.8" y2="390" stroke="#333" stroke-width="1.2"/>
+<text x="659.8" y="405" text-anchor="middle" font-size="11.5" fill="#333">2022</text>
+<line x1="731.0" y1="80" x2="731.0" y2="385" stroke="#efefef" stroke-width="1"/>
+<line x1="731.0" y1="385" x2="731.0" y2="390" stroke="#333" stroke-width="1.2"/>
+<text x="731.0" y="405" text-anchor="middle" font-size="11.5" fill="#333">2024</text>
+<line x1="802.2" y1="80" x2="802.2" y2="385" stroke="#efefef" stroke-width="1"/>
+<line x1="802.2" y1="385" x2="802.2" y2="390" stroke="#333" stroke-width="1.2"/>
+<text x="802.2" y="405" text-anchor="middle" font-size="11.5" fill="#333">2026</text>
+<rect x="90" y="80" width="730" height="305" fill="none" stroke="#333" stroke-width="1.4"/>
+<text x="28" y="232" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a" transform="rotate(-90 28 232)">Horizon scale Θ (× 10²⁶ m)</text>
+<text x="892" y="232" text-anchor="middle" font-size="12" font-weight="bold" fill="#555" transform="rotate(90 892 232)">Implied a_Q = 2c²/Θ (× 10⁻¹⁰ m s⁻²)</text>
+<text x="455" y="425" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">Publication year</text>
+<path d="M 125.6,333.6 L 303.7,331.9 L 446.1,331.9 L 481.7,211.8 L 802.2,211.8" fill="none" stroke="#5b3f99" stroke-width="2.5"/>
+<text x="475.9" y="270.9" font-size="11.5" font-weight="bold" fill="#5b3f99">~3.4× jump (2017)</text>
+<text x="475.9" y="286.6" font-size="10.5" fill="#555">Hubble 2c/H → co-moving diameter</text>
+<circle cx="125.6" cy="333.6" r="5.5" fill="#5b3f99" stroke="#fff" stroke-width="1.5"/>
+<text x="125.6" y="319.6" text-anchor="middle" font-size="10.8" fill="#1a1a1a">2007 Pioneer (2.61–2.7)</text>
+<circle cx="303.7" cy="331.9" r="5.5" fill="#5b3f99" stroke="#fff" stroke-width="1.5"/>
+<text x="303.7" y="349.9" text-anchor="middle" font-size="10.8" fill="#1a1a1a">2012 Galaxies (2.7)</text>
+<circle cx="339.3" cy="331.9" r="5.5" fill="#5b3f99" stroke="#fff" stroke-width="1.5"/>
+<circle cx="446.1" cy="331.9" r="5.5" fill="#5b3f99" stroke="#fff" stroke-width="1.5"/>
+<text x="436.1" y="317.9" text-anchor="middle" font-size="10.8" fill="#1a1a1a">2016 Uncertainty (2.7)</text>
+<circle cx="481.7" cy="211.8" r="5.5" fill="#5b3f99" stroke="#fff" stroke-width="1.5"/>
+<text x="481.7" y="197.8" text-anchor="middle" font-size="10.8" fill="#1a1a1a">2017 SPARC (8.8)</text>
+<circle cx="552.9" cy="211.8" r="5.5" fill="#5b3f99" stroke="#fff" stroke-width="1.5"/>
+<circle cx="588.5" cy="211.8" r="5.5" fill="#5b3f99" stroke="#fff" stroke-width="1.5"/>
+<text x="588.5" y="197.8" text-anchor="middle" font-size="10.8" fill="#1a1a1a">2020 Info/Widths (8.8)</text>
+<circle cx="731.0" cy="211.8" r="5.5" fill="#5b3f99" stroke="#fff" stroke-width="1.5"/>
+<text x="711.0" y="230.8" text-anchor="middle" font-size="10.8" fill="#1a1a1a">2024 Proxima &amp; Book (8.8)</text>
+<circle cx="560.0" cy="298.4" r="5" fill="#ffffff" stroke="#5b3f99" stroke-width="2"/>
+<text x="570.0" y="302.4" font-size="10.5" fill="#5b3f99">2019 Hubble radius variant (4.4)</text>
+<polygon points="481.7,294.4 487.7,300.4 481.7,306.4 475.7,300.4" fill="#eeeeee" stroke="#757575" stroke-width="2"/>
+<text x="471.7" y="304.4" text-anchor="end" font-size="10.5" fill="#555">Pickering 2017 (4.3, third-party)</text>
+<text x="460" y="462" text-anchor="middle" font-size="11" fill="#555">Note: McCulloch's papers give cosmological justifications for changing Θ; third-party proposals are plotted separately and do not define QI.</text>
+</svg>

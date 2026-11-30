@@ -81,6 +81,8 @@ Points to note:
 - **Shape compared with MOND.** QI's m_i = m(1 − a₀/a) equals the first two terms of the expansion of MOND's "simple" interpolation function, 1/(1 + a₀/a) ([2020](../01-papers/2020-mcculloch-horizon-widths/README.md)). In the [2017 SPARC paper](../01-papers/2017-mcculloch-galaxy-rotations-sparc/README.md), QI's radial-acceleration relation is a = a_b·√(1 + 2c²/(a_bΘ)). Its deep limit, a = √(a_b·2c²/Θ), has the same form as deep MOND, with a₀ replaced by 2c²/Θ.
 - **A distinctive prediction.** Because Θ grows as the universe expands, QI predicts that the anomaly was *larger* in the past, scaling as (1 + z) in the 2017 paper. Standard MOND keeps a₀ constant. This is one of the few places where QI and MOND clearly differ.
 
+![Tested astrophysical and laboratory regimes across the acceleration ladder](../assets/diagrams/acceleration-regimes-ladder.svg)
+
 ---
 
 ## 4. What QI claims to explain

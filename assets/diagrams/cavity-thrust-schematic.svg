@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">QI proposed laboratory thrust mechanisms compared with the photon-rocket limit</title>
+<desc id="d">Three-panel schematic of Quantized Inertia's proposed propellantless thrust setups (asymmetric EmDrive frustum, asymmetric laser cavity, shielded high-voltage capacitor) and a summary scale comparing claimed/predicted F/P against the 1/c photon-rocket limit and Dresden null tests.</desc>
+<rect width="960" height="470" fill="#ffffff"/>
+<text x="480" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#1a1a1a">QI's proposed laboratory thrust mechanisms vs. controlled tests</text>
+<text x="480" y="50" text-anchor="middle" font-size="12" fill="#555">Core claim: an asymmetric metal boundary damps Unruh waves on one side, creating a net force F ∝ PQ/c (far above photon pressure 1/c)</text>
+<rect x="20" y="70" width="295" height="245" rx="8" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.5"/>
+<text x="167" y="92" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1a1a1a">A. EmDrive (RF frustum)</text>
+<text x="167" y="109" text-anchor="middle" font-size="10.8" fill="#555">McCulloch 2015, 2017</text>
+<polygon points="85,155 245,125 245,235 85,205" fill="#e8e8ee" stroke="#444" stroke-width="2.5"/>
+<path d="M 95,180 Q 125,165 155,180 T 215,180 T 238,180" fill="none" stroke="#5b3f99" stroke-width="2"/>
+<text x="72" y="184" text-anchor="end" font-size="10.5" fill="#333">w_s</text>
+<text x="253" y="184" font-size="10.5" fill="#333">w_b</text>
+<line x1="190" y1="252" x2="115" y2="252" stroke="#c62828" stroke-width="2.5"/>
+<polygon points="122,247 108,252 122,257" fill="#c62828"/>
+<text x="167" y="272" text-anchor="middle" font-size="11" fill="#1a1a1a">F = (PQL/c)(1/w_s − 1/w_b)</text>
+<rect x="35" y="282" width="265" height="24" rx="4" fill="#fdecea" stroke="#c62828" stroke-width="1.2"/>
+<text x="167" y="298" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#c62828">Dresden 2021: NASA signal = thermal artefact</text>
+<rect x="332" y="70" width="295" height="245" rx="8" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.5"/>
+<text x="480" y="92" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1a1a1a">B. Asymmetric optical cavity</text>
+<text x="480" y="109" text-anchor="middle" font-size="10.8" fill="#555">McCulloch 2018; Taylor 2017</text>
+<rect x="385" y="140" width="160" height="75" fill="#f3f0fa" stroke="#5b3f99" stroke-width="1.8"/>
+<rect x="545" y="132" width="24" height="91" fill="#9e9e9e" stroke="#333" stroke-width="2"/>
+<text x="557" y="238" text-anchor="middle" font-size="10" fill="#333">metal plate</text>
+<line x1="392" y1="165" x2="540" y2="190" stroke="#c62828" stroke-width="2"/>
+<line x1="540" y1="190" x2="392" y2="195" stroke="#c62828" stroke-width="2" stroke-dasharray="4,3"/>
+<text x="465" y="156" text-anchor="middle" font-size="10.5" fill="#5b3f99">Q bounces</text>
+<line x1="440" y1="252" x2="515" y2="252" stroke="#c62828" stroke-width="2.5"/>
+<polygon points="508,247 522,252 508,257" fill="#c62828"/>
+<text x="480" y="272" text-anchor="middle" font-size="11" fill="#1a1a1a">Claimed boost ≈ Q × (P/c)</text>
+<rect x="347" y="282" width="265" height="24" rx="4" fill="#fdecea" stroke="#c62828" stroke-width="1.2"/>
+<text x="480" y="298" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#c62828">Dresden 2021–22: photon thrust only (null)</text>
+<rect x="645" y="70" width="295" height="245" rx="8" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.5"/>
+<text x="792" y="92" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1a1a1a">C. High-voltage capacitor</text>
+<text x="792" y="109" text-anchor="middle" font-size="10.8" fill="#555">McCulloch 2021, 2022; IVO Ltd</text>
+<rect x="735" y="140" width="115" height="12" fill="#455a64" stroke="#222" stroke-width="1.5"/>
+<rect x="735" y="152" width="115" height="32" fill="#fff8e1" stroke="#b07800" stroke-width="1.2"/>
+<rect x="735" y="184" width="115" height="12" fill="#455a64" stroke="#222" stroke-width="1.5"/>
+<text x="792" y="172" text-anchor="middle" font-size="10.2" fill="#7a5400">dielectric (gap d)</text>
+<line x1="792" y1="184" x2="792" y2="157" stroke="#1565c0" stroke-width="2"/>
+<polygon points="788,162 792,153 796,162" fill="#1565c0"/>
+<text x="860" y="172" font-size="10.5" fill="#1565c0">e⁻ (I)</text>
+<line x1="792" y1="242" x2="792" y2="212" stroke="#b07800" stroke-width="2.5"/>
+<polygon points="787,218 792,206 797,218" fill="#b07800"/>
+<text x="792" y="272" text-anchor="middle" font-size="11" fill="#1a1a1a">F = 0.00014 · I A / d² (non-peer-rev.)</text>
+<rect x="660" y="282" width="265" height="24" rx="4" fill="#fff4d6" stroke="#b07800" stroke-width="1.2"/>
+<text x="792" y="298" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b07800">Tajmar 2020 null (&lt;0.3 mg); OTP-2 inconclusive</text>
+<text x="480" y="346" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1a1a1a">Order-of-magnitude specific thrust F/P (N/W, log scale)</text>
+<line x1="70" y1="395" x2="890" y2="395" stroke="#333" stroke-width="2"/>
+<line x1="70.0" y1="390" x2="70.0" y2="400" stroke="#333" stroke-width="1.4"/>
+<text x="70.0" y="417" text-anchor="middle" font-size="11" fill="#333">10−⁹</text>
+<line x1="172.5" y1="390" x2="172.5" y2="400" stroke="#333" stroke-width="1.4"/>
+<text x="172.5" y="417" text-anchor="middle" font-size="11" fill="#333">10−⁸</text>
+<line x1="275.0" y1="390" x2="275.0" y2="400" stroke="#333" stroke-width="1.4"/>
+<text x="275.0" y="417" text-anchor="middle" font-size="11" fill="#333">10−⁷</text>
+<line x1="377.5" y1="390" x2="377.5" y2="400" stroke="#333" stroke-width="1.4"/>
+<text x="377.5" y="417" text-anchor="middle" font-size="11" fill="#333">10−⁶</text>
+<line x1="480.0" y1="390" x2="480.0" y2="400" stroke="#333" stroke-width="1.4"/>
+<text x="480.0" y="417" text-anchor="middle" font-size="11" fill="#333">10−⁵</text>
+<line x1="582.5" y1="390" x2="582.5" y2="400" stroke="#333" stroke-width="1.4"/>
+<text x="582.5" y="417" text-anchor="middle" font-size="11" fill="#333">10−⁴</text>
+<line x1="685.0" y1="390" x2="685.0" y2="400" stroke="#333" stroke-width="1.4"/>
+<text x="685.0" y="417" text-anchor="middle" font-size="11" fill="#333">10−³</text>
+<line x1="787.5" y1="390" x2="787.5" y2="400" stroke="#333" stroke-width="1.4"/>
+<text x="787.5" y="417" text-anchor="middle" font-size="11" fill="#333">10−²</text>
+<line x1="890.0" y1="390" x2="890.0" y2="400" stroke="#333" stroke-width="1.4"/>
+<text x="890.0" y="417" text-anchor="middle" font-size="11" fill="#333">10−¹</text>
+<circle cx="123.6" cy="395" r="6" fill="#1565c0" stroke="#fff" stroke-width="1.5"/>
+<text x="123.6" y="359" text-anchor="middle" font-size="11" font-weight="bold" fill="#1565c0">Photon rocket 1/c</text>
+<text x="123.6" y="372" text-anchor="middle" font-size="10.2" fill="#444">3.3 nN/W</text>
+<circle cx="385.6" cy="395" r="6" fill="#c62828" stroke="#fff" stroke-width="1.5"/>
+<text x="385.6" y="359" text-anchor="middle" font-size="11" font-weight="bold" fill="#c62828">NASA EmDrive claim</text>
+<text x="385.6" y="372" text-anchor="middle" font-size="10.2" fill="#444">1.2 mN/kW (artefact)</text>
+<circle cx="859.1" cy="395" r="6" fill="#b07800" stroke="#fff" stroke-width="1.5"/>
+<text x="859.1" y="359" text-anchor="middle" font-size="11" font-weight="bold" fill="#b07800">IVO capacitor claim</text>
+<text x="859.1" y="372" text-anchor="middle" font-size="10.2" fill="#444">~50 mN/W (~10⁷ × 1/c)</text>
+<text x="480" y="452" text-anchor="middle" font-size="11" fill="#555">For detailed run-by-run bounds and Dresden adaptation ratios, see the editorial thrust ledger (A3).</text>
+</svg>

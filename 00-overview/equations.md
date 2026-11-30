@@ -120,6 +120,8 @@ The paper calls this "about twice the Planck mass". [Giné & McCulloch (2016, MP
 
 ## 4. Rederivations from horizons and the uncertainty principle (2016–2020)
 
+![Lineage of QI's four derivation routes and which critiques target each](../assets/diagrams/derivation-lineage.svg)
+
 **2016** ([EPL 115, 69001](../01-papers/2016-mcculloch-relativity-uncertainty/README.md); [1610.06787](https://arxiv.org/abs/1610.06787)). Assume that mass-energy *plus* the Heisenberg energy ħc/Δx is conserved:
 
 $$ m_1c^2 + \frac{\hbar c}{\Delta x_1} = m_2c^2 + \frac{\hbar c}{\Delta x_2} \;\Rightarrow\; dm = \frac{\hbar}{c}\left(\frac{1}{\Delta x_2} - \frac{1}{\Delta x_1}\right) $$
@@ -166,6 +168,9 @@ $$ \Theta_z = \frac{\Theta_{\text{now}}}{1+z} \;\Rightarrow\; v^4 = \frac{2GMc^2
 
 So QI predicts stronger "missing-mass" effects at high redshift.
 
+![Editorial: Redshift evolution of Θ(z) under McCulloch's 2017 (1+z) prescription vs cosmological horizon definitions](../09-analysis/a2b-derivation-trace/results/fig-2-theta-z.svg)
+*Editorial ([A2b](../09-analysis/a2b-derivation-trace/README.md)): Comparison of McCulloch's $\Theta_z = \Theta_{\rm now}/(1+z)$ prescription with standard cosmological horizon distances.*
+
 ---
 
 ## 6. Numerical values
@@ -190,6 +195,8 @@ Related numbers:
 ## 7. Discrepancies and inconsistencies between papers
 
 ### 7a. Internal evolutions and inconsistencies within McCulloch's own papers & videos
+
+![Evolution of the cosmic horizon scale Θ and implied acceleration scale a_Q across McCulloch's papers (2007–2026)](../assets/diagrams/theta-evolution.svg)
 
 | # | Issue | Where |
 |---|---|---|

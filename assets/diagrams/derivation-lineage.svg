@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 510" width="980" height="510" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Lineage of Quantized Inertia derivations and which critiques target each route</title>
+<desc id="d">Four chronological derivation routes by McCulloch (2007/2013 Unruh-Casimir, 2016 uncertainty principle, 2020 horizon widths and information theory, 2024 book) showing key assumptions and published critiques targeting each route.</desc>
+<rect width="980" height="510" fill="#ffffff"/>
+<text x="490" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#1a1a1a">QI's four derivation routes and which critiques target each</text>
+<text x="490" y="50" text-anchor="middle" font-size="12" fill="#555">All four routes aim at mᵢ = m(1 − 2c²/(|a|Θ)), but rely on different physical pictures and face different objections</text>
+<rect x="22" y="74" width="222" height="158" rx="8" fill="#efeaf8" stroke="#5b3f99" stroke-width="2"/>
+<text x="133.0" y="96" text-anchor="middle" font-size="12.8" font-weight="bold" fill="#2d1f52">1. Unruh–Casimir (2007, 2013)</text>
+<text x="133.0" y="113" text-anchor="middle" font-size="10.2" fill="#555">McCulloch 2007 (MNRAS); 2013 (EPL)</text>
+<line x1="32" y1="122" x2="234" y2="122" stroke="#5b3f99" stroke-width="1" opacity="0.4"/>
+<text x="32" y="141" font-size="10.8" fill="#1a1a1a">• Discrete Unruh modes λ = 2Θ/n</text>
+<text x="32" y="160" font-size="10.8" fill="#1a1a1a">• Asymmetric Casimir pressure</text>
+<text x="32" y="179" font-size="10.8" fill="#1a1a1a">  between Rindler &amp; cosmic horizons</text>
+<text x="32" y="198" font-size="10.8" fill="#1a1a1a">• Peak-wavelength energy u = hc/(λV)</text>
+<line x1="133.0" y1="232" x2="133.0" y2="262" stroke="#555" stroke-width="1.8"/>
+<polygon points="128.0,256 138.0,256 133.0,265" fill="#555"/>
+<rect x="22" y="266" width="222" height="172" rx="8" fill="#fdecea" stroke="#c62828" stroke-width="2"/>
+<text x="32" y="287" font-size="11.5" font-weight="bold" fill="#c62828">Critiques targeting this route:</text>
+<text x="32" y="308" font-size="10.6" fill="#1a1a1a">• Renda 2019 (MNRAS): discrete sum</text>
+<text x="32" y="329" font-size="10.6" fill="#1a1a1a">  is non-linear; peak-mode error</text>
+<text x="32" y="350" font-size="10.6" fill="#1a1a1a">• Dickmann 2023: full sum gives F ∝ a⁴</text>
+<text x="32" y="371" font-size="10.6" fill="#1a1a1a">• Junghanns 2026 (preprint): AQFT no-go</text>
+<text x="32" y="392" font-size="10.6" fill="#1a1a1a">• McCulloch 2026: concedes peak limit</text>
+<line x1="244" y1="153" x2="257" y2="153" stroke="#5b3f99" stroke-width="1.8"/>
+<polygon points="254,149 260,153 254,157" fill="#5b3f99"/>
+<rect x="260" y="74" width="222" height="158" rx="8" fill="#efeaf8" stroke="#5b3f99" stroke-width="2"/>
+<text x="371.0" y="96" text-anchor="middle" font-size="12.8" font-weight="bold" fill="#2d1f52">2. Uncertainty Principle (2016)</text>
+<text x="371.0" y="113" text-anchor="middle" font-size="10.2" fill="#555">McCulloch 2016 (EPL)</text>
+<line x1="270" y1="122" x2="472" y2="122" stroke="#5b3f99" stroke-width="1" opacity="0.4"/>
+<text x="270" y="141" font-size="10.8" fill="#1a1a1a">• ΔE·Δx ≥ ħc from Rindler horizon</text>
+<text x="270" y="160" font-size="10.8" fill="#1a1a1a">• Assumes Wien-peak photon energy</text>
+<text x="270" y="179" font-size="10.8" fill="#1a1a1a">• Δx set to horizon scale</text>
+<text x="270" y="198" font-size="10.8" fill="#1a1a1a">• Gives 2πβ ≈ 1.26× prefactor</text>
+<line x1="371.0" y1="232" x2="371.0" y2="262" stroke="#555" stroke-width="1.8"/>
+<polygon points="366.0,256 376.0,256 371.0,265" fill="#555"/>
+<rect x="260" y="266" width="222" height="172" rx="8" fill="#fff4d6" stroke="#b07800" stroke-width="2"/>
+<text x="270" y="287" font-size="11.5" font-weight="bold" fill="#b07800">Audit &amp; critiques:</text>
+<text x="270" y="308" font-size="10.6" fill="#1a1a1a">• Haug 2018b / A2b: Eq. 13 sign typo</text>
+<text x="270" y="329" font-size="10.6" fill="#1a1a1a">  opposite to printed Eqs. 14–20</text>
+<text x="270" y="350" font-size="10.6" fill="#1a1a1a">• Retains Wien-peak substitution</text>
+<text x="270" y="371" font-size="10.6" fill="#1a1a1a">• Junghanns 2026 §10: outside no-go,</text>
+<text x="270" y="392" font-size="10.6" fill="#1a1a1a">  but flags independent assumptions</text>
+<line x1="482" y1="153" x2="495" y2="153" stroke="#5b3f99" stroke-width="1.8"/>
+<polygon points="492,149 498,153 492,157" fill="#5b3f99"/>
+<rect x="498" y="74" width="222" height="158" rx="8" fill="#efeaf8" stroke="#5b3f99" stroke-width="2"/>
+<text x="609.0" y="96" text-anchor="middle" font-size="12.8" font-weight="bold" fill="#2d1f52">3. Information / Widths (2017–20)</text>
+<text x="609.0" y="113" text-anchor="middle" font-size="10.2" fill="#555">McCulloch 2017, 2020a, 2020b</text>
+<line x1="508" y1="122" x2="710" y2="122" stroke="#5b3f99" stroke-width="1" opacity="0.4"/>
+<text x="508" y="141" font-size="10.8" fill="#1a1a1a">• Horizon information erasure (Landauer)</text>
+<text x="508" y="160" font-size="10.8" fill="#1a1a1a">• Removes 1.26× prefactor by setting</text>
+<text x="508" y="179" font-size="10.8" fill="#1a1a1a">  Δx = half-circumference (πΘ/2)</text>
+<text x="508" y="198" font-size="10.8" fill="#1a1a1a">• Uses log₂ bits vs natural ln</text>
+<line x1="609.0" y1="232" x2="609.0" y2="262" stroke="#555" stroke-width="1.8"/>
+<polygon points="604.0,256 614.0,256 609.0,265" fill="#555"/>
+<rect x="498" y="266" width="222" height="172" rx="8" fill="#fff4d6" stroke="#b07800" stroke-width="2"/>
+<text x="508" y="287" font-size="11.5" font-weight="bold" fill="#b07800">Status &amp; editorial trace (A2b):</text>
+<text x="508" y="308" font-size="10.6" fill="#1a1a1a">• No dedicated peer-reviewed critique</text>
+<text x="508" y="329" font-size="10.6" fill="#1a1a1a">• A2b: prefactor P varies 0.20–6.3</text>
+<text x="508" y="350" font-size="10.6" fill="#1a1a1a">  under ħ/2, geometry, log₂ vs ln</text>
+<text x="508" y="371" font-size="10.6" fill="#1a1a1a">• McCulloch notes Δx = πΘ/2 is</text>
+<text x="508" y="392" font-size="10.6" fill="#1a1a1a">  weakly justified</text>
+<line x1="720" y1="153" x2="733" y2="153" stroke="#5b3f99" stroke-width="1.8"/>
+<polygon points="730,149 736,153 730,157" fill="#5b3f99"/>
+<rect x="736" y="74" width="222" height="158" rx="8" fill="#efeaf8" stroke="#5b3f99" stroke-width="2"/>
+<text x="847.0" y="96" text-anchor="middle" font-size="12.8" font-weight="bold" fill="#2d1f52">4. Book Derivation (2024)</text>
+<text x="847.0" y="113" text-anchor="middle" font-size="10.2" fill="#555">McCulloch 2024 (book)</text>
+<line x1="746" y1="122" x2="948" y2="122" stroke="#5b3f99" stroke-width="1" opacity="0.4"/>
+<text x="746" y="141" font-size="10.8" fill="#1a1a1a">• Cited in Aug 2026 blog as a</text>
+<text x="746" y="160" font-size="10.8" fill="#1a1a1a">  'more robust' replacement after</text>
+<text x="746" y="179" font-size="10.8" fill="#1a1a1a">  conceding Renda's peak-mode point</text>
+<text x="746" y="198" font-size="10.8" fill="#1a1a1a">• Relies on horizon thermodynamics</text>
+<line x1="847.0" y1="232" x2="847.0" y2="262" stroke="#555" stroke-width="1.8"/>
+<polygon points="842.0,256 852.0,256 847.0,265" fill="#555"/>
+<rect x="736" y="266" width="222" height="172" rx="8" fill="#eeeeee" stroke="#757575" stroke-width="2"/>
+<text x="746" y="287" font-size="11.5" font-weight="bold" fill="#757575">Archive status:</text>
+<text x="746" y="308" font-size="10.6" fill="#1a1a1a">• Not yet obtained or audited</text>
+<text x="746" y="329" font-size="10.6" fill="#1a1a1a">  in this repository</text>
+<text x="746" y="350" font-size="10.6" fill="#1a1a1a">• No independent peer-reviewed</text>
+<text x="746" y="371" font-size="10.6" fill="#1a1a1a">  assessment located</text>
+<text x="490" y="468" text-anchor="middle" font-size="11.5" fill="#333">Turning mᵢ into a galaxy or binary orbit law is an additional non-unique step: McCulloch's papers use 4 distinct orbit laws (see A2b).</text>
+<text x="490" y="488" text-anchor="middle" font-size="10.8" fill="#555">Third-party reinterpretations (Giné, Giné &amp; Luciano, Pickering, Haug, Soli) are tracked separately and omitted from McCulloch's lineage.</text>
+</svg>

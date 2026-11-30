@@ -47,6 +47,20 @@ The papers use |a|, the magnitude of acceleration "relative to surrounding matte
 | **The minimum acceleration applied per component** | Dark comets: out-of-plane accelerations "must be above the QI minimum line" (`20261112-OU7zrg1-iYU`, `20261118-aZQEEdB22yI`) |
 | **A separate inertial mass for each interaction** ("a different inertial mass for every single interaction", `20261120-VSKxvTYEgnw [01:42]`) | Asteroids relative to the Sun and to the Galaxy; he says this is not yet worked out |
 
+```mermaid
+flowchart TD
+    Q["Which acceleration |a| enters m_i = m(1 − 2c²/|a|Θ)?"]
+    Q --> R1["1. Mutual internal only<br/>(wide binaries, Proxima)"]
+    Q --> R2["2. All matter weighted by 1/r²<br/>(flybys, Tajmar rings, Mach)"]
+    Q --> R3["3. Per-component minimum<br/>(dark comets out-of-plane)"]
+    Q --> R4["4. Separate m_i per interaction<br/>(asteroids vs Sun & Galaxy)"]
+    R1 --> C1["Avoids MOND-like EFE"]
+    R2 --> C2["Reintroduces EFE-like coupling"]
+    R4 --> C2
+    R3 --> C3["Coordinate-dependent floor"]
+    C1 -. "tensions" .- C2
+```
+
 *Editorial.* These cannot all hold. A 1/r²-weighted sum over all matter, or a separate inertial mass relative to the Galaxy, reintroduces something like MOND's external field effect. That is the property QI claims not to have, and the basis of its wide-binary prediction. This sharpens [open question 8](../08-synthesis/open-questions.md) and the "bound systems" test A15 in [ideas-and-tests](../08-synthesis/ideas-and-tests.md).
 
 ## 4. Bound systems and the Pioneer anomaly

@@ -12,6 +12,8 @@ If you accelerate uniformly forever, there is a region of spacetime behind you f
 
 For $a = 9.8\ \mathrm{m\,s^{-2}}$ the horizon is about $9\times10^{15}$ m (~1 light-year) away. For $a \sim 10^{-10}\ \mathrm{m\,s^{-2}}$ it is comparable to the size of the observable universe.
 
+![Minkowski spacetime diagram of a uniformly accelerated observer and its Rindler horizon](../assets/diagrams/rindler-spacetime.svg)
+
 ## Key equations
 
 Rindler metric (acceleration along $x$):

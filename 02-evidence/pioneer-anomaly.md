@@ -45,6 +45,10 @@ verdict: mainstream-explained
 - **Editorial Solar System & bound-orbit unification audit ([A15](../09-analysis/a15-solar-system-bound-criterion/README.md)):**
   - Taken without an ad-hoc bound-orbit switch, McCulloch's published 2017 Eq. 8 leaves a constant high-$g_N$ inward offset $\Delta a_r \to \frac{1}{2}a_Q = 1.02 \times 10^{-10}\text{ m s}^{-2}$ ($2.04 \times 10^{-10}$ for the 2007/2010/2025 additive law), exceeding Cassini/Saturn radial bounds by **$3{,}404\text{–}10{,}213\times$** (driving $-6.88''\text{ cy}^{-1}$ retrograde Saturn perihelion precession), Folkner's Mars global-fit bound by **$1{,}277\times$** (Iorio Table 2 perihelion bound by $14{,}590\times$), and Earth's perihelion bound by **$145{,}902\times$**.
   - Formalising McCulloch's 2008 verbal unbound-only exemption ($E < 0 \implies m_i = m$, editorial step) saves planetary ephemerides, **but eliminates QI's dark-matter replacement in every bound galaxy, wide binary, and dwarf spheroidal**. Conversely, introducing a smooth high-$g_N$ cutoff steep enough to pass Cassini/Saturn ($n \ge 1.60\text{–}1.69$, e.g. $n = 2$ giving $\Delta a_r = 1.6 \times 10^{-16}\text{ m s}^{-2}$ at Saturn) preserves SPARC rotation curves while predicting $\Delta a_r = 2.7 \times 10^{-15}\text{ m s}^{-2}$ at $40\text{ AU}$—relinquishing QI's 2007 Pioneer claim (consistent with McCulloch's 31 Oct 2026 video placing Solar System QI onset *"thousands of AU out"* in the inner Oort cloud; editorial check: $g_N = a_Q$ at $\approx 5{,}400\text{ AU}$).
+
+![Editorial: Solar System radial acceleration gap between unmodified QI Eq. 8 and planetary ephemeris bounds](../09-analysis/a15-solar-system-bound-criterion/results/fig-1-solar-system-ephemeris-gap.svg)
+*Editorial ([A15](../09-analysis/a15-solar-system-bound-criterion/README.md)): Predicted extra radial acceleration $\Delta a_r$ vs. heliocentric distance for unmodified QI Eq. 8, the additive law, and smooth $n = 2$ cutoffs compared with Earth, Mars, and Cassini/Saturn ephemeris bounds.*
+
 - **McCulloch's response** (blog, 1 May 2012): six objections to the thermal model.
   - The Ulysses anomaly.
   - Noisy decay evidence.

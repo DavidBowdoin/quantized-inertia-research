@@ -56,6 +56,8 @@ Points to weigh:
 3. **Interpolation function.** McCulloch & Giné (2020) note QI's bracket matches the first two terms of MOND's "simple" interpolating function ([McCulloch & Giné 2020](../01-papers/2020-mcculloch-horizon-widths/README.md)); as a separate third-party extension, [Giné & Luciano (2020)](../01-papers/2020-gine-luciano-eup-modified-inertia/README.md) explore EUP-based links to MOND.
 4. **Shared problems.** QI inherits MOND's difficulties with clusters, the Bullet Cluster and the CMB, and its predictions for wide binaries ([McCulloch & Lucio 2019](../01-papers/2019-mcculloch-wide-binaries/README.md)) stand or fall with the contested wide-binary data. Separate third-party extensions include [Pickering (2017)](../01-papers/2017-pickering-resonant-cavity/README.md) (resonant-cavity $\Theta$); unrelated horizon/quantum-gravity origins for $a_0$ are explored by Smolin (2017) and Cadoni & Tuveri (2019) ([Smolin](../01-papers/2017-smolin-mond-quantum-gravity/README.md), [Cadoni](../01-papers/2019-cadoni-long-range-qg/README.md)).
 
+![MOND External Field Effect versus Quantized Inertia's no-EFE rule across the (g_int, g_ext) plane](../assets/diagrams/qi-vs-mond-efe.svg)
+
 ## References
 
 - Milgrom, M. (1983). A modification of the Newtonian dynamics as a possible alternative to the hidden mass hypothesis. *ApJ* 270, 365. https://doi.org/10.1086/161130

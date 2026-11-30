@@ -42,6 +42,9 @@ verdict: refuted-or-null
 - With these removed, no force above classical photon thrust (P/c) remains.
 
 ## QI's prediction
+
+![Schematic of QI's proposed laboratory thrust mechanisms compared with the 1/c photon-rocket limit](../assets/diagrams/cavity-thrust-schematic.svg)
+
 - **Progress in Physics 2015** ([2015-mcculloch-emdrive-pip](../01-papers/2015-mcculloch-emdrive-pip/README.md)): photons in the cavity are assumed to have Unruh-wave inertia, with the cavity walls as the horizon. The 1-D formula is
 
   $$ F = -\frac{PQL}{c}\left(\frac{1}{w_{big}} - \frac{1}{w_{small}}\right) $$

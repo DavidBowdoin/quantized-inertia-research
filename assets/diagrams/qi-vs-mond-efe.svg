@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">MOND External Field Effect versus Quantized Inertia's no-EFE rule across the (g_int, g_ext) plane</title>
+<desc id="d">Two-panel diagram comparing MOND's External Field Effect with QI's no-EFE prediction, and mapping isolated galaxies, Gaia wide binaries, inner-halo globular clusters, and outer-halo globular clusters in the (g_int/a_Q, g_ext/a_Q) acceleration plane.</desc>
+<rect width="960" height="460" fill="#ffffff"/>
+<text x="480" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#1a1a1a">Why the External Field Effect (EFE) separates MOND from QI</text>
+<rect x="20" y="54" width="380" height="368" rx="8" fill="#fafafa" stroke="#d0d0d0" stroke-width="1.5"/>
+<text x="210" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a1a1a">A. Embedded low-g system (e.g. wide binary)</text>
+<rect x="38" y="96" width="344" height="142" rx="7" fill="#e8f1fb" stroke="#1565c0" stroke-width="1.8"/>
+<text x="52" y="118" font-size="13" font-weight="bold" fill="#1565c0">MOND (has External Field Effect)</text>
+<text x="52" y="138" font-size="11.2" fill="#1a1a1a">• Nonlinear Poisson eq. couples internal &amp; external fields</text>
+<text x="52" y="156" font-size="11.2" fill="#1a1a1a">• Milky Way field at Sun (g_ext ≈ 1.8 a₀) partially</text>
+<text x="52" y="172" font-size="11.2" fill="#1a1a1a">  screens the boost: local wide binaries get only</text>
+<text x="52" y="188" font-size="11.2" fill="#1a1a1a">  γ ≈ 1.35–1.45 instead of deep-MOND divergence</text>
+<text x="52" y="210" font-size="11" font-weight="bold" fill="#1565c0">→ High g_ext suppresses the anomaly</text>
+<rect x="38" y="256" width="344" height="146" rx="7" fill="#efeaf8" stroke="#5b3f99" stroke-width="1.8"/>
+<text x="52" y="278" font-size="13" font-weight="bold" fill="#2d1f52">Published QI (no External Field Effect)</text>
+<text x="52" y="298" font-size="11.2" fill="#1a1a1a">• Uses mutual internal acceleration only (2017–24)</text>
+<text x="52" y="316" font-size="11.2" fill="#1a1a1a">• Predicts full unscreened boost in Solar-neighbourhood</text>
+<text x="52" y="332" font-size="11.2" fill="#1a1a1a">  wide binaries (flat Δv ≈ 0.5 km/s; γ ≈ 2–5)</text>
+<text x="52" y="352" font-size="11.2" fill="#1a1a1a">• Adding an ad-hoc Galactic EFE still cannot rescue</text>
+<text x="52" y="368" font-size="11.2" fill="#1a1a1a">  remote outer-halo globular clusters (Panel B)</text>
+<text x="52" y="390" font-size="11" font-weight="bold" fill="#5b3f99">→ Both wide binaries &amp; outer-halo GCs constrain QI</text>
+<text x="702" y="76" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a1a1a">B. Regimes in the (g_int, g_ext) plane (units of a_Q)</text>
+<rect x="485" y="196.2" width="271.9" height="173.8" fill="#fdecea" opacity="0.55"/>
+<rect x="485" y="92" width="271.9" height="104.2" fill="#fff4d6" opacity="0.55"/>
+<rect x="756.9" y="92" width="163.1" height="278" fill="#f3f3f3" opacity="0.65"/>
+<line x1="756.9" y1="92" x2="756.9" y2="370" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="485" y1="196.2" x2="920" y2="196.2" stroke="#555" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="539.4" y="388" text-anchor="middle" font-size="11" fill="#333">0.01</text>
+<text x="477" y="339.2" text-anchor="end" font-size="11" fill="#333">0.01</text>
+<text x="648.1" y="388" text-anchor="middle" font-size="11" fill="#333">0.1</text>
+<text x="477" y="269.8" text-anchor="end" font-size="11" fill="#333">0.1</text>
+<text x="756.9" y="388" text-anchor="middle" font-size="11" fill="#333">1</text>
+<text x="477" y="200.2" text-anchor="end" font-size="11" fill="#333">1</text>
+<text x="865.6" y="388" text-anchor="middle" font-size="11" fill="#333">10</text>
+<text x="477" y="130.8" text-anchor="end" font-size="11" fill="#333">10</text>
+<rect x="485" y="92" width="435" height="278" fill="none" stroke="#333" stroke-width="1.5"/>
+<text x="702" y="410" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a">Internal acceleration g_int / a_Q</text>
+<text x="434" y="232" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a1a1a" transform="rotate(-90 434 232)">External field g_ext / a_Q</text>
+<text x="493" y="108" font-size="10.2" font-weight="bold" fill="#b07800">EFE discriminator zone</text>
+<text x="493" y="121" font-size="9.6" fill="#666">(MOND suppressed, QI boosted)</text>
+<text x="493" y="348" font-size="10.2" font-weight="bold" fill="#c62828">Double-low zone (no EFE escape)</text>
+<text x="493" y="361" font-size="9.6" fill="#666">(both g_int &amp; g_ext ≪ a_Q)</text>
+<text x="766.9" y="108" font-size="10.2" font-weight="bold" fill="#555">High-g_int</text>
+<text x="766.9" y="121" font-size="9.6" fill="#666">(Newtonian limit)</text>
+<ellipse cx="626.4" cy="192.8" rx="58" ry="22" fill="#fff4d6" stroke="#b07800" stroke-width="1.8" opacity="0.95"/>
+<text x="626.4" y="190.8" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">Gaia wide binaries</text>
+<text x="626.4" y="203.8" text-anchor="middle" font-size="9.5" fill="#444">(Solar neighbourhood)</text>
+<ellipse cx="697.1" cy="178.9" rx="54" ry="18" fill="#fff4d6" stroke="#b07800" stroke-width="1.8" opacity="0.95"/>
+<text x="697.1" y="176.9" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">Scarpa 2007 GCs</text>
+<text x="697.1" y="189.9" text-anchor="middle" font-size="9.5" fill="#444">(inner halo)</text>
+<ellipse cx="599.2" cy="286.6" rx="62" ry="22" fill="#fdecea" stroke="#c62828" stroke-width="1.8" opacity="0.95"/>
+<text x="599.2" y="284.6" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">Pal 14, Pal 4, NGC 2419</text>
+<text x="599.2" y="297.6" text-anchor="middle" font-size="9.5" fill="#444">(outer-halo GCs)</text>
+<ellipse cx="664.4" cy="331.8" rx="58" ry="18" fill="#e6f4ea" stroke="#2e7d32" stroke-width="1.8" opacity="0.95"/>
+<text x="664.4" y="329.8" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">Isolated SPARC discs</text>
+<text x="664.4" y="342.8" text-anchor="middle" font-size="9.5" fill="#444">(galaxy outskirts)</text>
+<ellipse cx="849.3" cy="192.8" rx="48" ry="18" fill="#eeeeee" stroke="#757575" stroke-width="1.8" opacity="0.95"/>
+<text x="849.3" y="190.8" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a1a1a">Solar System</text>
+<text x="849.3" y="203.8" text-anchor="middle" font-size="9.5" fill="#444">(planets)</text>
+<text x="480" y="445" text-anchor="middle" font-size="11" fill="#555">Qualitative map (a_Q = 2.04 × 10⁻¹⁰ m s⁻²). For quantitative measurements see editorial analyses A8, A12, A15, and A16.</text>
+</svg>

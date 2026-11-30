@@ -27,6 +27,9 @@ verdict: refuted-or-null
 - Millis (former NASA Breakthrough Propulsion Physics head) says a space drive would need new physics, and that "It is unknown if this line of inquiry will be fruitful". His Table 1 lists "Haisch, McCulloch" under "Inertia by Vacuum or Unruh Effect" as speculation needing testable equations; QI is not discussed in the text ([2017-millis-inertial-frames](../01-papers/2017-millis-inertial-frames/README.md)).
 
 ## QI's prediction
+
+![Schematic of QI's proposed laboratory thrust mechanisms compared with the 1/c photon-rocket limit](../assets/diagrams/cavity-thrust-schematic.svg)
+
 - **Origin of the idea, 2013** ([2013-mcculloch-asymmetric-casimir](../01-papers/2013-mcculloch-asymmetric-casimir/README.md)): "if some way could be found to damp the Unruh waves on one side of an object, or create an artificial event horizon ... the object could then be accelerated in a new way". The 2008 JBIS paper had earlier proposed metamaterials ([2008-mcculloch-flyby-anomalies-jbis](../01-papers/2008-mcculloch-flyby-anomalies-jbis/README.md)).
 - **General formula, 2018** ([2018-mcculloch-propellantless-propulsion](../01-papers/2018-mcculloch-propellantless-propulsion/README.md)):
 
@@ -78,6 +81,9 @@ verdict: refuted-or-null
   - **Comparisons with claims.** The positive comparisons are retrospective and do not establish independent confirmation. They do not all involve parameter fitting, nor have all claims been experimentally refuted. [Moddel 2021](../01-papers/2021-moddel-optical-cavity-current/README.md) reports electrical output, not thrust; McCulloch's use of it as a force comparison is excluded from the ledger's thrust chart.
   - **Arithmetic.** Three 2022 examples (Eqs. 8, 9 and 11) do not reproduce from their printed inputs.
 - **Theory.** Dickmann & Dickmann 2023 argue that summing all modes gives an Unruh-pressure force ∝ a⁴, not a, which contradicts the mechanism on which thrust rests ([2023-dickmann-casimir-contradicts](../03-criticism/2023-dickmann-casimir-contradicts/README.md)).
+
+![Editorial: Specific thrust ledger comparing QI predictions, controlled null bounds, claims, and the 1/c photon-rocket limit](../09-analysis/a3-thrust-ledger/results/fig-1-specific-thrust.svg)
+*Editorial ([A3](../09-analysis/a3-thrust-ledger/README.md)): Specific thrust ($F/P$) ledger comparing Dresden-adapted QI predictions, McCulloch's revised numbers, controlled null bounds, claimed positive results, and the $1/c$ photon-rocket limit.*
 
 ## Assessment
 QI's propulsion predictions are the theory's most direct and falsifiable claims. They have been tested most carefully by TU Dresden, partly with the same DARPA award that funded McCulloch. Laser resonators, metal cavities, LED cavities and fibre loops gave only photon thrust, several orders of magnitude below QI's worst-case predictions, including after the set-up changes McCulloch requested. The capacitor effect McCulloch now regards as his strongest lab evidence rests on a non-peer-reviewed digital-scale experiment and on unpublished replications. A clean Dresden set-up found nothing, though with caveats about exact replication. The in-space tests have produced either no data (Barry-1) or a result its own proponent calls inconclusive (OTP-2). Taken together, the controlled tests are null, and positive claims come only from uncontrolled or unpublished sources.

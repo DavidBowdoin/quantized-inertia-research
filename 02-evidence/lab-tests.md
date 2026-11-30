@@ -54,6 +54,9 @@ This note collects every laboratory measurement or proposal in the repository th
 - **Podkletnov effect.** MiHsC gets half the static effect, misses the rotational effect by 28×, and gets the spatial extent wrong. The arXiv version also says the published Physics Procedia version contains an error.
 - **Unruh radiation.** QI depends on Unruh radiation being real and able to push on matter. Lynch et al. 2023 report thermal emission from an accelerated electron in neutron decay, but the agreement depends on the electron-energy distribution chosen: reduced χ² ranges from 0.89 to 37 across choices. The result does not test QI's specific claims.
 
+![Editorial: Specific thrust ledger comparing QI predictions, controlled null bounds, claims, and the 1/c photon-rocket limit](../09-analysis/a3-thrust-ledger/results/fig-1-specific-thrust.svg)
+*Editorial ([A3](../09-analysis/a3-thrust-ledger/README.md)): Specific thrust ($F/P$) ledger across controlled laboratory null tests, QI predictions, and claimed anomalies.*
+
 ## Assessment
 QI makes clear laboratory predictions. The best-controlled tests, run by an independent group partly within McCulloch's own DARPA project, found nothing beyond classical photon pressure, even after the set-up changes McCulloch asked for. The remaining positive laboratory claims are of three kinds:
 - capacitor weight changes reported in non-peer-reviewed or unpublished work, and not reproduced in a clean set-up;

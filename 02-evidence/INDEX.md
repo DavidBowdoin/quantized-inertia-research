@@ -7,6 +7,10 @@ tags: [index, evidence]
 
 There is one note per phenomenon. Each note gives the observational data, the mainstream explanation, **QI's prediction (strictly from Mike McCulloch's sole- and co-authored works)**, any separate third-party extensions, independent tests and critiques, and a short assessment.
 
+![Evidence map: QI in the centre, phenomena around it colour-coded by status as of November 2026](../assets/diagrams/evidence-map.svg)
+
+![Tested astrophysical and laboratory regimes across the acceleration ladder](../assets/diagrams/acceleration-regimes-ladder.svg)
+
 **Verdict scale:**
 - `supported-by-author-only`: only QI's proponents have published support.
 - `contested`: an open dispute in the literature.

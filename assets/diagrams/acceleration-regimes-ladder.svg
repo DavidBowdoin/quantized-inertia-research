@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" width="980" height="520" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Tested astrophysical and laboratory regimes across the acceleration ladder</title>
+<desc id="d">Log-scale acceleration axis from 10^-12 to 10^2 m s^-2 placing every phenomenon tested against Quantized Inertia relative to MOND a_0 (1.2e-10 m s^-2), QI 2017 a_Q (2.04e-10 m s^-2), and QI 2007-16 a_Q (6.9e-10 m s^-2).</desc>
+<rect width="980" height="520" fill="#ffffff"/>
+<text x="490" y="30" text-anchor="middle" font-size="19" font-weight="bold" fill="#1a1a1a">Acceleration regimes tested against Quantized Inertia</text>
+<text x="490" y="50" text-anchor="middle" font-size="12.5" fill="#555">Internal gravitational or laboratory acceleration |a| (m s⁻², log scale) relative to MOND a₀ and QI's a_Q = 2c²/Θ</text>
+<rect x="70" y="82" width="141.9" height="328" fill="#f6f2fc" opacity="0.8"/>
+<rect x="211.9" y="82" width="32.5" height="328" fill="#fbf8ff" opacity="0.7"/>
+<line x1="70.0" y1="82" x2="70.0" y2="410" stroke="#e2e2e2" stroke-width="1"/>
+<line x1="70.0" y1="410" x2="70.0" y2="416" stroke="#333" stroke-width="1.2"/>
+<text x="70.0" y="432" text-anchor="middle" font-size="11.5" fill="#333">10−¹²</text>
+<line x1="131.4" y1="82" x2="131.4" y2="410" stroke="#e2e2e2" stroke-width="1"/>
+<line x1="131.4" y1="410" x2="131.4" y2="416" stroke="#333" stroke-width="1.2"/>
+<line x1="192.9" y1="82" x2="192.9" y2="410" stroke="#e2e2e2" stroke-width="1"/>
+<line x1="192.9" y1="410" x2="192.9" y2="416" stroke="#333" stroke-width="1.2"/>
+<text x="192.9" y="432" text-anchor="middle" font-size="11.5" fill="#333">10−¹⁰</text>
+<line x1="254.3" y1="82" x2="254.3" y2="410" stroke="#e2e2e2" stroke-width="1"/>
+<line x1="254.3" y1="410" x2="254.3" y2="416" stroke="#333" stroke-width="1.2"/>
+<line x1="315.7" y1="82" x2="315.7" y2="410" stroke="#e2e2e2" stroke-width="1"/>
+<line x1="315.7" y1="410" x2="315.7" y2="416" stroke="#333" stroke-width="1.2"/>
+<text x="315.7" y="432" text-anchor="middle" font-size="11.5" fill="#333">10−⁸</text>
+<line x1="377.1" y1="82" x2="377.1" y2="410" stroke="#e2e2e2" stroke-width="1"/>
+<line x1="377.1" y1="410" x2="377.1" y2="416" stroke="#333" stroke-width="1.2"/>
+<line x1="438.6" y1="82" x2="438.6" y2="410" stroke="#e2e2e2" stroke-width="1"/>
+<line x1="438.6" y1="410" x2="438.6" y2="416" stroke="#333" stroke-width="1.2"/>
+<text x="438.6" y="432" text-anchor="middle" font-size="11.5" fill="#333">10−⁶</text>
+<line x1="500.0" y1="82" x2="500.0" y2="410" stroke="#e2e2e2" stroke-width="1"/>
+<line x1="500.0" y1="410" x2="500.0" y2="416" stroke="#333" stroke-width="1.2"/>
+<line x1="561.4" y1="82" x2="561.4" y2="410" stroke="#e2e2e2" stroke-width="1"/>
+<line x1="561.4" y1="410" x2="561.4" y2="416" stroke="#333" stroke-width="1.2"/>
+<text x="561.4" y="432" text-anchor="middle" font-size="11.5" fill="#333">10−⁴</text>
+<line x1="622.9" y1="82" x2="622.9" y2="410" stroke="#e2e2e2" stroke-width="1"/>
+<line x1="622.9" y1="410" x2="622.9" y2="416" stroke="#333" stroke-width="1.2"/>
+<line x1="684.3" y1="82" x2="684.3" y2="410" stroke="#e2e2e2" stroke-width="1"/>
+<line x1="684.3" y1="410" x2="684.3" y2="416" stroke="#333" stroke-width="1.2"/>
+<text x="684.3" y="432" text-anchor="middle" font-size="11.5" fill="#333">10−²</text>
+<line x1="745.7" y1="82" x2="745.7" y2="410" stroke="#e2e2e2" stroke-width="1"/>
+<line x1="745.7" y1="410" x2="745.7" y2="416" stroke="#333" stroke-width="1.2"/>
+<line x1="807.1" y1="82" x2="807.1" y2="410" stroke="#e2e2e2" stroke-width="1"/>
+<line x1="807.1" y1="410" x2="807.1" y2="416" stroke="#333" stroke-width="1.2"/>
+<text x="807.1" y="432" text-anchor="middle" font-size="11.5" fill="#333">10⁰</text>
+<line x1="868.6" y1="82" x2="868.6" y2="410" stroke="#e2e2e2" stroke-width="1"/>
+<line x1="868.6" y1="410" x2="868.6" y2="416" stroke="#333" stroke-width="1.2"/>
+<line x1="930.0" y1="82" x2="930.0" y2="410" stroke="#e2e2e2" stroke-width="1"/>
+<line x1="930.0" y1="410" x2="930.0" y2="416" stroke="#333" stroke-width="1.2"/>
+<text x="930.0" y="432" text-anchor="middle" font-size="11.5" fill="#333">10²</text>
+<line x1="70" y1="410" x2="930" y2="410" stroke="#333" stroke-width="1.5"/>
+<text x="490" y="452" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a1a1a">Characteristic acceleration |a| (m s⁻²)</text>
+<line x1="197.7" y1="82" x2="197.7" y2="410" stroke="#1565c0" stroke-width="2" stroke-dasharray="4,3"/>
+<text x="192.7" y="74" text-anchor="end" font-size="10.8" font-weight="bold" fill="#1565c0">MOND a₀ (1.2×10⁻¹⁰)</text>
+<line x1="211.9" y1="82" x2="211.9" y2="410" stroke="#5b3f99" stroke-width="2"/>
+<text x="216.9" y="74" text-anchor="start" font-size="10.8" font-weight="bold" fill="#5b3f99">QI 2017 a_Q (2.0×10⁻¹⁰)</text>
+<line x1="244.4" y1="82" x2="244.4" y2="410" stroke="#9575cd" stroke-width="2" stroke-dasharray="3,3"/>
+<text x="249.4" y="98" text-anchor="start" font-size="10.8" font-weight="bold" fill="#9575cd">QI 2007 a_Q (6.9×10⁻¹⁰)</text>
+<rect x="100.7" y="114" width="73.7" height="24" rx="5" fill="#e6f4ea" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="184.4" y="125" font-size="12" font-weight="bold" fill="#1a1a1a">Ultra-faint dwarf galaxies</text>
+<text x="184.4" y="137" font-size="10.5" fill="#555">author-only (deep-MOND limit)</text>
+<rect x="106.9" y="150" width="61.4" height="24" rx="5" fill="#fff4d6" stroke="#b07800" stroke-width="1.8"/>
+<text x="178.3" y="161" font-size="12" font-weight="bold" fill="#1a1a1a">Outer-halo globular clusters</text>
+<text x="178.3" y="173" font-size="10.5" fill="#555">Pal 14, Pal 4, NGC 2419: low g_int &amp; g_ext</text>
+<rect x="100.7" y="186" width="184.3" height="24" rx="5" fill="#e6f4ea" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="295.0" y="197" font-size="12" font-weight="bold" fill="#1a1a1a">SPARC galaxy rotation / RAR</text>
+<text x="295.0" y="209" font-size="10.5" fill="#555">author-only; A1/A1b/A6c/A11/A12 mixed</text>
+<rect x="100.7" y="222" width="141.3" height="24" rx="5" fill="#fff4d6" stroke="#b07800" stroke-width="1.8"/>
+<text x="252.0" y="233" font-size="12" font-weight="bold" fill="#1a1a1a">Gaia wide binaries (2–30 kau)</text>
+<text x="252.0" y="245" font-size="10.5" fill="#555">contested; DR3 disfavours no-EFE QI</text>
+<rect x="383.3" y="258" width="67.6" height="24" rx="5" fill="#fdecea" stroke="#c62828" stroke-width="1.8"/>
+<text x="460.9" y="269" font-size="12" font-weight="bold" fill="#1a1a1a">Pioneer 10/11 (20–70 AU)</text>
+<text x="460.9" y="281" font-size="10.5" fill="#555">mainstream-explained (thermal recoil)</text>
+<rect x="487.7" y="294" width="184.3" height="24" rx="5" fill="#fdecea" stroke="#c62828" stroke-width="1.8"/>
+<text x="477.7" y="305" text-anchor="end" font-size="12" font-weight="bold" fill="#1a1a1a">Outer &amp; inner planets (Cassini, Mars)</text>
+<text x="477.7" y="317" text-anchor="end" font-size="10.5" fill="#555">ephemerides exclude unmodified Eq. 8</text>
+<rect x="758.0" y="330" width="98.3" height="24" rx="5" fill="#fff4d6" stroke="#b07800" stroke-width="1.8"/>
+<text x="748.0" y="341" text-anchor="end" font-size="12" font-weight="bold" fill="#1a1a1a">Earth flyby anomalies</text>
+<text x="748.0" y="353" text-anchor="end" font-size="10.5" fill="#555">contested; EPOXI &amp; Juno null</text>
+<rect x="825.6" y="366" width="92.1" height="24" rx="5" fill="#fdecea" stroke="#c62828" stroke-width="1.8"/>
+<text x="815.6" y="377" text-anchor="end" font-size="12" font-weight="bold" fill="#1a1a1a">Lab thrust tests (EmDrive, lasers, caps)</text>
+<text x="815.6" y="389" text-anchor="end" font-size="10.5" fill="#555">controlled tests null (Dresden)</text>
+<rect x="160" y="476" width="16" height="16" rx="3" fill="#e6f4ea" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="182" y="489" font-size="11.8" fill="#1a1a1a">Author-only support</text>
+<rect x="375" y="476" width="16" height="16" rx="3" fill="#fff4d6" stroke="#b07800" stroke-width="1.8"/>
+<text x="397" y="489" font-size="11.8" fill="#1a1a1a">Contested / strong tension</text>
+<rect x="615" y="476" width="16" height="16" rx="3" fill="#fdecea" stroke="#c62828" stroke-width="1.8"/>
+<text x="637" y="489" font-size="11.8" fill="#1a1a1a">Refuted, null, or mainstream-explained</text>
+</svg>

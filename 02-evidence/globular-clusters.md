@@ -35,6 +35,12 @@ verdict: contested
   - *155-cluster Baumgardt v4 population (photometric $M_{\rm bar} = \Upsilon_V L_V$):* At $\Upsilon_V = 1.80$, across **366 outer low-$g_N < a_Q$ bound interior bins** ($R \le 0.5\,r_t$), published QI Eq. 8 overpredicts by **$-0.139\text{ dex}$** ($\chi^2/N = 3.38$, vs Newtonian $+0.019\text{ dex}$), sharpening to **$-0.170\text{ dex}$** on the **186 pure spectroscopic `RV` bins** (excluding proper motions and NGC 2419) and **$-0.303\text{ dex}$** across outer-halo $R_{\rm GC} > 50\text{ kpc}$ clusters (persisting across $\Upsilon_V \in [1.0, 2.2]$).
   - *Scarpa 2007 audit:* All six Scarpa et al. (2007) clusters sit in the inner halo ($R_{\rm GC} = 3.7\text{–}12.2\text{ kpc}$, $g_{\rm ext} = 0.73\text{–}2.33\,a_Q$); in Baumgardt v4 profiles, isolated QI Eq. 8 overpredicts their outer low-$g_N$ medians by $16\%\text{–}77\%$.
 
+![Editorial: NGC 2419 and outer-halo globular cluster dispersion benchmarks vs QI Eq. 8](../09-analysis/a16-globular-clusters/results/fig-1-ngc2419-and-outer-halo-benchmarks.svg)
+*Editorial ([A16](../09-analysis/a16-globular-clusters/README.md)): Velocity dispersion benchmarks for outer-halo globular clusters (NGC 2419, Palomar 14, Palomar 4) comparing Newton and published QI Eq. 8.*
+
+![Editorial: 155 Baumgardt v4 globular clusters in the internal vs external acceleration plane](../09-analysis/a16-globular-clusters/results/fig-2-baumgardt-gc-acceleration-plane.svg)
+*Editorial ([A16](../09-analysis/a16-globular-clusters/README.md)): Distribution of 155 Baumgardt v4 globular clusters in the $(g_{\rm int}, g_{\rm ext})$ plane, highlighting why outer-halo clusters block both high-$g_N$ and EFE escapes.*
+
 ## Assessment
 Inner-halo outer-dispersion flattening remains debated between modified-gravity interpretations (Scarpa, Hernandez) and Newtonian tidal-escaper models (Claydon et al.). In the distant outer halo ($R_{\rm GC} \sim 69\text{–}104\text{ kpc}$), however, where *both* $g_{\rm int} \ll a_Q$ and $g_{\rm ext} \le 0.09\,a_Q$, Palomar 14, Palomar 4, and NGC 2419—together with bound interiors across Baumgardt's v4 catalogue—match Newtonian stellar dynamics and strongly conflict with published no-EFE QI, blocking both high-acceleration and external-field escapes ([A15](../09-analysis/a15-solar-system-bound-criterion/README.md), [A16](../09-analysis/a16-globular-clusters/README.md)).
 

@@ -56,6 +56,9 @@ These independent papers propose alternative derivations or parameter choices; t
 - **Soli 2021:** poster on IKKT matrix models ([2021-soli](../01-papers/2021-soli-ikkt-qi/README.md)).
 
 ## Independent tests and critiques
+
+![Lineage of QI's four derivation routes and which critiques target each](../assets/diagrams/derivation-lineage.svg)
+
 - **Renda 2019, MNRAS 489, 881** ([2019-renda-sceptical](../03-criticism/2019-renda-sceptical/README.md)) is the first peer-reviewed critique. It reports "two major flaws":
   1. Summing the discrete Unruh modes inside the Hubble cavity numerically does *not* give the linear F(a). Instead F → 1 above 10⁻⁸ m s⁻², F → 0 below a₀, with a peak F ≈ 2.17 at 1.2 × 10⁻⁹ m s⁻², a behaviour "never ... measured or predicted".
   2. The 2013/2016 inertia derivation puts all the energy in the peak mode. At classical accelerations that mode carries almost none of it.
@@ -89,6 +92,9 @@ McCulloch himself calls the first of these weakly justified. Some of the derivat
 - **The galaxy coefficient κ = 2 depends on other choices:** the same geometry for both horizons (a mixed choice gives 2π), counting to Θ/2 rather than Θ (which gives 1), and distances rather than areas (the area route is quadratic before linearisation).
 - **Turning Eq. 1 into an orbit law is a further, non-unique step.** McCulloch's papers use four forms, and the exact solution of the 2017 Eq. 6 is MOND's simple function with a₀ = 2c²/Θ.
 - **The 2024 book's derivation, which the 2026 blog cites as "more robust", has not been read.**
+
+![Editorial: Four orbit-law variants derived from Eq. 1 compared on SPARC](../09-analysis/a2b-derivation-trace/results/fig-1-orbit-laws.svg)
+*Editorial ([A2b](../09-analysis/a2b-derivation-trace/README.md)): Comparison of the four orbit laws derived from QI's inertia formula (with $P = 1$) across acceleration regimes.*
 
 ## Sources
 - Core QI derivations: [2007-mcculloch-pioneer-anomaly](../01-papers/2007-mcculloch-pioneer-anomaly/README.md), [2013-mcculloch-asymmetric-casimir](../01-papers/2013-mcculloch-asymmetric-casimir/README.md), [2014-mcculloch-gravity-uncertainty](../01-papers/2014-mcculloch-gravity-uncertainty/README.md), [2016-mcculloch-relativity-uncertainty](../01-papers/2016-mcculloch-relativity-uncertainty/README.md), [2016-gine-unruh-temperatures](../01-papers/2016-gine-unruh-temperatures/README.md), [2017-mcculloch-information-loss](../01-papers/2017-mcculloch-information-loss/README.md), [2020-mcculloch-horizon-widths](../01-papers/2020-mcculloch-horizon-widths/README.md), [2020-mcculloch-information-theory](../01-papers/2020-mcculloch-information-theory/README.md)
