@@ -17,6 +17,34 @@ sys.path.insert(0, str(HERE))
 import wide_binaries_qi as wb  # noqa: E402
 
 
+DR4_HDR = (
+    "source_id1,source_id2,R_chance,R_chance_source,s_kau,d1_pc,d1_err_pc,d2_pc,d2_err_pc,"
+    "abs_g1,abs_g2,ag1,ag2,pmra1,pmra1_error,pmdec1,pmdec1_error,pmra2,pmra2_error,"
+    "pmdec2,pmdec2_error,radial_velocity1,radial_velocity1_error,"
+    "radial_velocity2,radial_velocity2_error,ruwe1,ruwe2,bp_rp1,bp_rp2,"
+    "ra1,dec1,ra2,dec2,ipd_frac_multi_peak1,ipd_frac_multi_peak2,"
+    "non_single_star1,non_single_star2\n"
+)
+
+
+def write_synthetic_dr4_csv(path: Path, n: int = 600, seed: int = 7) -> None:
+    """Small DR4-format pair catalogue (no per-pair eccentricities) whose rows pass load_catalog's cuts."""
+    rng = np.random.default_rng(seed)
+    s = 10.0 ** rng.uniform(np.log10(0.25), np.log10(28.0), n)
+    vc = 29.78 * np.sqrt(1.6 / (s * 1000.0))                      # km/s, M_tot ~ 1.6 Msun
+    ang = rng.uniform(0.0, 2.0 * np.pi, n)
+    dmu = 0.6 * vc / (wb.KAPPA * 100.0)                            # mas/yr at d = 100 pc
+    lines = []
+    for k in range(n):
+        lines.append(
+            f"{2 * k + 1},{2 * k + 2},0.001,test,{s[k]:.6f},100.0,0.2,100.0,0.2,6.0,7.0,0.0,0.0,"
+            f"10.0,0.02,-10.0,0.02,{10.0 + dmu[k] * np.cos(ang[k]):.6f},0.02,{-10.0 + dmu[k] * np.sin(ang[k]):.6f},0.02,"
+            f"15.0,0.5,-20000.0,99.0,1.02,1.03,1.2,1.5,"
+            f"180.0,30.0,{180.0 + s[k] * 10.0 / 3600.0 / np.cos(np.radians(30.0)):.8f},30.0,0,0,0,0\n"
+        )
+    path.write_text(DR4_HDR + "".join(lines))
+
+
 class TestWideBinariesQI(unittest.TestCase):
     def test_ml19_exact_equations_and_limits(self) -> None:
         """Reproduce McCulloch & Lucio (2019) Eqs. 5, 9, 13 numbers and asymptotic limits."""
@@ -210,6 +238,12 @@ class TestWideBinariesQI(unittest.TestCase):
             # abs_g1 = 8.5, ag1 = 0.5 -> MagG1_0 = 8.0!
             expected_m1 = float(10.0 ** wb.poly_eval(wb.POLY_MV, np.array([8.0]))[0])
             self.assertAlmostEqual(float(cat["M1"][0]), expected_m1, places=10)
+            # DR4 catalogues model unresolved triples over the 66-month baseline, not DR3's 34 months
+            self.assertAlmostEqual(float(cat["baseline_yr"]), 66.0 / 12.0, places=12)
+            # ...and have no per-pair eccentricities, so the CSV-e prior must refuse rather than silently fall back
+            self.assertTrue(np.all(np.isnan(cat["e_csv"])))
+            with self.assertRaises(ValueError):
+                wb.draw_eccentricities(np.random.default_rng(1), cat["s_kau"], "csv_individual", C=cat, ii=np.array([0]))
 
     def test_dr4_runs_default_to_separate_output_dir_and_release_label(self) -> None:
         """A --dr4-csv run must not overwrite the DR3 baseline in results/, and must label itself DR4."""
@@ -237,6 +271,54 @@ class TestWideBinariesQI(unittest.TestCase):
         for txt in texts:
             self.assertIn("Gaia DR4", txt)
             self.assertNotIn("Gaia DR3", txt)
+
+    def test_dr4_forensics_skip_csv_eccentricity_and_native_forecast_needs_f_multi(self) -> None:
+        """Without per-pair e, forensics report None (not a silent Hwang fallback); native mode needs f_multi."""
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "dr4.csv"
+            write_synthetic_dr4_csv(p)
+            cat = wb.load_catalog(p, is_dr4=True)
+        self.assertGreater(int(cat["cuts"]["chae_vp50_norv"].sum()), 300)
+        rows = wb.run_chae_methodology_forensics(cat, seed=3)
+        self.assertGreater(len(rows), 0)
+        for r in rows:
+            self.assertFalse(r["csv_e_available"])
+            self.assertIsNone(r["f_multi_csv_e"])
+            self.assertIsNone(r["gamma_E1_csv_e_persp"])
+            self.assertIsNone(r["gamma_E1_csv_e_raw_nopersp"])
+            self.assertTrue(math.isfinite(r["gamma_E2_hwang_persp"]))
+        with self.assertRaises(ValueError):
+            wb.run_dr4_injection_forecast(cat, None, seed=1, native_f_multi=None)
+
+    def test_writers_handle_dr4_native_mode_and_missing_csv_e(self) -> None:
+        """Summary and figures render n/a CSV-e columns, native §8 / Fig. 3b wording and DR4 selection labels."""
+        res_path = HERE / "results" / "results.json"
+        if not res_path.exists():
+            self.skipTest("results/results.json not generated yet")
+        import json
+        res = json.loads(res_path.read_text())
+        res["inputs"]["release"] = "Gaia DR4"
+        for r in res["chae_methodology_forensics"]:
+            r.update(csv_e_available=False, f_multi_csv_e=None, gamma_E1_csv_e_persp=None, gamma_E1_csv_e_raw_nopersp=None)
+        res["dr4_forecast"]["mode"] = "native_dr4_injection_recovery"
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            wb.write_fig1_gamma_vs_gn(res, res["inputs"]["constants"]["a_Q_a1b_sparc_ms2"], tdp / "f1.svg")
+            wb.write_fig2_vtilde_hist(res, tdp / "f2.svg")
+            wb.write_fig3_ml19_and_dr4(res, tdp / "f3.svg")
+            f1, f2, f3 = ((tdp / f).read_text() for f in ("f1.svg", "f2.svg", "f3.svg"))
+            for f in (f1, f2, f3):
+                ET.fromstring(f)
+        md = wb.build_summary_markdown(res)
+        self.assertNotIn("<polygon", f1)            # no Chae CSV-e diamonds
+        self.assertNotIn("CSV-e", f1)
+        self.assertIn("flat 5 km/s", f2)
+        self.assertIn("Injection–recovery on the loaded Gaia DR4 sample", f3)
+        self.assertNotIn("forecast", f3.split("</style>")[1])
+        self.assertIn("n/a (this catalogue has no per-pair", md)
+        self.assertIn("## 8. Injection–Recovery on the Loaded Gaia DR4 Sample", md)
+        self.assertIn("Upstream flat 5 km/s survival", md)
+        self.assertNotIn("El-Badry survival", md)
 
     def test_generated_svgs_are_well_formed_xml(self) -> None:
         """Verify all SVG figures in results/ parse cleanly as strict XML."""

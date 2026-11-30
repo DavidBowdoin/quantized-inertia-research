@@ -47,6 +47,8 @@ AQ_PUBLISHED = 2.0 * C_LIGHT * C_LIGHT / THETA_PUBLISHED  # 2.0426254e-10 m/s^2
 AQ_EARLY = 2.0 * C_LIGHT * C_LIGHT / THETA_EARLY          # 6.9135014e-10 m/s^2
 A0_MOND = 1.2e-10         # Standard MOND scale (m/s^2)
 GE_SOLAR_A0 = 1.80        # Solar-neighbourhood Galactic external field in units of a0
+BASELINE_YR_DR3 = 2.83       # Gaia DR3 astrometric time baseline (34 months; value used since the first A8 run)
+BASELINE_YR_DR4 = 66.0 / 12.0  # Gaia DR4 astrometric time baseline (66 months)
 
 # Primary public Gaia DR3 dataset: Chae (2024) real 81,880-pair MS-MS sample with RUWE (CC-BY 4.0)
 DR3_SOURCE = {
@@ -532,6 +534,8 @@ def load_catalog(csv_path: Path, is_dr4: bool = False) -> dict[str, np.ndarray]:
 
     C["env"] = galactocentric_environment(C["RA1"], C["DEC1"], dm)
     C["is_dr4"] = np.array([1 if is_dr4 else 0])
+    # Astrometric baseline used by the unresolved-triple model (RUWE wobble and proper-motion time-averaging)
+    C["baseline_yr"] = BASELINE_YR_DR4 if is_dr4 else BASELINE_YR_DR3
     return C
 
 
@@ -559,7 +563,10 @@ def draw_eccentricities(
         return np.clip(u ** (1.0 / gam_plus_1), 0.001, 0.995)
     if e_mode == "csv_individual":
         if C is None or ii is None or not np.all(np.isfinite(C["e_csv"][ii])):
-            return draw_eccentricities(rng, s_kau, "hwang_sep")
+            raise ValueError(
+                "e_mode='csv_individual' needs per-pair eccentricities (columns e, e0, e1) for every selected "
+                "pair; this catalogue lacks them. Use 'hwang_sep' or skip the CSV-eccentricity comparison."
+            )
         em = np.clip(C["e_csv"][ii], 0.002, 0.998)
         e0 = np.where(np.isfinite(C["e0_csv"][ii]), C["e0_csv"][ii], np.maximum(em - 0.15, 0.01))
         e1 = np.where(np.isfinite(C["e1_csv"][ii]), C["e1_csv"][ii], np.minimum(em + 0.15, 0.995))
@@ -634,7 +641,7 @@ def simulate_inner_triple_kick(
     MagG_dered: np.ndarray,
     d_pc: np.ndarray,
     s_outer_kau: np.ndarray,
-    baseline_yr: float = 2.83,
+    baseline_yr: float = BASELINE_YR_DR3,
     theta_res_arcsec: float = 1.0,
     return_n_rejected: bool = False,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray] | tuple[np.ndarray, np.ndarray, np.ndarray, int]:
@@ -698,10 +705,15 @@ def simulate_ensemble(
     n_rep: int = 25,
     aq_override: float | None = None,
     apply_elbadry_cut: bool = True,
-    baseline_yr: float = 2.83,
+    baseline_yr: float | None = None,
     pm_err_scale: float = 1.0,
 ) -> dict[str, np.ndarray | float | int]:
-    """Generate pure-binary and RUWE-surviving triple vtilde templates, preserving survival counts."""
+    """Generate pure-binary and RUWE-surviving triple vtilde templates, preserving survival counts.
+
+    baseline_yr defaults to the catalogue's own astrometric baseline (C["baseline_yr"]: 34 months for DR3, 66 for DR4).
+    """
+    if baseline_yr is None:
+        baseline_yr = float(C.get("baseline_yr", BASELINE_YR_DR3))
     ii = np.repeat(idx, n_rep)
     n = len(ii)
     s_kau = C["s_kau"][ii]
@@ -885,10 +897,12 @@ def estimate_gamma_from_template(
     trunc: float | None = math.sqrt(2.0),
     n_boot: int = 200,
     e_mode: str = "hwang_sep",
-    baseline_yr: float = 2.83,
+    baseline_yr: float | None = None,
     pm_err_scale: float = 1.0,
 ) -> dict[str, float]:
     """Invert observed median(vtilde) into effective constant gamma = G_eff/G_N via zone-matched noisy template."""
+    if baseline_yr is None:
+        baseline_yr = float(C.get("baseline_yr", BASELINE_YR_DR3))
     if len(vt_data) == 0:
         return {"gamma": float("nan"), "lo": float("nan"), "hi": float("nan"), "med_obs": float("nan")}
 
@@ -1077,7 +1091,10 @@ def run_exact_nonkeplerian_orbit_check(
         cos_p = np.abs(xs * vxs + ys * vys) / (s_m * np.maximum(vp_obs, 1e-12))
         psi_d = np.rad2deg(np.arccos(np.clip(cos_p, 0.0, 1.0)))
 
-        vp_ceil = 2.1 * (s_kau ** -0.5) + 3.0 * np.hypot(sig_vx, sig_vy) / math.sqrt(2.0)
+        if bool(C.get("is_dr4", np.array([0]))[0]):
+            vp_ceil = np.full(n_sys, 5.0)  # same flat ceiling as the DR4 query and simulate_ensemble in DR4 mode
+        else:
+            vp_ceil = 2.1 * (s_kau ** -0.5) + 3.0 * np.hypot(sig_vx, sig_vy) / math.sqrt(2.0)
         sel = (s_kau >= 2.0) & (s_kau < 30.0) & (np.log10(gn) < -10.0)
         sel_eb = sel & (vp_obs <= vp_ceil)
 
@@ -1104,11 +1121,15 @@ def run_chae_methodology_forensics(C: dict[str, np.ndarray], seed: int = 2026113
     rng = np.random.default_rng(seed)
     mask_c = C["cuts"]["chae_vp50_norv"] & (C["s_kau"] >= 0.2) & (C["s_kau"] < 30.0)
     val_c = np.where(mask_c & (C["s_kau"] < 2.0))[0]
+    # Chae's per-pair eccentricities exist only in the Zenodo DR3 catalogue; a DR4 export has none.
+    has_csv_e = bool(np.all(np.isfinite(C["e_csv"][np.where(mask_c)[0]])))
     ens_v_hw = simulate_ensemble(C, val_c, rng, model="newton", e_mode="hwang_sep", n_rep=12)
     f_hw = fit_fmulti_validation(C["vt"][val_c], ens_v_hw)["f_multi_best"]
-    ens_v_csve = simulate_ensemble(C, val_c, rng, model="newton", e_mode="csv_individual", n_rep=12)
-    f_csve = fit_fmulti_validation(C["vt"][val_c], ens_v_csve)["f_multi_best"]
-    f_csve_raw = fit_fmulti_validation(C["vt_raw"][val_c], ens_v_csve)["f_multi_best"]
+    f_csve = f_csve_raw = None
+    if has_csv_e:
+        ens_v_csve = simulate_ensemble(C, val_c, rng, model="newton", e_mode="csv_individual", n_rep=12)
+        f_csve = fit_fmulti_validation(C["vt"][val_c], ens_v_csve)["f_multi_best"]
+        f_csve_raw = fit_fmulti_validation(C["vt_raw"][val_c], ens_v_csve)["f_multi_best"]
 
     rows_out = []
     for lo, hi, label in GN_BINS:
@@ -1117,19 +1138,22 @@ def run_chae_methodology_forensics(C: dict[str, np.ndarray], seed: int = 2026113
             continue
         g_e2_hw = estimate_gamma_from_template(C["vt"][ic], ens_v_hw, f_hw, C, ic, rng, trunc=math.sqrt(2.0), n_boot=40, e_mode="hwang_sep")["gamma"]
         g_e1_hw = estimate_gamma_from_template(C["vt"][ic], ens_v_hw, f_hw, C, ic, rng, trunc=None, n_boot=40, e_mode="hwang_sep")["gamma"]
-        g_e1_csve = estimate_gamma_from_template(C["vt"][ic], ens_v_csve, f_csve, C, ic, rng, trunc=None, n_boot=40, e_mode="csv_individual")["gamma"]
-        g_e1_raw_csve = estimate_gamma_from_template(C["vt_raw"][ic], ens_v_csve, f_csve_raw, C, ic, rng, trunc=None, n_boot=40, e_mode="csv_individual")["gamma"]
+        g_e1_csve = g_e1_raw_csve = None
+        if has_csv_e:
+            g_e1_csve = estimate_gamma_from_template(C["vt"][ic], ens_v_csve, f_csve, C, ic, rng, trunc=None, n_boot=40, e_mode="csv_individual")["gamma"]
+            g_e1_raw_csve = estimate_gamma_from_template(C["vt_raw"][ic], ens_v_csve, f_csve_raw, C, ic, rng, trunc=None, n_boot=40, e_mode="csv_individual")["gamma"]
         rows_out.append({
             "log_gN_lo": lo,
             "log_gN_hi": hi,
             "label": label,
             "n_chae_norv": int(len(ic)),
             "f_multi_hwang": round(f_hw, 4),
-            "f_multi_csv_e": round(f_csve, 4),
+            "csv_e_available": has_csv_e,
+            "f_multi_csv_e": None if f_csve is None else round(f_csve, 4),
             "gamma_E2_hwang_persp": round(g_e2_hw, 4),
             "gamma_E1_hwang_persp": round(g_e1_hw, 4),
-            "gamma_E1_csv_e_persp": round(g_e1_csve, 4),
-            "gamma_E1_csv_e_raw_nopersp": round(g_e1_raw_csve, 4),
+            "gamma_E1_csv_e_persp": None if g_e1_csve is None else round(g_e1_csve, 4),
+            "gamma_E1_csv_e_raw_nopersp": None if g_e1_raw_csve is None else round(g_e1_raw_csve, 4),
         })
     return rows_out
 
@@ -1394,19 +1418,36 @@ def run_dr4_injection_forecast(
     C: dict[str, np.ndarray],
     a1b_scale: float | None,
     seed: int = 20261202,
+    native_f_multi: float | None = None,
 ) -> dict:
-    """Synthetic injection-recovery & Gaia DR4 (66-month, 2 Dec 2026) power forecast."""
+    """Synthetic injection-recovery for Gaia DR4 (66-month baseline, flat 5 km/s ceiling).
+
+    Two modes:
+      - DR3 catalogue loaded (default): a *forecast* that rescales DR3 proper-motion errors to DR4's 66-month
+        baseline (x (34/66)^1.5), triples the sample, and assumes a residual f_multi of 0.07.
+      - DR4 catalogue loaded (C["is_dr4"] == 1): an injection-recovery check *on the loaded DR4 sample* at its
+        native errors, native size and its own calibrated f_multi (native_f_multi). Nothing is rescaled, since the
+        errors are already DR4's.
+    """
     rng = np.random.default_rng(seed)
-    C = {**C, "is_dr4": np.array([1])}
+    native = bool(C.get("is_dr4", np.array([0]))[0])
+    C = {**C, "is_dr4": np.array([1]), "baseline_yr": BASELINE_YR_DR4}
     mask = C["cuts"]["primary_rv_banik"]
     deep_idx = np.where(mask & (C["s_kau"] >= 2.0) & (C["s_kau"] < 30.0) & (C["log_gN"] < -10.0))[0]
     val_idx = np.where(mask & (C["s_kau"] >= 0.2) & (C["s_kau"] < 2.0))[0]
 
-    pm_scale_dr4 = (34.0 / 66.0) ** 1.5
-    f_true_dr4 = 0.07
-    n_mult_dr4 = 3
+    if native:
+        if native_f_multi is None:
+            raise ValueError("native DR4 injection-recovery needs the calibrated f_multi of the loaded sample")
+        pm_scale_dr4 = 1.0
+        f_true_dr4 = float(native_f_multi)
+        n_mult_dr4 = 1
+    else:
+        pm_scale_dr4 = (34.0 / 66.0) ** 1.5
+        f_true_dr4 = 0.07
+        n_mult_dr4 = 3
 
-    ens_val_dr4 = simulate_ensemble(C, val_idx, rng, model="newton", n_rep=6, baseline_yr=5.5, pm_err_scale=pm_scale_dr4)
+    ens_val_dr4 = simulate_ensemble(C, val_idx, rng, model="newton", n_rep=6, pm_err_scale=pm_scale_dr4)
 
     truths = [
         ("newton", None),
@@ -1420,22 +1461,22 @@ def run_dr4_injection_forecast(
     for mk, aq_ov in truths:
         ens_mock_deep = simulate_ensemble(
             C, np.repeat(deep_idx, n_mult_dr4), rng, model=mk, n_rep=1,
-            aq_override=aq_ov, baseline_yr=5.5, pm_err_scale=pm_scale_dr4,
+            aq_override=aq_ov, pm_err_scale=pm_scale_dr4,
         )
         vt_mock = mix_samples(ens_mock_deep, f_true_dr4, rng)
         e2_rec = estimate_gamma_from_template(
             vt_mock, ens_val_dr4, f_true_dr4, C, deep_idx, rng, trunc=math.sqrt(2.0), n_boot=120,
-            baseline_yr=5.5, pm_err_scale=pm_scale_dr4,
+            pm_err_scale=pm_scale_dr4,
         )
         e2w_rec = estimate_gamma_from_template(
             vt_mock, ens_val_dr4, f_true_dr4, C, deep_idx, rng, trunc=2.2, n_boot=120,
-            baseline_yr=5.5, pm_err_scale=pm_scale_dr4,
+            pm_err_scale=pm_scale_dr4,
         )
         nlls = {}
         for cand, cand_aq in truths:
             ens_c = simulate_ensemble(
                 C, deep_idx, rng, model=cand, n_rep=40, aq_override=cand_aq,
-                baseline_yr=5.5, pm_err_scale=pm_scale_dr4,
+                pm_err_scale=pm_scale_dr4,
             )
             nlls[cand] = e3_log_likelihood(vt_mock, ens_c, f_true_dr4)["nll_fixed_f"]
         best_cand = min(nlls, key=nlls.get)
@@ -1460,20 +1501,22 @@ def run_dr4_injection_forecast(
         for mk, aq_ov in [("newton", None), ("mond_efe", None), ("qi_eq8_mutual", None), ("qi_ml19_perstar", None)]:
             ens_b = simulate_ensemble(
                 C, b_rep, rng, model=mk, n_rep=1, aq_override=aq_ov,
-                baseline_yr=5.5, pm_err_scale=pm_scale_dr4,
+                pm_err_scale=pm_scale_dr4,
             )
             v_m = mix_samples(ens_b, f_true_dr4, rng)
             rec = estimate_gamma_from_template(
                 v_m, ens_val_dr4, f_true_dr4, C, b_idx, rng, trunc=2.2, n_boot=100,
-                baseline_yr=5.5, pm_err_scale=pm_scale_dr4,
+                pm_err_scale=pm_scale_dr4,
             )
             row_b[mk] = {"gamma": rec["gamma"], "lo": rec["lo"], "hi": rec["hi"]}
         dr4_bins.append(row_b)
 
     return {
+        "mode": "native_dr4_injection_recovery" if native else "dr3_based_dr4_forecast",
         "dr4_release_date": "2026-12-02",
         "baseline_months": 66,
-        "pm_error_factor_vs_dr3": round(pm_scale_dr4, 4),
+        "pm_error_factor_vs_dr3": round(pm_scale_dr4, 4) if not native else None,
+        "pm_error_factor_vs_loaded_catalogue": round(pm_scale_dr4, 4),
         "sample_multiplier_assumed": n_mult_dr4,
         "residual_f_multi_assumed": f_true_dr4,
         "deep_zone_injection_recovery": recovery,
@@ -1592,6 +1635,11 @@ text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fil
 </style>"""
 
 
+def selection_label(res: dict) -> str:
+    """Name of the upstream velocity selection the templates reproduce for the loaded release."""
+    return "flat 5 km/s" if release_label(res) == "Gaia DR4" else "El-Badry"
+
+
 def release_label(res: dict) -> str:
     """Human-readable Gaia data-release label for figure titles and summary headings."""
     return str(res.get("inputs", {}).get("release", "Gaia DR3"))
@@ -1685,9 +1733,15 @@ def write_fig1_gamma_vs_gn(res: dict, a1b_aq: float | None, path: Path) -> None:
         s_lo, s_hi = b["E2_sys_band"]
         el.append(f'<rect x="{X(xv) - 6:.1f}" y="{Y(s_hi):.1f}" width="12" height="{max(Y(s_lo) - Y(s_hi), 2.0):.1f}" fill="{P["s1"]}" opacity="0.22"/>')
 
-    for b_p, b_c in zip(bins_prim, bins_chae):
+    chae_by_bin = {(b["log_gN_lo"], b["log_gN_hi"]): b for b in bins_chae}
+    for b_p in bins_prim:
+        b_c = chae_by_bin.get((b_p["log_gN_lo"], b_p["log_gN_hi"]))
+        if b_c is None:
+            continue
         xv = b_p["log_gN_med"] + 0.05
         gv = b_c["gamma_E1_csv_e_persp"]
+        if gv is None:  # no per-pair eccentricities in this catalogue (e.g. Gaia DR4 export)
+            continue
         el.append(
             f'<polygon points="{X(xv):.1f},{Y(gv)-4.5:.1f} {X(xv)+4.5:.1f},{Y(gv):.1f} {X(xv):.1f},{Y(gv)+4.5:.1f} {X(xv)-4.5:.1f},{Y(gv):.1f}" '
             f'fill="{P["surface"]}" stroke="{P["s4"]}" stroke-width="1.8"><title>Chae-style CSV individual e + E1 (persp-corrected, n={b_c["n_chae_norv"]}): γ={gv:.3f}</title></polygon>'
@@ -1712,6 +1766,8 @@ def write_fig1_gamma_vs_gn(res: dict, a1b_aq: float | None, path: Path) -> None:
         (f"{rel} E2 (ṽ < √2, primary + f(e) band)", P["s1"], None, "dot"),
         (f"{rel} Chae CSV-e E1 (self-cal, persp)", P["s4"], None, "dia"),
     ]
+    if not any(b.get("gamma_E1_csv_e_persp") is not None for b in bins_chae):
+        legend = [row for row in legend if row[3] != "dia"]
     el.append(f'<rect x="{ml + 10}" y="{mt + 6}" width="328" height="{12 + 18 * len(legend)}" fill="{P["surface"]}" opacity="0.90" stroke="{P["grid"]}"/>')
     for i, (lab, col, da, kind) in enumerate(legend):
         ly = mt + 20 + 18 * i
@@ -1750,7 +1806,7 @@ def write_fig2_vtilde_hist(res: dict, path: Path) -> None:
         STYLE,
         f'<rect width="{w}" height="{h}" fill="{P["surface"]}"/>',
         f'<text class="t" x="{ml}" y="24">Direct ṽ peak-shift test at low internal acceleration (g_N &lt; 10⁻¹⁰ m s⁻², N = {n_pairs})</text>',
-        f'<text class="sub" x="{ml}" y="41">Forward 3D models include RUWE-conditioned triples and identical upstream El-Badry Δv selection</text>',
+        f'<text class="sub" x="{ml}" y="41">Forward 3D models include RUWE-conditioned triples and identical upstream {selection_label(res)} Δv selection</text>',
         f'<text x="{(ml + w - mr) / 2}" y="{h - 12}" text-anchor="middle">scaled projected velocity ṽ = Δv_⊥ / √(G M_tot / s)</text>',
         f'<text transform="translate(18,{(mt + h - mb) / 2}) rotate(-90)" text-anchor="middle">probability density</text>',
     ]
@@ -1802,12 +1858,19 @@ def write_fig2_vtilde_hist(res: dict, path: Path) -> None:
 
 
 def write_fig3_ml19_and_dr4(res: dict, path: Path) -> None:
-    """SVG Fig 3: Left = McCulloch & Lucio (2019) DR2 reproduction & 1D projection check; Right = Gaia DR4 forecast."""
+    """SVG Fig 3: Left = McCulloch & Lucio (2019) DR2 reproduction & 1D projection check; Right = Gaia DR4 forecast
+    (DR3 catalogue) or injection-recovery on the loaded DR4 sample (DR4 catalogue)."""
     P = PALETTE
     w, h = 820, 440
+    native = res["dr4_forecast"].get("mode") == "native_dr4_injection_recovery"
+    panel_b = ("(b) Injection–recovery on the loaded Gaia DR4 sample (native errors)" if native
+               else "(b) Gaia DR4 (66-mo, 2 Dec 2026) power forecast")
+    svg_title = ("Gaia DR4 injection-recovery on the loaded sample" if native
+                 else "Gaia DR4 66-month forecast")
+    y_lab_b = "recovered γ (mock on DR4 sample)" if native else "recovered γ (DR4 mock)"
     el = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">',
-        "<title>Left: McCulloch &amp; Lucio (2019) Gaia DR2 reproduction; Right: Gaia DR4 66-month forecast</title>",
+        f"<title>Left: McCulloch &amp; Lucio (2019) Gaia DR2 reproduction; Right: {svg_title}</title>",
         STYLE,
         f'<rect width="{w}" height="{h}" fill="{P["surface"]}"/>',
     ]
@@ -1864,10 +1927,10 @@ def write_fig3_ml19_and_dr4(res: dict, path: Path) -> None:
     Y2 = lambda v: h - mb - (min(max(v, yr2[0]), yr2[1]) - yr2[0]) / (yr2[1] - yr2[0]) * (h - mb - mt)
 
     el += [
-        f'<text class="t" x="{ml2}" y="24">(b) Gaia DR4 (66-mo, 2 Dec 2026) power forecast</text>',
+        f'<text class="t" x="{ml2}" y="24">{panel_b}</text>',
         f'<text class="sub" x="{ml2}" y="40">Recovered γ_E2w when Newton, MOND+EFE, Eq. 8, or ML19 is injected</text>',
         f'<text x="{(ml2 + w - mr2) / 2}" y="{h - 12}" text-anchor="middle">log₁₀(g_N / m s⁻²)</text>',
-        f'<text transform="translate(432,{(mt + h - mb) / 2}) rotate(-90)" text-anchor="middle">recovered γ (DR4 mock)</text>',
+        f'<text transform="translate(432,{(mt + h - mb) / 2}) rotate(-90)" text-anchor="middle">{y_lab_b}</text>',
     ]
     for xv in (-7.5, -8.5, -9.5, -10.5):
         el.append(f'<line class="gr" x1="{X2(xv):.1f}" x2="{X2(xv):.1f}" y1="{mt}" y2="{h - mb}"/>'
@@ -1992,7 +2055,7 @@ def build_summary_markdown(res: dict) -> str:
         f"## 4. Direct Low-Acceleration `ṽ` Distribution Check (`g_N < 10⁻¹⁰ m s⁻²`, `N = {low['n_pairs']}`, "
         f"obs median `{low['obs_median_all']:.3f}` full / `{low['obs_median_trunc_sqrt2']:.3f}` `< √2`)",
         "",
-        "| Model | Upstream El-Badry survival | Predicted median `ṽ` (full / `< √2`) | `Δ(−ln L)` vs Newton (`f_multi` fixed) | `Δ(−ln L)` vs Newton (`f_multi` profiled) |",
+        f"| Model | Upstream {selection_label(res)} survival | Predicted median `ṽ` (full / `< √2`) | `Δ(−ln L)` vs Newton (`f_multi` fixed) | `Δ(−ln L)` vs Newton (`f_multi` profiled) |",
         "|---|---:|---|---:|---:|",
     ]
     nll_p0 = low["models"]["newton"]["nll_profiled_f"]
@@ -2004,11 +2067,17 @@ def build_summary_markdown(res: dict) -> str:
             f"{md['dnll_vs_newton']:+.1f} | {md['nll_profiled_f'] - nll_p0:+.1f} |"
         )
 
-    cf0 = res["chae_methodology_forensics"][0]
+    cf_rows = res["chae_methodology_forensics"]
+    cf0 = cf_rows[0] if cf_rows else {"f_multi_hwang": float("nan"), "f_multi_csv_e": None}
+    fmt3 = lambda v: "n/a" if v is None else f"{v:.3f}"
     L += [
         "",
-        f"## 5. Estimator & Eccentricity-Prior Sensitivity (`chae_vp50_norv`, `0.2–30 kau`; self-calibrated `f_multi`: Hwang `{cf0['f_multi_hwang']:.3f}`, Chae CSV `e` `{cf0['f_multi_csv_e']:.3f}`)",
+        f"## 5. Estimator & Eccentricity-Prior Sensitivity (`chae_vp50_norv`, `0.2–30 kau`; self-calibrated `f_multi`: Hwang `{cf0['f_multi_hwang']:.3f}`, Chae CSV `e` `{fmt3(cf0['f_multi_csv_e'])}`)",
         "",
+    ]
+    if cf0["f_multi_csv_e"] is None:
+        L += ["Chae CSV-eccentricity columns: n/a (this catalogue has no per-pair `e`, `e0`, `e1`).", ""]
+    L += [
         "| Bin (`log₁₀ g_N`) | N | `γ` E2 (Hwang `f(e)`, persp) | `γ` E1 (Hwang `f(e)`, persp) | `γ` E1 (Chae CSV `e`, self-cal, persp) | `γ` E1 (Chae CSV `e`, self-cal, raw no-persp) |",
         "|---|---:|---:|---:|---:|---:|",
     ]
@@ -2016,7 +2085,7 @@ def build_summary_markdown(res: dict) -> str:
         L.append(
             f"| `[{r['log_gN_lo']:.1f}, {r['log_gN_hi']:.1f})` | {r['n_chae_norv']} | "
             f"{r['gamma_E2_hwang_persp']:.3f} | {r['gamma_E1_hwang_persp']:.3f} | "
-            f"{r['gamma_E1_csv_e_persp']:.3f} | {r['gamma_E1_csv_e_raw_nopersp']:.3f} |"
+            f"{fmt3(r['gamma_E1_csv_e_persp'])} | {fmt3(r['gamma_E1_csv_e_raw_nopersp'])} |"
         )
 
     ex = res["exact_nonkeplerian_orbit_check"]
@@ -2025,7 +2094,7 @@ def build_summary_markdown(res: dict) -> str:
         f"## 6. Exact 3D Non-Keplerian QI Orbit Check (`g_N < 10⁻¹⁰ m s⁻²`, `2–30 kau`, `N = {ex['n_obs_deep_2_30kau']}`, "
         f"obs med `ṽ = {ex['obs_med_vt_full']:.3f}`, obs med `ψ = {ex['obs_med_psi_deg']:.1f}°`)",
         "",
-        "| Pure-binary model | Exact 3D orbit med `ṽ` | Kepler-scaled med `ṽ` | Exact El-Badry survival | Exact 3D med `ψ` (deg) |",
+        f"| Pure-binary model | Exact 3D orbit med `ṽ` | Kepler-scaled med `ṽ` | Exact {selection_label(res)} survival | Exact 3D med `ψ` (deg) |",
         "|---|---:|---:|---:|---:|",
     ]
     for mk, ev in ex["models_pure_binary"].items():
@@ -2048,9 +2117,14 @@ def build_summary_markdown(res: dict) -> str:
         )
 
     f4 = res["dr4_forecast"]
+    if f4.get("mode") == "native_dr4_injection_recovery":
+        h8 = ("## 8. Injection–Recovery on the Loaded Gaia DR4 Sample (native 66-month errors, "
+              f"calibrated `f_multi = {f4['residual_f_multi_assumed']:.3f}`, `g_N < 10⁻¹⁰ m s⁻²`)")
+    else:
+        h8 = "## 8. Gaia DR4 (`2 Dec 2026`, 66-month) Synthetic Injection–Recovery (`g_N < 10⁻¹⁰ m s⁻²`)"
     L += [
         "",
-        "## 8. Gaia DR4 (`2 Dec 2026`, 66-month) Synthetic Injection–Recovery (`g_N < 10⁻¹⁰ m s⁻²`)",
+        h8,
         "",
         "| Injected truth | Mock `N_deep` | Recovered `γ` (`E2`, `ṽ < √2`) | Recovered `γ` (`E2w`, `ṽ < 2.2`) | E3 best-fit model |",
         "|---|---:|---|---|---|",
@@ -2193,7 +2267,10 @@ def main() -> None:
 
     chae_forensics = run_chae_methodology_forensics(C, seed=args.seed + 1111)
     exact_orbit_check = run_exact_nonkeplerian_orbit_check(C, a1b_aq, seed=args.seed + 2222)
-    dr4_forecast = run_dr4_injection_forecast(C, a1b_aq, seed=20261202)
+    dr4_forecast = run_dr4_injection_forecast(
+        C, a1b_aq, seed=20261202,
+        native_f_multi=cuts_out["primary_rv_banik"]["validation_calibration"]["f_multi_best"],
+    )
 
     res = {
         "inputs": {

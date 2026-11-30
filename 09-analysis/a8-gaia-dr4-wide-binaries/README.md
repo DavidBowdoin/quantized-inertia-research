@@ -91,6 +91,7 @@ Replacing the dereddened $M_V$ mass polynomial with Chae's dereddened $M_J$ poly
 - **Chance alignments and constant $f_{\text{multi}}$ beyond `30 kau`.** Following [Cookson et al. (2026)](../../01-papers/2026-cookson-wide-binary-quality/README.md), the primary 6-bin table restricts to `< 30 kau` because unbound moving-group / chance-alignment interlopers and Galactic tides grow above `30 kau` while our forward model holds $f_{\text{multi}}$ constant with separation. Including the 41 `30–50 kau` pairs on `primary_rv_banik` shifts the ultra-deep bin from `1.251` (`1.165–1.398`, $N = 198$) to `1.215` (`1.170–1.325`, $N = 239$).
 - **Approximate MOND+EFE and time-local orbit dynamics.** Our `mond_efe` comparator evaluates analytic simple-$\nu$ at $\sqrt{(g_N/a_0)^2 + (g_e/a_0)^2}$ rather than full numerical QUMOND potentials ([Chae & Yoon 2026](../../01-papers/2026-chae-wide-binary-anomaly/README.md)). While Section 6 of [summary.md](results/summary.md) verifies exact non-Keplerian 3D orbit integration for all time-local central QI laws, a hypothetical *time-nonlocal* orbit-averaged QI action remains unformulated (see `C9` in [A15](../a15-solar-system-bound-criterion/README.md)).
 - **Upstream catalogue selection beyond `20–30 kau` and mandatory DR4 `R_chance` step.** El-Badry et al. (2021)'s Newtonian bound ceiling passes `95–99%` of low-mass QI pairs at `5–15 kau` but clips `30–44%` of $2\,M_\odot$ QI pairs at `30–45 kau` and nearly all beyond `60 kau`. Our DR4 query (`results/gaia_dr4_wide_binaries.adql`) uses a flat `< 5.0 km s⁻¹` ceiling and includes `ag_gspphot` extinction; `wide_binaries_qi.py --dr4-csv` refuses to run until empirical `R_chance` values replace the `0.0` SQL placeholder.
+- **DR3-calibrated settings still applied in DR4 mode.** The unresolved-triple model's RUWE proxy (photocentre wobble `< 0.75 mas` for `RUWE < 1.2`) and its `1.0″` resolution limit were set for DR3 and may shift with DR4's per-epoch precision. The `chae_vp50` (`σ_vp < 50 m s⁻¹`) and `sig_vt < 0.10` sample cuts will admit many more DR4 pairs, so the "Chae-style" and "Banik-style" DR4 samples are defined by these cuts, not by those papers' sample sizes. The load-time cut is `RUWE < 1.2` (the query keeps `< 1.25`).
 - **Pre-release Gaia DR4 schema assumptions.**
   > [!UNVERIFIED] `results/gaia_dr4_wide_binaries.adql` assumes `gaiadr4.gaia_source` and DR3-style column names (`non_single_star`, `ipd_frac_multi_peak`, `ag_gspphot`) ahead of the 2 Dec 2026 schema release; verify exact DR4 table/column names on the live ESA archive before executing.
 - **Conditional likelihoods.** Histogram $\Delta(-\ln L)$ scores do not marginalise continuously over eccentricity priors, mass-calibration systematics, or separation-dependent multiplicity, and must not be converted into Gaussian "$N\sigma$ exclusion" claims.
@@ -104,7 +105,10 @@ Replacing the dereddened $M_V$ mass polynomial with Chae's dereddened $M_J$ poly
 # populate empirical R_chance on the exported CSV, and run:
 .venv/bin/python -I 09-analysis/a8-gaia-dr4-wide-binaries/wide_binaries_qi.py --dr4-csv path/to/gaia_dr4_wb.csv
 # DR4 outputs go to results/dr4/ (labelled "Gaia DR4"), leaving the DR3 baseline in results/ untouched;
-# pass --out-dir to write elsewhere.
+# pass --out-dir to write elsewhere. In DR4 mode the unresolved-triple model uses the 66-month baseline,
+# the Chae CSV-eccentricity columns (summary §5) are reported as n/a because DR4 has no per-pair e,
+# and §8 / Fig. 3b become an injection–recovery check on the loaded DR4 sample at its native errors and
+# calibrated f_multi (the DR3-based "forecast" rescaling is not applied to data that already has DR4 errors).
 ```
 
 ## Related
