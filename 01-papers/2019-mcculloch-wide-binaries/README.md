@@ -8,7 +8,7 @@ doi: 10.1007/s10509-019-3615-z
 arxiv: 1908.01434
 url: "https://doi.org/10.1007/s10509-019-3615-z"
 open_access: true
-license: arXiv-nonexclusive
+license: CC-BY-4.0
 files: [paper.pdf, figures/fig-1-wide-binary-velocities.png]
 status: supports
 tags: [coauthored-with-mcculloch, dark-matter, gaia, mond, wide-binaries]
@@ -16,10 +16,7 @@ tags: [coauthored-with-mcculloch, dark-matter, gaia, mond, wide-binaries]
 
 # Testing Newton/GR, MoND and quantised inertia on wide binaries
 
-<!-- local-only-note -->
-> 📁 **Local only:** the stored PDF and its rendered figures are kept out of the public repository because this copy's licence (`arXiv-nonexclusive`) does not permit redistribution. Read the paper at [arXiv:1908.01434](https://arxiv.org/abs/1908.01434) · [doi:10.1007/s10509-019-3615-z](https://doi.org/10.1007/s10509-019-3615-z).
-
-**Citation:** McCulloch, M. E. & Lucio, J. H. (2019). *Testing Newton/GR, MoND and quantised inertia on wide binaries*. Astrophysics and Space Science, 364(8), 121. https://doi.org/10.1007/s10509-019-3615-z. arXiv:[1908.01434](https://arxiv.org/abs/1908.01434). The stored PDF is the arXiv v1.
+**Citation:** McCulloch, M. E. & Lucio, J. H. (2019). *Testing Newton/GR, MoND and quantised inertia on wide binaries*. Astrophysics and Space Science, 364(8), 121. https://doi.org/10.1007/s10509-019-3615-z. arXiv:[1908.01434](https://arxiv.org/abs/1908.01434). The stored PDF is the published Springer Open Access version (CC BY 4.0).
 
 **TL;DR:** The paper derives closed-form relative orbital velocity Δv(d) for equal-mass circular binaries under Newton/GR, under MoND (simple interpolation function plus an external field effect, EFE), and under QI. It compares these with the binned rms relative velocities of 83 Gaia DR2 wide binaries from Hernandez et al. (2019, IJMP-D; cited as 2018). Newton/GR and MoND (with EFE) under-predict the velocities beyond about 0.3 pc. The paper concludes that "QI alone agrees with the data given the error bars", with no tunable parameter. The work was funded by DARPA grant HR001118C0125.
 
@@ -50,14 +47,14 @@ $$ v^4 - \frac{GM}{2d}v^2 - \frac{GMc^2}{2\Theta} = 0, \qquad \Delta v_{QI} = \s
 - The paper notes that using a₀ = 2 × 10⁻¹⁰ m/s² in MoND gives "an expression practically equivalent to QI".
 
 ## Figures
-*Figure (local only): Fig. 1 — Relative velocity Δv (km/s) against separation d (pc) for Gaia DR2 wide binaries (crosses, with the grey area showing uncertainty), compared with Newton/GR (dotted), MoND with EFE of 1e-10 m/s² (dashed) and QI (solid), each with upper and lower bounds. (Rendered page 8 of the arXiv PDF.)*
+![Fig. 1 — Relative velocity Δv (km/s) against separation d (pc) for Gaia DR2 wide binaries (crosses, with the grey area showing uncertainty), compared with Newton/GR (dotted), MoND with EFE of 1e-10 m/s² (dashed) and QI (solid), each with upper and lower bounds. (Extracted from p. 3 of the published Springer PDF.)](figures/fig-1-wide-binary-velocities.png)
 
 ## Notable quotes
-> "QI alone agrees with the data given the error bars." (p. 6)
+> "QI alone agrees with the data given the error bars." (p. 3)
 
-> "The data points all lie above the prediction of QI, but still in agreement. It is possible that some of the data has been contaminated by false binaries" (p. 6)
+> "The data points all lie above the prediction of QI, but still in agreement. It is possible that some of the data has been contaminated by false binaries" (p. 4)
 
-> "It either works or it does not, whereas Eq. (9) MoND has an arbitrary, tunable, parameter." (p. 5)
+> "It either works or it does not, whereas Eq. (9) MoND has an arbitrary, tunable, parameter." (p. 3)
 
 ## Criticisms & responses
 - **Data reliability:** Pittordis & Sutherland (2019), which the paper itself cites, argued that Gaia DR2 wide-binary samples contain many systems whose velocities are implausibly high for any gravity theory, which inflates rms velocities. The large error bars in Fig. 1 (from 83 binaries) limit how strongly the models can be discriminated.

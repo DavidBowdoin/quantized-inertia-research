@@ -8,7 +8,7 @@ doi: 10.1016/j.phpro.2011.08.012
 arxiv: "1108.3488"
 url: "https://doi.org/10.1016/j.phpro.2011.08.012"
 open_access: true
-license: arXiv-nonexclusive
+license: CC-BY-NC-ND-3.0
 files: [paper.pdf, citation.bib, figures/fig-1-setup-schematic.png]
 status: supports
 tags: [podkletnov-effect, lab-test]
@@ -17,13 +17,13 @@ tags: [podkletnov-effect, lab-test]
 # Can the Podkletnov effect be explained by quantised inertia?
 
 <!-- local-only-note -->
-> 📁 **Local only:** the stored PDF and its rendered figures are kept out of the public repository because this copy's licence (`arXiv-nonexclusive`) does not permit redistribution. Read the paper at [arXiv:1108.3488](https://arxiv.org/abs/1108.3488) · [doi:10.1016/j.phpro.2011.08.012](https://doi.org/10.1016/j.phpro.2011.08.012).
+> 📁 **Local only:** the figures rendered from this paper are kept out of the public repository (`CC-BY-NC-ND-3.0` does not permit derivatives). The PDF itself is included; each figure caption below links to its page in the PDF.
 
 **Citation:** McCulloch, M. E. (2011). *Can the Podkletnov effect be explained by quantised inertia?* Physics Procedia 20, 134-139 (SPESIF-2011 proceedings). [doi:10.1016/j.phpro.2011.08.012](https://doi.org/10.1016/j.phpro.2011.08.012) / [arXiv:1108.3488](https://arxiv.org/abs/1108.3488)
 
-**TL;DR:** This paper applies MiHsC to Podkletnov's reported weight loss (0.05–0.07%) of test masses above an AC-driven, levitated, supercooled superconducting disc. Vibration of the disc raises the test mass's inertia, and conserving momentum then gives an upward acceleration of 0.0029 m/s² (0.03% of g). That is about half the reported effect. With the disc spinning at 5000 rpm, MiHsC predicts 0.042%, but Podkletnov reported 0.3–0.5%. The predicted increase from rotation is therefore 28 times too small.
+**TL;DR:** This paper applies MiHsC to Podkletnov's reported weight loss (0.05–0.07%) of test masses above an AC-driven, levitated, supercooled superconducting disc. In the published *Physics Procedia* version (`paper.pdf`), doubling the vibrational acceleration gives 0.0058 m/s² (0.06% of g) without rotation and 0.0069 m/s² (0.07% of g) at 5000 rpm—underestimating the rotational increase by a factor of 34. In the subsequent arXiv v1 correction, McCulloch noted that doubling the vibrational acceleration "is incorrect", halving the static term to 0.0029 m/s² (0.03% of g) and giving 0.042% at 5000 rpm (28× too small for the rotational increase).
 
-> Text and page numbers are from arXiv v1 (Aug 2011), stored as `paper.pdf`. The arXiv text says that the doubling of the vibrational acceleration in the Physics Procedia version "is incorrect", so the two versions differ.
+> `paper.pdf` is the published Elsevier *Physics Procedia* version (CC BY-NC-ND 3.0). Both the published values and McCulloch's subsequent arXiv v1 correction (Aug 2011) are noted below.
 
 ## Key claims
 - The Podkletnov effect, as reported:
@@ -52,28 +52,31 @@ $$ da = \frac{2c^2}{\Theta}\left(\frac{4\pi^2 R^2 r}{3600\, a_s} + \frac{B^2 A}{
 - Error bars assume a 9% uncertainty in H.
 
 ## Results & predictions
-- AC field only: da = 0.0029 ± 0.00025 m/s², i.e. 0.03% (±0.0025%) of g. Observed: 0.05–0.07%.
-- AC field plus 5000 rpm: da = 0.0041 m/s², i.e. 0.042% of g. Observed: 0.3–0.5%. The rotational increase is underestimated by ~28×.
+- **AC field only (no rotation):**
+  - Published *Physics Procedia* (`paper.pdf`, Eq. 11, p. 4): da = 0.0058 ± 0.0005 m/s², i.e. 0.06% (±0.005%) of g (using a doubled vibrational acceleration term). Observed: 0.05–0.07%.
+  - arXiv v1 correction: da = 0.0029 ± 0.00025 m/s², i.e. 0.03% (±0.0025%) of g (dropping the doubling factor).
+- **AC field plus 5000 rpm:**
+  - Published *Physics Procedia* (`paper.pdf`, Eq. 12, p. 4): da = 0.0069 m/s², i.e. 0.07% of g; rotational increase underestimated by ~34×. Observed: 0.3–0.5%.
+  - arXiv v1 correction: da = 0.0041 m/s², i.e. 0.042% of g; rotational increase underestimated by ~28×.
 - Predicted to grow with disc radius, rotation rate, B², latitude (smaller a_s) and lower disc mass. The paper says it should also be possible without a superconductor.
 - Predicted, but untested: test masses should appear slightly heavier during cooling.
 
 ## Figures
-*Figure (local only): Fig. 1 — Schematic viewed from the North Pole: cryostat, disc and test mass rotating eastward with the Earth; when the test mass gains inertia by MiHsC it accelerates upward (da) (p. 8).*
+*Figure (local only): Fig. 1 — Schematic viewed from the North Pole: cryostat, disc and test mass rotating eastward with the Earth; when the test mass gains inertia by MiHsC it accelerates upward (da). See [paper.pdf p. 5 (p. 138)](paper.pdf#page=5).*
 
 ## Notable quotes
-> "The effect has so far been observed in only one laboratory." (p. 1)
+> "The effect has so far been observed in only one laboratory." (p. 1 / p. 134)
 
-> "However, for case 2 the predicted weight loss was 0.042%, an increase which is 28 times smaller than the extra weight loss observed." (p. 7)
+> "So MiHsC underestimates the observed increase of the anomaly due to ring rotation by about a factor of 34." (p. 4 / p. 137; arXiv v1 correction gives 0.042% and a factor of 28)
 
-> "According to MiHsC the anomalous effect should vanish outside the cryostat, which disagrees with the extended vertical column of the weight loss observed by [2]." (p. 6)
+> "According to MiHsC the anomalous effect should vanish outside the cryostat, which disagrees with the extended vertical column of the weight loss observed by [2]." (p. 5 / p. 138)
 
 ## Criticisms & responses
 - **The effect being explained is unconfirmed.** Replication attempts cited in the paper itself did not find the effect, though the paper says they did not reproduce the conditions exactly:
   - Li, Noever, Robertson, Koczor & Brantley (1997, *Physica C* 281:260), a NASA Marshall static test.
   - Woods et al. (2001, AIAA 2001-3363).
-- **Partial and inconsistent agreement.** The paper itself reports that it gets about half the static effect and is 28× too small for the rotational effect, and that the spatial extent is predicted wrongly.
-- **Internal inconsistency in the published version.** The arXiv version says the Physics Procedia text's doubling of the vibrational acceleration is incorrect, so the published numbers may differ.
-- > [!UNVERIFIED] The published Physics Procedia figures were not checked against the arXiv version.
+- **Partial and inconsistent agreement.** The paper itself reports that it underestimates the rotational effect by 34× (published) / 28× (arXiv v1), and that the spatial extent is predicted wrongly.
+- **Internal inconsistency between published and arXiv versions.** In the published *Physics Procedia* text (`paper.pdf`, Eq. 10, p. 4), McCulloch doubled the vibrational acceleration term to get 0.06% of g (matching Podkletnov's 0.05–0.07%). In arXiv v1 (Aug 2011), he noted that this doubling "is incorrect", which halves the static prediction to 0.03% of g (about half the observed effect).
 
 ## Related
 - Evidence: [lab-tests](../../02-evidence/lab-tests.md), [other-anomalies](../../02-evidence/other-anomalies.md)

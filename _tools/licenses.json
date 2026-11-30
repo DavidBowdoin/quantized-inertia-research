@@ -81,14 +81,23 @@
  },
  {
   "folder": "01-papers/2011-mcculloch-podkletnov-effect",
-  "pdf_license": "arXiv-nonexclusive",
-  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:1108.3488&metadataPrefix=arXiv",
+  "pdf_license": "CC-BY-NC-ND-3.0",
+  "evidence_url": "https://api.crossref.org/works/10.1016/j.phpro.2011.08.012",
+  "classification": "PUBLIC",
+  "files": [
+   "01-papers/2011-mcculloch-podkletnov-effect/paper.pdf"
+  ],
+  "note": "Published Elsevier Physics Procedia version (downloaded by owner); PDF p. 1 states 'Open access under CC BY-NC-ND license' and Crossref (vor) states CC BY-NC-ND 3.0. Unmodified PDF OK; rendered figure is a derivative of ND content -> LOCAL. [PDF entry]"
+ },
+ {
+  "folder": "01-papers/2011-mcculloch-podkletnov-effect",
+  "pdf_license": "CC-BY-NC-ND-3.0",
+  "evidence_url": "https://api.crossref.org/works/10.1016/j.phpro.2011.08.012",
   "classification": "LOCAL",
   "files": [
-   "01-papers/2011-mcculloch-podkletnov-effect/paper.pdf",
    "01-papers/2011-mcculloch-podkletnov-effect/figures/fig-1-setup-schematic.png"
   ],
-  "note": "Stored PDF is arXiv copy; arXiv default non-exclusive distribution licence. (Physics Procedia version is Elsevier OA CC BY-NC-ND but is not the stored copy.)"
+  "note": "Figure rendered from ND-licensed / arXiv PDF -> LOCAL to be safe. [figures entry]"
  },
  {
   "folder": "01-papers/2011-mcculloch-tajmar-effect",
@@ -263,15 +272,15 @@
  },
  {
   "folder": "01-papers/2017-mcculloch-galaxy-rotations-sparc",
-  "pdf_license": "arXiv-nonexclusive",
-  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:1709.04918&metadataPrefix=arXiv",
-  "classification": "LOCAL",
+  "pdf_license": "CC-BY-4.0",
+  "evidence_url": "https://api.crossref.org/works/10.1007/s10509-017-3128-6",
+  "classification": "PUBLIC",
   "files": [
    "01-papers/2017-mcculloch-galaxy-rotations-sparc/paper.pdf",
    "01-papers/2017-mcculloch-galaxy-rotations-sparc/figures/fig-1-rar-redshift.png",
    "01-papers/2017-mcculloch-galaxy-rotations-sparc/figures/fig-2-genzel-high-z.png"
   ],
-  "note": "Stored PDF is arXiv copy; arXiv default non-exclusive distribution licence."
+  "note": "Stored PDF is the published Springer Ap&SS version (link.springer.com/content/pdf/10.1007/s10509-017-3128-6.pdf); PDF footer and Crossref both state Creative Commons Attribution 4.0 International License (CC BY 4.0). Replaces the arXiv copy; figures extracted from this PDF."
  },
  {
   "folder": "01-papers/2017-mcculloch-information-loss",
@@ -475,14 +484,14 @@
  },
  {
   "folder": "01-papers/2019-mcculloch-wide-binaries",
-  "pdf_license": "arXiv-nonexclusive",
-  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:1908.01434&metadataPrefix=arXiv",
-  "classification": "LOCAL",
+  "pdf_license": "CC-BY-4.0",
+  "evidence_url": "https://api.crossref.org/works/10.1007/s10509-019-3615-z",
+  "classification": "PUBLIC",
   "files": [
    "01-papers/2019-mcculloch-wide-binaries/paper.pdf",
    "01-papers/2019-mcculloch-wide-binaries/figures/fig-1-wide-binary-velocities.png"
   ],
-  "note": "Stored PDF is arXiv copy; arXiv default non-exclusive distribution licence."
+  "note": "Stored PDF is the published Springer Ap&SS version (link.springer.com/content/pdf/10.1007/s10509-019-3615-z.pdf); PDF footer and Crossref (vor) both state Creative Commons Attribution 4.0 International License (CC BY 4.0). Replaces the arXiv copy; figure extracted from this PDF."
  },
  {
   "folder": "01-papers/2020-gine-luciano-eup-modified-inertia",
@@ -1096,15 +1105,15 @@
  },
  {
   "folder": "01-papers/2020-chae-sparc-external-field",
-  "pdf_license": "arXiv-nonexclusive",
-  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2009.11525&metadataPrefix=arXiv",
-  "classification": "LOCAL",
+  "pdf_license": "CC-BY-4.0",
+  "evidence_url": "https://api.crossref.org/works/10.3847/1538-4357/abbb96",
+  "classification": "PUBLIC",
   "files": [
    "01-papers/2020-chae-sparc-external-field/paper.pdf",
    "01-papers/2020-chae-sparc-external-field/figures/fig-2-golden-control-rcs.png",
    "01-papers/2020-chae-sparc-external-field/figures/fig-3-rar-efe-residuals.png"
   ],
-  "note": "Stored PDF is arXiv v2 (with 2021 Erratum); OAI licence is arXiv non-exclusive distribution 1.0 (ApJ version of record is CC BY 4.0, but both IOPscience and Case Western Digital Commons are gated behind Cloudflare bot checks)."
+  "note": "Stored PDF is the published ApJ 2020 version of record (downloaded by owner); PDF p. 1 and Crossref (vor) both state Creative Commons Attribution 4.0 (CC BY 4.0). Replaces arXiv v2 copy; figures re-rendered from this PDF."
  },
  {
   "folder": "01-papers/2021-chae-efe-cosmic-environment",
@@ -1226,15 +1235,15 @@
  },
  {
   "folder": "01-papers/2026-park-cassini-mond-constraints",
-  "pdf_license": "CC-BY-NC-SA-4.0",
-  "evidence_url": "https://oaipmh.arxiv.org/oai?verb=GetRecord&identifier=oai:arXiv.org:2602.17884&metadataPrefix=arXiv",
-  "classification": "LOCAL",
+  "pdf_license": "CC-BY-4.0",
+  "evidence_url": "https://api.crossref.org/works/10.1103/r7n8-kw38",
+  "classification": "PUBLIC",
   "files": [
    "01-papers/2026-park-cassini-mond-constraints/paper.pdf",
    "01-papers/2026-park-cassini-mond-constraints/figures/fig-3-cassini-residuals.png",
    "01-papers/2026-park-cassini-mond-constraints/figures/fig-4-rar-vs-q2-posteriors.png"
   ],
-  "note": "Stored PDF is arXiv v2 under CC BY-NC-SA 4.0 (APS version of record is CC BY 4.0 behind HTTP 403); kept LOCAL because NC-SA is incompatible with this repository's CC BY 4.0 redistribution licence."
+  "note": "Stored PDF is the published APS Physical Review D version of record (downloaded by owner); PDF p. 1 and Crossref (vor) both state Creative Commons Attribution 4.0 International license (CC BY 4.0). Replaces arXiv v2 (CC BY-NC-SA 4.0); figures re-rendered from this PDF."
  },
  {
   "folder": "01-papers/2026-chae-3d-wide-binaries",

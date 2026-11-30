@@ -8,7 +8,7 @@ doi: 10.1007/s10509-017-3128-6
 arxiv: 1709.04918
 url: "https://doi.org/10.1007/s10509-017-3128-6"
 open_access: true
-license: arXiv-nonexclusive
+license: CC-BY-4.0
 files: [paper.pdf, figures/fig-1-rar-redshift.png, figures/fig-2-genzel-high-z.png]
 status: supports
 tags: [galaxy-rotation, dark-matter, high-redshift]
@@ -16,10 +16,7 @@ tags: [galaxy-rotation, dark-matter, high-redshift]
 
 # Galaxy rotations from quantised inertia and visible matter only
 
-<!-- local-only-note -->
-> 📁 **Local only:** the stored PDF and its rendered figures are kept out of the public repository because this copy's licence (`arXiv-nonexclusive`) does not permit redistribution. Read the paper at [arXiv:1709.04918](https://arxiv.org/abs/1709.04918) · [doi:10.1007/s10509-017-3128-6](https://doi.org/10.1007/s10509-017-3128-6).
-
-**Citation:** McCulloch, M. E. (2017). *Galaxy rotations from quantised inertia and visible matter only*. Astrophysics and Space Science 362(9), 149. https://doi.org/10.1007/s10509-017-3128-6. Preprint: [arXiv:1709.04918](https://arxiv.org/abs/1709.04918) (`paper.pdf` is the arXiv version).
+**Citation:** McCulloch, M. E. (2017). *Galaxy rotations from quantised inertia and visible matter only*. Astrophysics and Space Science 362(9), 149. https://doi.org/10.1007/s10509-017-3128-6. Preprint: [arXiv:1709.04918](https://arxiv.org/abs/1709.04918) (`paper.pdf` is the published Springer Open Access version, CC BY 4.0).
 
 **TL;DR:** McCulloch derives a QI form of the radial acceleration relation (RAR), a_pred = a_bar·√(1 + 2c²/(a_bar Θ)), with no free parameter. He overlays it on the binned SPARC RAR data (McGaugh et al. 2016; 153 galaxies, ~3300 points). Because Θ (the cosmic diameter) was smaller in the past, QI predicts that the rotation anomaly grows with redshift as (1+z). He compares this with Übler et al. (2017) Tully–Fisher evolution and Genzel et al. (2017) high-z galaxies.
 
@@ -63,16 +60,16 @@ $$\Theta_{z} = \frac{\Theta_{now}}{1+z}, \qquad v^4 = \frac{2GMc^2(1+z)}{\Theta_
 - The paper claims the data support the redshift prediction "at least up to Z=2.2".
 
 ## Figures
-*Figure (local only): Fig. 1 — Radial acceleration relation: log observed against log baryonic (expected) acceleration for the binned SPARC data (grey squares; McGaugh et al. 2016). The dotted line is Newtonian. MoND (a₀ = 1.2×10⁻¹⁰ m/s², solid line) and QI at z = 0 (short-dashed) are shown, along with QI predictions for z = 1 (long-dashed) and z = 2 (dot-dashed).*
+![Fig. 1 — Radial acceleration relation: log observed against log baryonic (expected) acceleration for the binned SPARC data (grey squares; McGaugh et al. 2016). The dotted line is Newtonian. MoND (a₀ = 1.2×10⁻¹⁰ m/s², solid line) and QI at z = 0 (short-dashed) are shown, along with QI predictions for z = 1 (long-dashed) and z = 2 (dot-dashed).](figures/fig-1-rar-redshift.png)
 
-*Figure (local only): Fig. 2 — Observed accelerations of six high-redshift galaxies from Genzel et al. (2017), from half-light radii and velocity dispersions, against the QI minimum acceleration 2c²/Θ at each epoch. Labels give redshift. Dashed horizontal lines show the QI minimum at z = 0, 1, 2 and 3.*
+![Fig. 2 — Observed accelerations of six high-redshift galaxies from Genzel et al. (2017), from half-light radii and velocity dispersions, against the QI minimum acceleration 2c²/Θ at each epoch. Labels give redshift. Dashed horizontal lines show the QI minimum at z = 0, 1, 2 and 3.](figures/fig-2-genzel-high-z.png)
 
 ## Notable quotes
 > "The performance of quantised inertia is comparable to that of MoND, yet it needs no adjustable parameter." (p. 1, Abstract)
 
 > "quantised inertia uniquely predicts a specific increase in the galaxy rotation anomaly at higher redshifts" (p. 1, Abstract)
 
-> "Note that this is different from the value of Θ = 2.6 × 10^26 m used in McCulloch (2007, 2012)" (p. 4)
+> "Note that this is different from the value of Θ = 2.6 × 10^26 m used in McCulloch (2007, 2012)" (p. 3)
 
 ## Criticisms & responses
 - **Which Θ to use.** The "no adjustable parameter" claim depends on the choice of Θ. This paper uses 8.8×10²⁶ m; earlier QI papers used 2.6×10²⁶ m, a factor of ~3.4 different. The paper explicitly motivates its value using the present co-moving cosmic diameter from Bars and Terning (2009). Since the predicted a₀-like scale is 2c²/Θ, the definition matters at the factor-of-a-few level; a change between papers does not by itself establish fitting to galaxy data. Renda (2019) raised general objections to the arbitrariness of QI's horizon scale: [2019-renda-sceptical](../../03-criticism/2019-renda-sceptical/README.md).

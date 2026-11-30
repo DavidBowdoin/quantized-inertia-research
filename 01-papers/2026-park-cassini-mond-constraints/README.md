@@ -8,7 +8,7 @@ doi: 10.1103/r7n8-kw38
 arxiv: 2602.17884
 url: "https://doi.org/10.1103/r7n8-kw38"
 open_access: true
-license: CC-BY-NC-SA-4.0
+license: CC-BY-4.0
 files: [paper.pdf, citation.bib, figures/fig-3-cassini-residuals.png, figures/fig-4-rar-vs-q2-posteriors.png]
 status: neutral
 role: background
@@ -17,10 +17,7 @@ tags: [solar-system, cassini, ephemerides, mond, external-field-effect, quadrupo
 
 # Improved constraints on modified Newtonian gravity from Cassini radio tracking data
 
-<!-- local-only-note -->
-> 📁 **Local only:** the stored PDF and its rendered figures are kept out of the public repository because this copy's licence (`CC-BY-NC-SA-4.0`) does not permit redistribution. Read the paper at [arXiv:2602.17884](https://arxiv.org/abs/2602.17884) · [doi:10.1103/r7n8-kw38](https://doi.org/10.1103/r7n8-kw38).
-
-**Citation:** Park, R. S., Hees, A., Famaey, B., Desmond, H., & Durakovic, A. (2026). *Improved constraints on modified Newtonian gravity from Cassini radio tracking data*. Physical Review D, 114(2), 024066. https://doi.org/10.1103/r7n8-kw38. Preprint: [arXiv:2602.17884](https://arxiv.org/abs/2602.17884) (`paper.pdf` is arXiv v2, 28 July 2026; arXiv `CC-BY-NC-SA-4.0` licence, kept local-only because ShareAlike + NC is incompatible with this repository's CC BY 4.0 redistribution licence; the APS version of record is CC BY 4.0).
+**Citation:** Park, R. S., Hees, A., Famaey, B., Desmond, H., & Durakovic, A. (2026). *Improved constraints on modified Newtonian gravity from Cassini radio tracking data*. Physical Review D, 114(2), 024066. https://doi.org/10.1103/r7n8-kw38. Preprint: [arXiv:2602.17884](https://arxiv.org/abs/2602.17884) (`paper.pdf` is the published APS *Physical Review D* version of record, CC BY 4.0).
 
 **TL;DR:** Fitting the Galactic external-field quadrupole parameter $Q_2$ simultaneously with all 792 JPL DE440 planetary-ephemeris parameters across the full Cassini radio-tracking dataset through August 2017 (~4 m weighted RMS Earth–Saturn range residuals), Park et al. obtain $Q_2 = (1.6 \pm 1.8) \times 10^{-27}\text{ s}^{-2}$ ($1\sigma$), tightening Hees et al. (2014)'s bound by 40% and proving analytically that Jupiter shifts $Q_2$ by only $0.05\%$. For classical AQUAL/QUMOND modified-gravity MOND, this creates $3\text{–}15\sigma$ tension with SPARC rotation curves, caps the MOND boost at the Sun's Galactocentric radius to $\le 2\%$ (95% C.L., >$10\sigma$ below Milky Way rotation-curve estimates), and implies near-zero QUMOND/AQUAL wide-binary boost—leaving additional scales/screening or *modified inertia* as the remaining MOND avenues. **Quantized Inertia is not mentioned**; central to [A15](../../09-analysis/a15-solar-system-bound-criterion/README.md).
 
@@ -45,9 +42,9 @@ $$Q_2 = -\frac{3 a_0^{3/2}}{2\sqrt{GM_\odot}}\,q(e_N)$$
 - Predicted wide-binary gravity parameter $\alpha_{\rm grav} \equiv (\sqrt{\eta} - 1)/0.193$ in AQUAL/QUMOND is tightly concentrated near $0$ (Newtonian), far tighter than current Gaia wide-binary uncertainties (Fig. 5, pp. 9–10).
 
 ## Figures
-*Figure (local only): Fig. 3 — Post-fit Earth–Saturn 1-way range residuals from Cassini radio tracking (2004–2017, ~4 m weighted RMS) in the global 792-parameter DE440 + Q_2 solution. Preprint p. 7.*
+![Fig. 3 — Post-fit Earth–Saturn 1-way range residuals from Cassini radio tracking (2004–2017, ~4 m weighted RMS) in the global 792-parameter DE440 + Q_2 solution. Published PDF p. 7.](figures/fig-3-cassini-residuals.png)
 
-*Figure (local only): Fig. 4 — Joint posteriors on a_0 and transition sharpness δ from SPARC rotation curves versus the updated Cassini Q_2 constraint across three M/L prior models. Preprint p. 9.*
+![Fig. 4 — Joint posteriors on a_0 and transition sharpness δ from SPARC rotation curves versus the updated Cassini Q_2 constraint across three M/L prior models. Published PDF p. 8.](figures/fig-4-rar-vs-q2-posteriors.png)
 
 ## Notable quotes
 > "The Simple IF ($n = 1$) is a prime example of an IF that works remarkably well for rotation curves [28, 29] but can readily be excluded in the Solar System [18] because it predicts a residual anomalous gravitational acceleration of the order of $a_0$" (p. 3)
