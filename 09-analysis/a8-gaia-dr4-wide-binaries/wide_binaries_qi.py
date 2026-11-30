@@ -423,12 +423,22 @@ def load_catalog(csv_path: Path, is_dr4: bool = False) -> dict[str, np.ndarray]:
         else:
             C[k] = np.array([float(r[ci]) if r[ci] not in ("", "nan", "NaN", "NULL", "None") else np.nan for r in raw_rows], dtype=float)
 
-    if is_dr4 and np.all(np.nan_to_num(C["R_chance"], nan=0.0) == 0.0):
-        raise ValueError(
-            "Refusing to run DR4 mode with placeholder all-zero R_chance values. "
-            "Populate empirical phase-space chance-alignment probabilities R_chance (El-Badry+21 §2.2 "
-            "or a shifted-RA control query) before running --dr4-csv."
-        )
+    if is_dr4:
+        # Every DR4 pair must carry a computed R_chance and its provenance (written by dr4_pairs.py). A value
+        # check alone cannot work: a genuine R can be exactly 0 when no shifted-control pairs lie nearby.
+        src_ci = idx_map.get("R_chance_source")
+        if src_ci is None:
+            raise ValueError(
+                f"{csv_path} has no R_chance_source column. Build the DR4 pair file with dr4_pairs.py, which "
+                "computes El-Badry et al. (2021) shifted-catalogue R_chance for every pair, before --dr4-csv."
+            )
+        n_unsourced = sum(1 for r in raw_rows if not r[src_ci].strip())
+        n_bad_r = int(np.sum(~np.isfinite(C["R_chance"])))
+        if n_unsourced or n_bad_r:
+            raise ValueError(
+                f"{csv_path}: {n_unsourced} rows lack R_chance_source and {n_bad_r} rows have a missing or "
+                "non-finite R_chance. Every DR4 pair needs a computed R_chance (dr4_pairs.py)."
+            )
 
     # Dereddened G-band absolute magnitudes (matching Chae 2023/2024 M1[Msun] to machine precision < 6e-15 Msun)
     ag1 = np.nan_to_num(C["ag1"], nan=0.0)
@@ -1528,74 +1538,28 @@ def run_dr4_injection_forecast(
 # 7. Frozen Gaia DR4 ADQL Query & SVG / Markdown Output Generators
 # ============================================================================
 
-DR4_ADQL_QUERY = """-- Frozen Gaia DR4 ADQL Query for A8: Quantized Inertia Wide-Binary Internal-Acceleration Test
--- Target release: ESA Gaia DR4 (2026-12-02, 66-month baseline + NSS & epoch-astrometry flags)
--- UNVERIFIED PRE-RELEASE SCHEMA NOTE: Table/column names (gaiadr4.gaia_source, non_single_star,
--- ipd_frac_multi_peak, ag_gspphot) assume DR3-like naming and must be verified against the live DR4 schema on 2026-12-02.
+DR4_SINGLE_STAR_ADQL = """-- A8 Gaia DR4 single-star export. Run on the ESA Gaia archive, then build pairs + R_chance locally:
+--   .venv/bin/python -I 09-analysis/a8-gaia-dr4-wide-binaries/dr4_pairs.py --stars <this export> --out <pairs.csv>
+-- [UNVERIFIED] assumes DR3-style names in gaiadr4.gaia_source (non_single_star, ipd_frac_multi_peak, ag_gspphot);
+-- verify against the live DR4 schema released 2026-12-02 before running.
 --
--- CRITICAL QI-SPECIFIC DESIGN RULES:
--- 1. Standard El-Badry (2021) wide-binary queries impose a Newtonian bound-velocity ceiling
---    Delta_v_perp <= 2.1 km/s * (s / kau)^(-1/2) + 3*sigma, which clips ~30-44% of solar-mass QI binaries
---    at 30-45 kau and nearly all beyond 60 kau. Below we use a flat < 5.0 km/s relative transverse
---    velocity ceiling out to 50 kau, require empirical post-download R_chance < 0.01 (wide_binaries_qi.py
---    --dr4-csv refuses to run if R_chance is left at 0.0), and apply the identical 5.0 km/s ceiling to
---    forward 3D templates in --dr4-csv mode.
--- 2. Includes G-band dust extinction COALESCE(ag_gspphot, 0.0) so load_catalog dereddens M_G before
---    evaluating stellar mass-luminosity polynomials.
-
+-- Per-star cuts of A8's former self-join query; its pair cuts (projected s < 50 kau, distance consistency, and a
+-- QI-safe flat < 5.0 km/s relative transverse velocity ceiling in place of El-Badry et al. 2021's Newtonian
+-- bound-orbit ceiling) are applied in dr4_pairs.py, which also computes El-Badry-style R_chance from shifted
+-- control catalogues. A single-table query avoids an all-sky self-join, which risks the archive's job limits.
 SELECT
-    s1.source_id AS source_id1,
-    s2.source_id AS source_id2,
-    0.0 AS R_chance, -- placeholder: MUST compute empirical R_chance post-download before --dr4-csv!
-    (DISTANCE(POINT('ICRS', s1.ra, s1.dec), POINT('ICRS', s2.ra, s2.dec)) * 3600.0)
-        * (1000.0 / (0.5 * (s1.parallax + s2.parallax))) / 1000.0 AS s_kau,
-    1000.0 / s1.parallax AS d1_pc,
-    (1000.0 * s1.parallax_error) / (s1.parallax * s1.parallax) AS d1_err_pc,
-    1000.0 / s2.parallax AS d2_pc,
-    (1000.0 * s2.parallax_error) / (s2.parallax * s2.parallax) AS d2_err_pc,
-    s1.phot_g_mean_mag + 5.0 * LOG10(s1.parallax / 100.0) AS abs_g1,
-    s2.phot_g_mean_mag + 5.0 * LOG10(s2.parallax / 100.0) AS abs_g2,
-    COALESCE(s1.ag_gspphot, 0.0) AS ag1,
-    COALESCE(s2.ag_gspphot, 0.0) AS ag2,
-    s1.pmra AS pmra1, s1.pmra_error AS pmra1_error,
-    s1.pmdec AS pmdec1, s1.pmdec_error AS pmdec1_error,
-    s2.pmra AS pmra2, s2.pmra_error AS pmra2_error,
-    s2.pmdec AS pmdec2, s2.pmdec_error AS pmdec2_error,
-    COALESCE(s1.radial_velocity, -10000.0) AS radial_velocity1,
-    COALESCE(s1.radial_velocity_error, 99.0) AS radial_velocity1_error,
-    COALESCE(s2.radial_velocity, -20000.0) AS radial_velocity2,
-    COALESCE(s2.radial_velocity_error, 99.0) AS radial_velocity2_error,
-    s1.ruwe AS ruwe1, s2.ruwe AS ruwe2,
-    s1.bp_rp AS bp_rp1, s2.bp_rp AS bp_rp2,
-    s1.ra AS ra1, s1.dec AS dec1,
-    s2.ra AS ra2, s2.dec AS dec2,
-    COALESCE(s1.ipd_frac_multi_peak, 0) AS ipd_frac_multi_peak1,
-    COALESCE(s2.ipd_frac_multi_peak, 0) AS ipd_frac_multi_peak2,
-    COALESCE(s1.non_single_star, 0) AS non_single_star1,
-    COALESCE(s2.non_single_star, 0) AS non_single_star2
-FROM gaiadr4.gaia_source AS s1
-JOIN gaiadr4.gaia_source AS s2
-    ON 1 = CONTAINS(
-        POINT('ICRS', s1.ra, s1.dec),
-        CIRCLE('ICRS', s2.ra, s2.dec, (50000.0 * s1.parallax / 1000.0) / 3600.0)
-    )
-WHERE s1.source_id < s2.source_id
-  AND s1.parallax > 3.333            -- d < 300 pc
-  AND s2.parallax > 3.333
-  AND s1.parallax_over_error > 100.0 -- < 1% parallax uncertainty
-  AND s2.parallax_over_error > 100.0
-  AND ABS(s1.b) > 15.0               -- avoid crowded Galactic plane
-  AND s1.phot_g_mean_mag < 18.0
-  AND s2.phot_g_mean_mag < 18.0
-  AND s1.ruwe < 1.25                 -- 66-month single-star astrometric quality
-  AND s2.ruwe < 1.25
-  AND ABS(1000.0 / s1.parallax - 1000.0 / s2.parallax)
-      < 3.0 * SQRT(POWER(1000.0 * s1.parallax_error / (s1.parallax * s1.parallax), 2)
-                 + POWER(1000.0 * s2.parallax_error / (s2.parallax * s2.parallax), 2)
-                 + 0.04)
-  -- QI-safe flat relative transverse velocity ceiling (< 5.0 km/s)
-  AND 4.74047e-3 * (1000.0 / s1.parallax)
-      * SQRT(POWER(s1.pmra - s2.pmra, 2) + POWER(s1.pmdec - s2.pmdec, 2)) < 5.0;
+    source_id, ra, dec, b,
+    parallax, parallax_error,
+    pmra, pmra_error, pmdec, pmdec_error,
+    phot_g_mean_mag, bp_rp, ruwe,
+    radial_velocity, radial_velocity_error,
+    ag_gspphot, ipd_frac_multi_peak, non_single_star
+FROM gaiadr4.gaia_source
+WHERE parallax > 3.333            -- d < 300 pc
+  AND parallax_over_error > 100.0 -- < 1% parallax uncertainty
+  AND ABS(b) > 15.0               -- avoid crowded Galactic plane
+  AND phot_g_mean_mag < 18.0
+  AND ruwe < 1.25;                -- 66-month single-star astrometric quality
 """
 
 PALETTE = {
@@ -2297,7 +2261,7 @@ def main() -> None:
     }
 
     (out_dir / "results.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n")
-    (out_dir / "gaia_dr4_wide_binaries.adql").write_text(DR4_ADQL_QUERY)
+    (out_dir / "gaia_dr4_single_stars.adql").write_text(DR4_SINGLE_STAR_ADQL)
     write_binned_csv(cuts_out["primary_rv_banik"]["binned_acceleration"], out_dir / "binned_acceleration.csv")
     write_fig1_gamma_vs_gn(res, a1b_aq, out_dir / "fig-1-gamma-vs-acceleration.svg")
     write_fig2_vtilde_hist(res, out_dir / "fig-2-low-gn-vtilde-distributions.svg")

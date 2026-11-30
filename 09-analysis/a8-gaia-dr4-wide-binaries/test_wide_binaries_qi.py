@@ -209,8 +209,8 @@ class TestWideBinariesQI(unittest.TestCase):
         self.assertAlmostEqual(med_wide, 0.518, delta=0.006)
         self.assertGreater(med_close - med_wide, 0.014)
 
-    def test_dr4_mode_rejects_placeholder_all_zero_r_chance_and_applies_ag(self) -> None:
-        """Verify --dr4-csv refuses zero R_chance and applies ag1/ag2 extinction to polynomial masses."""
+    def test_dr4_mode_requires_computed_r_chance_and_applies_ag(self) -> None:
+        """--dr4-csv needs R_chance + R_chance_source on every row (no placeholders); ag1/ag2 deredden masses."""
         hdr = (
             "source_id1,source_id2,R_chance,s_kau,d1_pc,d1_err_pc,d2_pc,d2_err_pc,"
             "abs_g1,abs_g2,ag1,ag2,pmra1,pmra1_error,pmdec1,pmdec1_error,pmra2,pmra2_error,"
@@ -224,16 +224,25 @@ class TestWideBinariesQI(unittest.TestCase):
             "10.05,0.02,-10.02,0.02,15.0,0.5,-20000.0,99.0,1.02,1.03,1.8,2.1,"
             "180.0,30.0,180.01,30.0,0,0,0,0\n"
         )
-        row_valid = row_zero.replace("1,2,0.0,", "1,2,0.0012,")
+        hdr_src = hdr.replace("R_chance,", "R_chance,R_chance_source,")
+        row_valid = row_zero.replace("1,2,0.0,", "1,2,0.0012,dr4_pairs,")
         with tempfile.TemporaryDirectory() as td:
-            p_zero = Path(td) / "dr4_zero.csv"
-            p_zero.write_text(hdr + row_zero)
-            with self.assertRaises(ValueError):
-                wb.load_catalog(p_zero, is_dr4=True)
+            def load(name: str, text: str) -> dict:
+                path = Path(td) / name
+                path.write_text(text)
+                return wb.load_catalog(path, is_dr4=True)
 
-            p_ok = Path(td) / "dr4_ok.csv"
-            p_ok.write_text(hdr + row_valid)
-            cat = wb.load_catalog(p_ok, is_dr4=True)
+            # Former ADQL placeholder export: R_chance column of zeros, no provenance -> refuse
+            with self.assertRaises(ValueError):
+                load("placeholder.csv", hdr + row_zero)
+            # Partly computed: one row without provenance, or with a missing R_chance -> refuse
+            with self.assertRaises(ValueError):
+                load("partial.csv", hdr_src + row_valid + row_zero.replace("1,2,0.0,", "3,4,0.0,,"))
+            with self.assertRaises(ValueError):
+                load("nan_r.csv", hdr_src + row_valid + row_zero.replace("1,2,0.0,", "3,4,,dr4_pairs,"))
+            # A computed R of exactly 0 (no shifted-control pairs nearby) is legitimate
+            self.assertEqual(len(load("zero_r.csv", hdr_src + row_zero.replace("1,2,0.0,", "1,2,0.0,dr4_pairs,"))["s_kau"]), 1)
+            cat = load("ok.csv", hdr_src + row_valid)
             self.assertEqual(int(cat["is_dr4"][0]), 1)
             # abs_g1 = 8.5, ag1 = 0.5 -> MagG1_0 = 8.0!
             expected_m1 = float(10.0 ** wb.poly_eval(wb.POLY_MV, np.array([8.0]))[0])
@@ -244,6 +253,81 @@ class TestWideBinariesQI(unittest.TestCase):
             self.assertTrue(np.all(np.isnan(cat["e_csv"])))
             with self.assertRaises(ValueError):
                 wb.draw_eccentricities(np.random.default_rng(1), cat["s_kau"], "csv_individual", C=cat, ii=np.array([0]))
+
+    @staticmethod
+    def _synthetic_stars(seed: int, n_field: int, n_bin: int, s_range: tuple[float, float], dv_kms) -> dict:
+        """Field stars in a 10 x 10 deg high-latitude patch plus n_bin injected companions to the first n_bin stars."""
+        rng = np.random.default_rng(seed)
+        ra = rng.uniform(150.0, 160.0, n_field)
+        dec = np.degrees(np.arcsin(rng.uniform(np.sin(np.radians(35.0)), np.sin(np.radians(45.0)), n_field)))
+        d = rng.uniform(30.0 ** 3, 300.0 ** 3, n_field) ** (1.0 / 3.0)
+        pm = (rng.normal(0.0, 30.0, (n_field, 2)) + [-10.0, 5.0]) / (wb.KAPPA * d[:, None])
+        k = np.arange(n_bin)
+        s_kau = 10.0 ** rng.uniform(np.log10(s_range[0]), np.log10(s_range[1]), n_bin)
+        th, pa = s_kau * 1000.0 / d[k] / 3600.0, rng.uniform(0.0, 2.0 * np.pi, n_bin)
+        dv = dv_kms(s_kau)
+        cols = {
+            "ra": np.r_[ra, ra[k] + th * np.sin(pa) / np.cos(np.radians(dec[k]))],
+            "dec": np.r_[dec, dec[k] + th * np.cos(pa)],
+            "parallax": np.r_[1000.0 / d, 1000.0 / d[k]],
+            "pmra": np.r_[pm[:, 0], pm[k, 0] + dv * np.cos(pa) / (wb.KAPPA * d[k])],
+            "pmdec": np.r_[pm[:, 1], pm[k, 1] + dv * np.sin(pa) / (wb.KAPPA * d[k])],
+            "phot_g_mean_mag": np.r_[rng.uniform(6.0, 17.0, n_field), rng.uniform(12.0, 17.5, n_bin)],
+        }
+        n = n_field + n_bin
+        return dict(cols, source_id=np.arange(n, dtype=np.int64) * 5 + 1, b=np.full(n, 60.0),
+                    parallax_error=cols["parallax"] / 150.0, pmra_error=np.full(n, 0.02), pmdec_error=np.full(n, 0.02),
+                    bp_rp=np.full(n, 1.5), ruwe=np.full(n, 1.0), radial_velocity=np.full(n, np.nan),
+                    radial_velocity_error=np.full(n, np.nan), ag_gspphot=np.zeros(n),
+                    ipd_frac_multi_peak=np.zeros(n), non_single_star=np.zeros(n))
+
+    @staticmethod
+    def _injected(res: dict, n_field: int, n_bin: int) -> np.ndarray:
+        lo, hi = np.minimum(res["i"], res["j"]), np.maximum(res["i"], res["j"])
+        return (lo < n_bin) & (hi == lo + n_field)
+
+    def test_dr4_pairs_finds_binaries_and_assigns_r_chance(self) -> None:
+        """dr4_pairs.py recovers injected binaries with low R, gives field coincidences R ~ 1, and its CSV loads."""
+        import dr4_pairs as dp
+        n_field, n_bin = 60000, 150
+        S = self._synthetic_stars(11, n_field, n_bin, (0.3, 3.0), lambda s: 0.7 * 29.78 * np.sqrt(1.2 / (s * 1000.0)))
+        res = dp.compute_r_chance(S, n_real=8, seed=5)
+        injected = self._injected(res, n_field, n_bin)
+        self.assertEqual(int(injected.sum()), n_bin)                       # every injected binary is found
+        self.assertGreater(float(np.mean(res["R"][injected] < 0.01)), 0.9)  # close binaries look bound
+        self.assertGreater(int((~injected).sum()), 20)                     # some field coincidences exist
+        self.assertGreater(float(np.median(res["R"][~injected])), 0.3)      # ...and look like chance alignments
+        self.assertGreater(res["n_shifted_pairs_total"], 0)
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "pairs.csv"
+            self.assertEqual(dp.write_pairs_csv(S, res, out), len(res["i"]))
+            cat = wb.load_catalog(out, is_dr4=True)
+            stars = Path(td) / "stars.csv"
+            with stars.open("w") as f:
+                f.write(",".join(dp.STAR_COLS) + "\n")
+                for r in range(3):
+                    f.write(",".join(str(int(S[c][r])) if c == "source_id" else repr(float(S[c][r])) for c in dp.STAR_COLS) + "\n")
+                f.write("999,1,1,60,2.0,0.01,1,0.02,1,0.02,10,1.5,1.0,,,0,0,0\n")   # d = 500 pc: fails per-star cut
+            self.assertEqual(len(dp.load_stars(stars)["source_id"]), 3)
+        self.assertEqual(len(cat["s_kau"]), len(res["i"]))
+        self.assertTrue(np.all(np.isfinite(cat["R_chance"])))
+
+    def test_dr4_r_chance_does_not_reimpose_newtonian_ceiling(self) -> None:
+        """Stress case: if every wide binary moved at 2x El-Badry's Eq. 7 (5 Msun circular) ceiling -- ~4x Newton for
+        these ~1.2 Msun pairs, well above A8's own no-EFE QI templates -- the QI-safe R must still classify them as
+        bound as often as Keplerian ones; El-Badry's 7-D R does not."""
+        import dr4_pairs as dp
+        n_field, n_bin = 60000, 600
+        frac = {}
+        for factor in (0.7, 2.0):
+            S = self._synthetic_stars(21, n_field, n_bin, (5.0, 40.0), lambda s, f=factor: f * 2.1 * s ** -0.5)
+            res = dp.compute_r_chance(S, n_real=10, seed=3)
+            inj = self._injected(res, n_field, n_bin)
+            self.assertEqual(int(inj.sum()), n_bin)
+            frac[factor] = (float(np.mean(res["R"][inj] < 0.01)), float(np.mean(res["R_elbadry7d"][inj] < 0.01)))
+        self.assertGreater(frac[0.7][0], 0.95)
+        self.assertGreater(frac[2.0][0], 0.95)                      # QI-safe: super-Keplerian binaries kept
+        self.assertLess(frac[2.0][1], frac[2.0][0] - 0.1)          # El-Badry 7-D: Newtonian ceiling bites
 
     def test_dr4_runs_default_to_separate_output_dir_and_release_label(self) -> None:
         """A --dr4-csv run must not overwrite the DR3 baseline in results/, and must label itself DR4."""

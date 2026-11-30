@@ -10,7 +10,7 @@
 - **Concrete action:**
   - [x] Scaffold [09-analysis/a8-gaia-dr4-wide-binaries/](09-analysis/a8-gaia-dr4-wide-binaries/README.md) (incorporating the 8 Sep 2026 provenance audit of [2026-boufourou-estimator-forensics](01-papers/2026-boufourou-estimator-forensics/README.md) and running directly on Chae's verified 81,880-pair real Gaia DR3 catalogue).
   - [x] Implement **McCulloch & Lucio (2019)'s exact equation** ($\Theta = 8.8 \times 10^{26}\text{ m}$), [McCulloch (2024)](01-papers/2024-mcculloch-proxima-centauri/README.md), [McCulloch (2025)](01-papers/2025-mcculloch-jupiter-mass-binaries/README.md), and SPARC-calibrated $\Theta$ variants alongside Newton and MOND+EFE, binned by internal acceleration.
-  - [ ] Execute `results/gaia_dr4_wide_binaries.adql` and `--dr4-csv` as soon as Gaia DR4 opens on **2 Dec 2026**.
+  - [ ] Execute `results/gaia_dr4_single_stars.adql`, then `dr4_pairs.py` (pairs + `R_chance`) and `--dr4-csv`, as soon as Gaia DR4 opens on **2 Dec 2026**.
 
 ---
 

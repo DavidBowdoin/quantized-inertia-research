@@ -1,0 +1,22 @@
+-- A8 Gaia DR4 single-star export. Run on the ESA Gaia archive, then build pairs + R_chance locally:
+--   .venv/bin/python -I 09-analysis/a8-gaia-dr4-wide-binaries/dr4_pairs.py --stars <this export> --out <pairs.csv>
+-- [UNVERIFIED] assumes DR3-style names in gaiadr4.gaia_source (non_single_star, ipd_frac_multi_peak, ag_gspphot);
+-- verify against the live DR4 schema released 2026-12-02 before running.
+--
+-- Per-star cuts of A8's former self-join query; its pair cuts (projected s < 50 kau, distance consistency, and a
+-- QI-safe flat < 5.0 km/s relative transverse velocity ceiling in place of El-Badry et al. 2021's Newtonian
+-- bound-orbit ceiling) are applied in dr4_pairs.py, which also computes El-Badry-style R_chance from shifted
+-- control catalogues. A single-table query avoids an all-sky self-join, which risks the archive's job limits.
+SELECT
+    source_id, ra, dec, b,
+    parallax, parallax_error,
+    pmra, pmra_error, pmdec, pmdec_error,
+    phot_g_mean_mag, bp_rp, ruwe,
+    radial_velocity, radial_velocity_error,
+    ag_gspphot, ipd_frac_multi_peak, non_single_star
+FROM gaiadr4.gaia_source
+WHERE parallax > 3.333            -- d < 300 pc
+  AND parallax_over_error > 100.0 -- < 1% parallax uncertainty
+  AND ABS(b) > 15.0               -- avoid crowded Galactic plane
+  AND phot_g_mean_mag < 18.0
+  AND ruwe < 1.25;                -- 66-month single-star astrometric quality
