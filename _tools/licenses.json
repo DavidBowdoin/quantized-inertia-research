@@ -1268,5 +1268,25 @@
    "01-papers/2026-saad-3d-wide-binaries/figures/fig-9-injection-recovery.png"
   ],
   "note": "Stored PDF is OJA/arXiv v2; arXiv OAI and Crossref (10.33232/001c.170182) record CC BY 4.0."
+ },
+ {
+  "folder": "01-papers/2017-taylor-laser-resonators",
+  "pdf_license": "all-rights-reserved",
+  "evidence_url": "https://bis-space.com/shop/?p=9802",
+  "classification": "LOCAL",
+  "files": [
+   "01-papers/2017-taylor-laser-resonators/paper.pdf"
+  ],
+  "note": "Stored PDF is the published JBIS 70 (2017) pp. 238-243 article (paywalled, all rights reserved). Kept local only."
+ },
+ {
+  "folder": "01-papers/2021-mcculloch-epr-paradox",
+  "pdf_license": "unknown",
+  "evidence_url": "https://doi.org/10.1142/s021798492150072x",
+  "classification": "LOCAL",
+  "files": [
+   "01-papers/2021-mcculloch-epr-paradox/paper.pdf"
+  ],
+  "note": "Stored PDF is the 11-page author manuscript (epr12.pdf, dated 16 July 2020) for the paywalled World Scientific MPLB 35(04) 2150072 article; no redistribution licence stated. Kept local only."
  }
 ]

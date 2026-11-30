@@ -8,48 +8,58 @@ doi: 10.1142/s021798492150072x
 arxiv:
 url: "https://doi.org/10.1142/s021798492150072x"
 open_access: false
-files: []
+license: unknown
+files: [paper.pdf]
 status: supports
 tags: [quantum-foundations, derivation, horizons, uncertainty-principle, entanglement, landauer]
 ---
 
 # The EPR paradox and the uncertainty principle
 
-**Citation:** McCulloch, M. E. & Giné, J. (2021). *The EPR paradox and the uncertainty principle*. Modern Physics Letters B, 35(04), 2150072 (published online 18 January 2021). https://doi.org/10.1142/s021798492150072x
+<!-- local-only-note -->
+> 📁 **Local only:** the stored PDF and its rendered figures are kept out of the public repository because this copy's licence (`unknown`) does not permit redistribution. Read the paper at [doi:10.1142/s021798492150072x](https://doi.org/10.1142/s021798492150072x).
 
-Paywalled, so no PDF is stored. This README is based on the publisher abstract (via Crossref). No open preprint was found on arXiv.
+**Citation:** McCulloch, M. E. & Giné, J. (2021). *The EPR paradox and the uncertainty principle*. Modern Physics Letters B, 35(04), 2150072 (published online 18 January 2021). https://doi.org/10.1142/s021798492150072x. The stored PDF (`paper.pdf`, local only) is the 11-page author manuscript (`epr12.pdf`, dated 16 July 2020; acknowledges DARPA grant `HR001118C0125`, MINECO `2017-84383-P`, and AGAUR `2017SGR 1276`, p. 9). Page numbers below refer to this manuscript.
 
-**TL;DR:** The authors propose a "simple resolution" of the EPR paradox. Because two entangled particles do not interact while they separate, the uncertainty in the system's energy shrinks, so the uncertainty in time grows beyond the time they have been separating. Present and past then become "indistinguishable": a measurement gives the same value as if the particles were still together. They argue that the information destroyed when present and past become identical should release heat by Landauer's principle, which might make the proposal testable.
+**TL;DR:** The authors propose a "simple resolution" of the EPR paradox using the Mandelstam–Tamm energy–time uncertainty relation and the Fulling–Davies–Unruh temperature. Because an isolated entangled pair undergoes minimal acceleration/interaction while separating, its Unruh-radiation energy uncertainty $\Delta E = \hbar a/(2\pi c)$ is small, forcing $\Delta t \ge \pi c/a$ (Eq. 10). Setting an average absolute acceleration $\bar{a}_m \approx v^2/d$ yields $\Delta t \ge \pi \tau / \gamma^2 > \tau$ (where $\gamma = v/c < 1$ and $\tau = d/c$), which they interpret as making the present and past values of an observable indistinguishable, so a measurement yields the same value as when the particles were together. They argue qualitatively that this erasure of past/present distinction should release heat by Landauer's principle, without giving a numerical estimate.
 
 ## Key claims
-From the abstract:
-- Explanations of EPR correlations from quantum mechanics "fail to explain the EPR … paradox totally in a way than can be accepted by the whole community."
-- Lack of interaction during the journey reduces the energy uncertainty ΔE, so the time uncertainty Δt exceeds the elapsed separation time.
-- "the present and past become indistinguishable because when we measure an observable in the system its value is the same as if the two particle were still together or very close."
-- Destroying information in this way should release heat (Landauer's principle), offering a possible test.
+- Standard interpretations of quantum mechanics (Copenhagen, Many Worlds, Wheeler–Feynman/Transactional) "fail to explain the EPR paradox totally in a way that [can] be accepted by the whole community"; Relational QM (Smerlak & Rovelli 2007; Yang 2019) and virtual-particle entanglement (Melkikh 2017) are discussed as partial precursors (pp. 1–4).
+- Using Mandelstam–Tamm's energy–time uncertainty relation $\Delta H \tau_A \ge \hbar/2$ (with $\tau_A$ the time for $\langle A\rangle$ to change by $\Delta A$) and thermalised Unruh radiation $\Delta E = k_B T = \hbar a/(2\pi c)$, the authors obtain $\Delta t \ge \pi c/a$ (Eq. 10, p. 7).
+- Evaluating $\bar{a}_m \approx v^2/d$ gives $\Delta t \ge \pi \tau/\gamma^2$, which exceeds the separation time $\tau = d/c$ for $v < c$, so "the present and past become indistinguishable because when we measure an observable in the system its value is the same as if the two particle were still together or very close" (abstract, p. 1; p. 8).
+- Destroying information as past and present become indistinguishable must release heat by Landauer's principle, making the proposal "testable" (abstract, p. 1; §3, p. 9).
 
 ## Key equations
-> [!UNVERIFIED] The full text was not accessed. The argument is based on the energy–time uncertainty relation (ΔE Δt ≳ ħ), but the paper's exact equations are not reproduced here.
+Spin-singlet state (Eq. 1, p. 2) and photon decay energy (Eq. 3, p. 5; editorial note: Eq. 1 swaps the $e, p$ subscripts in the second term and Eq. 3 prints $m_\pm = m_0 c^2/\sqrt{1-v^2/c^2}$ with an extra $c^2$):
+$$ |\psi\rangle = \frac{1}{\sqrt{2}}\left(|+z\rangle_e \otimes |-z\rangle_p - |-z\rangle_p \otimes |+z\rangle_e\right), \qquad E = h\nu = m_+ c^2 + m_- c^2 \qquad (1, 3) $$
+Fulling–Davies–Unruh temperature and energy–time uncertainty relation (Eqs. 4–5, pp. 6; Mandelstam–Tamm form in Eqs. 6–9, pp. 6–7):
+$$ T = \frac{\hbar a}{2\pi c k_B}, \qquad \Delta E\,\Delta t \ge \frac{\hbar}{2}, \qquad \tau_A := \frac{\Delta A}{|d\langle A\rangle/dt|}, \qquad \Delta H\,\tau_A \ge \frac{\hbar}{2} \qquad (4, 5, 8, 9) $$
+Substituting $\Delta E = k_B T = \hbar a/(2\pi c)$ into Eq. (5) gives Eq. (10) (p. 7)—matching McCulloch's 2026 video recollection verbatim:
+$$ \Delta t \ge \frac{\pi c}{a} \qquad (10) $$
+Taking the average absolute acceleration over the journey of distance $d$ and duration $t_T = d/v_m$ as $\bar{a}_m = v_m/t_T \approx v^2/d$, with $\gamma = v/c < 1$ and $\tau = d/c$ (p. 8):
+$$ \Delta t \ge \frac{\pi c d}{v^2} = \frac{\pi}{\gamma^2}\frac{d}{c} = \frac{\pi\tau}{\gamma^2} $$
 
-**What McCulloch says about it in his 2026 videos** (his account, not the paper's text): ΔE·Δt ≥ ħ/2 with ΔE = k_B·T_Unruh = ħa/(2πc) gives an uncertainty in time Δt = πc/a for a system of acceleration a (`20260609-7j2WhINkeBU [03:22]–[03:53]`, `20260709-hz0quXSbJXk [04:07]`). Low-acceleration systems therefore have a long "now", which he uses to explain EPR correlations and delayed-choice experiments. A later variant takes ΔE = 2.7 k_B T and gets Δt = πc/(2.7a), "very similar to the equation I derived with" Giné in 2021 (`20261102-0a28qSaGPsA [03:57]`). Editorial check: the first algebra is correct. Transcripts: [2017-mcculloch-youtube-channel](../../07-media/2017-mcculloch-youtube-channel/README.md) (local only). Whether the paper's equation is exactly Δt = πc/a remains unverified.
+**Note on McCulloch's 2026 videos:** He cites $\Delta t = \pi c/a$ from this paper (`20260609-7j2WhINkeBU [03:22]–[03:53]`, `20260709-hz0quXSbJXk [04:07]`) and a later variant $\Delta t = \pi c/(2.7a)$ using $\Delta E = 2.7 k_B T$ (`20261102-0a28qSaGPsA [03:57]`). Transcripts: [2017-mcculloch-youtube-channel](../../07-media/2017-mcculloch-youtube-channel/README.md) (local only).
 
 ## Data used
-- None (conceptual/theoretical paper, per the abstract).
+- None (conceptual/theoretical paper).
 
 ## Results & predictions
-- A qualitative prediction: heat release by Landauer's principle (≥ k_B T ln 2 per bit erased, in the standard form of the principle) linked to the measurement of entangled pairs.
-- > [!UNVERIFIED] Whether the paper gives a numerical estimate of this heat could not be checked.
+- **Qualitative prediction only:** heat release by Landauer's principle when past and present become indistinguishable upon measurement of an entangled pair (§3, p. 9). **No numerical estimate** of the heat release is given anywhere in the paper.
+- Predicts that time is "porous" in isolated, weakly interacting quantum systems (e.g., neutrinos), with $\tau_A \to \infty$ as $a \to 0$ (p. 9).
 
 ## Figures
-None (paywalled; no PDF stored).
+None (the 11-page manuscript contains no figures).
 
 ## Notable quotes
-> "the present and past become indistinguishable because when we measure an observable in the system its value is the same as if the two particle were still together or very close." (abstract)
+> "the present and past become indistinguishable because when we measure an observable in the system its value is the same as if the two particle were still together or very close." (abstract, p. 1)
+
+> "This links time uncertainty more closely with the concept of change and implies that time is 'porous' in an isolated simple quantum system in the sense that their observables does not change their values." (p. 9)
 
 ## Criticisms & responses
 - No published critique of this specific paper was found in a brief search. Crossref recorded 2 citing works as of 2026-10.
-- **Context (not specific to this paper):** EPR/Bell correlations have been confirmed by loophole-free Bell tests, for example Hensen et al. 2015, Nature 526, 682. Any resolution has to reproduce the observed violation of Bell inequalities.
-  - > [!UNVERIFIED] It could not be checked whether this paper addresses Bell's theorem explicitly.
+- **Bell's theorem:** Bell (1964) and Aspect, Grangier & Roger (1982) are cited explicitly in §1 (p. 2, refs. [2, 4]) as ruling out local hidden variables. However, the paper does not derive the quantum-mechanical Bell correlation function ($\cos\theta$) or show quantitatively how $\Delta t \ge \pi\tau/\gamma^2$ reproduces violations of Bell inequalities across arbitrary measurement angles.
+- **Editorial check (kinematics & Mandelstam–Tamm):** On p. 8, the paper defines $\bar{a}_m = v_m / t_T \approx v^2/d$ for a particle that accelerates over $t_1$, coasts at constant velocity $v$ for $t_2 \gg t_1, t_3$, and decelerates over $t_3$; for a coasting particle, $v/t_T$ is not its instantaneous acceleration (and Unruh radiation requires proper acceleration, which is zero during the coasting phase). Furthermore, Mandelstam–Tamm's $\tau_A \to \infty$ when $[A, H] = 0$ simply means conserved observables have constant expectation values—it does not make past and present space-like events indistinguishable or erase information in Landauer's sense.
 - The paper is listed here as QI-adjacent. It extends the horizon/uncertainty-principle reasoning McCulloch uses for inertia and gravity to quantum foundations.
 
 ## Related

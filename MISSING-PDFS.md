@@ -28,10 +28,8 @@ Avoid shadow-library sites, which infringe copyright.
 <!-- BEGIN AUTO-MISSING -->
 | Flags | Source | Year | Venue | Link | How to get it |
 |---|---|---|---|---|---|
-| 3 | [The EPR paradox and the uncertainty principle](01-papers/2021-mcculloch-epr-paradox/README.md) | 2021 | Modern Physics Letters B 35(04), 2150072 | [doi:10.1142/s021798492150072x](https://doi.org/10.1142/s021798492150072x) | World Scientific: pay-per-view, a library, or ask the authors |
 | 3 | [A Novel Quantum Thrust from Capacitors](01-papers/2026-mcculloch-quantum-thrust-capacitors/README.md) | 2026 | SSRN preprint (not peer-reviewed) | [doi:10.2139/ssrn.6313698](https://doi.org/10.2139/ssrn.6313698) | Ask the author |
 | 3 | [How Quantised Inertia Gets Rid Of Dark Matter](07-media/2018-mcculloch-dark-matter-scitrends/README.md) | 2018 | Science Trends (popular article) | [doi:10.31988/scitrends.8056](https://doi.org/10.31988/scitrends.8056) | Page removed and not archived: ask McCulloch |
-| 2 | [Propulsive Forces using High-Q Asymmetric High Energy Laser Resonators](01-papers/2017-taylor-laser-resonators/README.md) | 2017 | Journal of the British Interplanetary Society 70:238-243 | [link](https://bis-space.com/shop/?p=9802) | British Interplanetary Society shop, or ask the author |
 | 2 | [Is it possible to implement a holographic equivalence principle?](01-papers/2022-gine-holographic-equivalence/README.md) | 2022 | Europhysics Letters 137(1), 19002 | [doi:10.1209/0295-5075/137/19002](https://doi.org/10.1209/0295-5075/137/19002) | IOP/EPL: pay-per-view, a library, or ask the authors |
 | 2 | [On the Possible Anisotropy of the Unruh Radiation. Part II: Massive Scalar Field in (3+1)D Space-Time](01-papers/2022-kholupenko-unruh-anisotropy-2/README.md) | 2022 | Gravitation and Cosmology 28(2), 139-152 | [doi:10.1134/S0202289322020074](https://doi.org/10.1134/S0202289322020074) | Pleiades/Springer: pay-per-view, a library, or ask the authors |
 | 2 | [Quantised Accelerations: From Anomalies to New Physics](07-media/2024-mcculloch-quantised-accelerations/README.md) | 2024 | Polaris Books |  | Book: buy, or borrow via interlibrary loan |
@@ -67,5 +65,5 @@ Avoid shadow-library sites, which infringe copyright.
 | 0 | [How Uncertainty Saves Physics](07-media/2026-mcculloch-uncertainty-saves-physics/README.md) | 2026 | YouTube video (Mike McCulloch channel) | [link](https://www.youtube.com/watch?v=IS76ImmR_8c) | Ask the author |
 | 0 | [The IVO Drive & Quantised Inertia / Mike McCulloch](07-media/2026-ventura-mcculloch-interview/README.md) | 2026 | YouTube video interview (Tim Ventura / Alternative Propulsion Engineering Conference) | [link](https://www.youtube.com/watch?v=TknPq8lbmf4) | Ask the author |
 
-_38 sources without a PDF. "Flags" = `[!UNVERIFIED]` markers in the README; higher means the full text would settle more._
+_36 sources without a PDF. "Flags" = `[!UNVERIFIED]` markers in the README; higher means the full text would settle more._
 <!-- END AUTO-MISSING -->

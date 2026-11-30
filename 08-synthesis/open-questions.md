@@ -32,6 +32,5 @@ as_of: 2026-11-29
 
 ## Bibliographic gaps (priority McCulloch texts not yet obtained)
 - **McCulloch (2024), *Quantised Accelerations: From Anomalies to New Physics*** ([2024-mcculloch-quantised-accelerations](../07-media/2024-mcculloch-quantised-accelerations/README.md)): unread; cited by McCulloch as containing his updated uncertainty-principle and information-erasure derivations.
-- **McCulloch & Giné (2021), *The EPR paradox and the uncertainty principle*** ([2021-mcculloch-epr-paradox](../01-papers/2021-mcculloch-epr-paradox/README.md)): paywalled, summarised from abstract only.
 - **McCulloch (2026), *A Novel Quantum Thrust from Capacitors*** ([2026-mcculloch-quantum-thrust-capacitors](../01-papers/2026-mcculloch-quantum-thrust-capacitors/README.md)): SSRN 403 block, summarised from abstract only.
 - Several paywalled third-party papers (Giné, Kholupenko) are summarised from abstracts only; see [MISSING-PDFS.md](../MISSING-PDFS.md).
