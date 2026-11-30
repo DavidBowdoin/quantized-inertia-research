@@ -117,9 +117,16 @@ def load_stars(path: Path) -> dict[str, np.ndarray]:
     for c, a in zip(STAR_COLS[1:], vals):
         S[c] = np.frombuffer(a, dtype=float).copy()
     with np.errstate(invalid="ignore", divide="ignore"):
-        keep = ((S["parallax"] > 3.333) & (S["parallax"] / S["parallax_error"] > 100.0) & (np.abs(S["b"]) > 15.0)
-                & (S["phot_g_mean_mag"] < 18.0) & (S["ruwe"] < 1.25)
-                & np.isfinite(S["pmra"]) & np.isfinite(S["pmdec"]) & np.isfinite(S["ra"]) & np.isfinite(S["dec"]))
+        keep = ((S["parallax"] > 3.333) & np.isfinite(S["parallax"])
+                & (S["parallax_error"] > 0.0) & np.isfinite(S["parallax_error"])
+                & (S["parallax"] / S["parallax_error"] > 100.0)
+                & (np.abs(S["b"]) > 15.0) & (np.abs(S["b"]) <= 90.0)
+                & (S["phot_g_mean_mag"] < 18.0) & np.isfinite(S["phot_g_mean_mag"])
+                & (S["ruwe"] > 0.0) & (S["ruwe"] < 1.25)
+                & np.isfinite(S["pmra"]) & np.isfinite(S["pmdec"])
+                & np.isfinite(S["pmra_error"]) & (S["pmra_error"] >= 0.0)
+                & np.isfinite(S["pmdec_error"]) & (S["pmdec_error"] >= 0.0)
+                & np.isfinite(S["ra"]) & (S["dec"] >= -90.0) & (S["dec"] <= 90.0))
     if not np.all(keep):
         print(f"load_stars: dropped {int(np.sum(~keep))} of {len(keep)} rows failing the per-star cuts")
         S = {k: v[keep] for k, v in S.items()}
@@ -280,7 +287,7 @@ def compute_r_chance(
 
     sh_i, sh_j, sh_th = [], [], []
     for _ in range(n_real):
-        ra_s = (S["ra"] + 0.5 / np.cos(np.deg2rad(S["dec"]))) % 360.0
+        ra_s = (S["ra"] + 0.5 / np.maximum(np.cos(np.deg2rad(S["dec"])), 1e-4)) % 360.0
         dec_s = np.clip(S["dec"] + rng.uniform(-0.5, 0.5, len(S["dec"])), -89.999, 89.999)
         si, sj, sth = candidate_pairs(S, ra_s, dec_s, shifted=True, u_true=u_true, tree=sky_tree)
         if len(si):

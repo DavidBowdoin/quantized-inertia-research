@@ -353,6 +353,45 @@ class TestWideBinariesQI(unittest.TestCase):
         np.testing.assert_array_equal(cj, res["j"])
         np.testing.assert_allclose(cth, res["theta_as"], rtol=0.0, atol=0.0)
 
+    def test_dr4_pairs_hardens_error_columns_and_pole_shift(self) -> None:
+        """load_stars drops invalid/non-finite astrometry & bounds; compute_r_chance clamps near-pole RA shift."""
+        from unittest.mock import patch
+        import dr4_pairs as dp
+        with tempfile.TemporaryDirectory() as td:
+            stars = Path(td) / "stars.csv"
+            # Columns: source_id,ra,dec,b,parallax,parallax_error,pmra,pmra_error,pmdec,pmdec_error,
+            #          phot_g_mean_mag,bp_rp,ruwe,radial_velocity,radial_velocity_error,ag_gspphot,ipd_frac_multi_peak,non_single_star
+            rows = [
+                "1,10,20,60,10.0,0.05,1.0,0.02,1.0,0.02,10,1.5,1.0,,,0,0,0",      # valid
+                "2,10,20,60,10.0,0.0,1.0,0.02,1.0,0.02,10,1.5,1.0,,,0,0,0",       # zero parallax_error
+                "3,10,20,60,10.0,-0.01,1.0,0.02,1.0,0.02,10,1.5,1.0,,,0,0,0",     # negative parallax_error
+                "4,10,20,60,10.0,0.05,1.0,,1.0,0.02,10,1.5,1.0,,,0,0,0",          # NaN pmra_error
+                "5,10,20,60,10.0,0.05,1.0,0.02,1.0,-0.02,10,1.5,1.0,,,0,0,0",     # negative pmdec_error
+                "6,10,20,60,inf,0.05,1.0,0.02,1.0,0.02,10,1.5,1.0,,,0,0,0",       # inf parallax
+                "7,10,20,60,10.0,0.05,1.0,0.02,1.0,0.02,-inf,1.5,1.0,,,0,0,0",    # -inf phot_g_mean_mag
+                "8,10,20,inf,10.0,0.05,1.0,0.02,1.0,0.02,10,1.5,1.0,,,0,0,0",     # inf b
+                "9,10,20,60,10.0,0.05,1.0,0.02,1.0,0.02,10,1.5,0.0,,,0,0,0",      # non-positive ruwe
+                "10,10,95,60,10.0,0.05,1.0,0.02,1.0,0.02,10,1.5,1.0,,,0,0,0",     # |dec| > 90
+            ]
+            stars.write_text(",".join(dp.STAR_COLS) + "\n" + "\n".join(rows) + "\n")
+            loaded = dp.load_stars(stars)
+            np.testing.assert_array_equal(loaded["source_id"], np.array([1], dtype=np.int64))
+
+        S = self._synthetic_stars(19, 12000, 30, (0.3, 3.0), lambda s: 0.7 * 29.78 * np.sqrt(1.2 / (s * 1000.0)))
+        S["ra"][-2:] = [12.345, 234.567]
+        S["dec"][-2:] = [90.0, -90.0]
+        expected_pole_ra = (S["ra"][-2:] + 0.5 / 1e-4) % 360.0
+        shifted_seen = 0
+        with patch.object(dp, "candidate_pairs", wraps=dp.candidate_pairs) as spy:
+            res = dp.compute_r_chance(S, n_real=3, seed=9)
+            for call in spy.call_args_list:
+                if call.kwargs.get("shifted"):
+                    shifted_seen += 1
+                    np.testing.assert_allclose(call.args[1][-2:], expected_pole_ra, rtol=0.0, atol=1e-10)
+        self.assertEqual(shifted_seen, 3)
+        self.assertTrue(np.all(np.isfinite(res["R"])))
+        self.assertTrue(np.all(np.isfinite(res["R_elbadry7d"])))
+
     def test_elbadry_ceiling_matches_eqs_3_5_7(self) -> None:
         """Template ceiling = El-Badry+21 Eq. 7 orbit term + 2 sigma, with Eq. 5's error projected on the observed dv."""
         s = np.array([4.0, 4.0, 25.0])
