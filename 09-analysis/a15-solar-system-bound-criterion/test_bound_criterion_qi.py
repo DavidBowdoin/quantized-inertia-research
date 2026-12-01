@@ -80,8 +80,8 @@ class TestBoundCriterionQI(unittest.TestCase):
 
     def test_no_candidate_passes_all_four_hard_constraints(self):
         """Verify 0 of the 9 candidates pass or remain non-excluded across all 4 hard constraints
-        (E1, E2, E3, E4), C8 sits at the ~2.0 sigma marginal/fail boundary on E3 (gamma = 1.19 vs A8
-        [-10.5, -10.0) E2 = 1.050) and fails E4 (Outer GCs), while C3 passes 3/4 by sacrificing SPARC.
+        (E1, E2, E3, E4), C8 straddles the 2 sigma marginal/fail boundary on E3 (gamma = 1.19 vs A8
+        [-10.5, -10.0) E2 = 1.068: z = 1.73 on E2, 2.66 on E2w) and fails E4 (Outer GCs), while C3 passes 3/4 by sacrificing SPARC.
         """
         res = bc.run_all(write_outputs=False)
         mat = {r["id"]: r for r in res["unification_matrix"]}

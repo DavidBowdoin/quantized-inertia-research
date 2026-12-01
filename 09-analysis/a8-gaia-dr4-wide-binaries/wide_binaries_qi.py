@@ -29,7 +29,9 @@ from scipy.optimize import minimize_scalar
 HERE = Path(__file__).resolve().parent
 ANALYSIS_ROOT = HERE.parent
 DATA_DIR = HERE / "data"
-OUT_DIR = HERE / "results"
+OUT_DIR = HERE / "results"          # DR3 baseline outputs (cited by README.md)
+DR4_OUT_DIR = OUT_DIR / "dr4"      # default for --dr4-csv runs, so the DR3 baseline is never overwritten
+DR3_FLAT_OUT_DIR = OUT_DIR / "dr3_flat_ceiling"  # default for self-built DR3 pairs (--dr4-csv ... --release dr3)
 
 # Physical constants (CODATA / IAU nominal)
 C_LIGHT = 299_792_458.0
@@ -46,6 +48,8 @@ AQ_PUBLISHED = 2.0 * C_LIGHT * C_LIGHT / THETA_PUBLISHED  # 2.0426254e-10 m/s^2
 AQ_EARLY = 2.0 * C_LIGHT * C_LIGHT / THETA_EARLY          # 6.9135014e-10 m/s^2
 A0_MOND = 1.2e-10         # Standard MOND scale (m/s^2)
 GE_SOLAR_A0 = 1.80        # Solar-neighbourhood Galactic external field in units of a0
+BASELINE_YR_DR3 = 2.83       # Gaia DR3 astrometric time baseline (34 months; value used since the first A8 run)
+BASELINE_YR_DR4 = 66.0 / 12.0  # Gaia DR4 astrometric time baseline (66 months)
 
 # Primary public Gaia DR3 dataset: Chae (2024) real 81,880-pair MS-MS sample with RUWE (CC-BY 4.0)
 DR3_SOURCE = {
@@ -254,6 +258,12 @@ def gamma_boost(
 # 2. Data Ingestion, Extinction, Perspective Correction & Sky Angle psi
 # ============================================================================
 
+def sha256_file(path: Path) -> str:
+    """Compute a file's SHA-256 hex digest without loading the whole file into memory."""
+    with path.open("rb") as fh:
+        return hashlib.file_digest(fh, "sha256").hexdigest()
+
+
 def ensure_dr3_catalog(path: Path | None = None) -> Path:
     """Verify (or download) Chae's Gaia DR3 81,880-pair wide-binary CSV."""
     target = path or (DATA_DIR / DR3_SOURCE["filename"])
@@ -263,7 +273,7 @@ def ensure_dr3_catalog(path: Path | None = None) -> Path:
         with urllib.request.urlopen(req, timeout=120) as resp:
             target.write_bytes(resp.read())
     if path is None:
-        digest = hashlib.sha256(target.read_bytes()).hexdigest()
+        digest = sha256_file(target)
         if digest != DR3_SOURCE["sha256"]:
             raise RuntimeError(f"SHA-256 mismatch for {target}: got {digest}, expected {DR3_SOURCE['sha256']}")
     return target
@@ -353,7 +363,7 @@ def galactocentric_environment(ra_deg: np.ndarray, dec_deg: np.ndarray, d_pc: np
     }
 
 
-def load_catalog(csv_path: Path, is_dr4: bool = False) -> dict[str, np.ndarray]:
+def load_catalog(csv_path: Path, is_dr4: bool = False, release: str = "dr4") -> dict[str, np.ndarray]:
     """Load wide-binary CSV (Gaia DR3 Zenodo format or Gaia DR4 query export) and compute observables."""
     with csv_path.open(newline="") as f:
         reader = csv.reader(f)
@@ -420,12 +430,22 @@ def load_catalog(csv_path: Path, is_dr4: bool = False) -> dict[str, np.ndarray]:
         else:
             C[k] = np.array([float(r[ci]) if r[ci] not in ("", "nan", "NaN", "NULL", "None") else np.nan for r in raw_rows], dtype=float)
 
-    if is_dr4 and np.all(np.nan_to_num(C["R_chance"], nan=0.0) == 0.0):
-        raise ValueError(
-            "Refusing to run DR4 mode with placeholder all-zero R_chance values. "
-            "Populate empirical phase-space chance-alignment probabilities R_chance (El-Badry+21 §2.2 "
-            "or a shifted-RA control query) before running --dr4-csv."
-        )
+    if is_dr4:
+        # Every DR4 pair must carry a computed R_chance and its provenance (written by dr4_pairs.py). A value
+        # check alone cannot work: a genuine R can be exactly 0 when no shifted-control pairs lie nearby.
+        src_ci = idx_map.get("R_chance_source")
+        if src_ci is None:
+            raise ValueError(
+                f"{csv_path} has no R_chance_source column. Build the DR4 pair file with dr4_pairs.py, which "
+                "computes El-Badry et al. (2021) shifted-catalogue R_chance for every pair, before --dr4-csv."
+            )
+        n_unsourced = sum(1 for r in raw_rows if not r[src_ci].strip())
+        n_bad_r = int(np.sum(~np.isfinite(C["R_chance"])))
+        if n_unsourced or n_bad_r:
+            raise ValueError(
+                f"{csv_path}: {n_unsourced} rows lack R_chance_source and {n_bad_r} rows have a missing or "
+                "non-finite R_chance. Every DR4 pair needs a computed R_chance (dr4_pairs.py)."
+            )
 
     # Dereddened G-band absolute magnitudes (matching Chae 2023/2024 M1[Msun] to machine precision < 6e-15 Msun)
     ag1 = np.nan_to_num(C["ag1"], nan=0.0)
@@ -531,6 +551,10 @@ def load_catalog(csv_path: Path, is_dr4: bool = False) -> dict[str, np.ndarray]:
 
     C["env"] = galactocentric_environment(C["RA1"], C["DEC1"], dm)
     C["is_dr4"] = np.array([1 if is_dr4 else 0])
+    # Astrometric baseline used by the unresolved-triple model (RUWE wobble and proper-motion time-averaging)
+    # is_dr4 marks a self-built pair file from dr4_pairs.py (flat 5 km/s ceiling, R_chance provenance required);
+    # release says which Gaia data release it was built from, which sets the astrometric baseline.
+    C["baseline_yr"] = (BASELINE_YR_DR4 if release == "dr4" else BASELINE_YR_DR3) if is_dr4 else BASELINE_YR_DR3
     return C
 
 
@@ -558,7 +582,10 @@ def draw_eccentricities(
         return np.clip(u ** (1.0 / gam_plus_1), 0.001, 0.995)
     if e_mode == "csv_individual":
         if C is None or ii is None or not np.all(np.isfinite(C["e_csv"][ii])):
-            return draw_eccentricities(rng, s_kau, "hwang_sep")
+            raise ValueError(
+                "e_mode='csv_individual' needs per-pair eccentricities (columns e, e0, e1) for every selected "
+                "pair; this catalogue lacks them. Use 'hwang_sep' or skip the CSV-eccentricity comparison."
+            )
         em = np.clip(C["e_csv"][ii], 0.002, 0.998)
         e0 = np.where(np.isfinite(C["e0_csv"][ii]), C["e0_csv"][ii], np.maximum(em - 0.15, 0.01))
         e1 = np.where(np.isfinite(C["e1_csv"][ii]), C["e1_csv"][ii], np.minimum(em + 0.15, 0.995))
@@ -633,7 +660,7 @@ def simulate_inner_triple_kick(
     MagG_dered: np.ndarray,
     d_pc: np.ndarray,
     s_outer_kau: np.ndarray,
-    baseline_yr: float = 2.83,
+    baseline_yr: float = BASELINE_YR_DR3,
     theta_res_arcsec: float = 1.0,
     return_n_rejected: bool = False,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray] | tuple[np.ndarray, np.ndarray, np.ndarray, int]:
@@ -688,6 +715,24 @@ def simulate_inner_triple_kick(
     return m_out, vx_out, vy_out
 
 
+def elbadry_vp_ceiling(
+    s_kau: np.ndarray,
+    vx_obs: np.ndarray,
+    vy_obs: np.ndarray,
+    sig_vx: np.ndarray,
+    sig_vy: np.ndarray,
+) -> np.ndarray:
+    """Upstream El-Badry, Rix & Heintz (2021) proper-motion cut in velocity units (km/s).
+
+    Their Eq. 3, dmu <= dmu_orbit + 2 sigma_dmu, with dmu_orbit from Eqs. 6-7 (2.1 km/s (s / 1000 au)^-1/2,
+    a 5 Msun circular orbit) and sigma_dmu from Eq. 5: the per-axis errors projected onto the observed
+    difference vector, sigma = sqrt(sig_x^2 vx^2 + sig_y^2 vy^2) / |v|.
+    """
+    v = np.maximum(np.hypot(vx_obs, vy_obs), 1e-12)
+    sig_proj = np.sqrt((sig_vx * vx_obs) ** 2 + (sig_vy * vy_obs) ** 2) / v
+    return 2.1 * (s_kau ** -0.5) + 2.0 * sig_proj
+
+
 def simulate_ensemble(
     C: dict[str, np.ndarray],
     idx: np.ndarray,
@@ -697,10 +742,15 @@ def simulate_ensemble(
     n_rep: int = 25,
     aq_override: float | None = None,
     apply_elbadry_cut: bool = True,
-    baseline_yr: float = 2.83,
+    baseline_yr: float | None = None,
     pm_err_scale: float = 1.0,
 ) -> dict[str, np.ndarray | float | int]:
-    """Generate pure-binary and RUWE-surviving triple vtilde templates, preserving survival counts."""
+    """Generate pure-binary and RUWE-surviving triple vtilde templates, preserving survival counts.
+
+    baseline_yr defaults to the catalogue's own astrometric baseline (C["baseline_yr"]: 34 months for DR3, 66 for DR4).
+    """
+    if baseline_yr is None:
+        baseline_yr = float(C.get("baseline_yr", BASELINE_YR_DR3))
     ii = np.repeat(idx, n_rep)
     n = len(ii)
     s_kau = C["s_kau"][ii]
@@ -751,12 +801,15 @@ def simulate_ensemble(
     vp_tr_obs = np.hypot(vx_tr + nx, vy_tr + ny)
     vt_tr_obs = vp_tr_obs / vc_cat
 
-    sig_vp_obs = np.hypot(sig_vx, sig_vy) / math.sqrt(2.0)
     is_dr4 = bool(C.get("is_dr4", np.array([0]))[0])
-    vp_ceil = np.full(n, 5.0) if is_dr4 else (2.1 * (s_kau ** -0.5) + 3.0 * sig_vp_obs)
+    if is_dr4:
+        ceil_bin = ceil_tr = np.full(n, 5.0)
+    else:
+        ceil_bin = elbadry_vp_ceiling(s_kau, vx_bin + nx, vy_bin + ny, sig_vx, sig_vy)
+        ceil_tr = elbadry_vp_ceiling(s_kau, vx_tr + nx, vy_tr + ny, sig_vx, sig_vy)
     if apply_elbadry_cut:
-        ok_bin = vp_bin_obs <= vp_ceil
-        ok_tr = vp_tr_obs <= vp_ceil
+        ok_bin = vp_bin_obs <= ceil_bin
+        ok_tr = vp_tr_obs <= ceil_tr
     else:
         ok_bin = np.ones(n, dtype=bool)
         ok_tr = np.ones(n, dtype=bool)
@@ -876,7 +929,6 @@ def e3_log_likelihood(
 
 def estimate_gamma_from_template(
     vt_data: np.ndarray,
-    ens_newton: dict,
     f_multi: float,
     C: dict[str, np.ndarray],
     idx: np.ndarray,
@@ -884,10 +936,12 @@ def estimate_gamma_from_template(
     trunc: float | None = math.sqrt(2.0),
     n_boot: int = 200,
     e_mode: str = "hwang_sep",
-    baseline_yr: float = 2.83,
+    baseline_yr: float | None = None,
     pm_err_scale: float = 1.0,
 ) -> dict[str, float]:
     """Invert observed median(vtilde) into effective constant gamma = G_eff/G_N via zone-matched noisy template."""
+    if baseline_yr is None:
+        baseline_yr = float(C.get("baseline_yr", BASELINE_YR_DR3))
     if len(vt_data) == 0:
         return {"gamma": float("nan"), "lo": float("nan"), "hi": float("nan"), "med_obs": float("nan")}
 
@@ -929,13 +983,18 @@ def estimate_gamma_from_template(
     vkx = np.where(has_a, vkx_a, 0.0) - np.where(has_b, vkx_b, 0.0)
     vky = np.where(has_a, vky_a, 0.0) - np.where(has_b, vky_b, 0.0)
     is_dr4 = bool(C.get("is_dr4", np.array([0]))[0])
-    vp_ceil = np.full(m, 5.0) if is_dr4 else (2.1 * (C["s_kau"][ii] ** -0.5) + 3.0 * C["sig_vp_iso"][ii] * pm_err_scale)
+    sig_vx = KAPPA * dm * C["sig_mua"][ii] * pm_err_scale
+    sig_vy = KAPPA * dm * C["sig_mud"][ii] * pm_err_scale
+    s_tpl = C["s_kau"][ii]
 
     gam_grid = np.concatenate([np.linspace(0.65, 2.0, 55), np.linspace(2.1, 10.0, 32)])
     med_grid = np.empty_like(gam_grid)
     for gi, gval in enumerate(gam_grid):
         vp_o = vc_cat * mass_boost * vt_unit * math.sqrt(gval)
-        vpo = np.hypot(vp_o * np.cos(ang) + vkx + nx, vp_o * np.sin(ang) + vky + ny)
+        vxo = vp_o * np.cos(ang) + vkx + nx
+        vyo = vp_o * np.sin(ang) + vky + ny
+        vpo = np.hypot(vxo, vyo)
+        vp_ceil = np.full(m, 5.0) if is_dr4 else elbadry_vp_ceiling(s_tpl, vxo, vyo, sig_vx, sig_vy)
         vto = (vpo / vc_cat)[vpo <= vp_ceil]
         med_grid[gi] = trunc_med(vto)
 
@@ -1076,7 +1135,10 @@ def run_exact_nonkeplerian_orbit_check(
         cos_p = np.abs(xs * vxs + ys * vys) / (s_m * np.maximum(vp_obs, 1e-12))
         psi_d = np.rad2deg(np.arccos(np.clip(cos_p, 0.0, 1.0)))
 
-        vp_ceil = 2.1 * (s_kau ** -0.5) + 3.0 * np.hypot(sig_vx, sig_vy) / math.sqrt(2.0)
+        if bool(C.get("is_dr4", np.array([0]))[0]):
+            vp_ceil = np.full(n_sys, 5.0)  # same flat ceiling as the DR4 query and simulate_ensemble in DR4 mode
+        else:
+            vp_ceil = elbadry_vp_ceiling(s_kau, vxs, vys, sig_vx, sig_vy)
         sel = (s_kau >= 2.0) & (s_kau < 30.0) & (np.log10(gn) < -10.0)
         sel_eb = sel & (vp_obs <= vp_ceil)
 
@@ -1103,32 +1165,41 @@ def run_chae_methodology_forensics(C: dict[str, np.ndarray], seed: int = 2026113
     rng = np.random.default_rng(seed)
     mask_c = C["cuts"]["chae_vp50_norv"] & (C["s_kau"] >= 0.2) & (C["s_kau"] < 30.0)
     val_c = np.where(mask_c & (C["s_kau"] < 2.0))[0]
+    if len(val_c) == 0:
+        return []
+    # Chae's per-pair eccentricities exist only in the Zenodo DR3 catalogue; a DR4 export has none.
+    has_csv_e = bool(np.any(mask_c) and np.all(np.isfinite(C["e_csv"][mask_c])))
     ens_v_hw = simulate_ensemble(C, val_c, rng, model="newton", e_mode="hwang_sep", n_rep=12)
     f_hw = fit_fmulti_validation(C["vt"][val_c], ens_v_hw)["f_multi_best"]
-    ens_v_csve = simulate_ensemble(C, val_c, rng, model="newton", e_mode="csv_individual", n_rep=12)
-    f_csve = fit_fmulti_validation(C["vt"][val_c], ens_v_csve)["f_multi_best"]
-    f_csve_raw = fit_fmulti_validation(C["vt_raw"][val_c], ens_v_csve)["f_multi_best"]
+    f_csve = f_csve_raw = None
+    if has_csv_e:
+        ens_v_csve = simulate_ensemble(C, val_c, rng, model="newton", e_mode="csv_individual", n_rep=12)
+        f_csve = fit_fmulti_validation(C["vt"][val_c], ens_v_csve)["f_multi_best"]
+        f_csve_raw = fit_fmulti_validation(C["vt_raw"][val_c], ens_v_csve)["f_multi_best"]
 
     rows_out = []
     for lo, hi, label in GN_BINS:
         ic = np.where(mask_c & (C["log_gN"] >= lo) & (C["log_gN"] < hi))[0]
         if len(ic) < 10:
             continue
-        g_e2_hw = estimate_gamma_from_template(C["vt"][ic], ens_v_hw, f_hw, C, ic, rng, trunc=math.sqrt(2.0), n_boot=40, e_mode="hwang_sep")["gamma"]
-        g_e1_hw = estimate_gamma_from_template(C["vt"][ic], ens_v_hw, f_hw, C, ic, rng, trunc=None, n_boot=40, e_mode="hwang_sep")["gamma"]
-        g_e1_csve = estimate_gamma_from_template(C["vt"][ic], ens_v_csve, f_csve, C, ic, rng, trunc=None, n_boot=40, e_mode="csv_individual")["gamma"]
-        g_e1_raw_csve = estimate_gamma_from_template(C["vt_raw"][ic], ens_v_csve, f_csve_raw, C, ic, rng, trunc=None, n_boot=40, e_mode="csv_individual")["gamma"]
+        g_e2_hw = estimate_gamma_from_template(C["vt"][ic], f_hw, C, ic, rng, trunc=math.sqrt(2.0), n_boot=40, e_mode="hwang_sep")["gamma"]
+        g_e1_hw = estimate_gamma_from_template(C["vt"][ic], f_hw, C, ic, rng, trunc=None, n_boot=40, e_mode="hwang_sep")["gamma"]
+        g_e1_csve = g_e1_raw_csve = None
+        if has_csv_e:
+            g_e1_csve = estimate_gamma_from_template(C["vt"][ic], f_csve, C, ic, rng, trunc=None, n_boot=40, e_mode="csv_individual")["gamma"]
+            g_e1_raw_csve = estimate_gamma_from_template(C["vt_raw"][ic], f_csve_raw, C, ic, rng, trunc=None, n_boot=40, e_mode="csv_individual")["gamma"]
         rows_out.append({
             "log_gN_lo": lo,
             "log_gN_hi": hi,
             "label": label,
             "n_chae_norv": int(len(ic)),
             "f_multi_hwang": round(f_hw, 4),
-            "f_multi_csv_e": round(f_csve, 4),
+            "csv_e_available": has_csv_e,
+            "f_multi_csv_e": None if f_csve is None else round(f_csve, 4),
             "gamma_E2_hwang_persp": round(g_e2_hw, 4),
             "gamma_E1_hwang_persp": round(g_e1_hw, 4),
-            "gamma_E1_csv_e_persp": round(g_e1_csve, 4),
-            "gamma_E1_csv_e_raw_nopersp": round(g_e1_raw_csve, 4),
+            "gamma_E1_csv_e_persp": None if g_e1_csve is None else round(g_e1_csve, 4),
+            "gamma_E1_csv_e_raw_nopersp": None if g_e1_raw_csve is None else round(g_e1_raw_csve, 4),
         })
     return rows_out
 
@@ -1175,6 +1246,7 @@ def run_cut_analysis(
     a1b_scale: float | None,
     seed: int = 20261128,
     detailed: bool = True,
+    n_rep_models: int | None = None,
 ) -> dict:
     """Run validation calibration, 2-30 kau & 30-50 kau zones, and binned acceleration QI test."""
     rng = np.random.default_rng(seed)
@@ -1194,9 +1266,9 @@ def run_cut_analysis(
     }
 
     vt_test = C["vt"][test_idx]
-    e2_test = estimate_gamma_from_template(vt_test, ens_val, f_cal, C, test_idx, rng, trunc=math.sqrt(2.0))
-    e2w_test = estimate_gamma_from_template(vt_test, ens_val, f_cal, C, test_idx, rng, trunc=2.2)
-    e1_test = estimate_gamma_from_template(vt_test, ens_val, f_cal, C, test_idx, rng, trunc=None)
+    e2_test = estimate_gamma_from_template(vt_test, f_cal, C, test_idx, rng, trunc=math.sqrt(2.0))
+    e2w_test = estimate_gamma_from_template(vt_test, f_cal, C, test_idx, rng, trunc=2.2)
+    e1_test = estimate_gamma_from_template(vt_test, f_cal, C, test_idx, rng, trunc=None)
 
     e_band = {}
     for emode in ("hwang_sep", "thermal", "superthermal"):
@@ -1209,7 +1281,7 @@ def run_cut_analysis(
     models_test = {}
     for mk in MODEL_KEYS:
         ens_m = simulate_ensemble(
-            C, test_idx, rng, model=mk, e_mode="hwang_sep", n_rep=18 if detailed else 10,
+            C, test_idx, rng, model=mk, e_mode="hwang_sep", n_rep=n_rep_models or (18 if detailed else 10),
             aq_override=aq_map.get(mk),
         )
         ll = e3_log_likelihood(vt_test, ens_m, f_cal)
@@ -1259,7 +1331,7 @@ def run_cut_analysis(
     # Also compute a separate sensitivity check on the ultra-deep bin when 30-50 kau pairs are included:
     ud_50_idx = np.where(mask & (C["s_kau"] >= 0.2) & (C["s_kau"] < 50.0) & (C["log_gN"] >= -11.8) & (C["log_gN"] < -10.5))[0]
     if len(ud_50_idx) >= 10:
-        ud_50_e2 = estimate_gamma_from_template(C["vt"][ud_50_idx], ens_val, f_cal, C, ud_50_idx, rng, trunc=math.sqrt(2.0), n_boot=150)
+        ud_50_e2 = estimate_gamma_from_template(C["vt"][ud_50_idx], f_cal, C, ud_50_idx, rng, trunc=math.sqrt(2.0), n_boot=150)
         out["wide_30_50_kau_summary"]["ultra_deep_incl_30_50_n"] = int(len(ud_50_idx))
         out["wide_30_50_kau_summary"]["ultra_deep_incl_30_50_E2"] = ud_50_e2
     bin_model_keys = (
@@ -1277,12 +1349,12 @@ def run_cut_analysis(
         m_med = float(np.median(C["mtot"][b_idx]))
         gext_med = float(np.median(C["env"]["g_ext_ms2"][b_idx]))
 
-        e2_b = estimate_gamma_from_template(v_obs, ens_val, f_cal, C, b_idx, rng, trunc=math.sqrt(2.0), n_boot=200)
-        e2w_b = estimate_gamma_from_template(v_obs, ens_val, f_cal, C, b_idx, rng, trunc=2.2, n_boot=150)
-        e1_b = estimate_gamma_from_template(v_obs, ens_val, f_cal, C, b_idx, rng, trunc=None, n_boot=150)
+        e2_b = estimate_gamma_from_template(v_obs, f_cal, C, b_idx, rng, trunc=math.sqrt(2.0), n_boot=200)
+        e2w_b = estimate_gamma_from_template(v_obs, f_cal, C, b_idx, rng, trunc=2.2, n_boot=150)
+        e1_b = estimate_gamma_from_template(v_obs, f_cal, C, b_idx, rng, trunc=None, n_boot=150)
 
-        e2_th = estimate_gamma_from_template(v_obs, ens_val, f_cal, C, b_idx, rng, trunc=math.sqrt(2.0), n_boot=40, e_mode="opik_thermal")
-        e2_st = estimate_gamma_from_template(v_obs, ens_val, f_cal, C, b_idx, rng, trunc=math.sqrt(2.0), n_boot=40, e_mode="superthermal")
+        e2_th = estimate_gamma_from_template(v_obs, f_cal, C, b_idx, rng, trunc=math.sqrt(2.0), n_boot=40, e_mode="opik_thermal")
+        e2_st = estimate_gamma_from_template(v_obs, f_cal, C, b_idx, rng, trunc=math.sqrt(2.0), n_boot=40, e_mode="superthermal")
         g_th, g_st = e2_th["gamma"], e2_st["gamma"]
 
         r_med_m = s_med * 1e3 * AU_M
@@ -1376,7 +1448,7 @@ def run_cut_analysis(
         ("aligned_with_gc_axis", cos_gc >= c_med),
     ]:
         s_idx = env_idx[sub_mask]
-        e2_s = estimate_gamma_from_template(C["vt"][s_idx], ens_val, f_cal, C, s_idx, rng, trunc=math.sqrt(2.0), n_boot=150)
+        e2_s = estimate_gamma_from_template(C["vt"][s_idx], f_cal, C, s_idx, rng, trunc=math.sqrt(2.0), n_boot=150)
         env_splits[sname] = {
             "n": int(len(s_idx)),
             "g_ext_over_a0_med": float(np.median(C["env"]["g_ext_over_a0"][s_idx])),
@@ -1393,19 +1465,35 @@ def run_dr4_injection_forecast(
     C: dict[str, np.ndarray],
     a1b_scale: float | None,
     seed: int = 20261202,
+    native_f_multi: float | None = None,
+    include_binned: bool = True,
 ) -> dict:
-    """Synthetic injection-recovery & Gaia DR4 (66-month, 2 Dec 2026) power forecast."""
+    """Synthetic injection-recovery for Gaia DR4 (66-month baseline, flat 5 km/s ceiling).
+
+    Two modes:
+      - DR3 catalogue loaded (default): a *forecast* that rescales DR3 proper-motion errors to DR4's 66-month
+        baseline (x (34/66)^1.5), triples the sample, and assumes a residual f_multi of 0.07.
+      - DR4 catalogue loaded (C["is_dr4"] == 1): an injection-recovery check *on the loaded DR4 sample* at its
+        native errors, native size and its own calibrated f_multi (native_f_multi). Nothing is rescaled, since the
+        errors are already DR4's.
+    """
     rng = np.random.default_rng(seed)
-    C = {**C, "is_dr4": np.array([1])}
+    native = bool(C.get("is_dr4", np.array([0]))[0])
+    baseline_native = float(C.get("baseline_yr", BASELINE_YR_DR4))
+    C = {**C, "is_dr4": np.array([1]), "baseline_yr": baseline_native if native else BASELINE_YR_DR4}
     mask = C["cuts"]["primary_rv_banik"]
     deep_idx = np.where(mask & (C["s_kau"] >= 2.0) & (C["s_kau"] < 30.0) & (C["log_gN"] < -10.0))[0]
-    val_idx = np.where(mask & (C["s_kau"] >= 0.2) & (C["s_kau"] < 2.0))[0]
 
-    pm_scale_dr4 = (34.0 / 66.0) ** 1.5
-    f_true_dr4 = 0.07
-    n_mult_dr4 = 3
-
-    ens_val_dr4 = simulate_ensemble(C, val_idx, rng, model="newton", n_rep=6, baseline_yr=5.5, pm_err_scale=pm_scale_dr4)
+    if native:
+        if native_f_multi is None:
+            raise ValueError("native DR4 injection-recovery needs the calibrated f_multi of the loaded sample")
+        pm_scale_dr4 = 1.0
+        f_true_dr4 = float(native_f_multi)
+        n_mult_dr4 = 1
+    else:
+        pm_scale_dr4 = (34.0 / 66.0) ** 1.5
+        f_true_dr4 = 0.07
+        n_mult_dr4 = 3
 
     truths = [
         ("newton", None),
@@ -1419,22 +1507,22 @@ def run_dr4_injection_forecast(
     for mk, aq_ov in truths:
         ens_mock_deep = simulate_ensemble(
             C, np.repeat(deep_idx, n_mult_dr4), rng, model=mk, n_rep=1,
-            aq_override=aq_ov, baseline_yr=5.5, pm_err_scale=pm_scale_dr4,
+            aq_override=aq_ov, pm_err_scale=pm_scale_dr4,
         )
         vt_mock = mix_samples(ens_mock_deep, f_true_dr4, rng)
         e2_rec = estimate_gamma_from_template(
-            vt_mock, ens_val_dr4, f_true_dr4, C, deep_idx, rng, trunc=math.sqrt(2.0), n_boot=120,
-            baseline_yr=5.5, pm_err_scale=pm_scale_dr4,
+            vt_mock, f_true_dr4, C, deep_idx, rng, trunc=math.sqrt(2.0), n_boot=120,
+            pm_err_scale=pm_scale_dr4,
         )
         e2w_rec = estimate_gamma_from_template(
-            vt_mock, ens_val_dr4, f_true_dr4, C, deep_idx, rng, trunc=2.2, n_boot=120,
-            baseline_yr=5.5, pm_err_scale=pm_scale_dr4,
+            vt_mock, f_true_dr4, C, deep_idx, rng, trunc=2.2, n_boot=120,
+            pm_err_scale=pm_scale_dr4,
         )
         nlls = {}
         for cand, cand_aq in truths:
             ens_c = simulate_ensemble(
                 C, deep_idx, rng, model=cand, n_rep=40, aq_override=cand_aq,
-                baseline_yr=5.5, pm_err_scale=pm_scale_dr4,
+                pm_err_scale=pm_scale_dr4,
             )
             nlls[cand] = e3_log_likelihood(vt_mock, ens_c, f_true_dr4)["nll_fixed_f"]
         best_cand = min(nlls, key=nlls.get)
@@ -1450,7 +1538,7 @@ def run_dr4_injection_forecast(
 
     dr4_bins = []
     all_sel = mask & (C["s_kau"] >= 0.2) & (C["s_kau"] < 30.0)
-    for lo, hi, label in GN_BINS:
+    for lo, hi, label in (GN_BINS if include_binned else []):
         b_idx = np.where(all_sel & (C["log_gN"] >= lo) & (C["log_gN"] < hi))[0]
         if len(b_idx) < 10:
             continue
@@ -1459,20 +1547,22 @@ def run_dr4_injection_forecast(
         for mk, aq_ov in [("newton", None), ("mond_efe", None), ("qi_eq8_mutual", None), ("qi_ml19_perstar", None)]:
             ens_b = simulate_ensemble(
                 C, b_rep, rng, model=mk, n_rep=1, aq_override=aq_ov,
-                baseline_yr=5.5, pm_err_scale=pm_scale_dr4,
+                pm_err_scale=pm_scale_dr4,
             )
             v_m = mix_samples(ens_b, f_true_dr4, rng)
             rec = estimate_gamma_from_template(
-                v_m, ens_val_dr4, f_true_dr4, C, b_idx, rng, trunc=2.2, n_boot=100,
-                baseline_yr=5.5, pm_err_scale=pm_scale_dr4,
+                v_m, f_true_dr4, C, b_idx, rng, trunc=2.2, n_boot=100,
+                pm_err_scale=pm_scale_dr4,
             )
             row_b[mk] = {"gamma": rec["gamma"], "lo": rec["lo"], "hi": rec["hi"]}
         dr4_bins.append(row_b)
 
     return {
+        "mode": "native_dr4_injection_recovery" if native else "dr3_based_dr4_forecast",
         "dr4_release_date": "2026-12-02",
-        "baseline_months": 66,
-        "pm_error_factor_vs_dr3": round(pm_scale_dr4, 4),
+        "baseline_months": int(round(12 * C["baseline_yr"])),
+        "pm_error_factor_vs_dr3": round(pm_scale_dr4, 4) if not native else None,
+        "pm_error_factor_vs_loaded_catalogue": round(pm_scale_dr4, 4),
         "sample_multiplier_assumed": n_mult_dr4,
         "residual_f_multi_assumed": f_true_dr4,
         "deep_zone_injection_recovery": recovery,
@@ -1480,79 +1570,123 @@ def run_dr4_injection_forecast(
     }
 
 
+def _spread(values: list[float]) -> dict[str, float]:
+    a = np.asarray(values, dtype=float)
+    return {"mean": round(float(np.mean(a)), 3), "sd": round(float(np.std(a, ddof=1)), 3) if len(a) > 1 else 0.0,
+            "min": round(float(np.min(a)), 3), "max": round(float(np.max(a)), 3), "n_seeds": int(len(a))}
+
+
+def run_seed_spread(
+    C: dict[str, np.ndarray],
+    a1_scale: float | None,
+    a1b_scale: float | None,
+    f_cal: float,
+    n_seeds: int = 8,
+    base_seed: int = 31_000,
+) -> dict:
+    """Monte Carlo seed-to-seed spread of the headline numbers (primary_rv_banik).
+
+    The bootstrap intervals elsewhere resample only the observed (or mock) pairs; they leave out the randomness
+    of the forward-model templates and of the mock generation. Rerunning with independent seeds measures it:
+      (a) 2-30 kau test zone: full calibration + E2 + Delta(-ln L) per model (run_cut_analysis, detailed=False, with
+          the main primary_rv_banik row's template size n_rep = 18);
+      (b) Delta(-ln L) vs Newton in each g_N bin and in the g_N < 1e-10 low zone, templates redrawn per seed at the
+          main run's calibrated f_multi;
+      (c) the DR4 injection-recovery deep zone (same mode as the main run), redrawn per seed.
+    """
+    seeds = [base_seed + 7919 * k for k in range(n_seeds)]
+    aq_map = {
+        "qi_calibrated_a1": a1_scale or AQ_PUBLISHED,
+        "qi_calibrated_a1b": a1b_scale or AQ_PUBLISHED,
+        "qi_eq8_a1b": a1b_scale or AQ_PUBLISHED,
+    }
+    # (a) test zone
+    tz_models = ("mond_efe", "qi_c8_hybrid_efe", "qi_eq8_a1b", "qi_eq8_mutual", "qi_ml19_perstar", "qi_mc25_additive")
+    tz = {mk: [] for mk in tz_models}
+    e2 = []
+    for sd in seeds:
+        out = run_cut_analysis(C, "primary_rv_banik", a1_scale, a1b_scale, seed=sd, detailed=False, n_rep_models=18)
+        e2.append(out["test_zone_estimators"]["E2_trunc_sqrt2"]["gamma"])
+        for mk in tz_models:
+            tz[mk].append(out["test_zone_models"][mk]["dnll_vs_newton_fixed_f"])
+    # (b) per-bin and low-zone Delta(-ln L)
+    mask = C["cuts"]["primary_rv_banik"]
+    all_sel = mask & (C["s_kau"] >= 0.2) & (C["s_kau"] < 30.0)
+    zones = [(f"[{lo:.1f}, {hi:.1f})", np.where(all_sel & (C["log_gN"] >= lo) & (C["log_gN"] < hi))[0], None)
+             for lo, hi, _ in GN_BINS]
+    zones.append(("g_N < 1e-10", np.where(all_sel & (C["log_gN"] < -10.0))[0], 55))
+    zone_models = ("mond_efe", "qi_c8_hybrid_efe", "qi_eq8_mutual", "qi_ml19_perstar")
+    per_zone = {}
+    for name, idx, n_rep_fixed in zones:
+        if len(idx) < 10:
+            continue
+        v_obs = C["vt"][idx]
+        n_rep = n_rep_fixed or max(25, min(80, 15000 // len(idx)))
+        vals = {mk: [] for mk in zone_models}
+        for sd in seeds:
+            rng = np.random.default_rng(sd)
+            nll0 = e3_log_likelihood(v_obs, simulate_ensemble(C, idx, rng, model="newton", n_rep=n_rep), f_cal)["nll_fixed_f"]
+            for mk in zone_models:
+                ens = simulate_ensemble(C, idx, rng, model=mk, n_rep=n_rep, aq_override=aq_map.get(mk))
+                vals[mk].append(e3_log_likelihood(v_obs, ens, f_cal)["nll_fixed_f"] - nll0)
+        per_zone[name] = {"n": int(len(idx)), **{mk: _spread(v) for mk, v in vals.items()}}
+    # (c) DR4 injection-recovery
+    rec = {}
+    for sd in seeds:
+        fc = run_dr4_injection_forecast(C, a1b_scale, seed=sd, native_f_multi=f_cal, include_binned=False)
+        for mk, r in fc["deep_zone_injection_recovery"].items():
+            d = rec.setdefault(mk, {"E2": [], "E2w": [], "E3_hit": 0})
+            d["E2"].append(r["E2_recovered_gamma"])
+            d["E2w"].append(r["E2_wide_recovered_gamma"])
+            d["E3_hit"] += int(r["E3_best_model"] == mk)
+    return {
+        "n_seeds": n_seeds,
+        "seeds": seeds,
+        "test_zone_2_30kau": {"E2_gamma": _spread(e2), "dnll_vs_newton_fixed_f": {mk: _spread(v) for mk, v in tz.items()}},
+        "dnll_by_zone": per_zone,
+        "dr4_injection_recovery": {mk: {"E2": _spread(d["E2"]), "E2w": _spread(d["E2w"]), "E3_identified_of_seeds": d["E3_hit"]}
+                                   for mk, d in rec.items()},
+    }
+
+
 # ============================================================================
 # 7. Frozen Gaia DR4 ADQL Query & SVG / Markdown Output Generators
 # ============================================================================
 
-DR4_ADQL_QUERY = """-- Frozen Gaia DR4 ADQL Query for A8: Quantized Inertia Wide-Binary Internal-Acceleration Test
--- Target release: ESA Gaia DR4 (2026-12-02, 66-month baseline + NSS & epoch-astrometry flags)
--- UNVERIFIED PRE-RELEASE SCHEMA NOTE: Table/column names (gaiadr4.gaia_source, non_single_star,
--- ipd_frac_multi_peak, ag_gspphot) assume DR3-like naming and must be verified against the live DR4 schema on 2026-12-02.
---
--- CRITICAL QI-SPECIFIC DESIGN RULES:
--- 1. Standard El-Badry (2021) wide-binary queries impose a Newtonian bound-velocity ceiling
---    Delta_v_perp <= 2.1 km/s * (s / kau)^(-1/2) + 3*sigma, which clips ~30-44% of solar-mass QI binaries
---    at 30-45 kau and nearly all beyond 60 kau. Below we use a flat < 5.0 km/s relative transverse
---    velocity ceiling out to 50 kau, require empirical post-download R_chance < 0.01 (wide_binaries_qi.py
---    --dr4-csv refuses to run if R_chance is left at 0.0), and apply the identical 5.0 km/s ceiling to
---    forward 3D templates in --dr4-csv mode.
--- 2. Includes G-band dust extinction COALESCE(ag_gspphot, 0.0) so load_catalog dereddens M_G before
---    evaluating stellar mass-luminosity polynomials.
-
+def single_star_adql(release: str = "dr4") -> str:
+    """Single-star export for dr4_pairs.py, against gaiadr4.gaia_source (default) or gaiadr3.gaia_source."""
+    if release not in ("dr3", "dr4"):
+        raise ValueError(f"unknown release {release}")
+    note = ("-- [UNVERIFIED] assumes DR3-style names in gaiadr4.gaia_source (non_single_star, ipd_frac_multi_peak, ag_gspphot);\n"
+            "-- verify against the live DR4 schema released 2026-12-02 before running.\n") if release == "dr4" else (
+            "-- Gaia DR3 version: builds a DR3 pair sample without El-Badry et al. (2021)'s Newtonian velocity cut, to test\n"
+            "-- whether that cut in the Zenodo 10986733 catalogue hid fast pairs. Column names are those of gaiadr3.gaia_source.\n")
+    months = "66" if release == "dr4" else "34"
+    where = "the ESA Gaia archive" if release == "dr4" else "a Gaia TAP service (ESA, or the ARI Heidelberg mirror)"
+    return f"""-- A8 Gaia {release.upper()} single-star export. Run on {where}, then build pairs + R_chance locally:
+--   .venv/bin/python -I 09-analysis/a8-gaia-dr4-wide-binaries/dr4_pairs.py --stars <this export> --out <pairs.csv>
+{note}--
+-- Per-star cuts of A8's former self-join query; its pair cuts (projected s < 50 kau, distance consistency, and a
+-- QI-safe flat < 5.0 km/s relative transverse velocity ceiling in place of El-Badry et al. 2021's Newtonian
+-- bound-orbit ceiling) are applied in dr4_pairs.py, which also computes El-Badry-style R_chance from shifted
+-- control catalogues. A single-table query avoids an all-sky self-join, which risks the archive's job limits.
 SELECT
-    s1.source_id AS source_id1,
-    s2.source_id AS source_id2,
-    0.0 AS R_chance, -- placeholder: MUST compute empirical R_chance post-download before --dr4-csv!
-    (DISTANCE(POINT('ICRS', s1.ra, s1.dec), POINT('ICRS', s2.ra, s2.dec)) * 3600.0)
-        * (1000.0 / (0.5 * (s1.parallax + s2.parallax))) / 1000.0 AS s_kau,
-    1000.0 / s1.parallax AS d1_pc,
-    (1000.0 * s1.parallax_error) / (s1.parallax * s1.parallax) AS d1_err_pc,
-    1000.0 / s2.parallax AS d2_pc,
-    (1000.0 * s2.parallax_error) / (s2.parallax * s2.parallax) AS d2_err_pc,
-    s1.phot_g_mean_mag + 5.0 * LOG10(s1.parallax / 100.0) AS abs_g1,
-    s2.phot_g_mean_mag + 5.0 * LOG10(s2.parallax / 100.0) AS abs_g2,
-    COALESCE(s1.ag_gspphot, 0.0) AS ag1,
-    COALESCE(s2.ag_gspphot, 0.0) AS ag2,
-    s1.pmra AS pmra1, s1.pmra_error AS pmra1_error,
-    s1.pmdec AS pmdec1, s1.pmdec_error AS pmdec1_error,
-    s2.pmra AS pmra2, s2.pmra_error AS pmra2_error,
-    s2.pmdec AS pmdec2, s2.pmdec_error AS pmdec2_error,
-    COALESCE(s1.radial_velocity, -10000.0) AS radial_velocity1,
-    COALESCE(s1.radial_velocity_error, 99.0) AS radial_velocity1_error,
-    COALESCE(s2.radial_velocity, -20000.0) AS radial_velocity2,
-    COALESCE(s2.radial_velocity_error, 99.0) AS radial_velocity2_error,
-    s1.ruwe AS ruwe1, s2.ruwe AS ruwe2,
-    s1.bp_rp AS bp_rp1, s2.bp_rp AS bp_rp2,
-    s1.ra AS ra1, s1.dec AS dec1,
-    s2.ra AS ra2, s2.dec AS dec2,
-    COALESCE(s1.ipd_frac_multi_peak, 0) AS ipd_frac_multi_peak1,
-    COALESCE(s2.ipd_frac_multi_peak, 0) AS ipd_frac_multi_peak2,
-    COALESCE(s1.non_single_star, 0) AS non_single_star1,
-    COALESCE(s2.non_single_star, 0) AS non_single_star2
-FROM gaiadr4.gaia_source AS s1
-JOIN gaiadr4.gaia_source AS s2
-    ON 1 = CONTAINS(
-        POINT('ICRS', s1.ra, s1.dec),
-        CIRCLE('ICRS', s2.ra, s2.dec, (50000.0 * s1.parallax / 1000.0) / 3600.0)
-    )
-WHERE s1.source_id < s2.source_id
-  AND s1.parallax > 3.333            -- d < 300 pc
-  AND s2.parallax > 3.333
-  AND s1.parallax_over_error > 100.0 -- < 1% parallax uncertainty
-  AND s2.parallax_over_error > 100.0
-  AND ABS(s1.b) > 15.0               -- avoid crowded Galactic plane
-  AND s1.phot_g_mean_mag < 18.0
-  AND s2.phot_g_mean_mag < 18.0
-  AND s1.ruwe < 1.25                 -- 66-month single-star astrometric quality
-  AND s2.ruwe < 1.25
-  AND ABS(1000.0 / s1.parallax - 1000.0 / s2.parallax)
-      < 3.0 * SQRT(POWER(1000.0 * s1.parallax_error / (s1.parallax * s1.parallax), 2)
-                 + POWER(1000.0 * s2.parallax_error / (s2.parallax * s2.parallax), 2)
-                 + 0.04)
-  -- QI-safe flat relative transverse velocity ceiling (< 5.0 km/s)
-  AND 4.74047e-3 * (1000.0 / s1.parallax)
-      * SQRT(POWER(s1.pmra - s2.pmra, 2) + POWER(s1.pmdec - s2.pmdec, 2)) < 5.0;
+    source_id, ra, dec, b,
+    parallax, parallax_error,
+    pmra, pmra_error, pmdec, pmdec_error,
+    phot_g_mean_mag, bp_rp, ruwe,
+    radial_velocity, radial_velocity_error,
+    ag_gspphot, ipd_frac_multi_peak, non_single_star
+FROM gaia{release}.gaia_source
+WHERE parallax > 3.333            -- d < 300 pc
+  AND parallax_over_error > 100.0 -- < 1% parallax uncertainty
+  AND ABS(b) > 15.0               -- avoid crowded Galactic plane
+  AND phot_g_mean_mag < 18.0
+  AND ruwe < 1.25;                -- {months}-month single-star astrometric quality
 """
+
+
+DR4_SINGLE_STAR_ADQL = single_star_adql("dr4")
 
 PALETTE = {
     "surface": "#fcfcfb", "ink": "#0b0b0b", "ink2": "#52514e", "grid": "#e4e3df", "pt": "#8f8d86",
@@ -1591,6 +1725,17 @@ text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fil
 </style>"""
 
 
+def selection_label(res: dict) -> str:
+    """Name of the upstream velocity selection the templates reproduce for the loaded release."""
+    flat = res.get("inputs", {}).get("flat_ceiling", release_label(res) == "Gaia DR4")
+    return "flat 5 km/s" if flat else "El-Badry"
+
+
+def release_label(res: dict) -> str:
+    """Human-readable Gaia data-release label for figure titles and summary headings."""
+    return str(res.get("inputs", {}).get("release", "Gaia DR3"))
+
+
 def normalize_svg(svg_text: str) -> str:
     def fix_tag(m: re.Match[str]) -> str:
         tag, attr_s, slash = m.group(1), m.group(2), m.group(3)
@@ -1622,8 +1767,9 @@ def normalize_svg(svg_text: str) -> str:
 
 
 def write_fig1_gamma_vs_gn(res: dict, a1b_aq: float | None, path: Path) -> None:
-    """SVG Fig 1: Effective gravity boost gamma(g_N) across internal-acceleration bins on Gaia DR3."""
+    """SVG Fig 1: Effective gravity boost gamma(g_N) across internal-acceleration bins (Gaia DR3 or DR4)."""
     P = PALETTE
+    rel = release_label(res)
     w, h, ml, mr, mt, mb = 780, 520, 68, 24, 52, 54
     xr, yr = (-7.0, -11.4), (0.6, 3.8)
     X = lambda v: ml + (v - xr[0]) / (xr[1] - xr[0]) * (w - mr - ml)
@@ -1631,10 +1777,10 @@ def write_fig1_gamma_vs_gn(res: dict, a1b_aq: float | None, path: Path) -> None:
 
     el = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">',
-        "<title>Gaia DR3 wide-binary effective gravity boost vs internal Newtonian acceleration</title>",
+        f"<title>{rel} wide-binary effective gravity boost vs internal Newtonian acceleration</title>",
         STYLE,
         f'<rect width="{w}" height="{h}" fill="{P["surface"]}"/>',
-        f'<text class="t" x="{ml}" y="24">Gaia DR3 wide binaries (0.2–30 kau): boost γ = G_eff / G_N vs internal acceleration</text>',
+        f'<text class="t" x="{ml}" y="24">{rel} wide binaries (0.2–30 kau): boost γ = G_eff / G_N vs internal acceleration</text>',
         f'<text class="sub" x="{ml}" y="41">High-acceleration calibration on left → deep low-acceleration regime on right (no-EFE QI vs EFE-capped models)</text>',
         f'<text x="{(ml + w - mr) / 2}" y="{h - 12}" text-anchor="middle">log₁₀(g_N / m s⁻²)   [internal Newtonian acceleration]</text>',
         f'<text transform="translate(18,{(mt + h - mb) / 2}) rotate(-90)" text-anchor="middle">effective boost γ = G_eff / G_N</text>',
@@ -1678,9 +1824,15 @@ def write_fig1_gamma_vs_gn(res: dict, a1b_aq: float | None, path: Path) -> None:
         s_lo, s_hi = b["E2_sys_band"]
         el.append(f'<rect x="{X(xv) - 6:.1f}" y="{Y(s_hi):.1f}" width="12" height="{max(Y(s_lo) - Y(s_hi), 2.0):.1f}" fill="{P["s1"]}" opacity="0.22"/>')
 
-    for b_p, b_c in zip(bins_prim, bins_chae):
+    chae_by_bin = {(b["log_gN_lo"], b["log_gN_hi"]): b for b in bins_chae}
+    for b_p in bins_prim:
+        b_c = chae_by_bin.get((b_p["log_gN_lo"], b_p["log_gN_hi"]))
+        if b_c is None:
+            continue
         xv = b_p["log_gN_med"] + 0.05
         gv = b_c["gamma_E1_csv_e_persp"]
+        if gv is None:  # no per-pair eccentricities in this catalogue (e.g. Gaia DR4 export)
+            continue
         el.append(
             f'<polygon points="{X(xv):.1f},{Y(gv)-4.5:.1f} {X(xv)+4.5:.1f},{Y(gv):.1f} {X(xv):.1f},{Y(gv)+4.5:.1f} {X(xv)-4.5:.1f},{Y(gv):.1f}" '
             f'fill="{P["surface"]}" stroke="{P["s4"]}" stroke-width="1.8"><title>Chae-style CSV individual e + E1 (persp-corrected, n={b_c["n_chae_norv"]}): γ={gv:.3f}</title></polygon>'
@@ -1702,9 +1854,11 @@ def write_fig1_gamma_vs_gn(res: dict, a1b_aq: float | None, path: Path) -> None:
         ("MOND + Galactic EFE (g_e = 1.8 a₀)", P["s3"], "7 4", "line"),
         ("QI edit.: C8 n=2 + Galactic EFE cap", P["s6"], "4 2", "line"),
         ("Newtonian gravity (γ = 1)", P["ink2"], "2 3", "line"),
-        ("Gaia DR3 E2 (ṽ < √2, primary + f(e) band)", P["s1"], None, "dot"),
-        ("Gaia DR3 Chae CSV-e E1 (self-cal, persp)", P["s4"], None, "dia"),
+        (f"{rel} E2 (ṽ < √2, primary + f(e) band)", P["s1"], None, "dot"),
+        (f"{rel} Chae CSV-e E1 (self-cal, persp)", P["s4"], None, "dia"),
     ]
+    if not any(b.get("gamma_E1_csv_e_persp") is not None for b in bins_chae):
+        legend = [row for row in legend if row[3] != "dia"]
     el.append(f'<rect x="{ml + 10}" y="{mt + 6}" width="328" height="{12 + 18 * len(legend)}" fill="{P["surface"]}" opacity="0.90" stroke="{P["grid"]}"/>')
     for i, (lab, col, da, kind) in enumerate(legend):
         ly = mt + 20 + 18 * i
@@ -1724,6 +1878,7 @@ def write_fig1_gamma_vs_gn(res: dict, a1b_aq: float | None, path: Path) -> None:
 def write_fig2_vtilde_hist(res: dict, path: Path) -> None:
     """SVG Fig 2: Observed vs predicted vtilde distribution at g_N < 10^-10 m/s^2."""
     P = PALETTE
+    rel = release_label(res)
     dist = res["cuts"]["primary_rv_banik"]["low_gN_vtilde_distribution"]
     edges = np.array(dist["edges"])
     centers = 0.5 * (edges[:-1] + edges[1:])
@@ -1742,7 +1897,7 @@ def write_fig2_vtilde_hist(res: dict, path: Path) -> None:
         STYLE,
         f'<rect width="{w}" height="{h}" fill="{P["surface"]}"/>',
         f'<text class="t" x="{ml}" y="24">Direct ṽ peak-shift test at low internal acceleration (g_N &lt; 10⁻¹⁰ m s⁻², N = {n_pairs})</text>',
-        f'<text class="sub" x="{ml}" y="41">Forward 3D models include RUWE-conditioned triples and identical upstream El-Badry Δv selection</text>',
+        f'<text class="sub" x="{ml}" y="41">Forward 3D models include RUWE-conditioned triples and identical upstream {selection_label(res)} Δv selection</text>',
         f'<text x="{(ml + w - mr) / 2}" y="{h - 12}" text-anchor="middle">scaled projected velocity ṽ = Δv_⊥ / √(G M_tot / s)</text>',
         f'<text transform="translate(18,{(mt + h - mb) / 2}) rotate(-90)" text-anchor="middle">probability density</text>',
     ]
@@ -1782,7 +1937,7 @@ def write_fig2_vtilde_hist(res: dict, path: Path) -> None:
 
     lx = w - mr - 312
     el.append(f'<rect x="{lx}" y="{mt + 22}" width="304" height="{26 + 18 * len(curves)}" fill="{P["surface"]}" opacity="0.90" stroke="{P["grid"]}"/>')
-    el.append(f'<circle cx="{lx + 20}" cy="{mt + 38}" r="3.5" fill="{P["ink"]}"/><text x="{lx + 36}" y="{mt + 42}">Gaia DR3 observed (med ṽ = {dist["obs_median_all"]:.3f})</text>')
+    el.append(f'<circle cx="{lx + 20}" cy="{mt + 38}" r="3.5" fill="{P["ink"]}"/><text x="{lx + 36}" y="{mt + 42}">{rel} observed (med ṽ = {dist["obs_median_all"]:.3f})</text>')
     for i, (mk, lab, col, da) in enumerate(curves):
         ly = mt + 57 + 18 * i
         dd = f' stroke-dasharray="{da}"' if da else ""
@@ -1794,12 +1949,19 @@ def write_fig2_vtilde_hist(res: dict, path: Path) -> None:
 
 
 def write_fig3_ml19_and_dr4(res: dict, path: Path) -> None:
-    """SVG Fig 3: Left = McCulloch & Lucio (2019) DR2 reproduction & 1D projection check; Right = Gaia DR4 forecast."""
+    """SVG Fig 3: Left = McCulloch & Lucio (2019) DR2 reproduction & 1D projection check; Right = Gaia DR4 forecast
+    (DR3 catalogue) or injection-recovery on the loaded DR4 sample (DR4 catalogue)."""
     P = PALETTE
     w, h = 820, 440
+    native = res["dr4_forecast"].get("mode") == "native_dr4_injection_recovery"
+    panel_b = (f"(b) Injection–recovery on the loaded {release_label(res).split(' (')[0]} sample (native errors)" if native
+               else "(b) Gaia DR4 (66-mo, 2 Dec 2026) power forecast")
+    svg_title = ("Gaia DR4 injection-recovery on the loaded sample" if native
+                 else "Gaia DR4 66-month forecast")
+    y_lab_b = "recovered γ (mock on DR4 sample)" if native else "recovered γ (DR4 mock)"
     el = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img">',
-        "<title>Left: McCulloch &amp; Lucio (2019) Gaia DR2 reproduction; Right: Gaia DR4 66-month forecast</title>",
+        f"<title>Left: McCulloch &amp; Lucio (2019) Gaia DR2 reproduction; Right: {svg_title}</title>",
         STYLE,
         f'<rect width="{w}" height="{h}" fill="{P["surface"]}"/>',
     ]
@@ -1856,10 +2018,10 @@ def write_fig3_ml19_and_dr4(res: dict, path: Path) -> None:
     Y2 = lambda v: h - mb - (min(max(v, yr2[0]), yr2[1]) - yr2[0]) / (yr2[1] - yr2[0]) * (h - mb - mt)
 
     el += [
-        f'<text class="t" x="{ml2}" y="24">(b) Gaia DR4 (66-mo, 2 Dec 2026) power forecast</text>',
+        f'<text class="t" x="{ml2}" y="24">{panel_b}</text>',
         f'<text class="sub" x="{ml2}" y="40">Recovered γ_E2w when Newton, MOND+EFE, Eq. 8, or ML19 is injected</text>',
         f'<text x="{(ml2 + w - mr2) / 2}" y="{h - 12}" text-anchor="middle">log₁₀(g_N / m s⁻²)</text>',
-        f'<text transform="translate(432,{(mt + h - mb) / 2}) rotate(-90)" text-anchor="middle">recovered γ (DR4 mock)</text>',
+        f'<text transform="translate(432,{(mt + h - mb) / 2}) rotate(-90)" text-anchor="middle">{y_lab_b}</text>',
     ]
     for xv in (-7.5, -8.5, -9.5, -10.5):
         el.append(f'<line class="gr" x1="{X2(xv):.1f}" x2="{X2(xv):.1f}" y1="{mt}" y2="{h - mb}"/>'
@@ -1901,8 +2063,12 @@ def build_summary_markdown(res: dict) -> str:
     """Render reproducible summary.md from computed results dict."""
     p = res["cuts"]["primary_rv_banik"]
     cal = p["validation_calibration"]
+    src = res.get("inputs", {}).get("source", {})
     L = [
         "# A8 results (generated by wide_binaries_qi.py; do not edit)",
+        "",
+        f"Data release: **{release_label(res)}** · input `{src.get('filename', 'unknown')}` "
+        f"(`{src.get('n_rows', '?')}` rows, SHA-256 `{str(src.get('sha256', ''))[:12]}…`).",
         "",
         "Editorial analysis. Tests Mike McCulloch's published wide-binary equations first "
         "(`McCulloch & Lucio 2019`, `McCulloch 2024`, `McCulloch 2025`), separating editorial "
@@ -1925,7 +2091,7 @@ def build_summary_markdown(res: dict) -> str:
         f"Newtonian parabolic escape speed `{res['part_a_proxima']['v_newton_escape_15kau_kms']:.3f} km/s` "
         f"(`{res['part_a_proxima']['v_newton_escape_13kau_kervella_kms']:.3f} km/s` at Kervella et al. 2017's `13.0 kau`).",
         "",
-        "## 2. Gaia DR3 Validation Gate, `30–50 kau` Tail & Sample-Cut Sensitivity (`2–30 kau` test zone)",
+        f"## 2. {release_label(res)} Validation Gate, `30–50 kau` Tail & Sample-Cut Sensitivity (`2–30 kau` test zone)",
         "",
         "| Sample variant | N_val (`0.2–2`) | N_test (`2–30`) | N (`30–50`) | `f_multi` | Gate D1 | E2 `γ` (`ṽ < √2`) | E1 `γ` (full) | `Δ(−ln L)` MOND+EFE | `Δ(−ln L)` QI C8 | `Δ(−ln L)` QI Eq.8 | `Δ(−ln L)` QI ML19 |",
         "|---|---:|---:|---:|---:|---:|---|---|---:|---:|---:|---:|",
@@ -1980,7 +2146,7 @@ def build_summary_markdown(res: dict) -> str:
         f"## 4. Direct Low-Acceleration `ṽ` Distribution Check (`g_N < 10⁻¹⁰ m s⁻²`, `N = {low['n_pairs']}`, "
         f"obs median `{low['obs_median_all']:.3f}` full / `{low['obs_median_trunc_sqrt2']:.3f}` `< √2`)",
         "",
-        "| Model | Upstream El-Badry survival | Predicted median `ṽ` (full / `< √2`) | `Δ(−ln L)` vs Newton (`f_multi` fixed) | `Δ(−ln L)` vs Newton (`f_multi` profiled) |",
+        f"| Model | Upstream {selection_label(res)} survival | Predicted median `ṽ` (full / `< √2`) | `Δ(−ln L)` vs Newton (`f_multi` fixed) | `Δ(−ln L)` vs Newton (`f_multi` profiled) |",
         "|---|---:|---|---:|---:|",
     ]
     nll_p0 = low["models"]["newton"]["nll_profiled_f"]
@@ -1992,11 +2158,17 @@ def build_summary_markdown(res: dict) -> str:
             f"{md['dnll_vs_newton']:+.1f} | {md['nll_profiled_f'] - nll_p0:+.1f} |"
         )
 
-    cf0 = res["chae_methodology_forensics"][0]
+    cf_rows = res["chae_methodology_forensics"]
+    cf0 = cf_rows[0] if cf_rows else {"f_multi_hwang": float("nan"), "f_multi_csv_e": None}
+    fmt3 = lambda v: "n/a" if v is None else f"{v:.3f}"
     L += [
         "",
-        f"## 5. Estimator & Eccentricity-Prior Sensitivity (`chae_vp50_norv`, `0.2–30 kau`; self-calibrated `f_multi`: Hwang `{cf0['f_multi_hwang']:.3f}`, Chae CSV `e` `{cf0['f_multi_csv_e']:.3f}`)",
+        f"## 5. Estimator & Eccentricity-Prior Sensitivity (`chae_vp50_norv`, `0.2–30 kau`; self-calibrated `f_multi`: Hwang `{cf0['f_multi_hwang']:.3f}`, Chae CSV `e` `{fmt3(cf0['f_multi_csv_e'])}`)",
         "",
+    ]
+    if cf0["f_multi_csv_e"] is None:
+        L += ["Chae CSV-eccentricity columns: n/a (this catalogue has no per-pair `e`, `e0`, `e1`).", ""]
+    L += [
         "| Bin (`log₁₀ g_N`) | N | `γ` E2 (Hwang `f(e)`, persp) | `γ` E1 (Hwang `f(e)`, persp) | `γ` E1 (Chae CSV `e`, self-cal, persp) | `γ` E1 (Chae CSV `e`, self-cal, raw no-persp) |",
         "|---|---:|---:|---:|---:|---:|",
     ]
@@ -2004,7 +2176,7 @@ def build_summary_markdown(res: dict) -> str:
         L.append(
             f"| `[{r['log_gN_lo']:.1f}, {r['log_gN_hi']:.1f})` | {r['n_chae_norv']} | "
             f"{r['gamma_E2_hwang_persp']:.3f} | {r['gamma_E1_hwang_persp']:.3f} | "
-            f"{r['gamma_E1_csv_e_persp']:.3f} | {r['gamma_E1_csv_e_raw_nopersp']:.3f} |"
+            f"{fmt3(r['gamma_E1_csv_e_persp'])} | {fmt3(r['gamma_E1_csv_e_raw_nopersp'])} |"
         )
 
     ex = res["exact_nonkeplerian_orbit_check"]
@@ -2013,7 +2185,7 @@ def build_summary_markdown(res: dict) -> str:
         f"## 6. Exact 3D Non-Keplerian QI Orbit Check (`g_N < 10⁻¹⁰ m s⁻²`, `2–30 kau`, `N = {ex['n_obs_deep_2_30kau']}`, "
         f"obs med `ṽ = {ex['obs_med_vt_full']:.3f}`, obs med `ψ = {ex['obs_med_psi_deg']:.1f}°`)",
         "",
-        "| Pure-binary model | Exact 3D orbit med `ṽ` | Kepler-scaled med `ṽ` | Exact El-Badry survival | Exact 3D med `ψ` (deg) |",
+        f"| Pure-binary model | Exact 3D orbit med `ṽ` | Kepler-scaled med `ṽ` | Exact {selection_label(res)} survival | Exact 3D med `ψ` (deg) |",
         "|---|---:|---:|---:|---:|",
     ]
     for mk, ev in ex["models_pure_binary"].items():
@@ -2036,9 +2208,14 @@ def build_summary_markdown(res: dict) -> str:
         )
 
     f4 = res["dr4_forecast"]
+    if f4.get("mode") == "native_dr4_injection_recovery":
+        h8 = (f"## 8. Injection–Recovery on the Loaded {release_label(res).split(' (')[0]} Sample (native {f4['baseline_months']}-month errors, "
+              f"calibrated `f_multi = {f4['residual_f_multi_assumed']:.3f}`, `g_N < 10⁻¹⁰ m s⁻²`)")
+    else:
+        h8 = "## 8. Gaia DR4 (`2 Dec 2026`, 66-month) Synthetic Injection–Recovery (`g_N < 10⁻¹⁰ m s⁻²`)"
     L += [
         "",
-        "## 8. Gaia DR4 (`2 Dec 2026`, 66-month) Synthetic Injection–Recovery (`g_N < 10⁻¹⁰ m s⁻²`)",
+        h8,
         "",
         "| Injected truth | Mock `N_deep` | Recovered `γ` (`E2`, `ṽ < √2`) | Recovered `γ` (`E2w`, `ṽ < 2.2`) | E3 best-fit model |",
         "|---|---:|---|---|---|",
@@ -2049,6 +2226,52 @@ def build_summary_markdown(res: dict) -> str:
             f"{rv['E2_recovered_gamma']:.3f} ± {rv['E2_stat_1sigma']:.3f} | "
             f"{rv['E2_wide_recovered_gamma']:.3f} ± {rv['E2_wide_stat_1sigma']:.3f} | `{rv['E3_best_model']}` |"
         )
+
+    sp = res.get("monte_carlo_seed_spread")
+    if sp:
+        n = sp["n_seeds"]
+        fmt = lambda d: f"{d['mean']:+.1f} ± {d['sd']:.1f} ({d['min']:+.1f} to {d['max']:+.1f})"
+        L += [
+            "",
+            "± values above are bootstrap intervals over the (mock) pairs of one seed. Seed-to-seed spread of the same "
+            f"mock recovery over {n} independent seeds (mean ± sd, range; E3 = seeds identifying the injected law; the "
+            "recovery is given the injected f_multi, so this is statistical spread only):",
+            "",
+            "| Injected truth | `E2` seeds | `E2w` seeds | E3 |",
+            "|---|---|---|---:|",
+        ]
+        for mk, d in sp["dr4_injection_recovery"].items():
+            L.append(
+                f"| {MODEL_LABELS[mk]} | {d['E2']['mean']:.3f} ± {d['E2']['sd']:.3f} ({d['E2']['min']:.3f}–{d['E2']['max']:.3f}) | "
+                f"{d['E2w']['mean']:.3f} ± {d['E2w']['sd']:.3f} ({d['E2w']['min']:.3f}–{d['E2w']['max']:.3f}) | {d['E3_identified_of_seeds']}/{n} |"
+            )
+        tz = sp["test_zone_2_30kau"]
+        L += [
+            "",
+            f"## 9. Monte Carlo Seed Spread (`primary_rv_banik`, {n} independent seeds)",
+            "",
+            "The tables above use one seed each. Rerunning the forward-model templates (and, for the test zone, the "
+            "`f_multi` calibration) with independent seeds at the main run's template sizes shows how much of each "
+            "`Δ(−ln L)` is Monte Carlo noise. Differences comparable to the sd here should not be read as preferences.",
+            "",
+            f"Test zone `2–30 kau`: E2 `γ` {tz['E2_gamma']['mean']:.3f} ± {tz['E2_gamma']['sd']:.3f} "
+            f"({tz['E2_gamma']['min']:.3f}–{tz['E2_gamma']['max']:.3f}).",
+            "",
+            "| Model | `Δ(−ln L)` vs Newton, `2–30 kau` (mean ± sd, range) |",
+            "|---|---|",
+        ]
+        for mk, d in tz["dnll_vs_newton_fixed_f"].items():
+            L.append(f"| {MODEL_LABELS[mk]} | {fmt(d)} |")
+        L += [
+            "",
+            "| Zone (`log₁₀ g_N`) | N | MOND+EFE | QI edit. C8 | QI edit. Eq. 8 | QI auth. ML19 |",
+            "|---|---:|---|---|---|---|",
+        ]
+        for zname, z in sp["dnll_by_zone"].items():
+            L.append(
+                f"| `{zname}` | {z['n']} | {fmt(z['mond_efe'])} | {fmt(z['qi_c8_hybrid_efe'])} | "
+                f"{fmt(z['qi_eq8_mutual'])} | {fmt(z['qi_ml19_perstar'])} |"
+            )
     return "\n".join(L) + "\n"
 
 
@@ -2104,13 +2327,37 @@ def write_binned_csv(binned: list[dict], path: Path) -> None:
             })
 
 
+def resolve_out_dir(dr4_csv: Path | None, out_dir: Path | None, release: str = "dr4") -> Path:
+    """Explicit --out-dir wins; otherwise DR4 runs go to results/dr4/ and DR3 runs to results/."""
+    if out_dir is not None:
+        return out_dir
+    if dr4_csv is None:
+        return OUT_DIR
+    return DR4_OUT_DIR if release == "dr4" else DR3_FLAT_OUT_DIR
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="A8 Gaia DR3/DR4 wide-binary Quantized Inertia analysis")
-    ap.add_argument("--dr4-csv", type=Path, default=None, help="Optional Gaia DR4 CSV path (for 2 Dec 2026 execution)")
+    ap.add_argument("--dr4-csv", "--pairs-csv", dest="dr4_csv", type=Path, default=None,
+                    help="Self-built pair file from dr4_pairs.py (Gaia DR4 by default; see --release)")
+    ap.add_argument("--release", choices=("dr4", "dr3"), default="dr4",
+                    help="Gaia release the --dr4-csv/--pairs-csv file was built from (dr3: DR3 pairs without the El-Badry cut)")
     ap.add_argument("--seed", type=int, default=20261128)
+    ap.add_argument("--spread-seeds", type=int, default=8,
+                    help="Independent seeds for the Monte Carlo seed-spread section (0 or 1 skips it; ~10 s per seed on Gaia DR3, "
+                         "longer on a larger catalogue)")
+    ap.add_argument(
+        "--out-dir", type=Path, default=None,
+        help=("Output directory (default: this script's results/ for Gaia DR3, results/dr4/ with --dr4-csv; "
+              "a relative path is taken from the current working directory). DR4 runs may not target results/ itself."),
+    )
     args = ap.parse_args()
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    is_dr4 = args.dr4_csv is not None
+    out_dir = resolve_out_dir(args.dr4_csv, args.out_dir, args.release)
+    if is_dr4 and out_dir.resolve() == OUT_DIR.resolve():
+        ap.error(f"--out-dir {out_dir} is the committed Gaia DR3 baseline directory; choose another directory for this run")
+    out_dir.mkdir(parents=True, exist_ok=True)
     a1_aq, a1b_aq = load_sparc_scales()
 
     d_20kau_m = 20000.0 * AU_M
@@ -2131,10 +2378,16 @@ def main() -> None:
     }
     part_a_prox = proxima_predictions()
 
-    if args.dr4_csv is not None:
+    if is_dr4:
         cat_path = args.dr4_csv
-        C = load_catalog(cat_path, is_dr4=True)
-        src_meta = {"mode": "gaia_dr4_custom", "path": str(cat_path), "n_rows": int(len(C["s_kau"]))}
+        C = load_catalog(cat_path, is_dr4=True, release=args.release)
+        # Record basename + SHA-256 only: results/dr4/ is tracked, so never publish a local absolute path.
+        src_meta = {
+            "mode": f"self_built_pairs_{args.release}",
+            "filename": cat_path.name,
+            "sha256": sha256_file(cat_path),
+            "n_rows": int(len(C["s_kau"])),
+        }
     else:
         cat_path = ensure_dr3_catalog()
         C = load_catalog(cat_path, is_dr4=False)
@@ -2159,10 +2412,21 @@ def main() -> None:
 
     chae_forensics = run_chae_methodology_forensics(C, seed=args.seed + 1111)
     exact_orbit_check = run_exact_nonkeplerian_orbit_check(C, a1b_aq, seed=args.seed + 2222)
-    dr4_forecast = run_dr4_injection_forecast(C, a1b_aq, seed=20261202)
+    dr4_forecast = run_dr4_injection_forecast(
+        C, a1b_aq, seed=20261202,
+        native_f_multi=cuts_out["primary_rv_banik"]["validation_calibration"]["f_multi_best"],
+    )
+    seed_spread = None
+    if args.spread_seeds > 1:
+        seed_spread = run_seed_spread(
+            C, a1_aq, a1b_aq, cuts_out["primary_rv_banik"]["validation_calibration"]["f_multi_best"],
+            n_seeds=args.spread_seeds,
+        )
 
     res = {
         "inputs": {
+            "release": ("Gaia DR4" if args.release == "dr4" else "Gaia DR3 (self-built pairs, flat 5 km/s ceiling)") if is_dr4 else "Gaia DR3",
+            "flat_ceiling": is_dr4,
             "source": src_meta,
             "constants": {
                 "c_ms": C_LIGHT,
@@ -2182,17 +2446,19 @@ def main() -> None:
         "chae_methodology_forensics": chae_forensics,
         "exact_nonkeplerian_orbit_check": exact_orbit_check,
         "dr4_forecast": dr4_forecast,
+        "monte_carlo_seed_spread": seed_spread,
     }
 
-    (OUT_DIR / "results.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n")
-    (OUT_DIR / "gaia_dr4_wide_binaries.adql").write_text(DR4_ADQL_QUERY)
-    write_binned_csv(cuts_out["primary_rv_banik"]["binned_acceleration"], OUT_DIR / "binned_acceleration.csv")
-    write_fig1_gamma_vs_gn(res, a1b_aq, OUT_DIR / "fig-1-gamma-vs-acceleration.svg")
-    write_fig2_vtilde_hist(res, OUT_DIR / "fig-2-low-gn-vtilde-distributions.svg")
-    write_fig3_ml19_and_dr4(res, OUT_DIR / "fig-3-ml19-and-dr4-forecast.svg")
+    (out_dir / "results.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n")
+    (out_dir / f"gaia_{args.release if is_dr4 else 'dr4'}_single_stars.adql").write_text(single_star_adql(args.release if is_dr4 else "dr4"))
+    write_binned_csv(cuts_out["primary_rv_banik"]["binned_acceleration"], out_dir / "binned_acceleration.csv")
+    write_fig1_gamma_vs_gn(res, a1b_aq, out_dir / "fig-1-gamma-vs-acceleration.svg")
+    write_fig2_vtilde_hist(res, out_dir / "fig-2-low-gn-vtilde-distributions.svg")
+    write_fig3_ml19_and_dr4(res, out_dir / "fig-3-ml19-and-dr4-forecast.svg")
     md = build_summary_markdown(res)
-    (OUT_DIR / "summary.md").write_text(md)
+    (out_dir / "summary.md").write_text(md)
     print(md)
+    print(f"\nWrote outputs to {out_dir}")
 
 
 if __name__ == "__main__":
