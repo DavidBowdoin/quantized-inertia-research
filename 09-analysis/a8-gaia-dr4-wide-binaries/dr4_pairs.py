@@ -64,7 +64,7 @@ from scipy.special import erf
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from wide_binaries_qi import DR4_SINGLE_STAR_ADQL, KAPPA  # noqa: E402  (KAPPA: km/s per pc*mas/yr)
+from wide_binaries_qi import DR4_SINGLE_STAR_ADQL, KAPPA, single_star_adql  # noqa: E402  (KAPPA: km/s per pc*mas/yr)
 
 R_CHANCE_SOURCE = "A8 dr4_pairs.py v1: El-Badry+21 App. A shifted-catalogue 7-D KDE (bw 0.2), QI-safe dv feature"
 S_MAX_KAU = 50.0
@@ -371,13 +371,14 @@ def write_pairs_csv(S: dict[str, np.ndarray], res: dict[str, np.ndarray], path: 
 def main() -> None:
     ap = argparse.ArgumentParser(description="A8 Gaia DR4 pair search + El-Badry-style R_chance")
     ap.add_argument("--emit-adql", action="store_true", help="Print the single-star ADQL query and exit")
+    ap.add_argument("--release", choices=("dr4", "dr3"), default="dr4", help="Gaia release for --emit-adql (default dr4)")
     ap.add_argument("--stars", type=Path, help="Single-star CSV exported with the --emit-adql query")
     ap.add_argument("--out", type=Path, help="Output pair CSV for wide_binaries_qi.py --dr4-csv")
     ap.add_argument("--realisations", type=int, default=30, help="Shifted-catalogue realisations (El-Badry: 30; >= 1)")
     ap.add_argument("--seed", type=int, default=20261202)
     args = ap.parse_args()
     if args.emit_adql:
-        print(DR4_SINGLE_STAR_ADQL, end="")
+        print(single_star_adql(args.release), end="")
         return
     if args.stars is None or args.out is None:
         ap.error("--stars and --out are required unless --emit-adql is given")

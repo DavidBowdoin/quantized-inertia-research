@@ -111,7 +111,13 @@ A8=09-analysis/a8-gaia-dr4-wide-binaries
 .venv/bin/python -I $A8/wide_binaries_qi.py --dr4-csv $A8/data/gaia_dr4_wide_binaries.csv
 # DR4 outputs go to results/dr4/ (labelled "Gaia DR4"), leaving the DR3 baseline in results/ untouched;
 # pass --out-dir to write elsewhere. The 8-seed spread section reruns the calibration 8 times; on a large DR4
-# catalogue add --spread-seeds 0 for a quick first pass. In DR4 mode the unresolved-triple model uses the 66-month baseline,
+# catalogue add --spread-seeds 0 for a quick first pass.
+
+# Gaia DR3 without the El-Badry cut (tests whether that Newtonian cut in the Zenodo catalogue hid fast pairs):
+# build DR3 pairs with the same flat 5 km/s ceiling and R_chance as the DR4 route. Outputs go to results/dr3_flat_ceiling/.
+.venv/bin/python -I $A8/dr4_pairs.py --emit-adql --release dr3      # run on a Gaia TAP service (ESA or ARI Heidelberg)
+.venv/bin/python -I $A8/dr4_pairs.py --stars $A8/data/gaia_dr3_single_stars.csv --out $A8/data/gaia_dr3_wide_binaries_flat.csv
+.venv/bin/python -I $A8/wide_binaries_qi.py --pairs-csv $A8/data/gaia_dr3_wide_binaries_flat.csv --release dr3 In DR4 mode the unresolved-triple model uses the 66-month baseline,
 # the Chae CSV-eccentricity columns (summary §5) are reported as n/a because DR4 has no per-pair e,
 # and §8 / Fig. 3b become an injection–recovery check on the loaded DR4 sample at its native errors and
 # calibrated f_multi (the DR3-based "forecast" rescaling is not applied to data that already has DR4 errors).

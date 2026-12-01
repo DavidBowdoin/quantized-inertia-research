@@ -548,6 +548,25 @@ class TestWideBinariesQI(unittest.TestCase):
         self.assertIn("Upstream flat 5 km/s survival", md)
         self.assertNotIn("El-Badry survival", md)
 
+    def test_dr3_self_built_pairs_mode(self) -> None:
+        """--release dr3: DR3 query and output dir, DR3 baseline for self-built pairs, flat-ceiling labels."""
+        q3 = wb.single_star_adql("dr3")
+        self.assertIn("FROM gaiadr3.gaia_source", q3)
+        self.assertNotIn("UNVERIFIED", q3)
+        self.assertEqual(wb.single_star_adql("dr4"), wb.DR4_SINGLE_STAR_ADQL)
+        with self.assertRaises(ValueError):
+            wb.single_star_adql("dr5")
+        self.assertEqual(wb.resolve_out_dir(Path("x.csv"), None, "dr3"), wb.DR3_FLAT_OUT_DIR)
+        self.assertNotEqual(wb.DR3_FLAT_OUT_DIR, wb.OUT_DIR)
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "pairs.csv"
+            write_synthetic_dr4_csv(p, n=50)
+            self.assertAlmostEqual(float(wb.load_catalog(p, is_dr4=True, release="dr3")["baseline_yr"]), wb.BASELINE_YR_DR3)
+            self.assertAlmostEqual(float(wb.load_catalog(p, is_dr4=True)["baseline_yr"]), wb.BASELINE_YR_DR4)
+        res = {"inputs": {"release": "Gaia DR3 (self-built pairs, flat 5 km/s ceiling)", "flat_ceiling": True}}
+        self.assertEqual(wb.selection_label(res), "flat 5 km/s")
+        self.assertEqual(wb.selection_label({"inputs": {"release": "Gaia DR3"}}), "El-Badry")
+
     def test_generated_svgs_are_well_formed_xml(self) -> None:
         """Verify all SVG figures in results/ parse cleanly as strict XML."""
         for svg_name in (

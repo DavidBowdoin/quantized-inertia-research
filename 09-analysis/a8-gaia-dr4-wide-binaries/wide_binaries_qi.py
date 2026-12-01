@@ -31,6 +31,7 @@ ANALYSIS_ROOT = HERE.parent
 DATA_DIR = HERE / "data"
 OUT_DIR = HERE / "results"          # DR3 baseline outputs (cited by README.md)
 DR4_OUT_DIR = OUT_DIR / "dr4"      # default for --dr4-csv runs, so the DR3 baseline is never overwritten
+DR3_FLAT_OUT_DIR = OUT_DIR / "dr3_flat_ceiling"  # default for self-built DR3 pairs (--dr4-csv ... --release dr3)
 
 # Physical constants (CODATA / IAU nominal)
 C_LIGHT = 299_792_458.0
@@ -362,7 +363,7 @@ def galactocentric_environment(ra_deg: np.ndarray, dec_deg: np.ndarray, d_pc: np
     }
 
 
-def load_catalog(csv_path: Path, is_dr4: bool = False) -> dict[str, np.ndarray]:
+def load_catalog(csv_path: Path, is_dr4: bool = False, release: str = "dr4") -> dict[str, np.ndarray]:
     """Load wide-binary CSV (Gaia DR3 Zenodo format or Gaia DR4 query export) and compute observables."""
     with csv_path.open(newline="") as f:
         reader = csv.reader(f)
@@ -551,7 +552,9 @@ def load_catalog(csv_path: Path, is_dr4: bool = False) -> dict[str, np.ndarray]:
     C["env"] = galactocentric_environment(C["RA1"], C["DEC1"], dm)
     C["is_dr4"] = np.array([1 if is_dr4 else 0])
     # Astrometric baseline used by the unresolved-triple model (RUWE wobble and proper-motion time-averaging)
-    C["baseline_yr"] = BASELINE_YR_DR4 if is_dr4 else BASELINE_YR_DR3
+    # is_dr4 marks a self-built pair file from dr4_pairs.py (flat 5 km/s ceiling, R_chance provenance required);
+    # release says which Gaia data release it was built from, which sets the astrometric baseline.
+    C["baseline_yr"] = (BASELINE_YR_DR4 if release == "dr4" else BASELINE_YR_DR3) if is_dr4 else BASELINE_YR_DR3
     return C
 
 
@@ -1476,7 +1479,8 @@ def run_dr4_injection_forecast(
     """
     rng = np.random.default_rng(seed)
     native = bool(C.get("is_dr4", np.array([0]))[0])
-    C = {**C, "is_dr4": np.array([1]), "baseline_yr": BASELINE_YR_DR4}
+    baseline_native = float(C.get("baseline_yr", BASELINE_YR_DR4))
+    C = {**C, "is_dr4": np.array([1]), "baseline_yr": baseline_native if native else BASELINE_YR_DR4}
     mask = C["cuts"]["primary_rv_banik"]
     deep_idx = np.where(mask & (C["s_kau"] >= 2.0) & (C["s_kau"] < 30.0) & (C["log_gN"] < -10.0))[0]
 
@@ -1556,7 +1560,7 @@ def run_dr4_injection_forecast(
     return {
         "mode": "native_dr4_injection_recovery" if native else "dr3_based_dr4_forecast",
         "dr4_release_date": "2026-12-02",
-        "baseline_months": 66,
+        "baseline_months": int(round(12 * C["baseline_yr"])),
         "pm_error_factor_vs_dr3": round(pm_scale_dr4, 4) if not native else None,
         "pm_error_factor_vs_loaded_catalogue": round(pm_scale_dr4, 4),
         "sample_multiplier_assumed": n_mult_dr4,
@@ -1649,11 +1653,19 @@ def run_seed_spread(
 # 7. Frozen Gaia DR4 ADQL Query & SVG / Markdown Output Generators
 # ============================================================================
 
-DR4_SINGLE_STAR_ADQL = """-- A8 Gaia DR4 single-star export. Run on the ESA Gaia archive, then build pairs + R_chance locally:
+def single_star_adql(release: str = "dr4") -> str:
+    """Single-star export for dr4_pairs.py, against gaiadr4.gaia_source (default) or gaiadr3.gaia_source."""
+    if release not in ("dr3", "dr4"):
+        raise ValueError(f"unknown release {release}")
+    note = ("-- [UNVERIFIED] assumes DR3-style names in gaiadr4.gaia_source (non_single_star, ipd_frac_multi_peak, ag_gspphot);\n"
+            "-- verify against the live DR4 schema released 2026-12-02 before running.\n") if release == "dr4" else (
+            "-- Gaia DR3 version: builds a DR3 pair sample without El-Badry et al. (2021)'s Newtonian velocity cut, to test\n"
+            "-- whether that cut in the Zenodo 10986733 catalogue hid fast pairs. Column names are those of gaiadr3.gaia_source.\n")
+    months = "66" if release == "dr4" else "34"
+    where = "the ESA Gaia archive" if release == "dr4" else "a Gaia TAP service (ESA, or the ARI Heidelberg mirror)"
+    return f"""-- A8 Gaia {release.upper()} single-star export. Run on {where}, then build pairs + R_chance locally:
 --   .venv/bin/python -I 09-analysis/a8-gaia-dr4-wide-binaries/dr4_pairs.py --stars <this export> --out <pairs.csv>
--- [UNVERIFIED] assumes DR3-style names in gaiadr4.gaia_source (non_single_star, ipd_frac_multi_peak, ag_gspphot);
--- verify against the live DR4 schema released 2026-12-02 before running.
---
+{note}--
 -- Per-star cuts of A8's former self-join query; its pair cuts (projected s < 50 kau, distance consistency, and a
 -- QI-safe flat < 5.0 km/s relative transverse velocity ceiling in place of El-Badry et al. 2021's Newtonian
 -- bound-orbit ceiling) are applied in dr4_pairs.py, which also computes El-Badry-style R_chance from shifted
@@ -1665,13 +1677,16 @@ SELECT
     phot_g_mean_mag, bp_rp, ruwe,
     radial_velocity, radial_velocity_error,
     ag_gspphot, ipd_frac_multi_peak, non_single_star
-FROM gaiadr4.gaia_source
+FROM gaia{release}.gaia_source
 WHERE parallax > 3.333            -- d < 300 pc
   AND parallax_over_error > 100.0 -- < 1% parallax uncertainty
   AND ABS(b) > 15.0               -- avoid crowded Galactic plane
   AND phot_g_mean_mag < 18.0
-  AND ruwe < 1.25;                -- 66-month single-star astrometric quality
+  AND ruwe < 1.25;                -- {months}-month single-star astrometric quality
 """
+
+
+DR4_SINGLE_STAR_ADQL = single_star_adql("dr4")
 
 PALETTE = {
     "surface": "#fcfcfb", "ink": "#0b0b0b", "ink2": "#52514e", "grid": "#e4e3df", "pt": "#8f8d86",
@@ -1712,7 +1727,8 @@ text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fil
 
 def selection_label(res: dict) -> str:
     """Name of the upstream velocity selection the templates reproduce for the loaded release."""
-    return "flat 5 km/s" if release_label(res) == "Gaia DR4" else "El-Badry"
+    flat = res.get("inputs", {}).get("flat_ceiling", release_label(res) == "Gaia DR4")
+    return "flat 5 km/s" if flat else "El-Badry"
 
 
 def release_label(res: dict) -> str:
@@ -1938,7 +1954,7 @@ def write_fig3_ml19_and_dr4(res: dict, path: Path) -> None:
     P = PALETTE
     w, h = 820, 440
     native = res["dr4_forecast"].get("mode") == "native_dr4_injection_recovery"
-    panel_b = ("(b) Injection–recovery on the loaded Gaia DR4 sample (native errors)" if native
+    panel_b = (f"(b) Injection–recovery on the loaded {release_label(res).split(' (')[0]} sample (native errors)" if native
                else "(b) Gaia DR4 (66-mo, 2 Dec 2026) power forecast")
     svg_title = ("Gaia DR4 injection-recovery on the loaded sample" if native
                  else "Gaia DR4 66-month forecast")
@@ -2193,7 +2209,7 @@ def build_summary_markdown(res: dict) -> str:
 
     f4 = res["dr4_forecast"]
     if f4.get("mode") == "native_dr4_injection_recovery":
-        h8 = ("## 8. Injection–Recovery on the Loaded Gaia DR4 Sample (native 66-month errors, "
+        h8 = (f"## 8. Injection–Recovery on the Loaded {release_label(res).split(' (')[0]} Sample (native {f4['baseline_months']}-month errors, "
               f"calibrated `f_multi = {f4['residual_f_multi_assumed']:.3f}`, `g_N < 10⁻¹⁰ m s⁻²`)")
     else:
         h8 = "## 8. Gaia DR4 (`2 Dec 2026`, 66-month) Synthetic Injection–Recovery (`g_N < 10⁻¹⁰ m s⁻²`)"
@@ -2311,16 +2327,21 @@ def write_binned_csv(binned: list[dict], path: Path) -> None:
             })
 
 
-def resolve_out_dir(dr4_csv: Path | None, out_dir: Path | None) -> Path:
+def resolve_out_dir(dr4_csv: Path | None, out_dir: Path | None, release: str = "dr4") -> Path:
     """Explicit --out-dir wins; otherwise DR4 runs go to results/dr4/ and DR3 runs to results/."""
     if out_dir is not None:
         return out_dir
-    return DR4_OUT_DIR if dr4_csv is not None else OUT_DIR
+    if dr4_csv is None:
+        return OUT_DIR
+    return DR4_OUT_DIR if release == "dr4" else DR3_FLAT_OUT_DIR
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="A8 Gaia DR3/DR4 wide-binary Quantized Inertia analysis")
-    ap.add_argument("--dr4-csv", type=Path, default=None, help="Optional Gaia DR4 CSV path (for 2 Dec 2026 execution)")
+    ap.add_argument("--dr4-csv", "--pairs-csv", dest="dr4_csv", type=Path, default=None,
+                    help="Self-built pair file from dr4_pairs.py (Gaia DR4 by default; see --release)")
+    ap.add_argument("--release", choices=("dr4", "dr3"), default="dr4",
+                    help="Gaia release the --dr4-csv/--pairs-csv file was built from (dr3: DR3 pairs without the El-Badry cut)")
     ap.add_argument("--seed", type=int, default=20261128)
     ap.add_argument("--spread-seeds", type=int, default=8,
                     help="Independent seeds for the Monte Carlo seed-spread section (0 or 1 skips it; ~10 s per seed on Gaia DR3, "
@@ -2333,9 +2354,9 @@ def main() -> None:
     args = ap.parse_args()
 
     is_dr4 = args.dr4_csv is not None
-    out_dir = resolve_out_dir(args.dr4_csv, args.out_dir)
+    out_dir = resolve_out_dir(args.dr4_csv, args.out_dir, args.release)
     if is_dr4 and out_dir.resolve() == OUT_DIR.resolve():
-        ap.error(f"--out-dir {out_dir} is the committed Gaia DR3 baseline directory; choose another directory for DR4 output")
+        ap.error(f"--out-dir {out_dir} is the committed Gaia DR3 baseline directory; choose another directory for this run")
     out_dir.mkdir(parents=True, exist_ok=True)
     a1_aq, a1b_aq = load_sparc_scales()
 
@@ -2359,10 +2380,10 @@ def main() -> None:
 
     if is_dr4:
         cat_path = args.dr4_csv
-        C = load_catalog(cat_path, is_dr4=True)
+        C = load_catalog(cat_path, is_dr4=True, release=args.release)
         # Record basename + SHA-256 only: results/dr4/ is tracked, so never publish a local absolute path.
         src_meta = {
-            "mode": "gaia_dr4_custom",
+            "mode": f"self_built_pairs_{args.release}",
             "filename": cat_path.name,
             "sha256": sha256_file(cat_path),
             "n_rows": int(len(C["s_kau"])),
@@ -2404,7 +2425,8 @@ def main() -> None:
 
     res = {
         "inputs": {
-            "release": "Gaia DR4" if is_dr4 else "Gaia DR3",
+            "release": ("Gaia DR4" if args.release == "dr4" else "Gaia DR3 (self-built pairs, flat 5 km/s ceiling)") if is_dr4 else "Gaia DR3",
+            "flat_ceiling": is_dr4,
             "source": src_meta,
             "constants": {
                 "c_ms": C_LIGHT,
@@ -2428,7 +2450,7 @@ def main() -> None:
     }
 
     (out_dir / "results.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n")
-    (out_dir / "gaia_dr4_single_stars.adql").write_text(DR4_SINGLE_STAR_ADQL)
+    (out_dir / f"gaia_{args.release if is_dr4 else 'dr4'}_single_stars.adql").write_text(single_star_adql(args.release if is_dr4 else "dr4"))
     write_binned_csv(cuts_out["primary_rv_banik"]["binned_acceleration"], out_dir / "binned_acceleration.csv")
     write_fig1_gamma_vs_gn(res, a1b_aq, out_dir / "fig-1-gamma-vs-acceleration.svg")
     write_fig2_vtilde_hist(res, out_dir / "fig-2-low-gn-vtilde-distributions.svg")
